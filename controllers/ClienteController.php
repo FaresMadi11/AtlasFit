@@ -344,11 +344,13 @@ function cliApiRutinaSync(): void {
         unset($er);
 
         $psRows = [];
+        ensureRoutineRestAndRirSchema($db);
         $plantillaId = (int)($rutRow['plantilla_id'] ?? 0);
         if ($plantillaId > 0) {
             $stPs = $db->prepare("
                 SELECT pe.orden, COALESCE(pe.nombre_override, ce.nombre, '') AS nombre, pe.descanso_segundos,
-                       ps.numero_serie, ps.tipo_serie, ps.reps_objetivo, ps.kg_objetivo, ps.rir
+                       ps.numero_serie, ps.tipo_serie, ps.reps_objetivo, ps.kg_objetivo, ps.rir,
+                       ps.descanso_segundos AS serie_descanso_segundos
                 FROM plantilla_ejercicios pe
                 LEFT JOIN catalogo_ejercicios ce ON ce.id = pe.catalogo_id
                 LEFT JOIN plantilla_series ps ON ps.plantilla_ej_id = pe.id
@@ -361,7 +363,7 @@ function cliApiRutinaSync(): void {
 
         // Series realizadas o modificadas hoy (para sincronizar progreso y pesos en vivo)
         $stSeries = $db->prepare("
-            SELECT ss.ejercicio_id, ss.numero_serie, ss.reps_realizadas, ss.peso_usado, ss.completado, ss.tipo_serie
+            SELECT ss.ejercicio_id, ss.numero_serie, ss.reps_realizadas, ss.rir_realizado, ss.peso_usado, ss.completado, ss.tipo_serie
             FROM sesion_series ss
             WHERE ss.cliente_id = ? AND ss.fecha = CURDATE() AND ss.ejercicio_id IN
                   (SELECT id FROM ejercicios WHERE rutina_id = ?)
@@ -553,9 +555,10 @@ function cliRutinaDia(): void {
         $rutina = $stRut->fetch();
         
         if ($rutina) {
+            ensureRoutineRestAndRirSchema($db);
             // Ejercicios + progreso de series de hoy (con media del catálogo y tipo_implemento/unidad_carga)
             $stEj = $db->prepare(
-                "SELECT e.id, e.nombre, e.series, e.repeticiones, e.rir, e.nota_biomecanica, e.orden,
+                "SELECT e.id, e.nombre, e.series, e.repeticiones, e.rir, e.descansos_json, e.descripcion, e.nota_biomecanica, e.orden,
                         COALESCE(e.tipo_implemento, 'barra') AS tipo_implemento,
                         COALESCE(e.unidad_carga, 'kg')       AS unidad_carga,
                         COALESCE(s.completado, 0) AS completado, COALESCE(s.reps_realizadas, 0) AS reps_realizadas,
@@ -584,7 +587,7 @@ function cliRutinaDia(): void {
 
             // Cargar series individuales guardadas HOY para cada ejercicio
             $stSeries = $db->prepare(
-                "SELECT ejercicio_id, numero_serie, reps_realizadas, peso_usado, completado, tipo_serie,
+                "SELECT ejercicio_id, numero_serie, reps_realizadas, rir_realizado, peso_usado, completado, tipo_serie,
                         tipo_implemento, unidad_carga, peso_por_lado, kg_real
                  FROM sesion_series
                  WHERE cliente_id = ? AND fecha = CURDATE() AND ejercicio_id IN
@@ -602,7 +605,7 @@ function cliRutinaDia(): void {
 
             // Series previas (semana / sesión anterior) para referencia sutil
             $stSeriesPrev = $db->prepare(
-                "SELECT ss.ejercicio_id, ss.numero_serie, ss.reps_realizadas, ss.peso_usado,
+                "SELECT ss.ejercicio_id, ss.numero_serie, ss.reps_realizadas, ss.rir_realizado, ss.peso_usado,
                         ss.tipo_implemento, ss.unidad_carga, ss.peso_por_lado, ss.fecha
                  FROM sesion_series ss
                  INNER JOIN (
@@ -622,31 +625,55 @@ function cliRutinaDia(): void {
                 $prevPorEjercicio[$pr['ejercicio_id']][$pr['numero_serie']] = $pr;
             }
 
-            // Tipos y detalles de series configurados en plantilla si la rutina tiene plantilla_id
+            // Tipos, detalles de series y descansos configurados en plantilla si la rutina tiene plantilla_id
             $tiposPorPlantilla = [];
             $seriesPorPlantilla = [];
+            $descansosPorPlantilla = [];
+            $descansoLegacyPorPlantilla = [];
             if (!empty($rutina['plantilla_id'])) {
                 $stPlSeries = $db->prepare(
-                    "SELECT pe.orden, ps.numero_serie, ps.tipo_serie, ps.kg_objetivo, ps.reps_objetivo, ps.rir
+                    "SELECT pe.orden, pe.descanso_segundos AS ej_descanso,
+                            ps.numero_serie, ps.tipo_serie, ps.kg_objetivo, ps.reps_objetivo, ps.rir,
+                            ps.descanso_segundos AS serie_descanso
                      FROM plantilla_ejercicios pe
-                     JOIN plantilla_series ps ON ps.plantilla_ej_id = pe.id
+                     LEFT JOIN plantilla_series ps ON ps.plantilla_ej_id = pe.id
                      WHERE pe.plantilla_id = ?
                      ORDER BY pe.orden, ps.numero_serie"
                 );
                 $stPlSeries->execute([(int)$rutina['plantilla_id']]);
                 foreach ($stPlSeries->fetchAll(PDO::FETCH_ASSOC) as $ps) {
-                    $tiposPorPlantilla[(int)$ps['orden']][(int)$ps['numero_serie']] = $ps['tipo_serie'];
-                    $seriesPorPlantilla[(int)$ps['orden']][(int)$ps['numero_serie']] = $ps;
+                    $ord = (int)$ps['orden'];
+                    if (!array_key_exists($ord, $descansoLegacyPorPlantilla) && $ps['ej_descanso'] !== null) {
+                        $descansoLegacyPorPlantilla[$ord] = (int)$ps['ej_descanso'];
+                    }
+                    if ($ps['numero_serie'] !== null) {
+                        $numS = (int)$ps['numero_serie'];
+                        $tiposPorPlantilla[$ord][$numS] = $ps['tipo_serie'];
+                        $seriesPorPlantilla[$ord][$numS] = $ps;
+                        if ($ps['serie_descanso'] !== null && (int)$ps['serie_descanso'] > 0) {
+                            $descansosPorPlantilla[$ord][$numS] = min(3600, (int)$ps['serie_descanso']);
+                        }
+                    }
                 }
             }
 
-            // Combinar ejercicios con sus series y configuración de tipo
+            // Combinar ejercicios con sus series, configuración de tipo y descansos por serie
             foreach ($ejercicios as &$ej) {
+                $ord = (int)$ej['orden'];
                 $ej['series_hoy'] = $seriesPorEjercicio[$ej['id']] ?? [];
                 $ej['series_completadas'] = count(array_filter($ej['series_hoy'], fn($s) => $s['completado']));
                 $ej['series_previas'] = $prevPorEjercicio[$ej['id']] ?? [];
-                $ej['tipos_configurados'] = $tiposPorPlantilla[(int)$ej['orden']] ?? [];
-                $ej['series_configuradas'] = $seriesPorPlantilla[(int)$ej['orden']] ?? [];
+                $ej['tipos_configurados'] = $tiposPorPlantilla[$ord] ?? [];
+                $ej['series_configuradas'] = $seriesPorPlantilla[$ord] ?? [];
+                $ej['rir_desmarcado'] = ($ej['rir'] === null);
+                $descRaw = !empty($ej['descansos_json'])
+                    ? $ej['descansos_json']
+                    : ($descansosPorPlantilla[$ord] ?? null);
+                $ej['descansos'] = xpNormalizarDescansosMap(
+                    $descRaw,
+                    $descansoLegacyPorPlantilla[$ord] ?? null,
+                    max(1, (int)$ej['series'])
+                );
             }
             unset($ej);
 
@@ -737,11 +764,13 @@ function cliGuardarSerie(): void {
     csrfCheck();
     try {
         $db          = getDB();
+        ensureRoutineRestAndRirSchema($db);
         $clienteId   = (int)$_SESSION['cliente_id'];
         $ejercicioId = (int)($_POST['ejercicio_id'] ?? 0);
         $numSerie    = (int)($_POST['numero_serie']  ?? 0);
         $rawReps     = trim((string)($_POST['reps'] ?? ''));
         $rawPeso     = trim((string)($_POST['peso'] ?? ''));
+        $rawRir      = trim((string)($_POST['rir'] ?? ($_POST['rir_realizado'] ?? '')));
         $rawUnidad   = strtolower(trim((string)($_POST['unidad_carga'] ?? '')));
         $rawTipoImp  = strtolower(trim((string)($_POST['tipo_implemento'] ?? '')));
         $tipoSerie   = strtolower(trim((string)($_POST['tipo_serie'] ?? 'normal')));
@@ -903,11 +932,17 @@ function cliGuardarSerie(): void {
             jsonOut(false, 'Ese ejercicio no pertenece a tus rutinas.');
         }
 
+        // Validación opcional de RIR realizado (0..5)
+        $rirRealizado = null;
+        if ($rawRir !== '' && is_numeric($rawRir)) {
+            $rirRealizado = max(0, min(5, (int)$rawRir));
+        }
+
         // Historial permanente en sesion_series (upsert)
         $stSerie = $db->prepare(
             "INSERT INTO sesion_series
                 (ejercicio_id, rutina_id, rutina_nombre, ejercicio_nombre, equipamiento,
-                 cliente_id, fecha, numero_serie, reps_realizadas, peso_usado, completado, tipo_serie,
+                 cliente_id, fecha, numero_serie, reps_realizadas, rir_realizado, peso_usado, completado, tipo_serie,
                  tipo_implemento, unidad_carga, peso_por_lado, kg_real)
              SELECT e.id, r.id, " . cliSqlNombreRutina('r') . ", e.nombre,
                     (SELECT c.equipamiento FROM catalogo_ejercicios c
@@ -915,12 +950,13 @@ function cliGuardarSerie(): void {
                         AND COALESCE(c.oculto, 0) = 0
                         AND (c.entrenador_id = r.entrenador_id OR c.entrenador_id IS NULL)
                       ORDER BY (c.entrenador_id = r.entrenador_id) DESC, c.id DESC LIMIT 1),
-                    r.cliente_id, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?
+                    r.cliente_id, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?
                FROM ejercicios e
                JOIN rutinas r ON r.id = e.rutina_id
               WHERE e.id = ? AND r.cliente_id = ?
              ON DUPLICATE KEY UPDATE
                 reps_realizadas = VALUES(reps_realizadas),
+                rir_realizado   = VALUES(rir_realizado),
                 peso_usado      = VALUES(peso_usado),
                 completado      = 1,
                 tipo_serie      = VALUES(tipo_serie),
@@ -930,7 +966,7 @@ function cliGuardarSerie(): void {
                 kg_real         = VALUES(kg_real)"
         );
         $stSerie->execute([
-            $fechaReal, $numSerie, $reps, $pesoUsado, $tipoSerie,
+            $fechaReal, $numSerie, $reps, $rirRealizado, $pesoUsado, $tipoSerie,
             $tipoImplemento, $unidadCarga, $pesoPorLado, $kgReal,
             $ejercicioId, $clienteId
         ]);

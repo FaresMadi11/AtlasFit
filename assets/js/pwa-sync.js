@@ -14,7 +14,6 @@
       const swVer = window.XP_SW_VER || '5.3';
       const swUrl = window.XP_SW_URL || ((window.APP || '') + '/sw.js?v=' + swVer);
       if ('serviceWorker' in navigator && !window.XP_SW_URL) {
-        const hadCtrl = !!navigator.serviceWorker.controller;
         window.addEventListener('load', () => {
           navigator.serviceWorker.register(swUrl, {
             scope: (window.APP || '') + '/',
@@ -24,14 +23,6 @@
           }).catch(err => {
             console.warn('[PWA] Error registrando Service Worker:', err);
           });
-        });
-        navigator.serviceWorker.addEventListener('controllerchange', () => {
-          if (!hadCtrl) return;
-          try {
-            if (sessionStorage.getItem('xp_sw_reloaded') === swVer) return;
-            sessionStorage.setItem('xp_sw_reloaded', swVer);
-          } catch (_) {}
-          window.location.reload();
         });
       }
 

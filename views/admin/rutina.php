@@ -420,8 +420,8 @@ $diasMeta = [
     transition: all 0.18s ease;
   }
   .sa-serie-row.is-completed {
-    background: rgba(34, 197, 94, 0.08);
-    border-color: rgba(34, 197, 94, 0.32);
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.07);
   }
   .sa-serie-num {
     width: 32px;

@@ -402,34 +402,44 @@ require __DIR__ . "/../layout/header.php";
 .ex-rest-row.active .ex-rest-input { display: inline-block; }
 .ex-rest-row.active .ex-rest-toggle-label { display: none; }
 
-/* ── Implement Toolbar & Unit Toggle ── */
+/* ── Implement Toolbar & Unit Toggle (Grid Simétrico Estético) ── */
 .ex-impl-toolbar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 8px;
-  padding: 0 14px 10px;
+  padding: 0 14px 12px;
   border-bottom: 1px dashed rgba(255,255,255,0.06);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 .ex-impl-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+@media (min-width: 640px) {
+  .ex-impl-chips {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .impl-chip {
   background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 12px;
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  padding: 4px 9px;
+  padding: 8px 10px;
+  min-height: 38px;
+  width: 100%;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: all var(--trans);
   font-family: inherit;
 }
@@ -458,37 +468,49 @@ require __DIR__ . "/../layout/header.php";
   color: #38bdf8;
 }
 
-/* Unit Toggle Pill */
+/* Unit Toggle Segmented Control */
 .ex-unit-toggle {
   display: flex;
   align-items: center;
-  gap: 5px;
-  background: rgba(0,0,0,0.3);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 999px;
-  padding: 2px 4px;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  background: rgba(0,0,0,0.32);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 12px;
+  padding: 4px 6px 4px 10px;
 }
 .unit-toggle-text {
-  font-size: 0.62rem;
-  font-weight: 700;
+  font-size: 0.66rem;
+  font-weight: 800;
   color: var(--muted);
   text-transform: uppercase;
-  margin-left: 4px;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+.unit-pills-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  justify-content: flex-end;
 }
 .unit-pill-btn {
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   color: var(--muted);
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 999px;
+  padding: 5px 12px;
+  min-height: 30px;
+  border-radius: 8px;
   cursor: pointer;
   transition: all var(--trans);
   font-family: inherit;
 }
 .unit-pill-btn.active {
-  background: rgba(56,189,248,0.25);
+  background: rgba(56,189,248,0.22);
+  border-color: rgba(56,189,248,0.45);
   color: #38bdf8;
 }
 
@@ -2568,27 +2590,23 @@ function addExercise(exOrName) {
       </div>
 
       <div class="ex-unit-toggle" id="unitToggle_${idx}" style="${impl!=='sin_peso'?'display:flex':'display:none'}">
-        <span class="unit-toggle-text">Unidad:</span>
-        <button type="button" class="unit-pill-btn ${unit==='kg'?'active':''}" data-unit="kg"
-                onclick="cambiarUnidad(${idx}, 'kg')">KG</button>
-        <button type="button" class="unit-pill-btn ${unit==='lbs'?'active':''}" data-unit="lbs"
-                onclick="cambiarUnidad(${idx}, 'lbs')">LBS</button>
-        <button type="button" class="unit-pill-btn ${unit==='placas'?'active':''}" data-unit="placas" id="btnPlacas_${idx}"
-                style="${impl==='polea_maquina'?'':'display:none;'}"
-                onclick="cambiarUnidad(${idx}, 'placas')">Placas</button>
+        <span class="unit-toggle-text">Unidad</span>
+        <div class="unit-pills-group">
+          <button type="button" class="unit-pill-btn ${unit==='kg'?'active':''}" data-unit="kg"
+                  onclick="cambiarUnidad(${idx}, 'kg')">KG</button>
+          <button type="button" class="unit-pill-btn ${unit==='lbs'?'active':''}" data-unit="lbs"
+                  onclick="cambiarUnidad(${idx}, 'lbs')">LBS</button>
+          <button type="button" class="unit-pill-btn ${unit==='placas'?'active':''}" data-unit="placas" id="btnPlacas_${idx}"
+                  style="${impl==='polea_maquina'?'':'display:none;'}"
+                  onclick="cambiarUnidad(${idx}, 'placas')">Placas</button>
+        </div>
       </div>
     </div>
 
-    <div class="ex-rest-row" id="restRow_${idx}" onclick="toggleRestTimer(this)"
-         role="button" tabindex="0" aria-label="Activar temporizador de descanso">
-      <i class="ti ti-clock" style="font-size:.9rem;color:var(--accent)" aria-hidden="true"></i>
-      <span class="ex-rest-label ex-rest-toggle-label">Descanso: <strong>APAGADO</strong></span>
-      <input class="ex-rest-input" type="number" min="10" max="600" step="5"
-             placeholder="seg" aria-label="Segundos de descanso (máximo 600)"
-             onkeydown="prevenirExcesoMax(event, 600)"
-             oninput="validarMaxInput(this, 600)"
-             onclick="event.stopPropagation()">
-      <span class="ex-rest-label" id="restOnLabel_${idx}" style="display:none">seg</span>
+    <div class="ex-rest-row" id="restRow_${idx}" onclick="agregarDescansoEjercicio(${idx})"
+         role="button" tabindex="0" aria-label="Agregar hilera de descanso">
+      <i class="ti ti-clock-plus" style="font-size:.98rem;color:var(--accent)" aria-hidden="true"></i>
+      <span class="ex-rest-label ex-rest-toggle-label">Descanso <strong id="restCountLbl_${idx}" style="opacity:0.8;">+ Agregar</strong></span>
     </div>
 
     <div class="set-cols" id="setCols_${idx}" aria-hidden="true">
@@ -2662,21 +2680,34 @@ function addExercise(exOrName) {
     }
   }
 
-  if (ex.descanso_segundos && parseInt(ex.descanso_segundos) > 0) {
-    const restRow = document.getElementById('restRow_' + idx);
-    if (restRow) {
-      restRow.classList.add('active');
-      const restInput = restRow.querySelector('.ex-rest-input');
-      const toggleLabel = restRow.querySelector('.ex-rest-toggle-label');
-      const onLabel = restRow.querySelector('[id^="restOnLabel"]');
-      if (restInput) {
-        restInput.style.display = 'inline-block';
-        restInput.value = ex.descanso_segundos;
-      }
-      if (onLabel) onLabel.style.display = 'inline';
-      if (toggleLabel) toggleLabel.style.display = 'none';
+  // Restaurar estado RIR desmarcado si corresponde
+  if (ex.rir_desmarcado || ex.rir === null) {
+    const hasAnyRir = Array.isArray(ex.series) && ex.series.some(s => s && s.rir !== null && s.rir !== undefined && s.rir !== '');
+    if (ex.rir_desmarcado || (!hasAnyRir && ex.rir === null)) {
+      block.classList.add('rir-disabled');
+      const rirPill = block.querySelector('.rir-status-pill');
+      if (rirPill) rirPill.textContent = 'OFF';
+      block.querySelectorAll('.set-input-rir').forEach(inp => { inp.value = ''; inp.disabled = true; });
     }
   }
+
+  // Restaurar descansos posicionados por serie (o descanso legacy al final)
+  const rawDescMap = (ex.descansos && typeof ex.descansos === 'object' && !Array.isArray(ex.descansos))
+    ? ex.descansos
+    : null;
+  const descEntries = rawDescMap
+    ? Object.entries(rawDescMap)
+        .map(([k, v]) => [parseInt(k, 10), parseInt(v, 10)])
+        .filter(([k, v]) => k >= 1 && v > 0)
+        .sort((a, b) => a[0] - b[0])
+    : ((ex.descanso_segundos && parseInt(ex.descanso_segundos, 10) > 0)
+        ? [[block.querySelectorAll('.set-row').length, parseInt(ex.descanso_segundos, 10)]]
+        : []);
+
+  descEntries.forEach(([afterSerie, segs]) => {
+    insertarFilaDescansoBuilder(idx, segs, afterSerie);
+  });
+  actualizarResumenDescansosBuilder(idx);
 
   updateCanvasHeader();
   setTimeout(() => block.scrollIntoView({behavior:'smooth',block:'nearest'}), 60);
@@ -2925,23 +2956,94 @@ function copiarValoresATodasLasSeries() {
   cerrarWheelPicker();
 }
 
-function toggleRestTimer(rowEl) {
-  const input        = rowEl.querySelector('.ex-rest-input');
-  const toggleLabel  = rowEl.querySelector('.ex-rest-toggle-label');
-  const onLabel      = rowEl.querySelector('[id^="restOnLabel"]');
-  const isActive     = rowEl.classList.toggle('active');
+function actualizarResumenDescansosBuilder(exIdx) {
+  const body = document.getElementById('setsBody_' + exIdx);
+  const lbl  = document.getElementById('restCountLbl_' + exIdx);
+  if (!body || !lbl) return;
+  const setCount  = body.querySelectorAll(':scope > .set-row').length;
+  const restCount = body.querySelectorAll(':scope > .xp-rest-builder-row').length;
+  lbl.textContent = restCount > 0 ? `+ Agregar (${restCount}/${setCount})` : '+ Agregar';
+}
 
-  if (isActive) {
-    if (input)       input.style.display = 'inline-block';
-    if (onLabel)     onLabel.style.display = 'inline';
-    if (toggleLabel) toggleLabel.style.display = 'none';
-    if (input)       input.focus();
-    rowEl.setAttribute('aria-label','Descanso activado');
-  } else {
-    if (input)       input.style.display = 'none';
-    if (onLabel)     onLabel.style.display = 'none';
-    if (toggleLabel) toggleLabel.style.display = '';
-    rowEl.setAttribute('aria-label','Activar temporizador de descanso');
+function insertarFilaDescansoBuilder(exIdx, segundosIniciales = 0, despuesDeSerie = null) {
+  const body = document.getElementById('setsBody_' + exIdx);
+  if (!body) return false;
+  const setRows = Array.from(body.querySelectorAll(':scope > .set-row'));
+  if (!setRows.length) return false;
+
+  const restRows = body.querySelectorAll(':scope > .xp-rest-builder-row');
+  if (restRows.length >= setRows.length) {
+    if (typeof Xp !== 'undefined' && Xp.toast) {
+      Xp.toast('warning', `Puedes añadir hasta ${setRows.length} descansos (uno por cada serie).`);
+    }
+    return false;
+  }
+
+  const occupied = window.xpGetOccupiedRestSlots ? window.xpGetOccupiedRestSlots(body, null) : new Set();
+  let slot = (despuesDeSerie !== null && despuesDeSerie >= 1 && despuesDeSerie <= setRows.length && !occupied.has(despuesDeSerie))
+    ? despuesDeSerie
+    : null;
+
+  if (slot === null) {
+    // Preferir el final del ejercicio; si ya está ocupado, elegir el último slot libre
+    for (let s = setRows.length; s >= 1; s--) {
+      if (!occupied.has(s)) { slot = s; break; }
+    }
+  }
+  if (slot === null) return false;
+
+  const sec = Math.max(0, Math.min(3600, parseInt(segundosIniciales, 10) || 0));
+  const mmss = window.xpFormatRestMMSS ? window.xpFormatRestMMSS(sec) : '00:00';
+
+  const row = document.createElement('div');
+  row.className = 'xp-rest-builder-row';
+  row.dataset.segundos = String(sec);
+  row.dataset.afterSerie = String(slot);
+  row.setAttribute('draggable', 'false');
+  row.innerHTML = `
+    <span class="xp-rest-drag-handle" title="Arrastra entre series o hasta el final" aria-label="Mover descanso">
+      <i class="ti ti-grip-vertical"></i>
+    </span>
+    <button type="button" class="xp-rest-time-box ${sec === 0 ? 'is-zero' : ''}" title="Toca para elegir minutos y segundos">${mmss}</button>
+    <button type="button" class="xp-rest-del-btn" title="Quitar descanso" aria-label="Quitar descanso"><i class="ti ti-x"></i></button>
+  `;
+
+  const timeBtn = row.querySelector('.xp-rest-time-box');
+  timeBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const curSec = parseInt(row.dataset.segundos || '0', 10) || 0;
+    if (typeof window.xpOpenRestWheelModal === 'function') {
+      window.xpOpenRestWheelModal(curSec, (newSec, formatted) => {
+        row.dataset.segundos = String(newSec);
+        timeBtn.textContent = formatted;
+        timeBtn.classList.toggle('is-zero', newSec === 0);
+      });
+    }
+  });
+
+  row.querySelector('.xp-rest-del-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    row.remove();
+    actualizarResumenDescansosBuilder(exIdx);
+  });
+
+  setRows[slot - 1].insertAdjacentElement('afterend', row);
+  if (typeof window.xpBindRestRowDrag === 'function') {
+    window.xpBindRestRowDrag(row, () => actualizarResumenDescansosBuilder(exIdx));
+  }
+  actualizarResumenDescansosBuilder(exIdx);
+  return true;
+}
+
+function agregarDescansoEjercicio(exIdx) {
+  // Sin abrir modal: inserta una casilla rectangular 00:00 deslizable entre series y al final
+  insertarFilaDescansoBuilder(exIdx, 0, null);
+}
+
+function toggleRestTimer(rowEl) {
+  const block = rowEl?.closest('.ex-block');
+  if (block && block.dataset.idx) {
+    agregarDescansoEjercicio(block.dataset.idx);
   }
 }
 
@@ -3205,6 +3307,23 @@ function deleteSerie() {
         b.setAttribute('aria-label','Serie ' + (i+1) + ', tipo: normal. Toca para cambiar');
       }
     });
+    // Evitar descansos huérfanos al inicio o excediendo la cantidad de series
+    const remainingSets = body.querySelectorAll(':scope > .set-row');
+    let restEls = Array.from(body.querySelectorAll(':scope > .xp-rest-builder-row'));
+    while (restEls.length > remainingSets.length) {
+      restEls.pop()?.remove();
+    }
+    const firstSet = remainingSets[0];
+    if (firstSet) {
+      Array.from(body.children).forEach(ch => {
+        if (ch === firstSet) return;
+        if (ch.classList.contains('xp-rest-builder-row') && ch.compareDocumentPosition(firstSet) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          firstSet.insertAdjacentElement('afterend', ch);
+        }
+      });
+    }
+    const blk = body.closest('.ex-block');
+    if (blk?.dataset?.idx) actualizarResumenDescansosBuilder(blk.dataset.idx);
   };
   closeSheet('sheetSetType');
   activeBadgeEl = null;
@@ -3245,6 +3364,10 @@ function replaceExercise() {
 ═══════════════════════════════════════════════════ */
 function initDragHandlers(block) {
   block.addEventListener('dragstart', e => {
+    if (e.target && e.target.closest && e.target.closest('.xp-rest-builder-row')) {
+      e.preventDefault();
+      return;
+    }
     dragSrc = block;
     block.classList.add('dragging');
     e.dataTransfer.effectAllowed = 'move';
@@ -3442,15 +3565,26 @@ function serializarEjerciciosCanvas() {
     const b        = blocks[orden];
     const idx      = b.dataset.idx;
     const nombre   = document.getElementById('exName_' + idx)?.textContent.trim() || 'Ejercicio ' + (orden + 1);
-    const restRow  = document.getElementById('restRow_' + idx);
-    const restIn   = restRow?.querySelector('.ex-rest-input');
-    const descanso = (restRow?.classList.contains('active') && restIn?.value)
-                     ? parseInt(restIn.value, 10) : null;
+    const setsBody = document.getElementById('setsBody_' + idx);
 
-    if (descanso !== null && descanso > 600) {
-      errorValidacion = `El descanso en "${nombre}" supera el límite máximo de 10 minutos (600 seg).`;
-      break;
+    // Recorrer sets y descansos en orden exacto del DOM para registrar tras qué serie va cada descanso
+    const descansosMap = {};
+    let primerDescanso = null;
+    if (setsBody) {
+      let currentSetNum = 0;
+      Array.from(setsBody.children).forEach(ch => {
+        if (ch.classList.contains('set-row')) {
+          currentSetNum++;
+        } else if (ch.classList.contains('xp-rest-builder-row') && currentSetNum >= 1) {
+          const sec = Math.min(3600, Math.max(0, parseInt(ch.dataset.segundos || '0', 10) || 0));
+          if (sec > 0) {
+            descansosMap[String(currentSetNum)] = sec;
+            if (primerDescanso === null) primerDescanso = sec;
+          }
+        }
+      });
     }
+    const descanso = primerDescanso;
 
     const setRows = b.querySelectorAll('.set-row');
     if (setRows.length > 12) {
@@ -3508,7 +3642,8 @@ function serializarEjerciciosCanvas() {
       orden: orden + 1,
       tipo_implemento: finalImpl,
       unidad_carga: finalUnit,
-      descanso_segundos: descanso > 600 ? 600 : descanso,
+      descanso_segundos: descanso ? Math.min(3600, descanso) : null,
+      descansos: descansosMap,
       rir_desmarcado: b.classList.contains('rir-disabled'),
       series
     });
@@ -4253,9 +4388,11 @@ document.addEventListener('DOMContentLoaded', () => {
             tipo_implemento: ej.tipo_implemento || 'barra',
             unidad_carga: ej.unidad_carga || 'kg',
             descanso_segundos: ej.descanso_segundos || null,
+            descansos: ej.descansos || null,
+            rir_desmarcado: Boolean(ej.rir_desmarcado || ej.rir === null),
             series: Array.isArray(ej.series) ? ej.series : parseInt(ej.series || 3, 10),
             repeticiones: ej.repeticiones || '10-12',
-            rir: ej.rir !== null && ej.rir !== undefined ? ej.rir : '',
+            rir: ej.rir !== null && ej.rir !== undefined ? ej.rir : null,
           });
         }, i * 60);
       });

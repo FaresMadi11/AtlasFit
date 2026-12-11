@@ -208,14 +208,43 @@ $grupoIconos = [
 .st-tren-tab.superior.active { color: var(--text-purple, #b388ff); }
 .st-tren-tab.inferior.active { color: var(--text-purple, #b388ff); }
 
-/* Chips de grupos musculares */
-.st-grupo-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 16px; }
+/* Chips de grupos musculares — Cuadrícula uniforme simétrica */
+.st-grupo-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+@media (min-width: 420px) {
+  .st-grupo-chips {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 768px) {
+  .st-grupo-chips {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 .st-grupo-chip {
-  padding: 6px 14px; border-radius: 20px; border: 1.5px solid rgba(255,255,255,.09);
-  background: rgba(255,255,255,.04); color: #6b7280;
-  font-size: .75rem; font-weight: 700; cursor: pointer;
-  transition: all .2s; display: flex; align-items: center; gap: 5px;
+  padding: 8px 10px;
+  min-height: 38px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255,255,255,.09);
+  background: rgba(255,255,255,.04);
+  color: #94a3b8;
+  font-size: .76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   text-transform: capitalize;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .st-grupo-chip:hover { border-color: rgba(138,43,226,.4); color: #d8b4fe; }
 .st-grupo-chip.active-sup {
@@ -390,11 +419,38 @@ $grupoIconos = [
   flex-shrink: 0;
 }
 .cal-cell.hoy .cal-dot { background: #fff; box-shadow: 0 0 6px rgba(255, 255, 255, 0.9); }
+.cal-dot.incompleto {
+  background: #ef4444;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.9);
+}
+.cal-cell.incompleto {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.42);
+}
+.cal-cell.incompleto .cal-day-num {
+  color: #fca5a5;
+  font-weight: 700;
+}
+.cal-cell.hoy .cal-dot.incompleto {
+  background: #f87171;
+  box-shadow: 0 0 6px rgba(248, 113, 113, 0.95);
+}
 /* Punto tenue para rutinas programadas hoy / futuro */
 .cal-dot-plan {
   width: 5px; height: 5px; border-radius: 50%;
   background: rgba(179, 136, 255, 0.45);
   flex-shrink: 0;
+}
+.cal-legend {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  margin-top: 14px; padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  flex-wrap: wrap; font-size: 0.72rem; color: #94a3b8; font-weight: 600;
+}
+.cal-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.cal-legend-today {
+  width: 8px; height: 8px; border-radius: 2px;
+  border: 1px solid #8a2be2; background: rgba(138, 43, 226, 0.35);
 }
 
 /* ── MODAL DE DÍA (Bottom-Sheet) ──────────────────────────────────
@@ -483,12 +539,12 @@ $grupoIconos = [
 
 .dm-incompleta-banner {
   display: flex; align-items: flex-start; gap: 12px;
-  background: rgba(249,115,22,.12); border: 1px solid rgba(249,115,22,.3);
-  border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; color: #fdba74;
+  background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.35);
+  border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; color: #fca5a5;
 }
-.dm-incompleta-banner i { font-size: 1.25rem; color: #f97316; flex-shrink: 0; margin-top: 1px; }
-.dm-incompleta-banner strong { display: block; font-size: 0.88rem; color: #ffedd5; margin-bottom: 2px; }
-.dm-incompleta-banner p { font-size: 0.78rem; color: #fed7aa; margin: 0; line-height: 1.35; }
+.dm-incompleta-banner i { font-size: 1.25rem; color: #ef4444; flex-shrink: 0; margin-top: 1px; }
+.dm-incompleta-banner strong { display: block; font-size: 0.88rem; color: #fee2e2; margin-bottom: 2px; }
+.dm-incompleta-banner p { font-size: 0.78rem; color: #fecaca; margin: 0; line-height: 1.35; }
 .dia-modal-close {
   width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0;
   background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
@@ -822,6 +878,7 @@ $grupoIconos = [
           // Fecha actual estricta del sistema (misma que usa el endpoint): pasado / hoy / futuro
           $esHoy      = $fechaStr === $fechaHoy;
           $esFuturo   = $fechaStr >  $fechaHoy;
+          $incompleto = !$esFuturo && in_array($fechaStr, $fechasIncompletas ?? [], true);
           // Punto sólido: SÓLO si hay series completadas reales en BD (nunca en días futuros)
           $entreno    = !$esFuturo && in_array($fechaStr, $fechasEntrenadas, true);
           // Punto tenue: hoy/futuro con rutina programada ese día de la semana
@@ -829,20 +886,23 @@ $grupoIconos = [
           $clases = 'cal-cell clickable';
           if (!$esMes)                          $clases .= ' fuera-mes';
           if ($esHoy)                           $clases .= ' hoy';
-          if ($entreno)                         $clases .= ' entrenado';
+          if ($incompleto)                      $clases .= ' incompleto';
+          elseif ($entreno)                     $clases .= ' entrenado';
           elseif ($esFuturo && $programado)     $clases .= ' planificado';
           $estadoTxt = $esHoy ? 'hoy' : ($esFuturo ? ($programado ? 'rutina programada' : 'sin rutina')
-                                                    : ($entreno ? 'entrenado' : 'sin actividad'));
+                                                    : ($incompleto ? 'rutina incompleta' : ($entreno ? 'entrenado' : 'sin actividad')));
         ?>
         <div class="<?= $clases ?>"
              data-fecha="<?= $fechaStr ?>"
              role="button" tabindex="0"
              aria-label="<?= htmlspecialchars(fechaES($fechaStr) . ', ' . $estadoTxt, ENT_QUOTES, 'UTF-8') ?>">
           <span class="cal-day-num"><?= $diaNum ?></span>
-          <?php if ($entreno): ?>
-            <span class="cal-dot" aria-hidden="true"></span>
+          <?php if ($incompleto): ?>
+            <span class="cal-dot incompleto" aria-hidden="true" title="Rutina incompleta"></span>
+          <?php elseif ($entreno): ?>
+            <span class="cal-dot" aria-hidden="true" title="Entrenamiento completado"></span>
           <?php elseif (($esHoy || $esFuturo) && $programado): ?>
-            <span class="cal-dot-plan" aria-hidden="true"></span>
+            <span class="cal-dot-plan" aria-hidden="true" title="Rutina programada"></span>
           <?php endif; ?>
         </div>
         <?php endforeach; ?>
@@ -850,6 +910,14 @@ $grupoIconos = [
     </div>
     <?php endforeach; ?>
     </div>
+  </div>
+
+  <!-- Leyenda visual -->
+  <div class="cal-legend">
+    <div class="cal-legend-item"><span class="cal-dot"></span> Entrenado</div>
+    <div class="cal-legend-item"><span class="cal-dot incompleto"></span> Incompleta</div>
+    <div class="cal-legend-item"><span class="cal-dot-plan"></span> Programado</div>
+    <div class="cal-legend-item"><span class="cal-legend-today"></span> Hoy</div>
   </div>
 
 </div><!-- end st-section-box -->
@@ -1046,8 +1114,9 @@ $grupoIconos = [
     if (!container) return false;
 
     const snap = window.XP_STATS_SNAPSHOT || {};
-    const fechasEntrenadas = Array.isArray(snap.fechas_entrenadas) ? snap.fechas_entrenadas : [];
-    const diasProgramados  = Array.isArray(snap.dias_programados)  ? snap.dias_programados.map(Number) : [];
+    const fechasEntrenadas  = Array.isArray(snap.fechas_entrenadas)  ? snap.fechas_entrenadas  : [];
+    const fechasIncompletas = Array.isArray(snap.fechas_incompletas) ? snap.fechas_incompletas : [];
+    const diasProgramados   = Array.isArray(snap.dias_programados)   ? snap.dias_programados.map(Number) : [];
 
     // Primer día del mes y retroceso hasta el Lunes de esa semana
     const primerDia = new Date(ano, mes - 1, 1);
@@ -1080,22 +1149,26 @@ $grupoIconos = [
         const esFuturo = fechaStr > FECHA_HOY;
         const jsD      = dia.getDay();
         const isoD     = jsD === 0 ? 7 : jsD;
+        const incompleto = !esFuturo && fechasIncompletas.includes(fechaStr);
         const entreno    = !esFuturo && (fechasEntrenadas.includes(fechaStr) || (snap.dias_historial && snap.dias_historial[fechaStr] && snap.dias_historial[fechaStr].resumen && snap.dias_historial[fechaStr].resumen.series > 0));
         const programado = diasProgramados.includes(isoD);
 
         let clases = 'cal-cell clickable';
-        if (!esMes)                      clases += ' fuera-mes';
-        if (esHoy)                       clases += ' hoy';
-        if (entreno)                     clases += ' entrenado';
-        else if (esFuturo && programado) clases += ' planificado';
+        if (!esMes)                        clases += ' fuera-mes';
+        if (esHoy)                         clases += ' hoy';
+        if (incompleto)                    clases += ' incompleto';
+        else if (entreno)                  clases += ' entrenado';
+        else if (esFuturo && programado)   clases += ' planificado';
 
-        const estadoTxt = esHoy ? 'hoy' : (esFuturo ? (programado ? 'rutina programada' : 'sin rutina') : (entreno ? 'entrenado' : 'sin actividad'));
+        const estadoTxt = esHoy ? 'hoy' : (esFuturo ? (programado ? 'rutina programada' : 'sin rutina') : (incompleto ? 'rutina incompleta' : (entreno ? 'entrenado' : 'sin actividad')));
         html += `<div class="${clases}" data-fecha="${fechaStr}" role="button" tabindex="0" aria-label="${esc(formatoFechaLarga(fechaStr) + ', ' + estadoTxt)}">`;
         html += `<span class="cal-day-num">${diaNum}</span>`;
-        if (entreno) {
-          html += `<span class="cal-dot" aria-hidden="true"></span>`;
+        if (incompleto) {
+          html += `<span class="cal-dot incompleto" aria-hidden="true" title="Rutina incompleta"></span>`;
+        } else if (entreno) {
+          html += `<span class="cal-dot" aria-hidden="true" title="Entrenamiento completado"></span>`;
         } else if ((esHoy || esFuturo) && programado) {
-          html += `<span class="cal-dot-plan" aria-hidden="true"></span>`;
+          html += `<span class="cal-dot-plan" aria-hidden="true" title="Rutina programada"></span>`;
         }
         html += `</div>`;
       });

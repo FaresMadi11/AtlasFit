@@ -995,14 +995,43 @@ svg.silueta-interactive {
   background: rgba(138,43,226,.2); color: #b388ff; border: 1px solid rgba(138,43,226,.4);
 }
 
-/* Chips de grupos musculares */
-.st-grupo-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+/* Chips de grupos musculares — Cuadrícula uniforme simétrica */
+.st-grupo-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+@media (min-width: 420px) {
+  .st-grupo-chips {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 768px) {
+  .st-grupo-chips {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 .st-grupo-chip {
-  padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,.08);
-  background: rgba(255,255,255,.03); color: #94a3b8;
-  font-size: .75rem; font-weight: 700; cursor: pointer;
-  transition: all .2s; display: flex; align-items: center; gap: 5px;
+  padding: 8px 10px;
+  min-height: 38px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.09);
+  background: rgba(255,255,255,.035);
+  color: #94a3b8;
+  font-size: .76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   text-transform: capitalize;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .st-grupo-chip:hover { border-color: rgba(138,43,226,.4); color: #d8b4fe; }
 .st-grupo-chip.active-sup, .st-grupo-chip.active-inf {
@@ -1143,31 +1172,24 @@ svg.silueta-interactive {
   transform: translateY(0) scale(1);
 }
 .pm-picker-handle {
-  display: none;
-  width: 38px;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 4px;
-  margin: 0 auto 12px auto;
-  flex-shrink: 0;
+  display: none !important;
 }
 @media (max-width: 767px) {
   .pm-picker-overlay {
-    align-items: flex-end;
-    padding: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
   }
   .pm-picker-sheet {
-    border-radius: 24px 24px 0 0;
-    max-height: 85dvh;
-    padding: 12px 18px max(24px, env(safe-area-inset-bottom));
-    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.85);
-    transform: translateY(100%);
+    border-radius: 22px;
+    max-width: 480px;
+    max-height: 82dvh;
+    padding: 18px 18px 20px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    transform: translateY(12px) scale(0.97);
   }
   .pm-picker-overlay.open .pm-picker-sheet {
-    transform: translateY(0);
-  }
-  .pm-picker-handle {
-    display: block;
+    transform: translateY(0) scale(1);
   }
 }
 .pm-picker-head {
@@ -1695,19 +1717,19 @@ svg.silueta-interactive {
   flex-shrink: 0;
 }
 .cal-dot.incompleto {
-  background: #f97316;
-  box-shadow: 0 0 6px rgba(249, 115, 22, 0.9);
+  background: #ef4444;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.9);
 }
 .cal-cell.incompleto {
-  background: rgba(249, 115, 22, 0.08);
-  border-color: rgba(249, 115, 22, 0.28);
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.42);
 }
 .cal-cell.incompleto .cal-day-num {
-  color: #fdba74;
+  color: #fca5a5;
   font-weight: 700;
 }
 .cal-cell.hoy .cal-dot { background: #fff; box-shadow: 0 0 6px rgba(255, 255, 255, 0.95); }
-.cal-cell.hoy .cal-dot.incompleto { background: #fb923c; box-shadow: 0 0 6px rgba(251, 146, 60, 0.95); }
+.cal-cell.hoy .cal-dot.incompleto { background: #f87171; box-shadow: 0 0 6px rgba(248, 113, 113, 0.95); }
 .cal-dot-plan {
   width: 4px;
   height: 4px;
@@ -1783,9 +1805,9 @@ svg.silueta-interactive {
   color: #34d399;
 }
 .crdi-badge.badge-incompleta {
-  background: rgba(249, 115, 22, 0.18);
-  border-color: rgba(249, 115, 22, 0.4);
-  color: #fb923c;
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #f87171;
 }
 .crdi-badge.badge-descanso {
   background: rgba(56, 189, 248, 0.15);
@@ -1991,31 +2013,41 @@ svg.silueta-interactive {
 }
 .ex-impl-toolbar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 8px;
-  padding: 0 14px 10px;
+  padding: 0 14px 12px;
   border-bottom: 1px dashed rgba(255,255,255,0.06);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 .ex-impl-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+@media (min-width: 640px) {
+  .ex-impl-chips {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .impl-chip {
   background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 12px;
   color: #94a3b8;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  padding: 4px 9px;
+  padding: 8px 10px;
+  min-height: 38px;
+  width: 100%;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: all 0.15s ease;
   font-family: inherit;
 }
@@ -2046,27 +2078,38 @@ svg.silueta-interactive {
 .ex-unit-toggle {
   display: flex;
   align-items: center;
-  gap: 4px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 999px;
-  padding: 2px 6px;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 12px;
+  padding: 4px 6px 4px 10px;
 }
 .unit-toggle-text {
-  font-size: 0.65rem;
+  font-size: 0.66rem;
   color: var(--muted, #94a3b8);
-  font-weight: 600;
+  font-weight: 800;
   text-transform: uppercase;
-  margin-right: 2px;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+.unit-pills-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  justify-content: flex-end;
 }
 .unit-pill-btn {
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   color: var(--muted, #94a3b8);
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 999px;
+  padding: 5px 12px;
+  min-height: 30px;
+  border-radius: 8px;
   cursor: pointer;
   transition: all 0.15s ease;
   font-family: inherit;
@@ -2077,6 +2120,7 @@ svg.silueta-interactive {
 }
 .unit-pill-btn.active {
   background: rgba(56,189,248,0.22);
+  border-color: rgba(56,189,248,0.45);
   color: #38bdf8;
 }
 .ex-rest-row {
@@ -2808,7 +2852,7 @@ svg.silueta-interactive {
 }
 .dia-modal-badge:empty { display: none; }
 .dia-modal-badge.modo-historial     { background: rgba(138,43,226,.18); color: #c4a3ff; }
-.dia-modal-badge.modo-incompleta    { background: rgba(249,115,22,.2); color: #fb923c; border: 1px solid rgba(249,115,22,.35); display: inline-flex; align-items: center; gap: 4px; }
+.dia-modal-badge.modo-incompleta    { background: rgba(239,68,68,.2); color: #f87171; border: 1px solid rgba(239,68,68,.4); display: inline-flex; align-items: center; gap: 4px; }
 .dia-modal-badge.modo-hoy           { background: rgba(138,43,226,.30); color: #fff; }
 .dia-modal-badge.modo-planificacion { background: rgba(251,191,36,.15); color: #fbbf24; }
 .dia-modal-badge.est-completado     { background: rgba(74,222,128,.15); color: #4ade80; }
@@ -2817,12 +2861,12 @@ svg.silueta-interactive {
 
 .dm-incompleta-banner {
   display: flex; align-items: flex-start; gap: 12px;
-  background: rgba(249,115,22,.12); border: 1px solid rgba(249,115,22,.3);
-  border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; color: #fdba74;
+  background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.35);
+  border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; color: #fca5a5;
 }
-.dm-incompleta-banner i { font-size: 1.25rem; color: #f97316; flex-shrink: 0; margin-top: 1px; }
-.dm-incompleta-banner strong { display: block; font-size: 0.88rem; color: #ffedd5; margin-bottom: 2px; }
-.dm-incompleta-banner p { font-size: 0.78rem; color: #fed7aa; margin: 0; line-height: 1.35; }
+.dm-incompleta-banner i { font-size: 1.25rem; color: #ef4444; flex-shrink: 0; margin-top: 1px; }
+.dm-incompleta-banner strong { display: block; font-size: 0.88rem; color: #fee2e2; margin-bottom: 2px; }
+.dm-incompleta-banner p { font-size: 0.78rem; color: #fecaca; margin: 0; line-height: 1.35; }
 .dia-modal-close {
   width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0;
   background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
@@ -3328,51 +3372,16 @@ svg.silueta-interactive {
         </div>
       </div>
 
-    <!-- Metas del Atleta con barra de progreso (Encuesta Onboarding - Único lugar) -->
-    <?php if(!empty($clienteObjetivos)): ?>
-    <div class="card-bento mb-3" style="padding:14px 18px;background:rgba(18,14,32,0.85);border:1px solid rgba(138,43,226,0.25);border-radius:16px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px;">
-        <div style="font-size:0.85rem;font-weight:700;color:#e2e8f0;display:flex;align-items:center;gap:7px;min-width:0;">
-          <i class="ti ti-target" style="color:#b388ff;font-size:1.1rem;flex-shrink:0;"></i>
-          <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Metas Seleccionadas en Registro</span>
-        </div>
-        <span style="font-size:0.7rem;font-weight:700;color:#b388ff;background:rgba(138,43,226,0.15);padding:2px 8px;border-radius:999px;border:1px solid rgba(138,43,226,0.3);flex-shrink:0;white-space:nowrap;">
-          <?= count($clienteObjetivos) ?> <?= count($clienteObjetivos) === 1 ? 'Objetivo' : 'Objetivos' ?>
-        </span>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:10px;">
-        <?php foreach($clienteObjetivos as $obj): ?>
-        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:12px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:10px;">
-            <div style="display:flex;align-items:center;gap:7px;font-size:0.82rem;font-weight:600;color:#fff;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-              <i class="ti <?= e($obj['icono']) ?>" style="color:<?= e($obj['color']) ?>;flex-shrink:0;"></i>
-              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="<?= e($obj['nombre']) ?>"><?= e($obj['nombre']) ?></span>
-            </div>
-            <span style="font-size:0.7rem;color:#b388ff;font-weight:600;background:rgba(138,43,226,0.12);padding:2px 8px;border-radius:999px;border:1px solid rgba(138,43,226,0.25);flex-shrink:0;white-space:nowrap;">En curso</span>
-          </div>
-          <div style="width:100%;height:6px;background:rgba(255,255,255,0.06);border-radius:999px;overflow:hidden;">
-            <div style="width:75%;height:100%;background:linear-gradient(90deg, #8a2be2, <?= e($obj['color']) ?>);border-radius:999px;box-shadow:0 0 8px rgba(138,43,226,0.5);"></div>
-          </div>
-        </div>
-        <?php endforeach; ?>
-      </div>
+    <!-- Meta del Atleta (formato limpio solicitado) -->
+    <?php if(!empty($clienteObjetivos)):
+      $metasNombres = array_values(array_filter(array_map(static fn($o) => trim((string)($o['nombre'] ?? '')), $clienteObjetivos)));
+      $metaTexto = implode(', ', $metasNombres);
+    ?>
+    <?php if ($metaTexto !== ''): ?>
+    <div class="mb-3" style="padding:10px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;font-size:0.84rem;color:#e2e8f0;line-height:1.4;">
+      <strong style="color:#b388ff;font-weight:700;">Meta:</strong> <?= e($metaTexto) ?>
     </div>
     <?php endif; ?>
-
-    <!-- Sesión activa (si existe) - pequeña alerta discreta -->
-    <?php if($sesActiva): ?>
-    <div class="card-bento mb-3" style="border-color:rgba(74,222,128,.35);padding:12px 16px">
-      <div style="display:flex;align-items:center;gap:10px">
-        <div style="width:9px;height:9px;border-radius:50%;background:var(--success);animation:pulse 1.5s infinite;flex-shrink:0"></div>
-        <div style="flex:1;font-size:.82rem">
-          <span style="font-weight:700;color:var(--success)">Sesión Activa</span>
-          <span style="color:var(--muted)"> · <?= e($sesActiva['rutina_nombre']) ?> desde <?= date('H:i', strtotime($sesActiva['inicio_en'])) ?></span>
-        </div>
-        <button onclick="terminarSesionPerfil(<?= (int)$sesActiva['id'] ?>)" class="btn-xp btn-danger" style="font-size:.75rem;padding:4px 10px">
-          <i class="ti ti-player-stop"></i> Parar
-        </button>
-      </div>
-    </div>
     <?php endif; ?>
 
     <!-- Tabs (radio-inputs switcher) -->
@@ -5728,8 +5737,8 @@ if (document.readyState === 'complete') {
     if (!navigator.onLine && renderedLocalDia) return;
 
     try {
-      const url = `${APP_URL_STATS}/entrenador/api-dia-detalle?cliente_id=${CLIENTE_ID_STATS}&fecha=${encodeURIComponent(fecha)}`;
-      const res = await fetch(url, { credentials: 'same-origin', signal: activeFetchAbort.signal });
+      const url = `${APP_URL_STATS}/entrenador/api-dia-detalle?cliente_id=${CLIENTE_ID_STATS}&fecha=${encodeURIComponent(fecha)}&_t=${Date.now()}`;
+      const res = await fetch(url, { credentials: 'same-origin', cache: 'no-store', signal: activeFetchAbort.signal });
       if (skModalTimer) { clearTimeout(skModalTimer); skModalTimer = null; }
       const data = await res.json();
       if (data && data.ok) {
@@ -5904,6 +5913,10 @@ if (document.readyState === 'complete') {
               <td class="reps">${esc(repsVal)}</td>
             </tr>
           `;
+          const dmRestSec = (ej.descansos && ej.descansos[String(s.numero)]) ? parseInt(ej.descansos[String(s.numero)], 10) : 0;
+          if (dmRestSec > 0 && typeof window.xpBuildRestTimerHtml === 'function') {
+            html += `<tr class="xp-rt-row-tr"><td colspan="3">${window.xpBuildRestTimerHtml(`dm_${ej.id || index}_${s.numero}`, dmRestSec, true)}</td></tr>`;
+          }
         });
 
         html += `
@@ -6473,8 +6486,8 @@ if (document.readyState === 'complete') {
     if (celda) celda.classList.add('selected');
 
     try {
-      const url = `${APP_URL_STATS}/entrenador/api-dia-detalle?cliente_id=${CLIENTE_ID_STATS}&fecha=${encodeURIComponent(fecha)}`;
-      const res = await fetch(url, { credentials: 'same-origin' });
+      const url = `${APP_URL_STATS}/entrenador/api-dia-detalle?cliente_id=${CLIENTE_ID_STATS}&fecha=${encodeURIComponent(fecha)}&_t=${Date.now()}`;
+      const res = await fetch(url, { credentials: 'same-origin', cache: 'no-store' });
       if (skInlineDiaTimer) {
         clearTimeout(skInlineDiaTimer);
         skInlineDiaTimer = null;
@@ -6514,7 +6527,8 @@ if (document.readyState === 'complete') {
         badgeEl.classList.add('badge-incompleta');
         badgeEl.innerHTML = '<i class="ti ti-clock-play"></i> En Progreso';
       } else {
-        badgeEl.innerHTML = '<i class="ti ti-barbell"></i> Programado';
+        badgeEl.style.display = 'none';
+        badgeEl.innerHTML = '';
       }
 
       if (data.rutina && data.rutina.id) {
@@ -6577,6 +6591,16 @@ if (document.readyState === 'complete') {
                 });
               }
             }
+            const normDescansos = {};
+            if (e.descansos && typeof e.descansos === 'object' && !Array.isArray(e.descansos)) {
+              Object.entries(e.descansos).forEach(([k, v]) => {
+                const sK = parseInt(k, 10);
+                const sV = parseInt(v, 10);
+                if (sK >= 1 && sV > 0) normDescansos[String(sK)] = Math.min(3600, sV);
+              });
+            } else if (e.descanso_segundos && parseInt(e.descanso_segundos, 10) > 0 && sets.length > 0) {
+              normDescansos[String(sets.length)] = Math.min(3600, parseInt(e.descanso_segundos, 10));
+            }
             return {
               id: e.id,
               nombre: e.nombre,
@@ -6588,6 +6612,7 @@ if (document.readyState === 'complete') {
               tipo_implemento: e.tipo_implemento || 'barra',
               unidad_carga: e.unidad_carga || 'kg',
               descanso: e.descanso_segundos || null,
+              descansos: normDescansos,
               series_detalle: sets
             };
           })
@@ -6734,6 +6759,7 @@ if (document.readyState === 'complete') {
 
         let setRowsHtml = '';
         let workingNumEdit = 0;
+        const ejDescMap = (ej.descansos && typeof ej.descansos === 'object') ? ej.descansos : {};
         sets.forEach((s, sIdx) => {
           const wVal = (s.peso !== null && s.peso !== undefined && s.peso !== '') ? s.peso : '';
           const rVal = (s.reps !== null && s.reps !== undefined) ? s.reps : '';
@@ -6751,7 +6777,24 @@ if (document.readyState === 'complete') {
               <input type="number" min="0" max="5" class="set-input set-input-rir" value="${rirVal}" placeholder="RIR" oninput="actualizarSerieValor(${idx}, ${sIdx}, 'rir', this.value)" ${!hasRir ? 'disabled style="opacity:0.2;"' : ''}>
             </div>
           `;
+
+          const slotKey = String(sIdx + 1);
+          if (Object.prototype.hasOwnProperty.call(ejDescMap, slotKey)) {
+            const dSec = Math.max(0, Math.min(3600, parseInt(ejDescMap[slotKey], 10) || 0));
+            const mmss = (typeof window.xpFormatRestMMSS === 'function') ? window.xpFormatRestMMSS(dSec) : '00:00';
+            setRowsHtml += `
+              <div class="xp-rest-builder-row" data-ej-idx="${idx}" data-segundos="${dSec}" data-after-serie="${slotKey}" draggable="false">
+                <span class="xp-rest-drag-handle" title="Arrastra entre series o hasta el final" aria-label="Mover descanso">
+                  <i class="ti ti-grip-vertical"></i>
+                </span>
+                <button type="button" class="xp-rest-time-box ${dSec === 0 ? 'is-zero' : ''}" onclick="abrirWheelDescansoInline(${idx}, this.closest('.xp-rest-builder-row'))" title="Toca para elegir minutos y segundos">${mmss}</button>
+                <button type="button" class="xp-rest-del-btn" onclick="eliminarDescansoInline(${idx}, this.closest('.xp-rest-builder-row'))" title="Quitar descanso" aria-label="Quitar descanso"><i class="ti ti-x"></i></button>
+              </div>
+            `;
+          }
         });
+
+        const restCountEj = Object.keys(ejDescMap).length;
 
         const thumbContent = ej.imagen_path
           ? `<img src="${getExerciseThumbUrl(ej.imagen_path)}" alt="${esc(ej.nombre)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" loading="lazy">`
@@ -6786,20 +6829,22 @@ if (document.readyState === 'complete') {
               </div>
 
               <div class="ex-unit-toggle" style="${impl !== 'sin_peso' ? 'display:flex;' : 'display:none;'}">
-                <span class="unit-toggle-text">Unidad:</span>
-                <button type="button" class="unit-pill-btn ${uEj === 'kg' ? 'active' : ''}" data-unit="kg"
-                        onclick="cambiarUnidadEdicion(${idx}, 'kg')">KG</button>
-                <button type="button" class="unit-pill-btn ${uEj === 'lbs' ? 'active' : ''}" data-unit="lbs"
-                        onclick="cambiarUnidadEdicion(${idx}, 'lbs')">LBS</button>
-                <button type="button" class="unit-pill-btn ${uEj === 'placas' ? 'active' : ''}" data-unit="placas"
-                        style="${impl === 'polea_maquina' ? '' : 'display:none;'}"
-                        onclick="cambiarUnidadEdicion(${idx}, 'placas')">Placas</button>
+                <span class="unit-toggle-text">Unidad</span>
+                <div class="unit-pills-group">
+                  <button type="button" class="unit-pill-btn ${uEj === 'kg' ? 'active' : ''}" data-unit="kg"
+                          onclick="cambiarUnidadEdicion(${idx}, 'kg')">KG</button>
+                  <button type="button" class="unit-pill-btn ${uEj === 'lbs' ? 'active' : ''}" data-unit="lbs"
+                          onclick="cambiarUnidadEdicion(${idx}, 'lbs')">LBS</button>
+                  <button type="button" class="unit-pill-btn ${uEj === 'placas' ? 'active' : ''}" data-unit="placas"
+                          style="${impl === 'polea_maquina' ? '' : 'display:none;'}"
+                          onclick="cambiarUnidadEdicion(${idx}, 'placas')">Placas</button>
+                </div>
               </div>
             </div>
 
-            <div class="ex-rest-row" onclick="toggleRestEdicion(${idx})">
-              <i class="ti ti-clock" style="font-size:.9rem;color:#a78bfa;"></i>
-              <span class="ex-rest-label">Descanso: <strong>${ej.descanso ? `${ej.descanso} seg` : 'APAGADO'}</strong></span>
+            <div class="ex-rest-row" onclick="agregarDescansoEdicion(${idx})" role="button" tabindex="0">
+              <i class="ti ti-clock-plus" style="font-size:.98rem;color:#a78bfa;"></i>
+              <span class="ex-rest-label">Descanso <strong style="opacity:0.85;">${restCountEj > 0 ? `+ Agregar (${restCountEj}/${sets.length})` : '+ Agregar'}</strong></span>
             </div>
 
             <div class="set-cols">
@@ -6811,7 +6856,7 @@ if (document.readyState === 'complete') {
               </div>
             </div>
 
-            <div class="sets-body">
+            <div class="sets-body" data-ej-idx="${idx}">
               ${setRowsHtml}
             </div>
 
@@ -6929,6 +6974,12 @@ if (document.readyState === 'complete') {
               ${rirCol}
             </div>
           `;
+
+          const slotReadKey = String(s.numero || (sIdx + 1));
+          const restSecRead = (ej.descansos && ej.descansos[slotReadKey]) ? parseInt(ej.descansos[slotReadKey], 10) : 0;
+          if (restSecRead > 0 && typeof window.xpBuildRestTimerHtml === 'function') {
+            seriesRows += window.xpBuildRestTimerHtml(`pf_${ej.id || idx}_${slotReadKey}`, restSecRead, true);
+          }
         });
 
         html += `
@@ -6962,6 +7013,12 @@ if (document.readyState === 'complete') {
     }
 
     contentEl.innerHTML = html;
+    if (modoEdicionActivo && typeof window.xpBindRestRowDrag === 'function') {
+      contentEl.querySelectorAll('.xp-rest-builder-row').forEach(rEl => {
+        const ejIdxAttr = parseInt(rEl.dataset.ejIdx, 10);
+        window.xpBindRestRowDrag(rEl, () => sincronizarDescansosInlineDesdeDom(ejIdxAttr));
+      });
+    }
 
     // Si estamos en modo edición, poblar los pasos de cardio
     if (modoEdicionActivo) {
@@ -6973,7 +7030,7 @@ if (document.readyState === 'complete') {
   async function activarModoEdicionRutina() {
     if (rutinaInlineState && rutinaInlineState.modo === 'historial' && rutinaInlineState.rutina_id) {
       try {
-        const res = await fetch(`${APP_URL_STATS}/entrenador/api-dia-detalle?cliente_id=${CLIENTE_ID_STATS}&fecha=${encodeURIComponent(fechaGlobalInline)}&programada=1&rutina_id=${encodeURIComponent(rutinaInlineState.rutina_id)}`);
+        const res = await fetch(`${APP_URL_STATS}/entrenador/api-dia-detalle?cliente_id=${CLIENTE_ID_STATS}&fecha=${encodeURIComponent(fechaGlobalInline)}&programada=1&rutina_id=${encodeURIComponent(rutinaInlineState.rutina_id)}&_t=${Date.now()}`, { cache: 'no-store' });
         const data = await res.json();
         if (data && data.ok && data.rutina && Array.isArray(data.ejercicios) && data.ejercicios.length > 0) {
           rutinaInlineState.modo = 'planificacion';
@@ -6992,6 +7049,16 @@ if (document.readyState === 'complete') {
               rir: safeRir(s.rir) !== null ? safeRir(s.rir) : rirFallback,
               unidad: s.unidad || e.unidad_carga || 'kg'
             }));
+            const normDescEdit = {};
+            if (e.descansos && typeof e.descansos === 'object' && !Array.isArray(e.descansos)) {
+              Object.entries(e.descansos).forEach(([k, v]) => {
+                const sK = parseInt(k, 10);
+                const sV = parseInt(v, 10);
+                if (sK >= 1 && sV > 0) normDescEdit[String(sK)] = Math.min(3600, sV);
+              });
+            } else if (e.descanso_segundos && parseInt(e.descanso_segundos, 10) > 0 && sets.length > 0) {
+              normDescEdit[String(sets.length)] = Math.min(3600, parseInt(e.descanso_segundos, 10));
+            }
             return {
               id: e.id,
               nombre: e.nombre,
@@ -7003,6 +7070,7 @@ if (document.readyState === 'complete') {
               tipo_implemento: e.tipo_implemento || 'barra',
               unidad_carga: e.unidad_carga || 'kg',
               descanso: e.descanso_segundos || null,
+              descansos: normDescEdit,
               series_detalle: sets
             };
           });
@@ -7021,6 +7089,7 @@ if (document.readyState === 'complete') {
   // Funciones interactivas del modo edición estilo crear_rutina
   function cambiarImplementoEdicion(idx, nuevoImpl) {
     if (!rutinaInlineState || !rutinaInlineState.ejercicios[idx]) return;
+    sincronizarDescansosInlineDesdeDom(idx);
     const ej = rutinaInlineState.ejercicios[idx];
     ej.tipo_implemento = nuevoImpl;
     if (nuevoImpl === 'sin_peso') {
@@ -7041,6 +7110,7 @@ if (document.readyState === 'complete') {
 
   function cambiarUnidadEdicion(idx, nuevaUnidad) {
     if (!rutinaInlineState || !rutinaInlineState.ejercicios[idx]) return;
+    sincronizarDescansosInlineDesdeDom(idx);
     const ej = rutinaInlineState.ejercicios[idx];
     ej.unidad_carga = nuevaUnidad;
     if (Array.isArray(ej.series_detalle)) {
@@ -7051,6 +7121,7 @@ if (document.readyState === 'complete') {
 
   function toggleRirEdicion(idx) {
     if (!rutinaInlineState || !rutinaInlineState.ejercicios[idx]) return;
+    sincronizarDescansosInlineDesdeDom(idx);
     const ej = rutinaInlineState.ejercicios[idx];
     if (ej.rir !== null && ej.rir !== undefined) {
       ej.rir = null;
@@ -7062,27 +7133,84 @@ if (document.readyState === 'complete') {
     renderizarRutinaInline();
   }
 
-  async function toggleRestEdicion(idx) {
+  function sincronizarDescansosInlineDesdeDom(idx) {
     if (!rutinaInlineState || !rutinaInlineState.ejercicios[idx]) return;
     const ej = rutinaInlineState.ejercicios[idx];
-    const { value: segs } = await Swal.fire({
-      title: 'Tiempo de Descanso',
-      input: 'number',
-      inputValue: ej.descanso || 60,
-      inputLabel: 'Segundos de descanso entre series (0 para apagar):',
-      inputAttributes: { min: 0, max: 600, step: 5 },
-      showCancelButton: true,
-      confirmButtonText: 'Guardar',
-      cancelButtonText: 'Cancelar',
-      confirmButtonColor: '#8a2be2',
-      background: '#12121a',
-      color: '#ffffff'
+    const body = document.querySelector(`#crdiContent .ex-block[data-idx="${idx}"] .sets-body`);
+    if (!body) return;
+    const map = {};
+    let curSet = 0;
+    let firstRest = null;
+    Array.from(body.children).forEach(ch => {
+      if (ch.classList.contains('set-row')) {
+        curSet++;
+      } else if (ch.classList.contains('xp-rest-builder-row') && curSet >= 1) {
+        const sec = Math.max(0, Math.min(3600, parseInt(ch.dataset.segundos || '0', 10) || 0));
+        map[String(curSet)] = sec;
+        if (firstRest === null && sec > 0) firstRest = sec;
+      }
     });
-    if (segs !== undefined) {
-      const val = parseInt(segs, 10);
-      ej.descanso = val > 0 ? val : null;
-      renderizarRutinaInline();
+    ej.descansos = map;
+    ej.descanso = firstRest;
+  }
+
+  function agregarDescansoEdicion(idx) {
+    if (!rutinaInlineState || !rutinaInlineState.ejercicios[idx]) return;
+    sincronizarDescansosInlineDesdeDom(idx);
+    const ej = rutinaInlineState.ejercicios[idx];
+    const setsLen = Array.isArray(ej.series_detalle) ? ej.series_detalle.length : 0;
+    if (setsLen < 1) return;
+    if (!ej.descansos || typeof ej.descansos !== 'object') ej.descansos = {};
+
+    const keys = Object.keys(ej.descansos);
+    if (keys.length >= setsLen) {
+      if (typeof Xp !== 'undefined' && Xp.toast) {
+        Xp.toast('warning', `Puedes añadir hasta ${setsLen} descansos (uno por cada serie).`);
+      }
+      return;
     }
+
+    // Ubicar en el último slot libre (por defecto al final del ejercicio)
+    let targetSlot = null;
+    for (let s = setsLen; s >= 1; s--) {
+      if (!Object.prototype.hasOwnProperty.call(ej.descansos, String(s))) {
+        targetSlot = String(s);
+        break;
+      }
+    }
+    if (!targetSlot) return;
+    ej.descansos[targetSlot] = 0; // Inicia en 00:00 sin abrir modal
+    renderizarRutinaInline();
+  }
+
+  function abrirWheelDescansoInline(idx, restRowEl) {
+    if (!restRowEl || typeof window.xpOpenRestWheelModal !== 'function') return;
+    const curSec = parseInt(restRowEl.dataset.segundos || '0', 10) || 0;
+    window.xpOpenRestWheelModal(curSec, (newSec, mmss) => {
+      restRowEl.dataset.segundos = String(newSec);
+      const btn = restRowEl.querySelector('.xp-rest-time-box');
+      if (btn) {
+        btn.textContent = mmss;
+        btn.classList.toggle('is-zero', newSec === 0);
+      }
+      sincronizarDescansosInlineDesdeDom(idx);
+    });
+  }
+
+  function moverDescansoInline(idx, restRowEl, dir) {
+    if (!restRowEl || typeof window.xpMoveRestRowByStep !== 'function') return;
+    window.xpMoveRestRowByStep(restRowEl, dir, () => sincronizarDescansosInlineDesdeDom(idx));
+  }
+
+  function eliminarDescansoInline(idx, restRowEl) {
+    if (!restRowEl) return;
+    restRowEl.remove();
+    sincronizarDescansosInlineDesdeDom(idx);
+    renderizarRutinaInline();
+  }
+
+  function toggleRestEdicion(idx) {
+    agregarDescansoEdicion(idx);
   }
 
   function actualizarSerieValor(idx, sIdx, campo, valor) {
@@ -7106,6 +7234,7 @@ if (document.readyState === 'complete') {
 
   function agregarSerieEdicion(idx) {
     if (!rutinaInlineState || !rutinaInlineState.ejercicios[idx]) return;
+    sincronizarDescansosInlineDesdeDom(idx);
     const ej = rutinaInlineState.ejercicios[idx];
     const currentNum = ej.series_detalle.length;
     const lastSet = ej.series_detalle[currentNum - 1] || {};
@@ -7161,6 +7290,7 @@ if (document.readyState === 'complete') {
   function aplicarTipoSerieInline(nuevoTipo) {
     if (!pfActiveSerieTarget || !rutinaInlineState) return;
     const { ejIdx, sIdx } = pfActiveSerieTarget;
+    sincronizarDescansosInlineDesdeDom(ejIdx);
     const ej = rutinaInlineState.ejercicios[ejIdx];
     if (ej && ej.series_detalle && ej.series_detalle[sIdx]) {
       ej.series_detalle[sIdx].tipo_serie = nuevoTipo;
@@ -7174,6 +7304,7 @@ if (document.readyState === 'complete') {
   function eliminarSerieInline() {
     if (!pfActiveSerieTarget || !rutinaInlineState) return;
     const { ejIdx, sIdx } = pfActiveSerieTarget;
+    sincronizarDescansosInlineDesdeDom(ejIdx);
     const ej = rutinaInlineState.ejercicios[ejIdx];
     cerrarSheetPerfil('sheetSetTypePerfil', 'overlaySetTypePerfil');
     pfActiveSerieTarget = null;
@@ -7187,6 +7318,15 @@ if (document.readyState === 'complete') {
     ej.series_detalle.splice(sIdx, 1);
     ej.series_detalle.forEach((s, i) => { s.numero = i + 1; });
     ej.series = ej.series_detalle.length;
+    // Reajustar mapa de descansos si alguna clave supera el nuevo total de series
+    if (ej.descansos && typeof ej.descansos === 'object') {
+      const nextDesc = {};
+      Object.entries(ej.descansos).forEach(([k, v]) => {
+        const slot = parseInt(k, 10);
+        if (slot >= 1 && slot <= ej.series) nextDesc[String(slot)] = v;
+      });
+      ej.descansos = nextDesc;
+    }
     renderizarRutinaInline();
   }
 
@@ -7765,6 +7905,7 @@ if (document.readyState === 'complete') {
       ej.repeticiones = sets[0]?.reps || '10';
       ej.peso = sets[0]?.peso || null;
       ej.rir = block.classList.contains('rir-disabled') ? null : (sets[0]?.rir ?? 2);
+      sincronizarDescansosInlineDesdeDom(exIdx);
     });
 
     Swal.fire({
@@ -7790,10 +7931,12 @@ if (document.readyState === 'complete') {
           series: e.series,
           repeticiones: e.repeticiones,
           rir: e.rir,
+          rir_desmarcado: (e.rir === null || e.rir === undefined),
           peso: e.peso,
           tipo_implemento: e.tipo_implemento || 'barra',
           unidad_carga: e.unidad_carga || 'kg',
           descanso_segundos: e.descanso || null,
+          descansos: (e.descansos && typeof e.descansos === 'object') ? e.descansos : {},
           orden: index + 1,
           series_detalle: (Array.isArray(e.series_detalle) ? e.series_detalle : []).map((s, sIdx) => ({
             numero_serie: s.numero || s.numero_serie || (sIdx + 1),
@@ -7818,6 +7961,12 @@ if (document.readyState === 'complete') {
       const data = await res.json();
       if (data && data.ok) {
         modoEdicionActivo = false;
+        try {
+          if (window.XP_STATS_SNAPSHOT_ENT && window.XP_STATS_SNAPSHOT_ENT.dias_historial) {
+            delete window.XP_STATS_SNAPSHOT_ENT.dias_historial[fechaGlobalInline];
+          }
+          localStorage.removeItem('xprod_stats_ent_' + CLIENTE_ID_STATS);
+        } catch (_) {}
         Swal.fire({
           icon: 'success',
           title: '¡Rutina Actualizada!',
@@ -7901,6 +8050,11 @@ if (document.readyState === 'complete') {
   window.cambiarUnidadEdicion = cambiarUnidadEdicion;
   window.toggleRirEdicion = toggleRirEdicion;
   window.toggleRestEdicion = toggleRestEdicion;
+  window.agregarDescansoEdicion = agregarDescansoEdicion;
+  window.abrirWheelDescansoInline = abrirWheelDescansoInline;
+  window.moverDescansoInline = moverDescansoInline;
+  window.eliminarDescansoInline = eliminarDescansoInline;
+  window.sincronizarDescansosInlineDesdeDom = sincronizarDescansosInlineDesdeDom;
   window.actualizarSerieValor = actualizarSerieValor;
   window.agregarSerieEdicion = agregarSerieEdicion;
   window.toggleCardioPanelInline = toggleCardioPanelInline;

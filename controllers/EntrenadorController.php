@@ -872,19 +872,23 @@ function entCrearRutina(): void {
         $stR->execute([$rutina_id, (int)$_SESSION['user_id']]);
         $rutinaEditar = $stR->fetch() ?: null;
         if ($rutinaEditar) {
+            ensureRoutineRestAndRirSchema($db);
             $atleta_id = (int)$rutinaEditar['cliente_id'];
             $stEj = $db->prepare("SELECT * FROM ejercicios WHERE rutina_id = ? ORDER BY orden ASC");
             $stEj->execute([$rutina_id]);
             $ejerciciosEditar = $stEj->fetchAll(PDO::FETCH_ASSOC);
 
-            // Cargar series detalladas y descanso para cada ejercicio desde plantilla_series si existe
+            // Cargar series detalladas y descansos por serie desde plantilla_series si existe
             $plantillaId = (int)($rutinaEditar['plantilla_id'] ?? 0);
             foreach ($ejerciciosEditar as &$ej) {
                 $seriesList = [];
                 $descansoEj = null;
+                $descansosSeriePl = [];
+                $rirDesmarcado = ($ej['rir'] === null);
                 if ($plantillaId > 0) {
                     $stS = $db->prepare("
-                        SELECT pe.descanso_segundos, ps.numero_serie, ps.tipo_serie, ps.kg_objetivo, ps.reps_objetivo, ps.rir
+                        SELECT pe.descanso_segundos, ps.numero_serie, ps.tipo_serie, ps.kg_objetivo, ps.reps_objetivo, ps.rir,
+                               ps.descanso_segundos AS serie_descanso_segundos
                         FROM plantilla_ejercicios pe
                         LEFT JOIN plantilla_series ps ON ps.plantilla_ej_id = pe.id
                         WHERE pe.plantilla_id = ? AND (pe.orden = ? OR LOWER(TRIM(pe.nombre_override)) = LOWER(TRIM(?)))
@@ -896,22 +900,25 @@ function entCrearRutina(): void {
                             $descansoEj = (int)$rowS['descanso_segundos'];
                         }
                         if ($rowS['numero_serie'] !== null) {
+                            $sNumPl = (int)$rowS['numero_serie'];
                             $seriesList[] = [
-                                'numero_serie'  => (int)$rowS['numero_serie'],
+                                'numero_serie'  => $sNumPl,
                                 'tipo_serie'    => (string)($rowS['tipo_serie'] ?: 'normal'),
                                 'kg_objetivo'   => $rowS['kg_objetivo'] !== null ? (float)$rowS['kg_objetivo'] : null,
                                 'reps_objetivo' => $rowS['reps_objetivo'] !== null ? (int)$rowS['reps_objetivo'] : null,
-                                'rir'           => $rowS['rir'] !== null ? (int)$rowS['rir'] : null,
+                                'rir'           => $rirDesmarcado ? null : ($rowS['rir'] !== null ? (int)$rowS['rir'] : null),
                             ];
+                            if ($rowS['serie_descanso_segundos'] !== null && (int)$rowS['serie_descanso_segundos'] > 0) {
+                                $descansosSeriePl[$sNumPl] = min(3600, (int)$rowS['serie_descanso_segundos']);
+                            }
                         }
                     }
                 }
-                $ej['descanso_segundos'] = $descansoEj;
 
                 if (empty($seriesList)) {
                     $numS = max(1, (int)($ej['series'] ?? 3));
                     $repsNum = is_numeric($ej['repeticiones'] ?? null) ? (int)$ej['repeticiones'] : 10;
-                    $rirNum  = $ej['rir'] !== null ? (int)$ej['rir'] : 2;
+                    $rirNum  = $rirDesmarcado ? null : (int)$ej['rir'];
                     for ($s = 1; $s <= $numS; $s++) {
                         $seriesList[] = [
                             'numero_serie'  => $s,
@@ -922,7 +929,12 @@ function entCrearRutina(): void {
                         ];
                     }
                 }
-                $ej['series'] = $seriesList;
+                $descRaw = !empty($ej['descansos_json']) ? $ej['descansos_json'] : (!empty($descansosSeriePl) ? $descansosSeriePl : null);
+                $descMap = xpNormalizarDescansosMap($descRaw, $descansoEj, count($seriesList));
+                $ej['descanso_segundos'] = !empty($descMap) ? (int)reset($descMap) : $descansoEj;
+                $ej['descansos']         = (object)$descMap;
+                $ej['rir_desmarcado']    = $rirDesmarcado;
+                $ej['series']            = $seriesList;
             }
             unset($ej);
         }
@@ -1051,9 +1063,18 @@ function entGuardarPlantillaRutina(): void {
             echo json_encode(['ok' => false, 'msg' => "El ejercicio '{$nomEx}' supera el límite máximo de 12 series."]);
             return;
         }
-        if (isset($ex['descanso_segundos']) && is_numeric($ex['descanso_segundos']) && (int)$ex['descanso_segundos'] > 600) {
-            echo json_encode(['ok' => false, 'msg' => "El tiempo de descanso en '{$nomEx}' supera el límite de 10 minutos (600 seg)."]);
+        if (isset($ex['descanso_segundos']) && is_numeric($ex['descanso_segundos']) && (int)$ex['descanso_segundos'] > 3600) {
+            echo json_encode(['ok' => false, 'msg' => "El tiempo de descanso en '{$nomEx}' supera el límite de 60 minutos (3600 seg)."]);
             return;
+        }
+        if (isset($ex['descansos']) && is_array($ex['descansos'])) {
+            foreach ($ex['descansos'] as $dItem) {
+                $dSec = is_array($dItem) ? (int)($dItem['segundos'] ?? 0) : (int)$dItem;
+                if ($dSec > 3600) {
+                    echo json_encode(['ok' => false, 'msg' => "El tiempo de descanso en '{$nomEx}' supera el límite de 60 minutos (60:00)."]);
+                    return;
+                }
+            }
         }
         $imp = $ex['tipo_implemento'] ?? 'barra';
         $uni = $ex['unidad_carga'] ?? 'kg';
@@ -1091,6 +1112,7 @@ function entGuardarPlantillaRutina(): void {
         }
     }
 
+    ensureRoutineRestAndRirSchema($db);
     try {
         $db->beginTransaction();
 
@@ -1107,15 +1129,20 @@ function entGuardarPlantillaRutina(): void {
              VALUES (?,?,?,?,?,?)"
         );
         $stSerie = $db->prepare(
-            "INSERT INTO plantilla_series (plantilla_ej_id, numero_serie, tipo_serie, kg_objetivo, reps_objetivo, rir)
-             VALUES (?,?,?,?,?,?)"
+            "INSERT INTO plantilla_series (plantilla_ej_id, numero_serie, tipo_serie, kg_objetivo, reps_objetivo, rir, descanso_segundos)
+             VALUES (?,?,?,?,?,?,?)"
         );
 
         foreach ($ejercicios as $ex) {
             $nombre   = trim($ex['nombre'] ?? '');
             if (!$nombre) continue;
-            $descanso = isset($ex['descanso_segundos']) && is_numeric($ex['descanso_segundos'])
-                        ? (int)$ex['descanso_segundos'] : null;
+            $seriesListEx = is_array($ex['series'] ?? null) ? $ex['series'] : [];
+            $numSeriesEx  = max(1, count($seriesListEx));
+            $descLegacy   = isset($ex['descanso_segundos']) && is_numeric($ex['descanso_segundos'])
+                            ? min(3600, max(0, (int)$ex['descanso_segundos'])) : null;
+            $descMapEx    = xpNormalizarDescansosMap($ex['descansos'] ?? null, $descLegacy, $numSeriesEx);
+            $descanso     = !empty($descMapEx) ? (int)reset($descMapEx) : ($descLegacy ?: null);
+            $rirOff       = !empty($ex['rir_desmarcado']);
 
             $tipoImplemento = in_array($ex['tipo_implemento'] ?? '', ['mancuerna', 'barra', 'polea_maquina', 'sin_peso'], true)
                         ? $ex['tipo_implemento'] : 'barra';
@@ -1124,13 +1151,13 @@ function entGuardarPlantillaRutina(): void {
 
             // Auto-detección: si el entrenador deja el peso en 0, vacío o marca 'Sin peso', guardarlo como sin_peso
             $tieneCargaExterna = false;
-            foreach (($ex['series'] ?? []) as $s) {
+            foreach ($seriesListEx as $s) {
                 if (is_numeric($s['kg_objetivo'] ?? null) && (float)$s['kg_objetivo'] > 0) {
                     $tieneCargaExterna = true;
                     break;
                 }
             }
-            if ($tipoImplemento === 'sin_peso' || (!$tieneCargaExterna && empty($ex['series'][0]['kg_objetivo']) && $tipoImplemento !== 'mancuerna' && $tipoImplemento !== 'polea_maquina')) {
+            if ($tipoImplemento === 'sin_peso' || (!$tieneCargaExterna && empty($seriesListEx[0]['kg_objetivo']) && $tipoImplemento !== 'mancuerna' && $tipoImplemento !== 'polea_maquina')) {
                 if ($tipoImplemento === 'sin_peso') {
                     $unidadCarga = 'ninguna';
                 }
@@ -1139,14 +1166,16 @@ function entGuardarPlantillaRutina(): void {
             $stEx->execute([$plantillaId, $nombre, (int)($ex['orden'] ?? 1), $descanso, $tipoImplemento, $unidadCarga]);
             $ejId = (int)$db->lastInsertId();
 
-            foreach (($ex['series'] ?? []) as $s) {
+            foreach ($seriesListEx as $sIdx => $s) {
+                $sNum  = (int)($s['numero_serie'] ?? ($sIdx + 1));
                 $tipo  = in_array($s['tipo_serie'] ?? '', ['normal','calentamiento','fallo','drop'])
                        ? $s['tipo_serie'] : 'normal';
                 $kg    = ($tipoImplemento !== 'sin_peso' && is_numeric($s['kg_objetivo'] ?? null) && (float)$s['kg_objetivo'] > 0)
                        ? (float)$s['kg_objetivo'] : null;
                 $reps  = is_numeric($s['reps_objetivo'] ?? null) ? (int)$s['reps_objetivo']    : null;
-                $rir   = (isset($s['rir']) && is_numeric($s['rir'])) ? max(0, min(5, (int)$s['rir'])) : null;
-                $stSerie->execute([$ejId, (int)($s['numero_serie'] ?? 1), $tipo, $kg, $reps, $rir]);
+                $rir   = (!$rirOff && isset($s['rir']) && is_numeric($s['rir'])) ? max(0, min(5, (int)$s['rir'])) : null;
+                $sDesc = isset($descMapEx[$sNum]) ? (int)$descMapEx[$sNum] : null;
+                $stSerie->execute([$ejId, $sNum, $tipo, $kg, $reps, $rir, $sDesc]);
             }
         }
 
@@ -1174,8 +1203,8 @@ function entGuardarPlantillaRutina(): void {
 
         // 3.1 Insertar ejercicios en tabla ejercicios para que el cliente los visualice y registre
         $stInsCliEj = $db->prepare(
-            "INSERT INTO ejercicios (rutina_id, nombre, series, repeticiones, orden, rir, tipo_implemento, unidad_carga, grupo_muscular)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+            "INSERT INTO ejercicios (rutina_id, nombre, series, repeticiones, orden, rir, descansos_json, tipo_implemento, unidad_carga, grupo_muscular)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
         );
         foreach ($ejercicios as $ex) {
             $nombre = trim($ex['nombre'] ?? '');
@@ -1195,6 +1224,9 @@ function entGuardarPlantillaRutina(): void {
                     }
                 }
             }
+            $descLegacyEx = isset($ex['descanso_segundos']) && is_numeric($ex['descanso_segundos'])
+                ? min(3600, max(0, (int)$ex['descanso_segundos'])) : null;
+            $descJsonEx = xpSerializarDescansosJson(xpNormalizarDescansosMap($ex['descansos'] ?? null, $descLegacyEx, $numSeries));
 
             $tipoImplemento = in_array($ex['tipo_implemento'] ?? '', ['mancuerna', 'barra', 'polea_maquina', 'sin_peso'], true)
                         ? $ex['tipo_implemento'] : 'barra';
@@ -1213,6 +1245,7 @@ function entGuardarPlantillaRutina(): void {
                 (string)$primerReps,
                 (int)($ex['orden'] ?? 1),
                 $primerRir,
+                $descJsonEx,
                 $tipoImplemento,
                 $unidadCarga,
                 $grupoMuscular
@@ -4232,6 +4265,7 @@ function entApiGuardarSerieAtleta(): void {
         $numSerie    = (int)($in['numero_serie']  ?? 0);
         $rawReps     = trim((string)($in['reps'] ?? ''));
         $rawPeso     = trim((string)($in['peso'] ?? ''));
+        $rawRir      = trim((string)($in['rir'] ?? ($in['rir_realizado'] ?? '')));
         $rawUnidad   = strtolower(trim((string)($in['unidad_carga'] ?? '')));
         $rawTipoImp  = strtolower(trim((string)($in['tipo_implemento'] ?? '')));
         $tipoSerie   = strtolower(trim((string)($in['tipo_serie'] ?? 'normal')));
@@ -4365,16 +4399,20 @@ function entApiGuardarSerieAtleta(): void {
             }
         }
 
+        ensureRoutineRestAndRirSchema($db);
+        $rirRealizado = ($rawRir !== '' && is_numeric($rawRir)) ? max(0, min(5, (int)$rawRir)) : null;
+
         $db->beginTransaction();
 
         // 1. Guardar o actualizar en sesion_series
         $stUpsert = $db->prepare("
             INSERT INTO sesion_series
-                (cliente_id, ejercicio_id, rutina_id, ejercicio_nombre, numero_serie, reps_realizadas, peso_usado, completado, fecha, tipo_serie, tipo_implemento, unidad_carga, peso_por_lado, kg_real)
+                (cliente_id, ejercicio_id, rutina_id, ejercicio_nombre, numero_serie, reps_realizadas, rir_realizado, peso_usado, completado, fecha, tipo_serie, tipo_implemento, unidad_carga, peso_por_lado, kg_real)
             VALUES
-                (?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?)
+                (?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?)
             ON DUPLICATE KEY UPDATE
                 reps_realizadas = VALUES(reps_realizadas),
+                rir_realizado   = VALUES(rir_realizado),
                 peso_usado      = VALUES(peso_usado),
                 completado      = 1,
                 tipo_serie      = VALUES(tipo_serie),
@@ -4385,7 +4423,7 @@ function entApiGuardarSerieAtleta(): void {
         ");
         $stUpsert->execute([
             $clienteId, $ejercicioId, (int)$ejInfo['rutina_id'], $ejInfo['nombre'],
-            $numSerie, $reps, $pesoUsado, $fechaEntrenamiento,
+            $numSerie, $reps, $rirRealizado, $pesoUsado, $fechaEntrenamiento,
             $tipoSerie, $tipoImplemento, $unidadCarga, $pesoPorLado, $kgReal
         ]);
 
@@ -4598,6 +4636,7 @@ function entApiActualizarRutinaCompleta(): void {
             $db->prepare("UPDATE plantillas_rutinas SET cardio_activo = ?, cardio_tiempo = ?, cardio_indicaciones = ? WHERE id = ?")->execute([$cardioActivo, $cardioTiempo, $cardioIndicaciones, $plantillaId]);
         }
 
+        ensureRoutineRestAndRirSchema($db);
         // Limpiar series y ejercicios anteriores de la plantilla vinculada para reconstruirlos fielmente
         $db->prepare("DELETE FROM plantilla_series WHERE plantilla_ej_id IN (SELECT id FROM plantilla_ejercicios WHERE plantilla_id = ?)")->execute([$plantillaId]);
         $db->prepare("DELETE FROM plantilla_ejercicios WHERE plantilla_id = ?")->execute([$plantillaId]);
@@ -4607,8 +4646,8 @@ function entApiActualizarRutinaCompleta(): void {
             VALUES (?, ?, ?, ?, ?, ?)
         ");
         $stInsPlS = $db->prepare("
-            INSERT INTO plantilla_series (plantilla_ej_id, numero_serie, tipo_serie, kg_objetivo, reps_objetivo, rir)
-            VALUES (?, ?, ?, ?, ?, ?)
+            INSERT INTO plantilla_series (plantilla_ej_id, numero_serie, tipo_serie, kg_objetivo, reps_objetivo, rir, descanso_segundos)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
         ");
 
         // 2. Procesar ejercicios de la rutina
@@ -4634,15 +4673,15 @@ function entApiActualizarRutinaCompleta(): void {
         // Preparar consultas para actualizar o insertar
         $stUp = $db->prepare("
             UPDATE ejercicios 
-            SET nombre = ?, series = ?, repeticiones = ?, rir = ?, orden = ?,
+            SET nombre = ?, series = ?, repeticiones = ?, rir = ?, descansos_json = ?, orden = ?,
                 tipo_implemento = ?, unidad_carga = ?, descripcion = ?, grupo_muscular = ?
             WHERE id = ? AND rutina_id = ?
         ");
 
         $stIns = $db->prepare("
             INSERT INTO ejercicios 
-            (rutina_id, nombre, series, repeticiones, rir, orden, tipo_implemento, unidad_carga, descripcion, grupo_muscular, imagen_path, imagen_demo_path)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            (rutina_id, nombre, series, repeticiones, rir, descansos_json, orden, tipo_implemento, unidad_carga, descripcion, grupo_muscular, imagen_path, imagen_demo_path)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ");
 
         $orden = 1;
@@ -4657,7 +4696,8 @@ function entApiActualizarRutinaCompleta(): void {
             $reps   = trim((string)($ej['repeticiones'] ?? '10'));
             if ($reps === '') $reps = '10';
             
-            $rirVal = isset($ej['rir']) && $ej['rir'] !== '' && $ej['rir'] !== null ? max(0, min(5, (int)$ej['rir'])) : null;
+            $rirOff = !empty($ej['rir_desmarcado']);
+            $rirVal = (!$rirOff && isset($ej['rir']) && $ej['rir'] !== '' && $ej['rir'] !== null) ? max(0, min(5, (int)$ej['rir'])) : null;
             $imp    = trim((string)($ej['tipo_implemento'] ?? 'barra'));
             if (!in_array($imp, ['mancuerna', 'barra', 'polea_maquina', 'sin_peso'], true)) {
                 $imp = 'barra';
@@ -4667,10 +4707,13 @@ function entApiActualizarRutinaCompleta(): void {
                 $unidad = ($imp === 'sin_peso') ? 'ninguna' : 'kg';
             }
 
-            // Reconstruir plantilla_ejercicios y plantilla_series para este ejercicio
-            $descanso = isset($ej['descanso_segundos']) && is_numeric($ej['descanso_segundos'])
-                ? (int)$ej['descanso_segundos']
-                : (isset($ej['descanso']) && is_numeric($ej['descanso']) ? (int)$ej['descanso'] : null);
+            // Reconstruir plantilla_ejercicios y plantilla_series con descansos por serie
+            $descLegacy = isset($ej['descanso_segundos']) && is_numeric($ej['descanso_segundos'])
+                ? min(3600, max(0, (int)$ej['descanso_segundos']))
+                : (isset($ej['descanso']) && is_numeric($ej['descanso']) ? min(3600, max(0, (int)$ej['descanso'])) : null);
+            $descMap    = xpNormalizarDescansosMap($ej['descansos'] ?? null, $descLegacy, $series);
+            $descanso   = !empty($descMap) ? (int)reset($descMap) : ($descLegacy ?: null);
+            $descJson   = xpSerializarDescansosJson($descMap);
             $stInsPlEj->execute([$plantillaId, $nombre, $orden, $descanso, $imp, $unidad]);
             $plEjId = (int)$db->lastInsertId();
 
@@ -4689,8 +4732,9 @@ function entApiActualizarRutinaCompleta(): void {
                         ? (int)$sRepSrc
                         : (preg_match('/\d+/', $sRepSrc, $mRep) ? (int)$mRep[0] : 10);
                     $sRep  = max(1, min(100, $sRepRaw));
-                    $sRir  = isset($sData['rir']) && $sData['rir'] !== '' && $sData['rir'] !== null && is_numeric($sData['rir']) ? max(0, min(5, (int)$sData['rir'])) : $rirVal;
-                    $stInsPlS->execute([$plEjId, $sNum, $sTipo, $sKg, $sRep, $sRir]);
+                    $sRir  = $rirOff ? null : (isset($sData['rir']) && $sData['rir'] !== '' && $sData['rir'] !== null && is_numeric($sData['rir']) ? max(0, min(5, (int)$sData['rir'])) : $rirVal);
+                    $sDesc = isset($descMap[$sNum]) ? (int)$descMap[$sNum] : null;
+                    $stInsPlS->execute([$plEjId, $sNum, $sTipo, $sKg, $sRep, $sRir, $sDesc]);
                     if ($sKg !== null) {
                         $pesosValores[] = $sKg;
                     }
@@ -4700,7 +4744,8 @@ function entApiActualizarRutinaCompleta(): void {
                 if ($imp === 'sin_peso') $pesoVal = null;
                 $repsInt = preg_match('/\d+/', $reps, $mRep) ? max(1, min(100, (int)$mRep[0])) : 10;
                 for ($s = 1; $s <= $series; $s++) {
-                    $stInsPlS->execute([$plEjId, $s, 'normal', $pesoVal, $repsInt, $rirVal]);
+                    $sDesc = isset($descMap[$s]) ? (int)$descMap[$s] : null;
+                    $stInsPlS->execute([$plEjId, $s, 'normal', $pesoVal, $repsInt, $rirVal, $sDesc]);
                     if ($pesoVal !== null) {
                         $pesosValores[] = $pesoVal;
                     }
@@ -4724,7 +4769,7 @@ function entApiActualizarRutinaCompleta(): void {
 
             if ($eid > 0) {
                 $grupoUpd = inferirGrupoMuscularProgreso($nombre);
-                $stUp->execute([$nombre, $series, $reps, $rirVal, $orden, $imp, $unidad, $desc, $grupoUpd, $eid, $rutinaId]);
+                $stUp->execute([$nombre, $series, $reps, $rirVal, $descJson, $orden, $imp, $unidad, $desc, $grupoUpd, $eid, $rutinaId]);
             } else {
                 $cat = CatalogoService::obtenerMetaPorNombre($db, $nombre, (int)$entId);
 
@@ -4738,7 +4783,7 @@ function entApiActualizarRutinaCompleta(): void {
                 }
 
                 $stIns->execute([
-                    $rutinaId, $nombre, $series, $reps, $rirVal, $orden,
+                    $rutinaId, $nombre, $series, $reps, $rirVal, $descJson, $orden,
                     $imp, $unidad, $desc, $grupo, $imgPath, $imgDemoPath
                 ]);
             }

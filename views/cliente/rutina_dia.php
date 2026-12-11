@@ -352,32 +352,50 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
 }
 .wd-serie-row.completada .wd-serie-num { color: #4ade80; }
 
-/* Inputs de reps y kg */
+/* Inputs de reps, kg y rir */
 .wd-input-reps,
-.wd-input-kg {
-  width: 68px; text-align: center;
+.wd-input-kg,
+.wd-input-rir {
+  width: 56px; text-align: center;
   background: rgba(255,255,255,.06);
   border: 1.5px solid rgba(255,255,255,.08);
   border-radius: 10px; color: #fff;
-  font-size: .88rem; font-weight: 700;
-  padding: 7px 6px;
+  font-size: .86rem; font-weight: 700;
+  padding: 6px 4px;
   transition: border-color .2s, background .2s;
   -moz-appearance: textfield;
-  display: block; margin: 0 auto;
+  display: inline-block; margin: 0;
 }
 .wd-input-reps::-webkit-outer-spin-button,
 .wd-input-reps::-webkit-inner-spin-button,
 .wd-input-kg::-webkit-outer-spin-button,
-.wd-input-kg::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.wd-input-kg::-webkit-inner-spin-button,
+.wd-input-rir::-webkit-outer-spin-button,
+.wd-input-rir::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .wd-input-reps:focus,
-.wd-input-kg:focus {
+.wd-input-kg:focus,
+.wd-input-rir:focus {
   outline: none;
   border-color: rgba(125,211,252,.45);
   background: rgba(125,211,252,.05);
 }
-.wd-input-kg { width: 76px; }
+.wd-input-kg { width: 62px; }
+.wd-input-rir {
+  width: 40px;
+  color: #e9d5ff;
+  border-color: rgba(138,43,226,.35);
+  background: rgba(138,43,226,.1);
+}
+@media (max-width: 420px) {
+  .wd-input-reps { width: 46px; font-size: .8rem; }
+  .wd-input-kg   { width: 52px; font-size: .8rem; }
+  .wd-input-rir  { width: 34px; font-size: .78rem; }
+  .xp-target-ref { font-size: .66rem !important; }
+  .xp-target-input-pair { gap: 3px !important; }
+}
 .wd-serie-row.completada .wd-input-reps,
-.wd-serie-row.completada .wd-input-kg {
+.wd-serie-row.completada .wd-input-kg,
+.wd-serie-row.completada .wd-input-rir {
   border-color: rgba(74,222,128,.3);
   background: rgba(74,222,128,.06);
   color: #4ade80;
@@ -1680,6 +1698,7 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
             <?php endif; ?>
           </th>
           <?php $isRirDisabled = ($ej['rir'] === null || $ej['rir'] === '' || !empty($ej['rir_desmarcado'])); ?>
+          <?php $colSpanTabla = $isRirDisabled ? 4 : 5; ?>
           <?php if (!$isRirDisabled): ?>
           <th style="text-align:center;">RIR</th>
           <?php endif; ?>
@@ -1687,11 +1706,19 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
         </tr>
       </thead>
       <tbody id="seriesBody<?= $ej['id'] ?>">
+        <?php
+          $pesosDescArr = [];
+          if (!empty($ej['descripcion']) && preg_match_all('/(\d+(?:\.\d+)?)/', (string)$ej['descripcion'], $mDescP)) {
+              $pesosDescArr = array_map('floatval', $mDescP[1]);
+          }
+          $descansosEjMap = is_array($ej['descansos'] ?? null) ? $ej['descansos'] : [];
+        ?>
         <?php for ($s = 1; $s <= $totalSeries; $s++):
           $serieData = $ej['series_hoy'][$s] ?? null;
           $isComp    = $serieData && $serieData['completado'];
           $savedReps = $serieData ? $serieData['reps_realizadas'] : '';
           $savedPeso = $serieData ? $serieData['peso_usado'] : '';
+          $savedRir  = ($serieData && isset($serieData['rir_realizado']) && $serieData['rir_realizado'] !== null && $serieData['rir_realizado'] !== '') ? $serieData['rir_realizado'] : '';
           $rowClass  = $isComp ? 'completada' : '';
           $btnClass  = $isComp ? 'saved' : '';
 
@@ -1706,26 +1733,33 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
           $cfgReps    = ($serieCfg && isset($serieCfg['reps_objetivo']) && is_numeric($serieCfg['reps_objetivo'])) ? (int)$serieCfg['reps_objetivo'] : null;
           $cfgRir     = ($serieCfg && isset($serieCfg['rir']) && is_numeric($serieCfg['rir'])) ? (int)$serieCfg['rir'] : null;
 
-          // Valores iniciales calculados respetando registro guardado o configuración directa del ejercicio
+          // Objetivos fijos asignados por el entrenador (no editables, mostrados a la izquierda)
           $defaultReps = '';
-          if (!empty($ej['repeticiones'])) {
-              if (preg_match('/(\d+)/', (string)$ej['repeticiones'], $m)) {
-                  $defaultReps = (int)$m[1];
-              }
-          } elseif ($cfgReps !== null && is_numeric($cfgReps) && (int)$cfgReps > 0) {
+          if ($cfgReps !== null && (int)$cfgReps > 0) {
               $defaultReps = (int)$cfgReps;
+          } elseif (!empty($ej['repeticiones']) && preg_match('/(\d+)/', (string)$ej['repeticiones'], $m)) {
+              $defaultReps = (int)$m[1];
           }
+          $targetRepsLbl = ($cfgReps !== null && (int)$cfgReps > 0)
+              ? (string)(int)$cfgReps
+              : (!empty($ej['repeticiones']) ? trim((string)$ej['repeticiones']) : '');
           $valReps = ($savedReps !== '' && $savedReps !== null) ? $savedReps : $defaultReps;
 
           $defaultPeso = '';
-          if ($cfgKg !== null && is_numeric($cfgKg) && (float)$cfgKg > 0) {
+          if ($cfgKg !== null && (float)$cfgKg > 0) {
               $defaultPeso = (float)$cfgKg;
+          } elseif (isset($pesosDescArr[$s - 1]) && $pesosDescArr[$s - 1] > 0) {
+              $defaultPeso = (float)$pesosDescArr[$s - 1];
+          } elseif (!empty($pesosDescArr) && end($pesosDescArr) > 0) {
+              $defaultPeso = (float)end($pesosDescArr);
           } elseif (isset($ej['peso_objetivo']) && is_numeric($ej['peso_objetivo']) && (float)$ej['peso_objetivo'] > 0) {
               $defaultPeso = (float)$ej['peso_objetivo'];
           }
+          $targetPesoLbl = ($defaultPeso !== '' && (float)$defaultPeso > 0) ? rtrim(rtrim(number_format((float)$defaultPeso, 2, '.', ''), '0'), '.') : '';
           $valPeso = ($savedPeso !== '' && $savedPeso !== null) ? $savedPeso : $defaultPeso;
 
-          $displayRir = ($ej['rir'] !== null && $ej['rir'] !== '') ? $ej['rir'] : (($cfgRir !== null) ? $cfgRir : null);
+          $displayRir = $isRirDisabled ? null : (($cfgRir !== null) ? $cfgRir : (($ej['rir'] !== null && $ej['rir'] !== '') ? (int)$ej['rir'] : null));
+          $valRir = ($savedRir !== '' && $savedRir !== null) ? $savedRir : ($displayRir !== null ? $displayRir : '');
 
           // Lógica condicional de tipos de serie para paridad visual estricta
           $rawTipo = $serieData['tipo_serie'] ?? ($serieCfg['tipo_serie'] ?? ($ej['tipos_configurados'][$s] ?? 'normal'));
@@ -1760,13 +1794,18 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
             </span>
           </td>
           <td style="text-align:center">
-            <input type="number" min="0" max="100"
-                   class="wd-input-reps <?= $inputLockedClass ?>"
-                   id="reps_<?= $ej['id'] ?>_<?= $s ?>"
-                   value="<?= e($valReps) ?>"
-                   placeholder="Reps"
-                   oninput="if(parseFloat(this.value)>100) this.value=100; if(parseFloat(this.value)<0) this.value=0;"
-                   <?= $inputDisabledAttr ?>>
+            <div class="xp-target-input-pair">
+              <?php if ($targetRepsLbl !== ''): ?>
+                <span class="xp-target-ref" title="Repeticiones asignadas por el entrenador"><?= e($targetRepsLbl) ?></span>
+              <?php endif; ?>
+              <input type="number" min="0" max="100"
+                     class="wd-input-reps <?= $inputLockedClass ?>"
+                     id="reps_<?= $ej['id'] ?>_<?= $s ?>"
+                     value="<?= e($valReps) ?>"
+                     placeholder="Reps"
+                     oninput="if(parseFloat(this.value)>100) this.value=100; if(parseFloat(this.value)<0) this.value=0;"
+                     <?= $inputDisabledAttr ?>>
+            </div>
             <?php if ($prevReps !== null): ?>
               <span class="wd-prev-ref" title="Semana anterior">Ant: <?= $prevReps ?> r</span>
             <?php endif; ?>
@@ -1782,13 +1821,18 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
               <?php endif; ?>
             <?php elseif ($imp === 'mancuerna'): ?>
               <?php $maxM = ($uni === 'lbs') ? 450 : 200; ?>
-              <input type="number" min="0" max="<?= $maxM ?>" step="0.5"
-                     class="wd-input-kg <?= $inputLockedClass ?>"
-                     id="peso_<?= $ej['id'] ?>_<?= $s ?>"
-                     value="<?= $valPeso !== '' && $valPeso !== null ? e($valPeso) : '' ?>"
-                     placeholder="<?= $uni === 'lbs' ? 'Lbs c/u' : 'Kg c/u' ?>"
-                     oninput="if(parseFloat(this.value)>parseFloat(this.max)) this.value=this.max; if(parseFloat(this.value)<0) this.value=0; actualizarMancuernaAtleta(<?= $ej['id'] ?>, <?= $s ?>, this)"
-                     <?= $inputDisabledAttr ?>>
+              <div class="xp-target-input-pair">
+                <?php if ($targetPesoLbl !== ''): ?>
+                  <span class="xp-target-ref" title="Peso asignado por el entrenador"><?= e($targetPesoLbl) ?></span>
+                <?php endif; ?>
+                <input type="number" min="0" max="<?= $maxM ?>" step="0.5"
+                       class="wd-input-kg <?= $inputLockedClass ?>"
+                       id="peso_<?= $ej['id'] ?>_<?= $s ?>"
+                       value="<?= $valPeso !== '' && $valPeso !== null ? e($valPeso) : '' ?>"
+                       placeholder="<?= $uni === 'lbs' ? 'Lbs c/u' : 'Kg c/u' ?>"
+                       oninput="if(parseFloat(this.value)>parseFloat(this.max)) this.value=this.max; if(parseFloat(this.value)<0) this.value=0; actualizarMancuernaAtleta(<?= $ej['id'] ?>, <?= $s ?>, this)"
+                       <?= $inputDisabledAttr ?>>
+              </div>
               <span class="wd-mancuerna-x2-hint" id="hintManc_<?= $ej['id'] ?>_<?= $s ?>">
                 <?= ($valPeso > 0) ? "({$valPeso} " . ($uni === 'lbs' ? 'lbs' : 'kg') . " c/u = " . ($valPeso * 2) . " " . ($uni === 'lbs' ? 'lbs' : 'kg') . " tot)" : '' ?>
               </span>
@@ -1798,26 +1842,36 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
               <?php endif; ?>
             <?php elseif ($imp === 'polea_maquina'): ?>
               <?php $maxPol = ($uni === 'placas') ? 40 : (($uni === 'lbs') ? 1000 : 500); ?>
-              <input type="number" min="0" max="<?= $maxPol ?>" step="<?= $uni === 'placas' ? '1' : '0.5' ?>"
-                     class="wd-input-kg <?= $inputLockedClass ?>"
-                     id="peso_<?= $ej['id'] ?>_<?= $s ?>"
-                     value="<?= $valPeso !== '' && $valPeso !== null ? e($valPeso) : '' ?>"
-                     placeholder="<?= $uni === 'placas' ? 'N° Placas' : ($uni === 'lbs' ? 'Lbs' : 'Kg') ?>"
-                     oninput="if(parseFloat(this.value)>parseFloat(this.max)) this.value=this.max; if(parseFloat(this.value)<0) this.value=0;"
-                     <?= $inputDisabledAttr ?>>
+              <div class="xp-target-input-pair">
+                <?php if ($targetPesoLbl !== ''): ?>
+                  <span class="xp-target-ref" title="Carga asignada por el entrenador"><?= e($targetPesoLbl) ?></span>
+                <?php endif; ?>
+                <input type="number" min="0" max="<?= $maxPol ?>" step="<?= $uni === 'placas' ? '1' : '0.5' ?>"
+                       class="wd-input-kg <?= $inputLockedClass ?>"
+                       id="peso_<?= $ej['id'] ?>_<?= $s ?>"
+                       value="<?= $valPeso !== '' && $valPeso !== null ? e($valPeso) : '' ?>"
+                       placeholder="<?= $uni === 'placas' ? 'N° Placas' : ($uni === 'lbs' ? 'Lbs' : 'Kg') ?>"
+                       oninput="if(parseFloat(this.value)>parseFloat(this.max)) this.value=this.max; if(parseFloat(this.value)<0) this.value=0;"
+                       <?= $inputDisabledAttr ?>>
+              </div>
               <?php if ($prevPeso !== null): ?>
                 <?php $pUnitLbl = ($prevUnit === 'lbs') ? 'lbs' : (($prevUnit === 'placas') ? 'p' : 'kg'); ?>
                 <span class="wd-prev-ref" title="Sesión anterior">Ant: <?= $prevPeso ?><?= $pUnitLbl ?></span>
               <?php endif; ?>
             <?php else: ?>
               <?php $maxBar = ($uni === 'lbs') ? 1100 : 500; ?>
-              <input type="number" min="0" max="<?= $maxBar ?>" step="0.5"
-                     class="wd-input-kg <?= $inputLockedClass ?>"
-                     id="peso_<?= $ej['id'] ?>_<?= $s ?>"
-                     value="<?= $valPeso !== '' && $valPeso !== null ? e($valPeso) : '' ?>"
-                     placeholder="<?= $uni === 'lbs' ? 'Lbs' : 'Kg' ?>"
-                     oninput="if(parseFloat(this.value)>parseFloat(this.max)) this.value=this.max; if(parseFloat(this.value)<0) this.value=0;"
-                     <?= $inputDisabledAttr ?>>
+              <div class="xp-target-input-pair">
+                <?php if ($targetPesoLbl !== ''): ?>
+                  <span class="xp-target-ref" title="Peso asignado por el entrenador"><?= e($targetPesoLbl) ?></span>
+                <?php endif; ?>
+                <input type="number" min="0" max="<?= $maxBar ?>" step="0.5"
+                       class="wd-input-kg <?= $inputLockedClass ?>"
+                       id="peso_<?= $ej['id'] ?>_<?= $s ?>"
+                       value="<?= $valPeso !== '' && $valPeso !== null ? e($valPeso) : '' ?>"
+                       placeholder="<?= $uni === 'lbs' ? 'Lbs' : 'Kg' ?>"
+                       oninput="if(parseFloat(this.value)>parseFloat(this.max)) this.value=this.max; if(parseFloat(this.value)<0) this.value=0;"
+                       <?= $inputDisabledAttr ?>>
+              </div>
               <?php if ($prevPeso !== null): ?>
                 <?php $pUnitLbl = ($prevUnit === 'lbs') ? 'lbs' : 'kg'; ?>
                 <span class="wd-prev-ref" title="Sesión anterior">Ant: <?= $prevPeso ?><?= $pUnitLbl ?></span>
@@ -1826,9 +1880,19 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
           </td>
           <?php if (!$isRirDisabled): ?>
           <td style="text-align:center">
-            <span style="font-size:0.75rem;color:#c4b5fd;font-weight:700;background:rgba(138,43,226,0.12);padding:2px 6px;border-radius:6px;border:1px solid rgba(138,43,226,0.25);" title="Reps en reserva objetivo">
-              <?= ($displayRir !== null) ? ('@' . e($displayRir)) : '—' ?>
-            </span>
+            <div class="xp-target-input-pair">
+              <?php if ($displayRir !== null): ?>
+                <span class="xp-target-ref" title="RIR asignado por el entrenador"><?= e($displayRir) ?></span>
+              <?php endif; ?>
+              <input type="number" min="0" max="5" step="1"
+                     class="wd-input-rir <?= $inputLockedClass ?>"
+                     id="rir_<?= $ej['id'] ?>_<?= $s ?>"
+                     value="<?= $valRir !== '' && $valRir !== null ? e($valRir) : '' ?>"
+                     placeholder="—"
+                     aria-label="RIR realizado serie <?= $s ?>"
+                     oninput="if(this.value!==''&&parseInt(this.value,10)>5) this.value=5; if(this.value!==''&&parseInt(this.value,10)<0) this.value=0;"
+                     <?= $inputDisabledAttr ?>>
+            </div>
           </td>
           <?php endif; ?>
           <td style="text-align:right">
@@ -1854,6 +1918,36 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
             <?php endif; ?>
           </td>
         </tr>
+        <?php
+          $restSegSerie = (int)($descansosEjMap[$s] ?? 0);
+          if ($restSegSerie > 0):
+            $rtUid = 'cli_' . (int)$ej['id'] . '_' . (int)$s;
+            $rtFmt = xpFormatearMMSS($restSegSerie);
+        ?>
+        <tr class="xp-rt-row-tr">
+          <td colspan="<?= $colSpanTabla ?>">
+            <div class="xp-rt-bar" id="xpRtBar_<?= $rtUid ?>" data-rest-sec="<?= $restSegSerie ?>">
+              <div class="xp-rt-info">
+                <span class="xp-rt-word">Descanso</span>
+                <span class="xp-rt-clock"><?= $rtFmt ?></span>
+                <span class="xp-rt-done-notice">Tiempo terminado</span>
+              </div>
+              <div class="xp-rt-controls">
+                <button type="button" class="xp-rt-btn xp-rt-btn-reset"
+                        onclick="xpRestTimerReset('<?= $rtUid ?>', <?= $restSegSerie ?>)"
+                        aria-label="Reiniciar descanso" title="Reiniciar">
+                  <i class="ti ti-refresh"></i>
+                </button>
+                <button type="button" class="xp-rt-btn xp-rt-btn-play"
+                        onclick="xpRestTimerToggle('<?= $rtUid ?>', <?= $restSegSerie ?>)"
+                        aria-label="Iniciar descanso" title="Iniciar">
+                  <i class="ti ti-player-play-filled"></i>
+                </button>
+              </div>
+            </div>
+          </td>
+        </tr>
+        <?php endif; ?>
         <?php endfor; ?>
       </tbody>
     </table>
@@ -2506,8 +2600,10 @@ async function guardarSerie(ejId, numSerie, btn) {
       // Desbloquear inputs si estuvieran deshabilitados
       const repsInput = document.getElementById('reps_' + ejId + '_' + numSerie);
       const pesoInput = document.getElementById('peso_' + ejId + '_' + numSerie);
+      const rirInput  = document.getElementById('rir_' + ejId + '_' + numSerie);
       if (repsInput) { repsInput.disabled = false; repsInput.focus(); }
       if (pesoInput) { pesoInput.disabled = false; }
+      if (rirInput)  { rirInput.disabled = false; }
 
       if (ejMap[ejId] && ejMap[ejId].comp > 0) {
         ejMap[ejId].comp--;
@@ -2563,8 +2659,10 @@ async function guardarSerie(ejId, numSerie, btn) {
   // Guardar serie
   const repsInput = document.getElementById('reps_' + ejId + '_' + numSerie);
   const pesoInput = document.getElementById('peso_' + ejId + '_' + numSerie);
+  const rirInput  = document.getElementById('rir_' + ejId + '_' + numSerie);
   const reps = repsInput ? repsInput.value.trim() : '';
   const peso = (tipoImp === 'sin_peso') ? '0' : (pesoInput ? pesoInput.value.trim() : '');
+  const rir  = rirInput ? rirInput.value.trim() : '';
 
   if (!reps || (tipoImp !== 'sin_peso' && !peso)) {
     Swal.fire({
@@ -2613,6 +2711,7 @@ async function guardarSerie(ejId, numSerie, btn) {
           numero_serie: numSerie,
           reps: reps,
           peso: peso,
+          rir: rir,
           tipo_serie: tipoSerie,
           tipo_implemento: tipoImp,
           unidad_carga: unidadCarga,
@@ -2633,6 +2732,7 @@ async function guardarSerie(ejId, numSerie, btn) {
     body.append('numero_serie', numSerie);
     body.append('reps', reps);
     body.append('peso', peso);
+    if (rir !== '') body.append('rir', rir);
     body.append('tipo_serie', tipoSerie);
     body.append('tipo_implemento', tipoImp);
     body.append('unidad_carga', unidadCarga);
@@ -2661,6 +2761,7 @@ async function guardarSerie(ejId, numSerie, btn) {
           numero_serie: numSerie,
           reps: reps,
           peso: peso,
+          rir: rir,
           tipo_serie: tipoSerie,
           tipo_implemento: tipoImp,
           unidad_carga: unidadCarga,

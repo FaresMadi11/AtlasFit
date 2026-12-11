@@ -185,7 +185,6 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
         }).catch(function(){});
       }
       if ('serviceWorker' in navigator) {
-        const hadController = !!navigator.serviceWorker.controller;
         let lastVerCheck = 0;
         navigator.serviceWorker.register(window.XP_SW_URL, { scope: window.APP + '/', updateViaCache: 'none' })
           .then(function(r) {
@@ -194,27 +193,7 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
           })
           .catch(function(){});
 
-        const trySafeReload = function(targetVer) {
-          try {
-            if (sessionStorage.getItem('xp_sw_reloaded') === targetVer) return;
-          } catch (_) {}
-          const activeEl = document.activeElement;
-          const isEditing = activeEl && (
-            activeEl.tagName === 'INPUT' ||
-            activeEl.tagName === 'TEXTAREA' ||
-            activeEl.tagName === 'SELECT' ||
-            activeEl.isContentEditable
-          );
-          const hasOpenModal = !!document.querySelector('.modal.show, .swal2-container');
-          if (isEditing || hasOpenModal || (document.body && document.body.classList.contains('is-typing'))) {
-            window._xpPendingSwVer = targetVer;
-            return;
-          }
-          try { sessionStorage.setItem('xp_sw_reloaded', targetVer); } catch (_) {}
-          window.location.reload();
-        };
-
-        // Al abrir la PWA instalada o volver de segundo plano, verifica de inmediato si hay una nueva build en el servidor
+        // Actualizar Service Worker y cachés en segundo plano sin recargar la página automáticamente
         const checkBuildOnResume = function(force) {
           if (!navigator.onLine) return;
           const now = Date.now();
@@ -238,7 +217,6 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
                 if (r.waiting) r.waiting.postMessage({ type: 'SKIP_WAITING' });
                 r.update().catch(function(){});
               }).catch(function(){});
-              trySafeReload(data.v);
             })
             .catch(function(){});
         };
@@ -246,31 +224,7 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
         document.addEventListener('visibilitychange', function() {
           if (document.visibilityState === 'visible') checkBuildOnResume(false);
         });
-        window.addEventListener('focus', function() { checkBuildOnResume(false); });
         window.addEventListener('online', function() { checkBuildOnResume(true); });
-        window.addEventListener('pageshow', function(ev) { if (ev.persisted) checkBuildOnResume(true); });
-
-        // Solo recarga ante controllerchange si el HTML actual era de una build anterior (evita doble carga)
-        navigator.serviceWorker.addEventListener('controllerchange', function() {
-          if (!hadController) return;
-          var ctrlUrl = navigator.serviceWorker.controller ? navigator.serviceWorker.controller.scriptURL : '';
-          var ctrlVer = '';
-          try { ctrlVer = new URL(ctrlUrl, window.location.href).searchParams.get('v') || ''; } catch (_) {}
-          if (!ctrlVer || ctrlVer === window.XP_SW_VER) return;
-          trySafeReload(ctrlVer);
-        });
-        document.addEventListener('focusout', function() {
-          if (!window._xpPendingSwVer) return;
-          setTimeout(function() {
-            const ae = document.activeElement;
-            const stillTyping = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT' || ae.isContentEditable);
-            if (!stillTyping && window._xpPendingSwVer) {
-              const v = window._xpPendingSwVer;
-              window._xpPendingSwVer = null;
-              trySafeReload(v);
-            }
-          }, 300);
-        });
       }
     })();
   </script>

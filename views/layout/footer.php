@@ -1,4 +1,5 @@
 </main>
+<?php require __DIR__ . '/../partials/xp_rest_components.php'; ?>
 <?php if (empty($hideFooter)): ?>
 <footer class="xp-footer">
   <div class="xp-footer-inner">

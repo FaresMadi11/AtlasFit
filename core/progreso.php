@@ -710,9 +710,11 @@ function asegurarEjercicioEnCatalogo(PDO $db, string $nombre, ?string $grupo = n
  * Series completadas REALES de un día, agrupadas por ejercicio.
  */
 function obtenerHistorialDia(PDO $db, int $clienteId, string $fecha): array {
+    ensureRoutineRestAndRirSchema($db);
     $st = $db->prepare(
-        "SELECT ss.ejercicio_id, ss.numero_serie, ss.tipo_serie, ss.reps_realizadas, ss.peso_usado,
+        "SELECT ss.ejercicio_id, ss.numero_serie, ss.tipo_serie, ss.reps_realizadas, ss.rir_realizado, ss.peso_usado,
                 ss.unidad_carga, ss.tipo_implemento, ss.kg_real, ss.peso_por_lado,
+                e.series AS ej_series_total, e.rir AS ej_rir, e.descansos_json AS ej_descansos_json,
                 COALESCE(ss.ejercicio_nombre, e.nombre) AS ejercicio_nombre,
                 COALESCE(
                     NULLIF(TRIM(e.grupo_muscular), ''),
@@ -784,6 +786,9 @@ function obtenerHistorialDia(PDO $db, int $clienteId, string $fecha): array {
         $key    = $row['ejercicio_id'] !== null ? 'id' . $row['ejercicio_id'] : 'n' . $nombre;
 
         if (!isset($ejercicios[$key])) {
+            $ejSeriesTot = max(1, (int)($row['ej_series_total'] ?? 3));
+            $descMapHist = xpNormalizarDescansosMap($row['ej_descansos_json'] ?? null, null, $ejSeriesTot);
+            $ejRirRaw    = $row['ej_rir'] ?? null;
             $ejercicios[$key] = [
                 'id'                    => (int)($row['ejercicio_id'] ?? 0),
                 'nombre'                => $nombre,
@@ -791,6 +796,10 @@ function obtenerHistorialDia(PDO $db, int $clienteId, string $fecha): array {
                 'equipamiento'          => $row['equipamiento'] ?: inferirEquipamientoProgreso($nombre),
                 'tipo_implemento'       => (string)($row['tipo_implemento'] ?: 'barra'),
                 'unidad_carga'          => (string)($row['unidad_carga'] ?: 'kg'),
+                'rir'                   => ($ejRirRaw !== null && $ejRirRaw !== '') ? (int)$ejRirRaw : null,
+                'rir_desmarcado'        => ($ejRirRaw === null),
+                'descanso_segundos'     => !empty($descMapHist) ? (int)reset($descMapHist) : null,
+                'descansos'             => (object)$descMapHist,
                 'imagen_path'           => $row['imagen_path'] ?? null,
                 'imagen_demo_path'      => $row['imagen_demo_path'] ?? null,
                 'video_url'             => $row['video_url'] ?? null,
@@ -810,6 +819,8 @@ function obtenerHistorialDia(PDO $db, int $clienteId, string $fecha): array {
             'tipo'          => (string)$row['tipo_serie'],
             'reps'          => $reps,
             'peso'          => $peso,
+            'rir'           => ($row['rir_realizado'] !== null ? (int)$row['rir_realizado'] : ($ejercicios[$key]['rir'] ?? null)),
+            'rir_realizado' => $row['rir_realizado'] !== null ? (int)$row['rir_realizado'] : null,
             'unidad'        => $unidad,
             'kg_real'       => $row['kg_real'] !== null ? (float)$row['kg_real'] : null,
             'peso_por_lado' => $row['peso_por_lado'] !== null ? (float)$row['peso_por_lado'] : null,
@@ -843,15 +854,18 @@ function obtenerHistorialDia(PDO $db, int $clienteId, string $fecha): array {
  * Ejercicios asignados por el entrenador a una rutina (vista previa/planificación).
  */
 function obtenerEjerciciosProgramados(PDO $db, int $rutinaId, ?int $clienteId = null, ?string $fecha = null): array {
+    ensureRoutineRestAndRirSchema($db);
     $stRut = $db->prepare("SELECT plantilla_id FROM rutinas WHERE id = ?");
     $stRut->execute([$rutinaId]);
     $plantillaId = $stRut->fetchColumn();
 
     $seriesPorOrden = [];
     $descansoPorOrden = [];
+    $descansosSeriePorOrden = [];
     if (!empty($plantillaId)) {
         $stPl = $db->prepare(
-            "SELECT pe.orden, pe.descanso_segundos, ps.numero_serie, ps.tipo_serie, ps.kg_objetivo, ps.reps_objetivo, ps.rir
+            "SELECT pe.orden, pe.descanso_segundos, ps.numero_serie, ps.tipo_serie, ps.kg_objetivo, ps.reps_objetivo, ps.rir,
+                    ps.descanso_segundos AS serie_descanso_segundos
                FROM plantilla_ejercicios pe
                LEFT JOIN plantilla_series ps ON ps.plantilla_ej_id = pe.id
               WHERE pe.plantilla_id = ?
@@ -865,6 +879,9 @@ function obtenerEjerciciosProgramados(PDO $db, int $rutinaId, ?int $clienteId = 
             }
             if ($ps['numero_serie'] !== null) {
                 $seriesPorOrden[$ord][] = $ps;
+                if ($ps['serie_descanso_segundos'] !== null && (int)$ps['serie_descanso_segundos'] > 0) {
+                    $descansosSeriePorOrden[$ord][(int)$ps['numero_serie']] = min(3600, (int)$ps['serie_descanso_segundos']);
+                }
             }
         }
     }
@@ -883,7 +900,7 @@ function obtenerEjerciciosProgramados(PDO $db, int $rutinaId, ?int $clienteId = 
                       ORDER BY (c.entrenador_id = r.entrenador_id) DESC, c.id DESC
                       LIMIT 1)
                 ) AS grupo_muscular,
-                e.series, e.repeticiones, e.rir, e.orden,
+                e.series, e.repeticiones, e.rir, e.descansos_json, e.orden,
                 e.tipo_implemento, e.unidad_carga,
                 COALESCE(
                     (SELECT c.equipamiento FROM catalogo_ejercicios c
@@ -916,7 +933,7 @@ function obtenerEjerciciosProgramados(PDO $db, int $rutinaId, ?int $clienteId = 
         if (!empty($ejIds)) {
             $phEj = implode(',', array_fill(0, count($ejIds), '?'));
             $stSeriesHoy = $db->prepare(
-                "SELECT ejercicio_id, numero_serie, reps_realizadas, peso_usado, completado, tipo_serie, unidad_carga
+                "SELECT ejercicio_id, numero_serie, reps_realizadas, rir_realizado, peso_usado, completado, tipo_serie, unidad_carga
                  FROM sesion_series
                  WHERE cliente_id = ? AND fecha = ? AND completado = 1 AND ejercicio_id IN ($phEj)"
             );
@@ -929,10 +946,11 @@ function obtenerEjerciciosProgramados(PDO $db, int $rutinaId, ?int $clienteId = 
 
     $ejercicios = [];
     foreach ($ejerciciosRows as $e) {
-        $orden     = (int)($e['orden'] ?? 1);
-        $numSeries = max(1, (int)$e['series']);
-        $repsBase  = !empty($e['repeticiones']) ? (string)$e['repeticiones'] : '10';
-        $rirBase   = $e['rir'] !== null ? (int)$e['rir'] : 2;
+        $orden          = (int)($e['orden'] ?? 1);
+        $numSeries      = max(1, (int)$e['series']);
+        $repsBase       = !empty($e['repeticiones']) ? (string)$e['repeticiones'] : '10';
+        $rirDesmarcado  = ($e['rir'] === null);
+        $rirBase        = $rirDesmarcado ? null : (int)$e['rir'];
 
         $pesosExtra = [];
         if (!empty($e['descripcion']) && preg_match_all('/(\d+(?:\.\d+)?)/', $e['descripcion'], $allM)) {
@@ -945,13 +963,20 @@ function obtenerEjerciciosProgramados(PDO $db, int $rutinaId, ?int $clienteId = 
         if (!empty($seriesPorOrden[$orden])) {
             foreach ($seriesPorOrden[$orden] as $psIdx => $ps) {
                 $pFromDesc = isset($pesosExtra[$psIdx]) ? $pesosExtra[$psIdx] : $pesoExtra;
+                $pesoObj   = $ps['kg_objetivo'] !== null ? (float)$ps['kg_objetivo'] : $pFromDesc;
+                $repsObj   = !empty($ps['reps_objetivo']) ? (string)$ps['reps_objetivo'] : $repsBase;
+                $rirObj    = $rirDesmarcado ? null : ($ps['rir'] !== null ? (int)$ps['rir'] : $rirBase);
                 $seriesDetalle[] = [
-                    'numero' => (int)$ps['numero_serie'],
-                    'tipo'   => (string)($ps['tipo_serie'] ?: 'normal'),
-                    'reps'   => !empty($ps['reps_objetivo']) ? (string)$ps['reps_objetivo'] : $repsBase,
-                    'peso'   => $ps['kg_objetivo'] !== null ? (float)$ps['kg_objetivo'] : $pFromDesc,
-                    'rir'    => $ps['rir'] !== null ? (int)$ps['rir'] : $rirBase,
-                    'unidad' => $uniBase,
+                    'numero'        => (int)$ps['numero_serie'],
+                    'tipo'          => (string)($ps['tipo_serie'] ?: 'normal'),
+                    'reps'          => $repsObj,
+                    'reps_objetivo' => $repsObj,
+                    'peso'          => $pesoObj,
+                    'peso_objetivo' => $pesoObj,
+                    'rir'           => $rirObj,
+                    'rir_objetivo'  => $rirObj,
+                    'rir_realizado' => null,
+                    'unidad'        => $uniBase,
                 ];
             }
         }
@@ -960,12 +985,16 @@ function obtenerEjerciciosProgramados(PDO $db, int $rutinaId, ?int $clienteId = 
             for ($s = 1; $s <= $numSeries; $s++) {
                 $sPeso = isset($pesosExtra[$s - 1]) ? $pesosExtra[$s - 1] : (!empty($pesosExtra) ? end($pesosExtra) : null);
                 $seriesDetalle[] = [
-                    'numero' => $s,
-                    'tipo'   => 'normal',
-                    'reps'   => $repsBase,
-                    'peso'   => $sPeso,
-                    'rir'    => $rirBase,
-                    'unidad' => $uniBase,
+                    'numero'        => $s,
+                    'tipo'          => 'normal',
+                    'reps'          => $repsBase,
+                    'reps_objetivo' => $repsBase,
+                    'peso'          => $sPeso,
+                    'peso_objetivo' => $sPeso,
+                    'rir'           => $rirBase,
+                    'rir_objetivo'  => $rirBase,
+                    'rir_realizado' => null,
+                    'unidad'        => $uniBase,
                 ];
             }
         }
@@ -984,6 +1013,12 @@ function obtenerEjerciciosProgramados(PDO $db, int $rutinaId, ?int $clienteId = 
                     if ($completadasHoy[$sNum]['peso_usado'] !== null) {
                         $sRow['peso'] = (float)$completadasHoy[$sNum]['peso_usado'];
                     }
+                    if (array_key_exists('rir_realizado', $completadasHoy[$sNum]) && $completadasHoy[$sNum]['rir_realizado'] !== null) {
+                        $sRow['rir_realizado'] = (int)$completadasHoy[$sNum]['rir_realizado'];
+                        if (!$rirDesmarcado) {
+                            $sRow['rir'] = (int)$completadasHoy[$sNum]['rir_realizado'];
+                        }
+                    }
                     if (!empty($completadasHoy[$sNum]['unidad_carga'])) {
                         $sRow['unidad'] = $completadasHoy[$sNum]['unidad_carga'];
                     }
@@ -993,6 +1028,13 @@ function obtenerEjerciciosProgramados(PDO $db, int $rutinaId, ?int $clienteId = 
             }
             unset($sRow);
         }
+
+        // Resolver mapa de descansos por serie (prioridad: ejercicios.descansos_json -> plantilla_series.descanso_segundos -> legacy plantilla_ejercicios.descanso_segundos)
+        $descRaw = !empty($e['descansos_json'])
+            ? $e['descansos_json']
+            : (!empty($descansosSeriePorOrden[$orden]) ? $descansosSeriePorOrden[$orden] : null);
+        $descLegacy = $descansoPorOrden[$orden] ?? null;
+        $descMap = xpNormalizarDescansosMap($descRaw, $descLegacy, count($seriesDetalle));
 
         $ejercicios[] = [
             'id'                    => (int)$e['id'],
@@ -1005,8 +1047,9 @@ function obtenerEjerciciosProgramados(PDO $db, int $rutinaId, ?int $clienteId = 
             'series_total'          => count($seriesDetalle),
             'repeticiones'          => $repsBase,
             'rir'                   => $rirBase,
-            'rir_desmarcado'        => ($e['rir'] === null),
-            'descanso_segundos'     => $descansoPorOrden[$orden] ?? null,
+            'rir_desmarcado'        => $rirDesmarcado,
+            'descanso_segundos'     => !empty($descMap) ? (int)reset($descMap) : $descLegacy,
+            'descansos'             => (object)$descMap,
             'imagen_path'           => $e['imagen_path'] ?? null,
             'imagen_demo_path'      => $e['imagen_demo_path'] ?? null,
             'video_url'             => $e['video_url'] ?? null,

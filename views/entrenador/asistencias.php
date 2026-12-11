@@ -661,10 +661,12 @@
 }
 .cdd-st-head {
   display: grid;
-  grid-template-columns: 38px 1fr 1fr 40px 32px;
-  gap: 6px;
+  grid-template-columns: 32px minmax(0, 1.15fr) minmax(0, 1.05fr) minmax(0, 0.92fr) 32px;
+  gap: 5px;
   padding: 4px 2px 6px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  width: 100%;
+  box-sizing: border-box;
 }
 .cdd-st-th {
   font-size: 0.65rem;
@@ -702,12 +704,18 @@
 }
 .cdd-st-row {
   display: grid;
-  grid-template-columns: 38px 1fr 1fr 40px 32px;
-  gap: 6px;
+  grid-template-columns: 32px minmax(0, 1.15fr) minmax(0, 1.05fr) minmax(0, 0.92fr) 32px;
+  gap: 5px;
   align-items: center;
   padding: 4px 2px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.03);
   transition: background 0.15s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+.cdd-st-row > *,
+.cdd-st-head > * {
+  min-width: 0;
 }
 .cdd-st-row:last-child {
   border-bottom: none;
@@ -748,12 +756,11 @@
   font-size: 0.78rem;
   color: #cbd5e1;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
+  min-width: 0;
 }
 .cdd-cell-peso.is-bodyweight {
   color: #4ade80;
@@ -808,8 +815,12 @@
 @media (max-width: 420px) {
   .cdd-st-head,
   .cdd-st-row {
-    grid-template-columns: 46px 1.15fr 0.9fr 44px;
-    gap: 8px;
+    grid-template-columns: 28px minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.9fr) 28px;
+    gap: 4px;
+  }
+  .cdd-series-table.no-rir .cdd-st-head,
+  .cdd-series-table.no-rir .cdd-st-row {
+    grid-template-columns: 28px minmax(0, 1.15fr) minmax(0, 1fr) 28px;
   }
 }
 
@@ -1106,24 +1117,55 @@
   box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
 }
 .cdd-st-row.is-serie-completed {
-  background: rgba(16, 185, 129, 0.04);
+  background: transparent;
 }
 .cdd-st-row.is-serie-completed .cdd-box-num {
   border-color: rgba(16, 185, 129, 0.5);
   color: #10b981;
 }
 
-/* Columnas ajustadas para incluir check interactivo */
+/* Columnas ajustadas para incluir check interactivo y referencias fijas */
 .cdd-st-head, .cdd-st-row {
   display: grid;
-  grid-template-columns: 38px 1fr 1fr 40px 32px;
-  gap: 6px;
+  grid-template-columns: 30px minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.85fr) 30px;
+  gap: 5px;
   align-items: center;
+  width: 100%;
+  box-sizing: border-box;
 }
 .cdd-series-table.no-rir .cdd-st-head,
 .cdd-series-table.no-rir .cdd-st-row {
-  grid-template-columns: 38px 1fr 1fr 32px;
-  gap: 8px;
+  grid-template-columns: 32px minmax(0, 1.3fr) minmax(0, 1fr) 30px;
+  gap: 6px;
+}
+.cdd-live-input-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+}
+.cdd-target-ref {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.cdd-live-input {
+  width: 100%;
+  max-width: 48px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.cdd-live-input.cdd-live-rir {
+  max-width: 36px;
+  color: #e9d5ff;
+  border-color: rgba(139, 92, 246, 0.35);
+  background: rgba(139, 92, 246, 0.1);
 }
 
 /* ════ MODAL BENTO UI DETALLE DE EJERCICIO ════ */
@@ -1669,8 +1711,8 @@
               <div class="cd-card-name"><?= e($a['atleta_nombre']) ?></div>
               <div class="cd-card-sub">
                 <?php if (($a['estado'] ?? '') === 'incompleta'): ?>
-                  <span class="dot" style="background:#f97316;box-shadow:0 0 6px rgba(249,115,22,0.8);"></span>
-                  <span style="color:#fb923c;font-weight:700;">Incompleta:</span> <?= e($a['rutina_desc'] ?: 'Rutina') ?><?= $notasBadge ?>
+                  <span class="dot" style="background:#ef4444;box-shadow:0 0 6px rgba(239,68,68,0.85);"></span>
+                  <span style="color:#f87171;font-weight:700;">Incompleta:</span> <?= e($a['rutina_desc'] ?: 'Rutina') ?><?= $notasBadge ?>
                 <?php else: ?>
                   <span class="dot done-dot"></span>
                   <?= e($a['rutina_desc'] ?: 'Rutina completada') ?><?= $notasBadge ?>
@@ -2231,8 +2273,8 @@ function prefetchRutinasDelDia(data, fecha) {
         const cacheKey = getRutinaCacheKey(cid, fecha, 0);
         if (rutinaAtletaCache.has(cacheKey)) return;
         try {
-          const url = `<?= APP_URL ?>/entrenador/api-dia-detalle?cliente_id=${cid}&fecha=${encodeURIComponent(fecha)}`;
-          const r = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+          const url = `<?= APP_URL ?>/entrenador/api-dia-detalle?cliente_id=${cid}&fecha=${encodeURIComponent(fecha)}&_t=${Date.now()}`;
+          const r = await fetch(url, { cache: 'no-store', headers: { 'X-Requested-With': 'XMLHttpRequest' } });
           if (r.ok) {
             const d = await r.json();
             if (d && d.ok) {
@@ -2310,9 +2352,10 @@ async function toggleRutinaAtleta(cardEl, clienteId, modoTab, solicitudId = 0) {
 
   activeDrawerFetches++;
   try {
-    let url = `<?= APP_URL ?>/entrenador/api-dia-detalle?cliente_id=${clienteId}&fecha=${encodeURIComponent(fechaFetch)}`;
+    let url = `<?= APP_URL ?>/entrenador/api-dia-detalle?cliente_id=${clienteId}&fecha=${encodeURIComponent(fechaFetch)}&_t=${Date.now()}`;
     if (solicitudId > 0) url += `&solicitud_id=${solicitudId}`;
     const res = await fetch(url, {
+      cache: 'no-store',
       headers: { 'X-Requested-With': 'XMLHttpRequest' }
     });
     if (skDrawerTimer) {
@@ -2488,10 +2531,12 @@ async function guardarSerieEntrenador(clienteId, ejercicioId, numSerie, tipoImp,
   if (!rowEl) return;
   const pesoInput = rowEl.querySelector('.cdd-live-peso');
   const repsInput = rowEl.querySelector('.cdd-live-reps');
+  const rirInput  = rowEl.querySelector('.cdd-live-rir');
   const checkBtn  = rowEl.querySelector('.cdd-btn-serie-check');
 
   const peso = (tipoImp === 'sin_peso') ? 0 : (pesoInput && pesoInput.value !== '' ? parseFloat(pesoInput.value) : null);
   const reps = (repsInput && repsInput.value !== '') ? parseInt(repsInput.value, 10) : 10;
+  const rir  = (rirInput && rirInput.value !== '') ? parseInt(rirInput.value, 10) : '';
   const isCompletado = checkBtn ? checkBtn.classList.contains('is-checked') : false;
 
   // Si la serie aún no está marcada como completada, conservar el borrador en caché local sin eliminarla del servidor
@@ -2507,6 +2552,7 @@ async function guardarSerieEntrenador(clienteId, ejercicioId, numSerie, tipoImp,
     numero_serie: numSerie,
     peso: peso,
     reps: reps,
+    rir: rir,
     tipo_implemento: tipoImp,
     unidad_carga: unidadCarga,
     tipo_serie: tipoSerie,
@@ -2576,9 +2622,11 @@ async function toggleSerieCheckEntrenador(clienteId, ejercicioId, numSerie, tipo
 
   const pesoInput = rowEl.querySelector('.cdd-live-peso');
   const repsInput = rowEl.querySelector('.cdd-live-reps');
+  const rirInput  = rowEl.querySelector('.cdd-live-rir');
 
   const peso = (tipoImp === 'sin_peso') ? 0 : (pesoInput && pesoInput.value !== '' ? parseFloat(pesoInput.value) : null);
   const reps = (repsInput && repsInput.value !== '') ? parseInt(repsInput.value, 10) : 10;
+  const rir  = (rirInput && rirInput.value !== '') ? parseInt(rirInput.value, 10) : '';
 
   const payload = {
     accion: newChecked ? 'guardar' : 'desmarcar',
@@ -2587,6 +2635,7 @@ async function toggleSerieCheckEntrenador(clienteId, ejercicioId, numSerie, tipo
     numero_serie: numSerie,
     peso: peso,
     reps: reps,
+    rir: rir,
     tipo_implemento: tipoImp,
     unidad_carga: unidadCarga,
     tipo_serie: tipoSerie,
@@ -3034,11 +3083,11 @@ function renderRutinaDrawer(drawer, data, modoTab) {
     const numSets = data.resumen?.series || 0;
     const planSets = data.resumen?.series_planificadas || 0;
     incompletaHtml = `
-      <div class="cdd-incompleta-banner" style="display:flex;align-items:flex-start;gap:10px;background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.3);border-radius:12px;padding:12px 14px;margin-bottom:14px;color:#fdba74;">
-        <i class="ti ti-clock-pause" style="font-size:1.25rem;color:#f97316;flex-shrink:0;margin-top:1px;"></i>
+      <div class="cdd-incompleta-banner" style="display:flex;align-items:flex-start;gap:10px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.35);border-radius:12px;padding:12px 14px;margin-bottom:14px;color:#fca5a5;">
+        <i class="ti ti-clock-pause" style="font-size:1.25rem;color:#ef4444;flex-shrink:0;margin-top:1px;"></i>
         <div>
-          <strong style="display:block;font-size:0.88rem;color:#ffedd5;margin-bottom:2px;">Rutina incompleta</strong>
-          <span style="font-size:0.78rem;color:#fed7aa;line-height:1.35;display:block;">El atleta dejó esta rutina incompleta: registró <b>${numSets}</b> ${planSets ? `de <b>${planSets}</b>` : ''} series planificadas.</span>
+          <strong style="display:block;font-size:0.88rem;color:#fee2e2;margin-bottom:2px;">Rutina incompleta</strong>
+          <span style="font-size:0.78rem;color:#fecaca;line-height:1.35;display:block;">El atleta dejó esta rutina incompleta: registró <b>${numSets}</b> ${planSets ? `de <b>${planSets}</b>` : ''} series planificadas.</span>
         </div>
       </div>`;
   }
@@ -3163,6 +3212,11 @@ function renderRutinaDrawer(drawer, data, modoTab) {
             }
 
             const repsText = s.reps != null ? s.reps : '—';
+            const ejDescComp = (ej.descansos && typeof ej.descansos === 'object' && !Array.isArray(ej.descansos)) ? ej.descansos : {};
+            const restSecComp = ejDescComp[String(sNum)] ? parseInt(ejDescComp[String(sNum)], 10) : 0;
+            const restHtmlComp = (restSecComp > 0 && typeof window.xpBuildRestTimerHtml === 'function')
+              ? window.xpBuildRestTimerHtml(`asist_c_${cid}_${ejId}_${sNum}`, restSecComp)
+              : '';
 
             return `
               <div class="cdd-st-row">
@@ -3171,6 +3225,7 @@ function renderRutinaDrawer(drawer, data, modoTab) {
                 <div class="cdd-cell-reps">${repsText}<small>reps</small></div>
                 <div class="cdd-cell-rir" style="display:flex;justify-content:center;"><span class="cdd-data-done" title="Completada"><i class="ti ti-check"></i></span></div>
               </div>
+              ${restHtmlComp}
             `;
           }).join('');
 
@@ -3200,6 +3255,9 @@ function renderRutinaDrawer(drawer, data, modoTab) {
                 completado: false
               }));
 
+          const ejDescPlan = (ej.descansos && typeof ej.descansos === 'object' && !Array.isArray(ej.descansos)) ? ej.descansos : {};
+          const isRirHidden = Boolean(ej.rir_desmarcado || ej.rir === null);
+
           const plannedRows = seriesList.map(s => {
             const sNum = parseInt(s.numero || 1);
             const sTipo = s.tipo || 'normal';
@@ -3218,12 +3276,15 @@ function renderRutinaDrawer(drawer, data, modoTab) {
 
             const isDone = Boolean(s.completado);
 
-            // Peso asignado o editado
+            // Peso objetivo fijo (lado izquierdo) y valor en casilla
+            const pesoObj = (s.peso_objetivo != null && parseFloat(s.peso_objetivo) > 0)
+              ? parseFloat(s.peso_objetivo)
+              : ((s.peso != null && parseFloat(s.peso) > 0 && !isDone) ? parseFloat(s.peso) : ((ej.peso_objetivo != null && parseFloat(ej.peso_objetivo) > 0) ? parseFloat(ej.peso_objetivo) : null));
             let pesoVal = '';
             if (s.peso != null && parseFloat(s.peso) > 0) {
               pesoVal = parseFloat(s.peso);
-            } else if (ej.peso_objetivo != null && parseFloat(ej.peso_objetivo) > 0) {
-              pesoVal = parseFloat(ej.peso_objetivo);
+            } else if (pesoObj != null) {
+              pesoVal = pesoObj;
             }
 
             let pesoControl = '';
@@ -3232,8 +3293,10 @@ function renderRutinaDrawer(drawer, data, modoTab) {
             } else {
               const uCarga = (s.unidad || ej.unidad_carga || 'kg').toLowerCase();
               const maxW = (uCarga === 'placas') ? 40 : ((uCarga === 'lbs' || uCarga === 'lb') ? 999 : 500);
+              const pesoRefHtml = pesoObj != null ? `<span class="cdd-target-ref" title="Peso asignado">${esc(pesoObj)}</span>` : '';
               pesoControl = `
                 <div class="cdd-live-input-wrap">
+                  ${pesoRefHtml}
                   <input type="number" step="${uCarga === 'placas' ? '1' : '0.5'}" min="0" max="${maxW}"
                          class="cdd-live-input cdd-live-peso" value="${pesoVal}" placeholder="0"
                          onchange="guardarSerieEntrenador(${cid}, ${ejId}, ${sNum}, '${safeImp}', '${uCarga}', '${sTipo}', this.closest('.cdd-st-row'))"
@@ -3241,27 +3304,41 @@ function renderRutinaDrawer(drawer, data, modoTab) {
                 </div>`;
             }
 
-            // Reps asignadas o editadas
+            // Reps objetivo fijo (lado izquierdo) y valor en casilla
+            const repsObj = (s.reps_objetivo != null && String(s.reps_objetivo) !== '') ? String(s.reps_objetivo) : (reps !== '—' ? String(reps) : '');
             let repsVal = '';
             if (s.reps != null && s.reps !== '') {
               repsVal = s.reps;
-            } else if (reps !== '—') {
-              repsVal = reps;
+            } else if (repsObj !== '') {
+              repsVal = repsObj;
             }
+            const repsRefHtml = repsObj !== '' ? `<span class="cdd-target-ref" title="Reps asignadas">${esc(repsObj)}</span>` : '';
 
             const repsControl = `
               <div class="cdd-live-input-wrap">
+                ${repsRefHtml}
                 <input type="number" step="1" min="1" max="100"
                        class="cdd-live-input cdd-live-reps" value="${repsVal}" placeholder="0"
                        onchange="guardarSerieEntrenador(${cid}, ${ejId}, ${sNum}, '${safeImp}', '${ej.unidad_carga || 'kg'}', '${sTipo}', this.closest('.cdd-st-row'))"
                        aria-label="Reps serie ${sNum}">
               </div>`;
 
-            // RIR (si no fue desmarcado)
-            const rirVal = s.rir != null ? s.rir : rir;
-            const rirHtml = (ej.rir_desmarcado || ej.rir === null)
+            // RIR objetivo fijo + casilla editable (se oculta toda la columna si está desmarcado)
+            const rirObj = isRirHidden ? null : ((s.rir_objetivo != null && s.rir_objetivo !== '') ? s.rir_objetivo : (s.rir != null ? s.rir : rir));
+            const rirVal = isRirHidden ? '' : ((s.rir_realizado != null && s.rir_realizado !== '') ? s.rir_realizado : (s.rir != null ? s.rir : (rirObj ?? '')));
+            const rirRefHtml = (rirObj !== null && rirObj !== '' && rirObj !== '—') ? `<span class="cdd-target-ref" title="RIR asignado">${esc(rirObj)}</span>` : '';
+            const rirHtml = isRirHidden
               ? ''
-              : `<div class="cdd-cell-rir" style="display:flex;justify-content:center;"><span class="cdd-data-rir" title="Reps en reserva">@${esc(rirVal)}</span></div>`;
+              : `<div class="cdd-cell-rir">
+                   <div class="cdd-live-input-wrap">
+                     ${rirRefHtml}
+                     <input type="number" step="1" min="0" max="5"
+                            class="cdd-live-input cdd-live-rir" value="${esc(rirVal)}" placeholder="—"
+                            oninput="if(this.value!==''&&parseInt(this.value,10)>5)this.value=5;if(this.value!==''&&parseInt(this.value,10)<0)this.value=0;"
+                            onchange="guardarSerieEntrenador(${cid}, ${ejId}, ${sNum}, '${safeImp}', '${ej.unidad_carga || 'kg'}', '${sTipo}', this.closest('.cdd-st-row'))"
+                            aria-label="RIR serie ${sNum}">
+                   </div>
+                 </div>`;
 
             // Botón interactivo de serie completada
             const checkBtn = `
@@ -3273,6 +3350,11 @@ function renderRutinaDrawer(drawer, data, modoTab) {
                 </button>
               </div>`;
 
+            const restSecPlan = ejDescPlan[String(sNum)] ? parseInt(ejDescPlan[String(sNum)], 10) : 0;
+            const restHtmlPlan = (restSecPlan > 0 && typeof window.xpBuildRestTimerHtml === 'function')
+              ? window.xpBuildRestTimerHtml(`asist_p_${cid}_${ejId}_${sNum}`, restSecPlan)
+              : '';
+
             return `
               <div class="cdd-st-row ${isDone ? 'is-serie-completed' : ''}" data-num-serie="${sNum}" data-ej-id="${ejId}">
                 <div class="cdd-box-num ${badgeClass}" title="Serie ${sNum} (${sTipo})">${badgeText}</div>
@@ -3281,10 +3363,10 @@ function renderRutinaDrawer(drawer, data, modoTab) {
                 ${rirHtml}
                 ${checkBtn}
               </div>
+              ${restHtmlPlan}
             `;
           }).join('');
 
-          const isRirHidden = Boolean(ej.rir_desmarcado || ej.rir === null);
           const rirTh = isRirHidden ? '' : '<span class="cdd-st-th col-center">RIR</span>';
 
           seriesTableHtml = `
@@ -3539,7 +3621,7 @@ function renderPanelCompletadas(items, appUrl) {
             <div class="cd-card-name">${esc(a.atleta_nombre)}</div>
             <div class="cd-card-sub">
               ${a.estado === 'incompleta'
-                ? `<span class="dot" style="background:#f97316;box-shadow:0 0 6px rgba(249,115,22,0.8);"></span><span style="color:#fb923c;font-weight:700;">Incompleta:</span> ${esc(a.rutina_desc || 'Rutina')}${notasBadge}`
+                ? `<span class="dot" style="background:#ef4444;box-shadow:0 0 6px rgba(239,68,68,0.85);"></span><span style="color:#f87171;font-weight:700;">Incompleta:</span> ${esc(a.rutina_desc || 'Rutina')}${notasBadge}`
                 : `<span class="dot done-dot"></span>${esc(a.rutina_desc || 'Rutina completada')}${notasBadge}`}
             </div>
           </div>

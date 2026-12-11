@@ -225,9 +225,11 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
     background: rgba(20, 22, 34, 0.92);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 18px;
-    padding: 14px 16px;
+    padding: 14px 14px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
     transition: border-color 0.2s ease, background 0.2s ease;
+    overflow: hidden;
+    box-sizing: border-box;
   }
   .xp-mr-ejercicio-card.is-collapsed .xp-mr-series-table {
     display: none !important;
@@ -338,29 +340,41 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
     margin-top: 14px;
     padding-top: 10px;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
+    width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
   }
   .xp-mr-st-head,
   .xp-mr-st-row {
     display: grid;
-    grid-template-columns: 44px 1fr 1fr 48px 38px;
-    gap: 8px;
+    grid-template-columns: 32px minmax(0, 1.15fr) minmax(0, 1.05fr) minmax(0, 0.95fr) 32px;
+    gap: 6px;
     align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .xp-mr-st-head > *,
+  .xp-mr-st-row > * {
+    min-width: 0;
   }
   .xp-mr-series-table.no-rir .xp-mr-st-head,
   .xp-mr-series-table.no-rir .xp-mr-st-row {
-    grid-template-columns: 44px 1fr 1fr 38px;
+    grid-template-columns: 32px minmax(0, 1.15fr) minmax(0, 1.05fr) 32px;
   }
   .xp-mr-st-head {
-    padding: 0 4px 8px;
+    padding: 0 2px 8px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   }
   .xp-mr-st-th {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     color: #64748b;
     text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .xp-mr-st-th.col-left { text-align: left; }
   .xp-mr-st-th.col-right { text-align: center; }
@@ -368,9 +382,10 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
   .xp-mr-st-body {
     display: flex;
     flex-direction: column;
+    width: 100%;
   }
   .xp-mr-st-row {
-    padding: 8px 4px;
+    padding: 7px 2px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.04);
     border-radius: 10px;
     transition: background 0.18s ease;
@@ -379,21 +394,22 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
     border-bottom: none;
   }
   .xp-mr-st-row.is-serie-completed {
-    background: rgba(16, 185, 129, 0.05);
+    background: transparent;
   }
 
   .xp-mr-box-num {
-    width: 32px;
+    width: 30px;
     height: 30px;
     border-radius: 9px;
     background: rgba(139, 92, 246, 0.12);
     border: 1px solid rgba(139, 92, 246, 0.28);
     color: #a78bfa;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 800;
     display: grid;
     place-items: center;
     margin: 0 auto;
+    flex-shrink: 0;
   }
   .xp-mr-st-row.is-serie-completed .xp-mr-box-num {
     background: rgba(16, 185, 129, 0.14);
@@ -420,23 +436,60 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 4px;
     width: 100%;
+    min-width: 0;
+  }
+  .xp-mr-target-ref {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .xp-mr-live-input {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 10px;
+    border-radius: 9px;
     color: #ffffff;
     font-weight: 800;
-    font-size: 0.9rem;
+    font-size: 0.84rem;
     text-align: center;
-    width: 62px;
-    max-width: 100%;
-    height: 34px;
-    padding: 0 4px;
+    width: 100%;
+    max-width: 52px;
+    min-width: 0;
+    height: 32px;
+    padding: 0 3px;
     outline: none;
     font-family: inherit;
+    box-sizing: border-box;
     transition: all 0.18s ease;
+  }
+  .xp-mr-live-input.xp-mr-live-rir {
+    max-width: 38px;
+    color: #e9d5ff;
+    border-color: rgba(139, 92, 246, 0.35);
+    background: rgba(139, 92, 246, 0.1);
+  }
+  @media (max-width: 440px) {
+    .xp-mr-ejercicio-card { padding: 12px 10px; }
+    .xp-mr-st-head,
+    .xp-mr-st-row {
+      grid-template-columns: 28px minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.9fr) 28px;
+      gap: 4px;
+    }
+    .xp-mr-series-table.no-rir .xp-mr-st-head,
+    .xp-mr-series-table.no-rir .xp-mr-st-row {
+      grid-template-columns: 28px minmax(0, 1.15fr) minmax(0, 1fr) 28px;
+    }
+    .xp-mr-box-num { width: 26px; height: 28px; font-size: 0.74rem; }
+    .xp-mr-btn-check { width: 28px; height: 28px; font-size: 0.9rem; }
+    .xp-mr-live-input { max-width: 44px; height: 30px; font-size: 0.78rem; }
+    .xp-mr-live-input.xp-mr-live-rir { max-width: 32px; }
+    .xp-mr-target-ref { font-size: 0.64rem; }
+    .xp-mr-input-wrap { gap: 2px; }
   }
   .xp-mr-live-input:focus {
     border-color: #8a2be2;
@@ -466,8 +519,8 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
   }
 
   .xp-mr-btn-check {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     border-radius: 9px;
     border: 1px solid rgba(255, 255, 255, 0.12);
     background: rgba(255, 255, 255, 0.05);
@@ -475,10 +528,11 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
     display: grid;
     place-items: center;
     cursor: pointer;
-    font-size: 1rem;
+    font-size: 0.96rem;
     transition: all 0.18s ease;
     padding: 0;
     margin: 0 auto;
+    flex-shrink: 0;
   }
   .xp-mr-btn-check:hover {
     border-color: #10b981;
@@ -846,7 +900,8 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
                 })));
 
         const isRirHidden = Boolean(ej.rir_desmarcado || ej.rir === null);
-        const rirDefault  = ej.rir != null ? ej.rir : 2;
+        const rirDefault  = isRirHidden ? null : (ej.rir != null ? ej.rir : 2);
+        const ejDescMap   = (ej.descansos && typeof ej.descansos === 'object' && !Array.isArray(ej.descansos)) ? ej.descansos : {};
         let workIdx = 0;
 
         const rowsHtml = seriesList.map((s, idxS) => {
@@ -861,35 +916,75 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
           else if (sTipo === 'drop')     { badgeClass = 'is-drop'; badgeText = 'D'; }
 
           const isDone = Boolean(s.completado);
+
+          // Objetivos fijos asignados por el entrenador (no editables, lado izquierdo)
+          const pesoObjVal = (s.peso_objetivo != null && parseFloat(s.peso_objetivo) > 0)
+            ? parseFloat(s.peso_objetivo)
+            : ((s.peso != null && parseFloat(s.peso) > 0 && !isDone) ? parseFloat(s.peso) : ((ej.peso_objetivo != null && parseFloat(ej.peso_objetivo) > 0) ? parseFloat(ej.peso_objetivo) : null));
+          const repsObjVal = (s.reps_objetivo != null && String(s.reps_objetivo) !== '')
+            ? String(s.reps_objetivo)
+            : (ej.repeticiones || '10');
+          const rirObjVal = isRirHidden
+            ? null
+            : ((s.rir_objetivo != null && String(s.rir_objetivo) !== '') ? s.rir_objetivo : ((s.rir != null && String(s.rir) !== '' && !isDone) ? s.rir : rirDefault));
+
+          // Valores en casillas editables
           const pesoVal = (s.peso != null && parseFloat(s.peso) > 0)
             ? parseFloat(s.peso)
-            : ((ej.peso_objetivo != null && parseFloat(ej.peso_objetivo) > 0) ? parseFloat(ej.peso_objetivo) : '');
+            : (pesoObjVal != null ? pesoObjVal : '');
           const repsVal = (s.reps != null && String(s.reps) !== '')
             ? s.reps
-            : (ej.repeticiones || 10);
-          const rirVal = (s.rir != null && String(s.rir) !== '') ? s.rir : rirDefault;
+            : repsObjVal;
+          const rirVal = isRirHidden
+            ? ''
+            : ((s.rir_realizado != null && String(s.rir_realizado) !== '')
+                ? s.rir_realizado
+                : ((s.rir != null && String(s.rir) !== '') ? s.rir : (rirObjVal ?? '')));
 
           const maxW = uCargaEj === 'placas' ? 40 : (uCargaEj === 'lbs' || uCargaEj === 'lb' ? 999 : 500);
+          const pesoRefHtml = (pesoObjVal !== null && pesoObjVal !== '')
+            ? `<span class="xp-mr-target-ref" title="Peso asignado">${mrEsc(pesoObjVal)}</span>`
+            : '';
           const pesoControl = isSinPeso
             ? `<span style="font-size:0.72rem;font-weight:700;color:#4ade80;">Corporal</span><input type="hidden" class="xp-mr-live-peso" value="0">`
             : `<div class="xp-mr-input-wrap">
+                 ${pesoRefHtml}
                  <input type="number" step="${uCargaEj === 'placas' ? '1' : '0.5'}" min="0" max="${maxW}"
                         class="xp-mr-live-input xp-mr-live-peso" value="${mrEsc(pesoVal)}" placeholder="0"
                         onchange="xpMrGuardarSerieCambio(${ejId}, ${sNum}, '${mrEsc(impVal)}', '${mrEsc(uCargaEj)}', '${mrEsc(sTipo)}', this.closest('.xp-mr-st-row'))"
                         aria-label="Carga serie ${sNum}">
                </div>`;
 
+          const repsRefHtml = repsObjVal !== ''
+            ? `<span class="xp-mr-target-ref" title="Reps asignadas">${mrEsc(repsObjVal)}</span>`
+            : '';
           const repsControl = `
             <div class="xp-mr-input-wrap">
+              ${repsRefHtml}
               <input type="number" step="1" min="1" max="100"
                      class="xp-mr-live-input xp-mr-live-reps" value="${mrEsc(repsVal)}" placeholder="0"
                      onchange="xpMrGuardarSerieCambio(${ejId}, ${sNum}, '${mrEsc(impVal)}', '${mrEsc(uCargaEj)}', '${mrEsc(sTipo)}', this.closest('.xp-mr-st-row'))"
                      aria-label="Reps serie ${sNum}">
             </div>`;
 
+          const rirRefHtml = (rirObjVal !== null && rirObjVal !== '')
+            ? `<span class="xp-mr-target-ref" title="RIR asignado">${mrEsc(rirObjVal)}</span>`
+            : '';
           const rirCell = isRirHidden
             ? ''
-            : `<div style="display:flex;justify-content:center;"><span class="xp-mr-data-rir">@${mrEsc(rirVal)}</span></div>`;
+            : `<div class="xp-mr-input-wrap">
+                 ${rirRefHtml}
+                 <input type="number" step="1" min="0" max="5"
+                        class="xp-mr-live-input xp-mr-live-rir" value="${mrEsc(rirVal)}" placeholder="—"
+                        oninput="if(this.value!==''&&parseInt(this.value,10)>5)this.value=5;if(this.value!==''&&parseInt(this.value,10)<0)this.value=0;"
+                        onchange="xpMrGuardarSerieCambio(${ejId}, ${sNum}, '${mrEsc(impVal)}', '${mrEsc(uCargaEj)}', '${mrEsc(sTipo)}', this.closest('.xp-mr-st-row'))"
+                        aria-label="RIR serie ${sNum}">
+               </div>`;
+
+          const restSecHere = ejDescMap[String(sNum)] ? parseInt(ejDescMap[String(sNum)], 10) : 0;
+          const restRowHtml = (restSecHere > 0 && typeof window.xpBuildRestTimerHtml === 'function')
+            ? window.xpBuildRestTimerHtml(`mr_${ejId}_${sNum}`, restSecHere)
+            : '';
 
           return `
             <div class="xp-mr-st-row ${isDone ? 'is-serie-completed' : ''}" data-num-serie="${sNum}" data-ej-id="${ejId}">
@@ -905,7 +1000,7 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
                   <i class="ti ti-check"></i>
                 </button>
               </div>
-            </div>`;
+            </div>${restRowHtml}`;
         }).join('');
 
         const ejJsonAttr = JSON.stringify(ej).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -961,7 +1056,7 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
     box.innerHTML = html;
   }
 
-  async function mrEnviarSerie(ejId, sNum, imp, uni, tipoSerie, peso, reps, guardar) {
+  async function mrEnviarSerie(ejId, sNum, imp, uni, tipoSerie, peso, reps, rir, guardar) {
     const endpoint = MR_ROLE === 'admin'
       ? `${window.APP}/admin/api-guardar-serie`
       : `${window.APP}/entrenador/api-guardar-serie-atleta`;
@@ -973,6 +1068,7 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
       numero_serie: sNum,
       peso: peso,
       reps: reps,
+      rir: rir,
       tipo_implemento: imp,
       unidad_carga: uni,
       tipo_serie: tipoSerie,
@@ -998,15 +1094,17 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
     const newChecked = !wasChecked;
     const pesoInp = rowEl.querySelector('.xp-mr-live-peso');
     const repsInp = rowEl.querySelector('.xp-mr-live-reps');
+    const rirInp  = rowEl.querySelector('.xp-mr-live-rir');
     const peso = pesoInp && pesoInp.value !== '' ? pesoInp.value : '0';
     const reps = repsInp && repsInp.value !== '' ? repsInp.value : '10';
+    const rir  = rirInp && rirInp.value !== '' ? rirInp.value : '';
 
     btnEl.classList.toggle('is-checked', newChecked);
     rowEl.classList.toggle('is-serie-completed', newChecked);
     btnEl.disabled = true;
 
     try {
-      const d = await mrEnviarSerie(ejId, sNum, imp, uni, tipoSerie, peso, reps, newChecked);
+      const d = await mrEnviarSerie(ejId, sNum, imp, uni, tipoSerie, peso, reps, rir, newChecked);
       if (!d || !d.ok) {
         btnEl.classList.toggle('is-checked', wasChecked);
         rowEl.classList.toggle('is-serie-completed', wasChecked);
@@ -1025,10 +1123,12 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
     if (!btnEl || !btnEl.classList.contains('is-checked')) return;
     const pesoInp = rowEl.querySelector('.xp-mr-live-peso');
     const repsInp = rowEl.querySelector('.xp-mr-live-reps');
+    const rirInp  = rowEl.querySelector('.xp-mr-live-rir');
     const peso = pesoInp && pesoInp.value !== '' ? pesoInp.value : '0';
     const reps = repsInp && repsInp.value !== '' ? repsInp.value : '10';
+    const rir  = rirInp && rirInp.value !== '' ? rirInp.value : '';
     try {
-      await mrEnviarSerie(ejId, sNum, imp, uni, tipoSerie, peso, reps, true);
+      await mrEnviarSerie(ejId, sNum, imp, uni, tipoSerie, peso, reps, rir, true);
     } catch (_) {}
   };
 

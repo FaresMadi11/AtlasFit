@@ -139,18 +139,7 @@ $metaColorLogin = $mapaMetaColorLogin[$temaGlobalLogin] ?? '#02040a';
       })
       .catch(function(){});
 
-    var tryReloadLoginForBuild = function(targetVer) {
-      try {
-        if (sessionStorage.getItem('xp_sw_reloaded') === targetVer) return;
-        var ae = document.activeElement;
-        if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return;
-        var regView = document.getElementById('view-register');
-        if ((regView && regView.style.display !== 'none') || document.querySelector('.swal2-container')) return;
-        sessionStorage.setItem('xp_sw_reloaded', targetVer);
-      } catch (_) {}
-      window.location.reload();
-    };
-
+    // Actualizar Service Worker y cachés en segundo plano sin recargar la página automáticamente
     var checkLoginBuildUpdate = function(force) {
       if (!navigator.onLine) return;
       var now = Date.now();
@@ -174,28 +163,15 @@ $metaColorLogin = $mapaMetaColorLogin[$temaGlobalLogin] ?? '#02040a';
             if (r.waiting) r.waiting.postMessage({ type: 'SKIP_WAITING' });
             r.update().catch(function(){});
           }).catch(function(){});
-          tryReloadLoginForBuild(data.v);
         })
         .catch(function(){});
     };
 
-    // Verificar versión nueva inmediatamente al abrir el acceso directo PWA, al volver a primer plano o recuperar red
     checkLoginBuildUpdate(true);
     document.addEventListener('visibilitychange', function() {
       if (document.visibilityState === 'visible') checkLoginBuildUpdate(false);
     });
-    window.addEventListener('focus', function() { checkLoginBuildUpdate(false); });
     window.addEventListener('online', function() { checkLoginBuildUpdate(true); });
-    window.addEventListener('pageshow', function(ev) { if (ev.persisted) checkLoginBuildUpdate(true); });
-
-    navigator.serviceWorker.addEventListener('controllerchange', function() {
-      if (!xpHadCtrl) return;
-      var ctrlUrl = navigator.serviceWorker.controller ? navigator.serviceWorker.controller.scriptURL : '';
-      var ctrlVer = '';
-      try { ctrlVer = new URL(ctrlUrl, window.location.href).searchParams.get('v') || ''; } catch (_) {}
-      if (!ctrlVer || ctrlVer === xpSwVer) return;
-      tryReloadLoginForBuild(ctrlVer);
-    });
   }
 })();
 

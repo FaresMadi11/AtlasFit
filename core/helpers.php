@@ -294,6 +294,107 @@ function ensureStoreAndMembershipSchema(PDO $db): void {
     }
 }
 
+/**
+ * Garantiza columnas para descansos por serie (hasta 60:00) y RIR real por serie.
+ * Idempotente por petición (0 queries extra tras la primera comprobación).
+ */
+function ensureRoutineRestAndRirSchema(PDO $db): void {
+    static $ensured = false;
+    if ($ensured) return;
+    $ensured = true;
+
+    try {
+        $stPs = $db->query("SHOW COLUMNS FROM plantilla_series LIKE 'descanso_segundos'");
+        if ($stPs && !$stPs->fetch()) {
+            $db->exec("ALTER TABLE plantilla_series ADD COLUMN descanso_segundos SMALLINT UNSIGNED NULL DEFAULT NULL AFTER rir");
+        }
+        $stEj = $db->query("SHOW COLUMNS FROM ejercicios LIKE 'descansos_json'");
+        if ($stEj && !$stEj->fetch()) {
+            $db->exec("ALTER TABLE ejercicios ADD COLUMN descansos_json TEXT NULL DEFAULT NULL AFTER rir");
+        }
+        $stSs = $db->query("SHOW COLUMNS FROM sesion_series LIKE 'rir_realizado'");
+        if ($stSs && !$stSs->fetch()) {
+            $db->exec("ALTER TABLE sesion_series ADD COLUMN rir_realizado TINYINT UNSIGNED NULL DEFAULT NULL AFTER reps_realizadas");
+        }
+    } catch (\Throwable $e) {
+        error_log('[ensureRoutineRestAndRirSchema] ' . $e->getMessage());
+    }
+}
+
+/**
+ * Normaliza descansos por serie en mapa determinista [numSerie => segundos] (1..$numSeries, 1..3600 seg).
+ * Soporta:
+ *  - Lista de objetos: [['despues_serie' => 1, 'segundos' => 90], ...]
+ *  - Mapa asociativo:  ['1' => 90, '3' => 120]
+ *  - JSON string o legacy descanso_segundos único (colocado tras la última serie si no hay mapa)
+ */
+function xpNormalizarDescansosMap($rawDescansos, ?int $legacyDescanso = null, int $numSeries = 3): array {
+    $maxS = max(1, min(30, $numSeries));
+    $map  = [];
+
+    if (is_string($rawDescansos) && trim($rawDescansos) !== '') {
+        $decoded = json_decode($rawDescansos, true);
+        if (is_array($decoded)) {
+            $rawDescansos = $decoded;
+        }
+    }
+
+    if (is_array($rawDescansos)) {
+        $isList = array_is_list($rawDescansos);
+        if ($isList) {
+            foreach ($rawDescansos as $item) {
+                if (!is_array($item)) continue;
+                $sNum = (int)($item['despues_serie'] ?? $item['after_serie'] ?? $item['serie'] ?? 0);
+                $seg  = (int)($item['segundos'] ?? $item['descanso_segundos'] ?? 0);
+                if ($sNum >= 1 && $sNum <= $maxS && $seg > 0) {
+                    $map[$sNum] = min(3600, $seg);
+                }
+            }
+        } else {
+            foreach ($rawDescansos as $k => $v) {
+                $sNum = (int)$k;
+                $seg  = is_array($v) ? (int)($v['segundos'] ?? 0) : (int)$v;
+                if ($sNum >= 1 && $sNum <= $maxS && $seg > 0) {
+                    $map[$sNum] = min(3600, $seg);
+                }
+            }
+        }
+    }
+
+    if (empty($map) && $legacyDescanso !== null && $legacyDescanso > 0) {
+        $map[$maxS] = min(3600, $legacyDescanso);
+    }
+
+    ksort($map, SORT_NUMERIC);
+    return $map;
+}
+
+/**
+ * Serializa mapa de descansos a JSON compacto o NULL si está vacío.
+ */
+function xpSerializarDescansosJson(array $map): ?string {
+    if (empty($map)) return null;
+    $out = [];
+    foreach ($map as $k => $v) {
+        $sNum = (int)$k;
+        $seg  = (int)$v;
+        if ($sNum >= 1 && $seg > 0) {
+            $out[(string)$sNum] = min(3600, $seg);
+        }
+    }
+    return empty($out) ? null : json_encode($out, JSON_UNESCAPED_UNICODE);
+}
+
+/**
+ * Formatea segundos a MM:SS (ej. 90 -> "01:30", 3600 -> "60:00").
+ */
+function xpFormatearMMSS(int $segundos): string {
+    $seg = max(0, min(3600, $segundos));
+    $m = intdiv($seg, 60);
+    $s = $seg % 60;
+    return sprintf('%02d:%02d', $m, $s);
+}
+
 function normalizarTelefonoWhatsApp(?string $num): string {
     $digits = preg_replace('/\D+/', '', trim((string)$num)) ?? '';
     if ($digits === '') return '';
