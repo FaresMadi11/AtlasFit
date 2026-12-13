@@ -97,15 +97,15 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
   }
   .xp-mr-day-pill * { pointer-events: none; }
   .xp-mr-day-pill:hover {
-    background: rgba(138, 43, 226, 0.16);
-    border-color: rgba(168, 85, 247, 0.45);
+    background: rgba(155, 168, 171, 0.16);
+    border-color: rgba(155, 168, 171, 0.45);
     color: #ffffff;
   }
   .xp-mr-day-pill.is-active {
-    background: linear-gradient(135deg, var(--accent-primary, #8a2be2), #6d28d9);
-    border-color: rgba(192, 132, 252, 0.75);
-    color: #ffffff;
-    box-shadow: 0 4px 16px rgba(138, 43, 226, 0.42);
+    background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), #9BA8AB);
+    border-color: rgba(155, 168, 171, 0.75);
+    color: #06141B;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
   }
 
   .xp-mr-actions-bar {
@@ -133,15 +133,15 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
   }
   .xp-mr-action-icon * { pointer-events: none; }
   .xp-mr-action-icon:hover {
-    background: rgba(138, 43, 226, 0.22);
-    border-color: rgba(168, 85, 247, 0.55);
+    background: rgba(155, 168, 171, 0.22);
+    border-color: rgba(155, 168, 171, 0.55);
     color: #ffffff;
   }
   .xp-mr-action-icon.is-primary {
-    background: linear-gradient(135deg, var(--accent-primary, #8a2be2), #6d28d9);
-    border-color: rgba(192, 132, 252, 0.5);
-    color: #ffffff;
-    box-shadow: 0 4px 12px rgba(138, 43, 226, 0.32);
+    background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), #9BA8AB);
+    border-color: rgba(155, 168, 171, 0.5);
+    color: #06141B;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
   }
   .xp-mr-action-icon.is-danger:hover {
     background: rgba(239, 68, 68, 0.2);
@@ -158,14 +158,14 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
     padding: 11px 22px;
     min-height: 44px;
     border-radius: 14px;
-    background: linear-gradient(135deg, var(--accent-primary, #8a2be2), #6d28d9);
-    border: 1px solid rgba(192, 132, 252, 0.45);
-    color: #ffffff !important;
+    background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), #9BA8AB);
+    border: 1px solid rgba(155, 168, 171, 0.45);
+    color: #06141B !important;
     font-size: 0.88rem;
     font-weight: 800;
     text-decoration: none !important;
     cursor: pointer !important;
-    box-shadow: 0 6px 18px rgba(138, 43, 226, 0.38);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
     transition: transform 0.16s ease, box-shadow 0.16s ease;
     position: relative;
     z-index: 15;
@@ -177,7 +177,7 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
   }
   .xp-mr-create-cta:hover {
     transform: translateY(-1px);
-    box-shadow: 0 8px 22px rgba(138, 43, 226, 0.5);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
   }
   .xp-mr-create-cta:active {
     transform: scale(0.98);
@@ -253,8 +253,8 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
     width: 38px;
     height: 38px;
     border-radius: 11px;
-    background: rgba(139, 92, 246, 0.08);
-    border: 1.5px solid rgba(139, 92, 246, 0.38);
+    background: rgba(155, 168, 171, 0.08);
+    border: 1.5px solid rgba(155, 168, 171, 0.38);
     overflow: hidden;
     position: relative;
     display: grid;
@@ -266,8 +266,8 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
   }
   .xp-mr-ej-thumb-btn:hover {
     transform: scale(1.05);
-    border-color: #b388ff;
-    box-shadow: 0 0 12px rgba(139, 92, 246, 0.35);
+    border-color: #B5C0C3;
+    box-shadow: none;
   }
   .xp-mr-ej-thumb-img {
     width: 100%;
@@ -276,7 +276,7 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
     display: block;
   }
   .xp-mr-ej-thumb-placeholder {
-    color: #a78bfa;
+    color: #B5C0C3;
     font-size: 1.15rem;
     display: grid;
     place-items: center;
@@ -401,9 +401,9 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
     width: 30px;
     height: 30px;
     border-radius: 9px;
-    background: rgba(139, 92, 246, 0.12);
-    border: 1px solid rgba(139, 92, 246, 0.28);
-    color: #a78bfa;
+    background: rgba(155, 168, 171, 0.12);
+    border: 1px solid rgba(155, 168, 171, 0.28);
+    color: #B5C0C3;
     font-size: 0.8rem;
     font-weight: 800;
     display: grid;
@@ -469,9 +469,9 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
   }
   .xp-mr-live-input.xp-mr-live-rir {
     max-width: 38px;
-    color: #e9d5ff;
-    border-color: rgba(139, 92, 246, 0.35);
-    background: rgba(139, 92, 246, 0.1);
+    color: #E2E8E9;
+    border-color: rgba(155, 168, 171, 0.35);
+    background: rgba(155, 168, 171, 0.1);
   }
   @media (max-width: 440px) {
     .xp-mr-ejercicio-card { padding: 12px 10px; }
@@ -492,9 +492,9 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
     .xp-mr-input-wrap { gap: 2px; }
   }
   .xp-mr-live-input:focus {
-    border-color: #8a2be2;
-    background: rgba(138, 43, 226, 0.14);
-    box-shadow: 0 0 0 2px rgba(138, 43, 226, 0.22);
+    border-color: #9BA8AB;
+    background: rgba(155, 168, 171, 0.14);
+    box-shadow: 0 0 0 2px rgba(155, 168, 171, 0.22);
   }
   .xp-mr-live-input::-webkit-outer-spin-button,
   .xp-mr-live-input::-webkit-inner-spin-button {
@@ -511,9 +511,9 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
     justify-content: center;
     padding: 4px 9px;
     border-radius: 8px;
-    background: rgba(139, 92, 246, 0.16);
-    border: 1px solid rgba(139, 92, 246, 0.3);
-    color: #d8b4fe;
+    background: rgba(155, 168, 171, 0.16);
+    border: 1px solid rgba(155, 168, 171, 0.3);
+    color: #CCD0CF;
     font-size: 0.76rem;
     font-weight: 800;
   }
@@ -570,7 +570,7 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
     width: min(92vw, 520px);
     max-height: 86vh;
     background: #0d0f18;
-    border: 1px solid rgba(138, 43, 226, 0.35);
+    border: 1px solid rgba(155, 168, 171, 0.35);
     border-radius: 22px;
     z-index: 10051;
     display: flex;
@@ -634,7 +634,7 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
   <!-- Contenedor dinámico de Ejercicios (Formato Imagen 5) -->
   <div id="entMrBodyContainer">
     <div style="text-align:center; padding:28px 16px; color:#94a3b8; font-size:0.86rem;">
-      <i class="ti ti-loader" style="font-size:1.4rem; color:#a855f7; display:block; margin-bottom:6px;"></i>
+      <i class="ti ti-loader" style="font-size:1.4rem; color:#B5C0C3; display:block; margin-bottom:6px;"></i>
       Cargando tu rutina...
     </div>
   </div>
@@ -645,7 +645,7 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
 <div class="xp-mr-modal-container" id="xpMrEjModal" role="dialog" aria-modal="true">
   <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:rgba(18,20,32,0.96);border-bottom:1px solid rgba(255,255,255,0.08);">
     <div style="min-width:0;">
-      <span id="xpMrModalGroup" style="font-size:0.65rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#b388ff;display:block;">EJERCICIO</span>
+      <span id="xpMrModalGroup" style="font-size:0.65rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#B5C0C3;display:block;">EJERCICIO</span>
       <h4 id="xpMrModalTitle" style="margin:0;font-size:1.02rem;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Detalle</h4>
     </div>
     <button type="button" onclick="xpMrCerrarModalEjercicio()" style="width:32px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.05);color:#cbd5e1;display:grid;place-items:center;cursor:pointer;">
@@ -813,7 +813,7 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
       const createHref = mrCrearUrl({ dia: Number(dow) });
       box.innerHTML = `
         <div style="text-align:center; padding:26px 16px; border:1px dashed rgba(255,255,255,0.1); border-radius:16px; background:rgba(255,255,255,0.015);">
-          <i class="ti ti-barbell" style="font-size:2rem; color:#a855f7; display:block; margin-bottom:8px;"></i>
+          <i class="ti ti-barbell" style="font-size:2rem; color:#B5C0C3; display:block; margin-bottom:8px;"></i>
           <div style="font-weight:800; color:#fff; font-size:0.96rem; margin-bottom:4px;">Sin rutina asignada</div>
           <p style="margin:0 0 16px; font-size:0.8rem; color:#94a3b8;">Crea y programa tu rutina personal para ver tus días registrados y registrar tus series.</p>
           <a href="${mrEsc(createHref)}"
@@ -1144,7 +1144,7 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
       confirmButtonText: '<i class="ti ti-pencil"></i> Modificar Rutina',
       denyButtonText: '<i class="ti ti-zoom-in"></i> Ver Indicaciones',
       cancelButtonText: 'Cerrar',
-      confirmButtonColor: '#8a2be2',
+      confirmButtonColor: '#9BA8AB',
       denyButtonColor: '#3b82f6',
       background: '#12121a',
       color: '#ffffff'
@@ -1193,7 +1193,7 @@ $xpMrCrearUrlBase = $xpMrRole === 'admin'
     if (indArr.length > 0) {
       indHtml = indArr.map((p, i) => `
         <div style="display:flex;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);margin-bottom:8px;">
-          <div style="width:24px;height:24px;border-radius:7px;background:rgba(138,43,226,0.2);color:#c084fc;font-weight:800;font-size:0.76rem;display:grid;place-items:center;flex-shrink:0;">${i + 1}</div>
+          <div style="width:24px;height:24px;border-radius:7px;background:rgba(155, 168, 171, 0.2);color:#CCD0CF;font-weight:800;font-size:0.76rem;display:grid;place-items:center;flex-shrink:0;">${i + 1}</div>
           <div>
             <div style="font-weight:800;color:#fff;font-size:0.84rem;">${mrEsc(p.titulo || ('Paso ' + (i + 1)))}</div>
             <div style="color:#94a3b8;font-size:0.8rem;margin-top:2px;">${mrEsc(p.descripcion || p.texto || '')}</div>

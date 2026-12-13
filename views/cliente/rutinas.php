@@ -72,13 +72,13 @@ $diaHoyNum  = (int)date('N');
 
 /* ── Sección "Hoy" ── */
 .rl-section-label {
-  font-size: .68rem; font-weight: 800; color: var(--text-purple, #b388ff);
+  font-size: .68rem; font-weight: 800; color: var(--text-purple, #B5C0C3);
   text-transform: uppercase; letter-spacing: 1px;
   padding: 0 20px; margin-bottom: 10px;
   display: flex; align-items: center; gap: 8px;
 }
 .rl-section-label::after {
-  content: ''; flex: 1; height: 1px; background: rgba(138,43,226,.2);
+  content: ''; flex: 1; height: 1px; background: rgba(155, 168, 171, .2);
 }
 .rl-section-label.other { color: #6b7280; margin-top: 18px; }
 .rl-section-label.other::after { background: rgba(255,255,255,.06); }
@@ -96,23 +96,23 @@ $diaHoyNum  = (int)date('N');
 .rl-card::before {
   content: '';
   position: absolute; top: 0; left: 0; right: 0; height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(138,43,226,0), transparent);
+  background: linear-gradient(90deg, transparent, rgba(155, 168, 171, 0), transparent);
   transition: background .3s;
 }
 .rl-card.hoy {
-  border-color: rgba(138,43,226,.35);
-  background: linear-gradient(145deg, #181126, #120c1d);
+  border-color: rgba(155, 168, 171, .35);
+  background: linear-gradient(145deg, #11212D, #0B161E);
 }
 .rl-card.hoy::before {
-  background: linear-gradient(90deg, transparent, var(--accent-primary, #8a2be2), transparent);
+  background: linear-gradient(90deg, transparent, var(--accent-primary, #9BA8AB), transparent);
 }
 .rl-card:active { transform: scale(.98); }
 
 /* Badge HOY */
 .rl-badge-hoy {
   display: inline-flex; align-items: center; gap: 5px;
-  font-size: .65rem; font-weight: 800; color: #fff;
-  background: var(--accent-primary, #8a2be2); border-radius: 20px;
+  font-size: .65rem; font-weight: 800; color: #06141B;
+  background: var(--accent-primary, #9BA8AB); border-radius: 20px;
   padding: 3px 10px; margin-bottom: 10px;
   text-transform: uppercase; letter-spacing: .5px;
 }
@@ -139,9 +139,9 @@ $diaHoyNum  = (int)date('N');
   color: #9ca3af; letter-spacing: .3px;
 }
 .rl-dia-chip.activo {
-  background: var(--accent-bg, rgba(138,43,226,.15));
-  color: var(--text-purple, #b388ff);
-  border: 1px solid var(--accent-primary, #8a2be2);
+  background: var(--accent-bg, rgba(155, 168, 171, .15));
+  color: var(--text-purple, #B5C0C3);
+  border: 1px solid var(--accent-primary, #9BA8AB);
 }
 
 /* Footer de la tarjeta */
@@ -152,8 +152,8 @@ $diaHoyNum  = (int)date('N');
   font-size: .7rem; font-weight: 700; padding: 4px 12px;
   border-radius: 20px; text-transform: capitalize;
 }
-.rl-estado-pendiente  { background: rgba(138,43,226,.12); color: var(--text-purple, #b388ff); border: 1px solid rgba(138,43,226,.3); }
-.rl-estado-en_progreso{ background: rgba(157,78,221,.2);  color: #d8b4fe; border: 1px solid rgba(157,78,221,.4); }
+.rl-estado-pendiente  { background: rgba(155, 168, 171, .12); color: var(--text-purple, #B5C0C3); border: 1px solid rgba(155, 168, 171, .3); }
+.rl-estado-en_progreso{ background: rgba(155, 168, 171, .2);  color: #CCD0CF; border: 1px solid rgba(155, 168, 171, .4); }
 
 /* Botón entrenar */
 .rl-btn-train {
@@ -163,10 +163,10 @@ $diaHoyNum  = (int)date('N');
   text-decoration: none; transition: all .2s;
 }
 .rl-btn-train.hoy {
-  background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd));
-  color: #fff; box-shadow: 0 4px 20px rgba(138,43,226,.3);
+  background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3));
+  color: #06141B; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.32);
 }
-.rl-btn-train.hoy:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(138,43,226,.45); }
+.rl-btn-train.hoy:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(0, 0, 0, 0.32); }
 .rl-btn-train.normal {
   background: rgba(255,255,255,.07);
   color: #fff; border: 1px solid rgba(255,255,255,.1);
@@ -206,7 +206,7 @@ $diaHoyNum  = (int)date('N');
 <!-- ── HEADER DE BIENVENIDA / AGENDA (PREMIUM BENTO UI) ── -->
 <div class="sys-top-header premium-header">
   <div class="user-info-group">
-    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd)); display: grid; place-items: center; color: #fff; flex-shrink: 0; box-shadow: 0 4px 14px rgba(138, 43, 226, 0.35);">
+    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3)); display: grid; place-items: center; color: #06141B; flex-shrink: 0; ">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="3" height="6" rx="1.5" fill="currentColor" fill-opacity="0.25"/><rect x="5" y="6" width="3" height="12" rx="1.5" fill="currentColor"/><line x1="8" y1="12" x2="16" y2="12" stroke-width="2.5"/><rect x="16" y="6" width="3" height="12" rx="1.5" fill="currentColor"/><rect x="19" y="9" width="3" height="6" rx="1.5" fill="currentColor" fill-opacity="0.25"/></svg>
     </div>
     <div class="user-text-wrap">

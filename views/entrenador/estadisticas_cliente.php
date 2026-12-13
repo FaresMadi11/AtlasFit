@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
       datasets: [{
         label: 'Peso (kg)',
         data: <?= json_encode(array_column($pesoHistorial, 'peso_kg')) ?>,
-        borderColor: '#8B5CF6', backgroundColor: 'rgba(139,92,246,.1)',
+        borderColor: '#9BA8AB', backgroundColor: 'rgba(155, 168, 171, .1)',
         tension: .4, fill: true, pointRadius: 4
       }]
     },

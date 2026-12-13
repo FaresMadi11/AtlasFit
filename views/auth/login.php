@@ -207,16 +207,16 @@ html[data-theme="dark"] {
   color-scheme: dark;
   --login-bg: #02040a;
   --login-overlay: rgba(2, 4, 10, 0.30);
-  --login-orb1: rgba(138, 43, 226, 0.16);
+  --login-orb1: rgba(155, 168, 171, 0.16);
   --login-orb2: rgba(56, 100, 240, 0.12);
-  --login-accent: #8a2be2;
-  --login-accent-glow: rgba(138, 43, 226, 0.28);
+  --login-accent: #9BA8AB;
+  --login-accent-glow: rgba(155, 168, 171, 0.28);
 }
 html[data-theme="obsidian"] {
-  --login-bg: #120e1c;
+  --login-bg: #0B161E;
   --login-overlay: rgba(18, 14, 28, 0.28);
   --login-orb1: rgba(170, 162, 179, 0.28);
-  --login-orb2: rgba(124, 92, 191, 0.24);
+  --login-orb2: rgba(155, 168, 171, 0.24);
   --login-accent: #AAA2B3;
   --login-accent-glow: rgba(170, 162, 179, 0.28);
 }
@@ -281,7 +281,7 @@ body {
 
 /* ── Background orbs (Radial Gradient Zero-GPU-Blur) ── */
 .bg-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:1;}
-.orb1{width:520px;height:520px;background:radial-gradient(circle, var(--login-orb1, rgba(138,43,226,0.14)) 0%, transparent 70%);top:-150px;left:-150px;}
+.orb1{width:520px;height:520px;background:radial-gradient(circle, var(--login-orb1, rgba(155, 168, 171, 0.14)) 0%, transparent 70%);top:-150px;left:-150px;}
 .orb2{width:440px;height:440px;background:radial-gradient(circle, var(--login-orb2, rgba(56,100,240,0.11)) 0%, transparent 70%);bottom:-120px;right:-120px;}
 
 /* ── Modal / Auth Box (Estable ante apertura de teclado móvil) ── */
@@ -328,7 +328,7 @@ main#mainContent{
   margin-bottom:20px; 
   transition:border-color .25s,box-shadow .25s;
 }
-.field:focus-within{border-color:#8a2be2;box-shadow: 0 0 12px rgba(138,43,226,0.25);}
+.field:focus-within{border-color:#9BA8AB;box-shadow: none;}
 .field.has-error{border-color:rgba(248,113,113,0.65) !important;box-shadow:0 0 0 2px rgba(248,113,113,0.14) !important;}
 .field.has-error .ibg-error{display:inline-flex;}
 .field label{display:block;font-size:0.75rem;color:rgba(255,255,255,.6);font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;} 
@@ -388,7 +388,7 @@ select:-webkit-autofill:active {
   z-index:3;
 }
 .btn-eye:hover,.btn-eye:focus{color:#ffffff;}
-.btn-eye:active{transform:translateY(-50%) scale(0.92);color:#a855f7;}
+.btn-eye:active{transform:translateY(-50%) scale(0.92);color:#B5C0C3;}
 .btn-eye i{pointer-events:none;}
 
 /* ── Submit ── */
@@ -477,22 +477,22 @@ select:-webkit-autofill:active {
   height: 68px;
   margin: 0 auto 16px auto;
   border-radius: 50%;
-  background: rgba(138, 43, 226, 0.12);
-  border: 1px solid rgba(138, 43, 226, 0.35);
+  background: rgba(155, 168, 171, 0.12);
+  border: 1px solid rgba(155, 168, 171, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 24px rgba(138, 43, 226, 0.25);
+  box-shadow: none;
   transition: transform .25s ease, box-shadow .25s ease;
 }
 .recovery-icon-wrap:hover {
   transform: scale(1.05);
-  box-shadow: 0 0 32px rgba(138, 43, 226, 0.4);
+  box-shadow: none;
 }
 .recovery-icon-wrap i {
   font-size: 2.2rem;
-  color: #b388ff;
-  filter: drop-shadow(0 0 12px rgba(138, 43, 226, 0.45));
+  color: #B5C0C3;
+  filter: none;
 }
 
 /* Fila doble Nombres / Apellidos */
@@ -510,7 +510,7 @@ select:-webkit-autofill:active {
   margin-bottom: 9px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-.input-box-group:focus-within{border-color:#8a2be2;box-shadow:0 0 0 3px rgba(138,43,226,.15);}
+.input-box-group:focus-within{border-color:#9BA8AB;box-shadow:0 0 0 3px rgba(155, 168, 171, .15);}
 .input-box-group label{font-size:0.75rem;font-weight:600;color:#94a3b8;display:block;margin-bottom:4px;}
 .input-box-group input,
 .input-box-group select{
@@ -567,12 +567,12 @@ select:-webkit-autofill:active {
 .reg-email-row{display:flex;align-items:center;gap:8px;}
 .reg-email-row input{flex:1;min-width:0;}
 .btn-verify-email{
-  flex-shrink:0;white-space:nowrap;border:1px solid rgba(168,85,247,.42);
-  background:rgba(138,43,226,.22);color:#e9d5ff;border-radius:10px;
+  flex-shrink:0;white-space:nowrap;border:1px solid rgba(155, 168, 171, .42);
+  background:rgba(155, 168, 171, .22);color:#E2E8E9;border-radius:10px;
   padding:7px 11px;font-size:.75rem;font-weight:700;cursor:pointer;
   transition:all .2s ease;display:inline-flex;align-items:center;gap:5px;
 }
-.btn-verify-email:hover:not(:disabled){background:rgba(138,43,226,.38);color:#fff;}
+.btn-verify-email:hover:not(:disabled){background:rgba(155, 168, 171, .38);color:#fff;}
 .btn-verify-email:disabled{opacity:.55;cursor:not-allowed;}
 .reg-otp-wrap{
   margin-top:9px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.1);
@@ -580,13 +580,13 @@ select:-webkit-autofill:active {
 }
 .reg-otp-input{
   flex:1;min-width:130px;padding:7px 10px !important;border-radius:9px !important;
-  background:rgba(255,255,255,.06) !important;border:1px solid rgba(168,85,247,.35) !important;
+  background:rgba(255,255,255,.06) !important;border:1px solid rgba(155, 168, 171, .35) !important;
   color:#fff !important;font-size:.92rem !important;font-weight:700;letter-spacing:3px;text-align:center;
 }
-.reg-otp-input:focus{border-color:#a855f7 !important;box-shadow:0 0 0 2px rgba(138,43,226,.22) !important;}
+.reg-otp-input:focus{border-color:#B5C0C3 !important;box-shadow:0 0 0 2px rgba(155, 168, 171, .22) !important;}
 .btn-confirm-otp{
   flex-shrink:0;border:none;border-radius:9px;padding:8px 13px;font-size:.76rem;font-weight:700;
-  background:linear-gradient(135deg,#8a2be2,#6d28d9);color:#fff;cursor:pointer;
+  background:linear-gradient(135deg,#9BA8AB,#9BA8AB);color:#06141B;cursor:pointer;
   display:inline-flex;align-items:center;gap:5px;transition:all .2s ease;
 }
 .btn-confirm-otp:hover:not(:disabled){filter:brightness(1.12);}
@@ -635,15 +635,15 @@ select:-webkit-autofill:active {
   transition: all 0.25s ease;
 }
 .wizard-step-node.active .wizard-step-bubble {
-  border-color: #8a2be2;
-  background: #8a2be2;
-  color: #fff;
-  box-shadow: 0 0 16px rgba(138,43,226,0.65);
+  border-color: #9BA8AB;
+  background: #9BA8AB;
+  color: #06141B;
+  box-shadow: none;
 }
 .wizard-step-node.completed .wizard-step-bubble {
-  border-color: #b388ff;
-  background: rgba(138,43,226,0.25);
-  color: #b388ff;
+  border-color: #B5C0C3;
+  background: rgba(155, 168, 171, 0.25);
+  color: #B5C0C3;
 }
 .wizard-step-label {
   font-size: 0.7rem;
@@ -667,8 +667,8 @@ select:-webkit-autofill:active {
 .wizard-bar-fill {
   height: 100%;
   width: 33.33%;
-  background: linear-gradient(90deg, #8a2be2, #b388ff);
-  box-shadow: 0 0 12px rgba(138,43,226,0.7);
+  background: linear-gradient(90deg, #9BA8AB, #B5C0C3);
+  box-shadow: none;
   border-radius: 999px;
   transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -678,7 +678,7 @@ select:-webkit-autofill:active {
   position: relative;
   height: 120px;
   background: rgba(9,6,17,0.85);
-  border: 1px solid rgba(138,43,226,0.28);
+  border: 1px solid rgba(155, 168, 171, 0.28);
   border-radius: 12px;
   display: grid;
   grid-template-columns: 1fr 1.15fr 1.25fr;
@@ -751,7 +751,7 @@ select:-webkit-autofill:active {
 /* ── Weight Card (Step 2) ── */
 .weight-card-wrap {
   background: rgba(9,6,17,0.85);
-  border: 1px solid rgba(138,43,226,0.28);
+  border: 1px solid rgba(155, 168, 171, 0.28);
   border-radius: 14px;
   padding: 10px 14px;
   box-shadow: inset 0 2px 10px rgba(0,0,0,0.7);
@@ -779,15 +779,15 @@ select:-webkit-autofill:active {
 .weight-num {
   font-size: 1.55rem;
   font-weight: 900;
-  color: #b388ff;
+  color: #B5C0C3;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 14px rgba(179,136,255,0.45);
+  text-shadow: none;
 }
 .weight-unit {
   font-size: 0.80rem;
   font-weight: 700;
-  color: rgba(179,136,255,0.85);
+  color: rgba(155, 168, 171, 0.85);
   text-transform: uppercase;
 }
 .weight-ctrls-row {
@@ -800,9 +800,9 @@ select:-webkit-autofill:active {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: rgba(138,43,226,0.15);
-  border: 1px solid rgba(138,43,226,0.35);
-  color: #b388ff;
+  background: rgba(155, 168, 171, 0.15);
+  border: 1px solid rgba(155, 168, 171, 0.35);
+  color: #B5C0C3;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -812,7 +812,7 @@ select:-webkit-autofill:active {
   transition: all .18s ease;
 }
 .weight-btn:hover {
-  background: rgba(138,43,226,0.3);
+  background: rgba(155, 168, 171, 0.3);
   color: #fff;
   transform: scale(1.06);
 }
@@ -823,7 +823,7 @@ select:-webkit-autofill:active {
 /* ── Height Ruler Slider (Step 2) ── */
 .ruler-card-wrap {
   background: rgba(9,6,17,0.85);
-  border: 1px solid rgba(138,43,226,0.28);
+  border: 1px solid rgba(155, 168, 171, 0.28);
   border-radius: 14px;
   padding: 10px 14px 8px;
   box-shadow: inset 0 2px 10px rgba(0,0,0,0.7);
@@ -852,15 +852,15 @@ select:-webkit-autofill:active {
 .ruler-num {
   font-size: 1.55rem;
   font-weight: 900;
-  color: #b388ff;
+  color: #B5C0C3;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 14px rgba(179,136,255,0.45);
+  text-shadow: none;
 }
 .ruler-unit {
   font-size: 0.80rem;
   font-weight: 700;
-  color: rgba(179,136,255,0.85);
+  color: rgba(155, 168, 171, 0.85);
   text-transform: uppercase;
 }
 .ruler-controls-row {
@@ -873,9 +873,9 @@ select:-webkit-autofill:active {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: rgba(138,43,226,0.15);
-  border: 1px solid rgba(138,43,226,0.35);
-  color: #b388ff;
+  background: rgba(155, 168, 171, 0.15);
+  border: 1px solid rgba(155, 168, 171, 0.35);
+  color: #B5C0C3;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -885,7 +885,7 @@ select:-webkit-autofill:active {
   transition: all .18s ease;
 }
 .ruler-step-btn:hover {
-  background: rgba(138,43,226,0.3);
+  background: rgba(155, 168, 171, 0.3);
   color: #fff;
   transform: scale(1.06);
 }
@@ -918,9 +918,9 @@ select:-webkit-autofill:active {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #b388ff;
+  background: #B5C0C3;
   border: 2px solid #ffffff;
-  box-shadow: 0 0 12px rgba(179,136,255,0.8);
+  box-shadow: none;
   cursor: grab;
   transition: transform .15s ease;
 }
@@ -932,9 +932,9 @@ select:-webkit-autofill:active {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #b388ff;
+  background: #B5C0C3;
   border: 2px solid #ffffff;
-  box-shadow: 0 0 12px rgba(179,136,255,0.8);
+  box-shadow: none;
   cursor: grab;
 }
 .ruler-scale {
@@ -951,11 +951,11 @@ select:-webkit-autofill:active {
 }
 .ruler-tick.mid {
   height: 10px;
-  background: rgba(179,136,255,0.5);
+  background: rgba(155, 168, 171, 0.5);
 }
 .ruler-tick.major {
   height: 14px;
-  background: #b388ff;
+  background: #B5C0C3;
   width: 1.5px;
 }
 .ruler-legend {
@@ -992,14 +992,14 @@ select:-webkit-autofill:active {
   box-sizing: border-box;
 }
 .goal-chip:hover {
-  border-color: rgba(138, 43, 226, 0.45);
-  background: rgba(138, 43, 226, 0.08);
+  border-color: rgba(155, 168, 171, 0.45);
+  background: rgba(155, 168, 171, 0.08);
   transform: translateY(-2px);
 }
 .goal-chip.selected {
-  border-color: #8a2be2;
-  background: rgba(138, 43, 226, 0.16);
-  box-shadow: 0 0 16px rgba(138, 43, 226, 0.35);
+  border-color: #9BA8AB;
+  background: rgba(155, 168, 171, 0.16);
+  box-shadow: none;
 }
 .goal-chip.goal-chip-otros.selected {
   grid-column: 1 / -1;
@@ -1029,10 +1029,10 @@ select:-webkit-autofill:active {
   transition: all 0.2s ease;
 }
 .goal-chip.selected .goal-chip-check {
-  background: #8a2be2;
-  border-color: #8a2be2;
-  color: #fff;
-  box-shadow: 0 0 8px rgba(138,43,226,0.6);
+  background: #9BA8AB;
+  border-color: #9BA8AB;
+  color: #06141B;
+  box-shadow: none;
 }
 .goal-chip.goal-chip-otros.selected .goal-chip-check {
   background: #ec4899;
@@ -1099,8 +1099,8 @@ select:-webkit-autofill:active {
   margin-top: 10px;
   margin-bottom: 12px;
   padding: 10px;
-  background: rgba(138, 43, 226, 0.06);
-  border: 1px solid rgba(138, 43, 226, 0.22);
+  background: rgba(155, 168, 171, 0.06);
+  border: 1px solid rgba(155, 168, 171, 0.22);
   border-radius: 12px;
 }
 .subnivel-header h4 {
@@ -1135,13 +1135,13 @@ select:-webkit-autofill:active {
   box-sizing: border-box;
 }
 .subnivel-card:hover {
-  border-color: rgba(138, 43, 226, 0.45);
-  background: rgba(138, 43, 226, 0.1);
+  border-color: rgba(155, 168, 171, 0.45);
+  background: rgba(155, 168, 171, 0.1);
 }
 .subnivel-card.selected {
-  border-color: #8a2be2;
-  background: rgba(138, 43, 226, 0.18);
-  box-shadow: 0 0 14px rgba(138, 43, 226, 0.35);
+  border-color: #9BA8AB;
+  background: rgba(155, 168, 171, 0.18);
+  box-shadow: none;
 }
 .subnivel-silhouette {
   font-size: 1.15rem;
@@ -1163,8 +1163,8 @@ select:-webkit-autofill:active {
   font-size: 0.62rem;
   padding: 2px 5px;
   border-radius: 5px;
-  background: rgba(138, 43, 226, 0.2);
-  color: #d8b4fe;
+  background: rgba(155, 168, 171, 0.2);
+  color: #CCD0CF;
   align-self: flex-start;
   font-weight: 600;
 }
@@ -1203,10 +1203,10 @@ select:-webkit-autofill:active {
   transform: translateY(-1px);
 }
 .btn-wizard-next, .btn-wizard-finish {
-  background: linear-gradient(135deg, #8a2be2 0%, #6d28d9 100%) !important;
-  color: #fff !important;
-  box-shadow: 0 8px 24px rgba(138,43,226,0.36) !important;
-  border: 1px solid rgba(216,180,254,0.28) !important;
+  background: linear-gradient(135deg, #9BA8AB 0%, #9BA8AB 100%) !important;
+  color: #06141B !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+  border: 1px solid rgba(155, 168, 171, 0.28) !important;
   border-radius: 16px !important;
   min-height: 48px !important;
   padding: 0 20px !important;
@@ -1222,7 +1222,7 @@ select:-webkit-autofill:active {
 }
 .btn-wizard-finish:hover {
   filter: brightness(1.08);
-  box-shadow: 0 10px 28px rgba(138,43,226,0.48) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32) !important;
   transform: translateY(-1px);
 }
 .btn-skip-goals {
@@ -1230,7 +1230,7 @@ select:-webkit-autofill:active {
   min-height: 42px;
   padding: 10px 16px;
   background: rgba(255,255,255,0.035);
-  border: 1px dashed rgba(179,136,255,0.30);
+  border: 1px dashed rgba(155, 168, 171, 0.30);
   color: #cbd5e1;
   border-radius: 14px;
   font-family: 'Inter', sans-serif;
@@ -1245,12 +1245,12 @@ select:-webkit-autofill:active {
 }
 .btn-skip-goals i {
   font-size: 0.95rem;
-  color: #b388ff;
+  color: #B5C0C3;
   transition: transform 0.2s ease;
 }
 .btn-skip-goals:hover {
-  background: rgba(138,43,226,0.12);
-  border-color: rgba(179,136,255,0.58);
+  background: rgba(155, 168, 171, 0.12);
+  border-color: rgba(155, 168, 171, 0.58);
   color: #fff;
 }
 .btn-skip-goals:hover i {
@@ -1258,7 +1258,7 @@ select:-webkit-autofill:active {
 }
 .btn-wizard-next:hover, .btn-wizard-finish:hover {
   opacity: 0.92;
-  box-shadow: 0 8px 28px rgba(138,43,226,0.55) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32) !important;
 }
 
 /* ── Switch "Soy entrenador" junto al campo Código de Entrenador ── */
@@ -1295,14 +1295,14 @@ select:-webkit-autofill:active {
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 .trainer-switch-pill:hover {
-  border-color: rgba(179, 136, 255, 0.45);
+  border-color: rgba(155, 168, 171, 0.45);
   color: #fff !important;
 }
 .trainer-switch-pill.is-active {
-  background: rgba(138, 43, 226, 0.22);
-  border-color: rgba(179, 136, 255, 0.65);
-  color: #e9d5ff !important;
-  box-shadow: 0 0 14px rgba(138, 43, 226, 0.28);
+  background: rgba(155, 168, 171, 0.22);
+  border-color: rgba(155, 168, 171, 0.65);
+  color: #E2E8E9 !important;
+  box-shadow: none;
 }
 .trainer-switch-pill input[type="checkbox"] {
   position: absolute;
@@ -1333,20 +1333,20 @@ select:-webkit-autofill:active {
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease;
 }
 .trainer-switch-pill.is-active .trainer-switch-track {
-  background: linear-gradient(135deg, #8a2be2, #a855f7);
-  border-color: rgba(216, 180, 254, 0.65);
+  background: linear-gradient(135deg, #9BA8AB, #B5C0C3);
+  border-color: rgba(155, 168, 171, 0.65);
 }
 .trainer-switch-pill.is-active .trainer-switch-thumb {
   transform: translateX(14px);
   background: #ffffff;
 }
 .trainer-switch-pill:focus-within {
-  outline: 2px solid #b388ff;
+  outline: 2px solid #B5C0C3;
   outline-offset: 2px;
 }
 #group_reg_codigo_entrenador.is-trainer-locked {
-  border-color: rgba(138, 43, 226, 0.45) !important;
-  background: rgba(138, 43, 226, 0.08) !important;
+  border-color: rgba(155, 168, 171, 0.45) !important;
+  background: rgba(155, 168, 171, 0.08) !important;
 }
 #group_reg_codigo_entrenador.is-trainer-locked input:disabled {
   opacity: 0.55;
@@ -1361,7 +1361,7 @@ select:-webkit-autofill:active {
   gap: 6px;
   margin-top: 6px;
   font-size: 0.74rem;
-  color: #d8b4fe;
+  color: #CCD0CF;
   line-height: 1.35;
 }
 #group_reg_codigo_entrenador.is-trainer-locked .trainer-mode-hint {
@@ -1374,22 +1374,22 @@ select:-webkit-autofill:active {
   height: 74px;
   margin: 0 auto 16px auto;
   border-radius: 50%;
-  background: rgba(138, 43, 226, 0.15);
-  border: 1.5px solid rgba(138, 43, 226, 0.45);
+  background: rgba(155, 168, 171, 0.15);
+  border: 1.5px solid rgba(155, 168, 171, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 30px rgba(138, 43, 226, 0.35);
+  box-shadow: none;
   animation: pulseStandby 2.6s ease-in-out infinite alternate;
 }
 @keyframes pulseStandby {
-  0% { transform: scale(1); box-shadow: 0 0 20px rgba(138,43,226,0.3); }
-  100% { transform: scale(1.05); box-shadow: 0 0 36px rgba(138,43,226,0.55); }
+  0% { transform: scale(1); box-shadow: none; }
+  100% { transform: scale(1.05); box-shadow: none; }
 }
 .standby-icon-wrap i {
   font-size: 2.3rem;
-  color: #b388ff;
-  filter: drop-shadow(0 0 12px rgba(179,136,255,0.6));
+  color: #B5C0C3;
+  filter: none;
 }
 .standby-status-pill {
   display: inline-flex;
@@ -1397,9 +1397,9 @@ select:-webkit-autofill:active {
   gap: 6px;
   padding: 5px 14px;
   border-radius: 999px;
-  background: rgba(138, 43, 226, 0.18);
-  border: 1px solid rgba(138, 43, 226, 0.38);
-  color: #d8b4fe;
+  background: rgba(155, 168, 171, 0.18);
+  border: 1px solid rgba(155, 168, 171, 0.38);
+  color: #CCD0CF;
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -1595,9 +1595,9 @@ select:-webkit-autofill:active {
   }
 
   const LOGIN_THEME_COLORS = {
-    'classic':    { bg: '#02040a', glow: 'rgba(138, 43, 226, 0.12)', particle: '#ffffff', showMahoraga: true },
-    'dark':       { bg: '#02040a', glow: 'rgba(138, 43, 226, 0.12)', particle: '#ffffff', showMahoraga: true },
-    'obsidian':   { bg: '#120e1c', glow: 'rgba(148, 128, 185, 0.22)', particle: '#e2dde7', showMahoraga: false },
+    'classic':    { bg: '#02040a', glow: 'rgba(155, 168, 171, 0.12)', particle: '#ffffff', showMahoraga: true },
+    'dark':       { bg: '#02040a', glow: 'rgba(155, 168, 171, 0.12)', particle: '#ffffff', showMahoraga: true },
+    'obsidian':   { bg: '#0B161E', glow: 'rgba(155, 168, 171, 0.22)', particle: '#e2dde7', showMahoraga: false },
     'deep-ocean': { bg: '#051824', glow: 'rgba(56, 189, 248, 0.20)', particle: '#ccd0cf', showMahoraga: false }
   };
 
@@ -1720,7 +1720,7 @@ $esStandbyEntrenador = ($esStandby && (($_GET['rol'] ?? '') === 'entrenador'));
     <img src="<?= APP_URL ?>/assets/img/logo-atlas-1080.png?v=<?= e($vLogo1080) ?>"
          alt="Atlas Fit"
          width="48" height="48"
-         style="width:48px;height:48px;object-fit:contain;display:block;background:transparent;filter:drop-shadow(0 0 12px rgba(255,255,255,0.22));"
+         style="width:48px;height:48px;object-fit:contain;display:block;background:transparent;filter: none;"
          draggable="false">
     <span style="font-size:1.45rem;font-weight:900;letter-spacing:2.5px;color:#ffffff;text-transform:uppercase;line-height:1;text-shadow:0 2px 14px rgba(0,0,0,0.65);">ATLAS FIT</span>
   </div>
@@ -1789,7 +1789,7 @@ $esStandbyEntrenador = ($esStandby && (($_GET['rol'] ?? '') === 'entrenador'));
   <!-- ══ VISTA REGISTRO (ONBOARDING WIZARD 3 PASOS) ══ -->
   <div id="view-register" class="auth-view" style="<?= $esRegistro ? 'display: block;' : 'display: none;' ?>"<?= $esRegistro ? '' : ' aria-hidden="true"' ?>>
     
-    <!-- Indicador visual superior de progreso en color morado (#8a2be2) -->
+    <!-- Indicador visual superior de progreso en color morado (#9BA8AB) -->
     <div class="wizard-progress-wrap" aria-label="Progreso del Onboarding">
       <div class="wizard-steps-nav">
         <div class="wizard-step-node active" id="nodeStep1">
@@ -1860,10 +1860,10 @@ $esStandbyEntrenador = ($esStandby && (($_GET['rol'] ?? '') === 'entrenador'));
           <small class="ibg-error" id="err_cedula" role="alert"></small>
         </div>
 
-        <div class="input-box-group" id="group_reg_codigo_entrenador" style="<?= $refEntrenadorInfo ? 'border-color:rgba(138,43,226,0.55);background:rgba(138,43,226,0.08);' : '' ?>">
+        <div class="input-box-group" id="group_reg_codigo_entrenador" style="<?= $refEntrenadorInfo ? 'border-color:rgba(155, 168, 171, 0.55);background:rgba(155, 168, 171, 0.08);' : '' ?>">
           <div class="coach-code-header">
             <label for="reg_codigo_entrenador">
-              <span id="lblCodigoEntrenadorTxt"><i class="ti ti-ticket" style="color:#b388ff;"></i> Código de Entrenador <span id="reqStarCodigoEnt" style="color:#ff4d6d;">*</span></span>
+              <span id="lblCodigoEntrenadorTxt"><i class="ti ti-ticket" style="color:#B5C0C3;"></i> Código de Entrenador <span id="reqStarCodigoEnt" style="color:#ff4d6d;">*</span></span>
             </label>
             <label class="trainer-switch-pill" id="pillSoyEntrenador" for="reg_soy_entrenador" title="Activa esta opción si te estás registrando como entrenador">
               <span>Soy entrenador</span>
@@ -1939,7 +1939,7 @@ $esStandbyEntrenador = ($esStandby && (($_GET['rol'] ?? '') === 'entrenador'));
         <!-- Selector de Edad / Fecha de Nacimiento (Drum Wheel Picker nativo del Perfil) -->
         <div class="input-box-group" style="padding-bottom:14px;" id="group_reg_fecha_nac">
           <div class="reg-date-top">
-            <label style="margin:0;"><i class="ti ti-calendar" style="color:#b388ff"></i> Fecha de Nacimiento</label>
+            <label style="margin:0;"><i class="ti ti-calendar" style="color:#B5C0C3"></i> Fecha de Nacimiento</label>
           </div>
           <div class="date-wheel-container" id="regDateWheelContainer">
             <div class="date-wheel-highlight" aria-hidden="true"></div>
@@ -1999,7 +1999,7 @@ $esStandbyEntrenador = ($esStandby && (($_GET['rol'] ?? '') === 'entrenador'));
         <!-- Arriba: Selector interactivo de Peso actual (kg) -->
         <div class="weight-card-wrap">
           <div class="weight-top-row">
-            <span class="weight-label"><i class="ti ti-scale" style="color:#b388ff"></i> Peso actual</span>
+            <span class="weight-label"><i class="ti ti-scale" style="color:#B5C0C3"></i> Peso actual</span>
             <div class="weight-display">
               <span class="weight-num" id="regPesoNum">70.0</span>
               <span class="weight-unit">kg</span>
@@ -2028,7 +2028,7 @@ $esStandbyEntrenador = ($esStandby && (($_GET['rol'] ?? '') === 'entrenador'));
         <!-- Abajo: Selector de Estatura (cm) usando Selector de Cadena / Regla Métrica Deslizable -->
         <div class="ruler-card-wrap">
           <div class="ruler-top-row">
-            <span class="ruler-label"><i class="ti ti-ruler-measure" style="color:#b388ff"></i> Estatura</span>
+            <span class="ruler-label"><i class="ti ti-ruler-measure" style="color:#B5C0C3"></i> Estatura</span>
             <div class="ruler-display">
               <span class="ruler-num" id="regHeightValueNumber">170</span>
               <span class="ruler-unit">cm</span>
@@ -2101,9 +2101,9 @@ $esStandbyEntrenador = ($esStandby && (($_GET['rol'] ?? '') === 'entrenador'));
             <div class="goal-chip-title">Aumentar fuerza máxima</div>
           </div>
 
-          <div class="goal-chip" data-goal="Recomposición corporal" data-id="recomposicion" data-color="#a855f7" data-icon="ti-refresh" role="checkbox" aria-checked="false" tabindex="0">
+          <div class="goal-chip" data-goal="Recomposición corporal" data-id="recomposicion" data-color="#B5C0C3" data-icon="ti-refresh" role="checkbox" aria-checked="false" tabindex="0">
             <div class="goal-chip-top">
-              <span class="goal-chip-icon" style="color:#a855f7;"><i class="ti ti-refresh"></i></span>
+              <span class="goal-chip-icon" style="color:#B5C0C3;"><i class="ti ti-refresh"></i></span>
               <span class="goal-chip-check"><i class="ti ti-check"></i></span>
             </div>
             <div class="goal-chip-title">Recomposición corporal</div>
@@ -2292,7 +2292,7 @@ window.addEventListener('load', () => {
             text: <?= json_encode($flashMsg, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
             background: '#111827',
             color: '#fff',
-            confirmButtonColor: '#8a2be2'
+            confirmButtonColor: '#9BA8AB'
         });
     }
 });
@@ -2430,7 +2430,7 @@ document.getElementById('loginForm')?.addEventListener('submit', async e => {
           title: 'Acceso no aprobado',
           text: data.mensaje || data.msg,
           background: '#111827', color: '#fff',
-          confirmButtonText: 'Entendido', confirmButtonColor: '#8a2be2',
+          confirmButtonText: 'Entendido', confirmButtonColor: '#9BA8AB',
         });
       }
       setBtn(btn, false, origLogin);
@@ -2564,8 +2564,8 @@ function updateStandbyCopy(esEntrenador) {
           if (bdgNom) bdgNom.textContent = 'Coach: ' + d.entrenador_nombre;
           if (bdgRef) bdgRef.style.display = 'inline-flex';
           if (grpRef) {
-            grpRef.style.borderColor = 'rgba(138,43,226,0.55)';
-            grpRef.style.background = 'rgba(138,43,226,0.08)';
+            grpRef.style.borderColor = 'rgba(155, 168, 171, 0.55)';
+            grpRef.style.background = 'rgba(155, 168, 171, 0.08)';
           }
         } else {
           if (bdgRef) bdgRef.style.display = 'none';
@@ -3441,7 +3441,7 @@ async function submitRegistration(isOmitido = false) {
       titulo: firstGoal,
       categoria: chipEl?.dataset?.id || 'general',
       icono: chipEl?.dataset?.icon || 'ti-target',
-      color: chipEl?.dataset?.color || '#8a2be2',
+      color: chipEl?.dataset?.color || '#9BA8AB',
       subnivel: null,
       custom_texto: null,
       omitido: false
@@ -3502,7 +3502,7 @@ async function submitRegistration(isOmitido = false) {
           ? 'En espera de que el administrador active tu cuenta de entrenador'
           : 'En espera de que tu entrenador active tu cuenta'),
         background: '#111827', color: '#fff',
-        confirmButtonText: 'Entendido', confirmButtonColor: '#8a2be2',
+        confirmButtonText: 'Entendido', confirmButtonColor: '#9BA8AB',
       });
     } else {
       setBtn(btn, false, origBtnHtml);
@@ -3692,7 +3692,7 @@ if (recoveryForm) {
           inpResp.readOnly = true;
           inpResp.style.opacity = '0.75';
           const grpResp = document.getElementById('group_rec_respuesta');
-          if (grpResp) grpResp.style.borderColor = 'rgba(138, 43, 226, 0.6)';
+          if (grpResp) grpResp.style.borderColor = 'rgba(155, 168, 171, 0.6)';
 
           recSubtitulo.textContent = 'Establece y confirma tu nueva contraseña.';
 
@@ -3760,7 +3760,7 @@ if (recoveryForm) {
             background: '#111827',
             color: '#fff',
             confirmButtonText: 'Iniciar Sesión',
-            confirmButtonColor: '#8B5CF6',
+            confirmButtonColor: '#9BA8AB',
           }).then(() => {
             const loginUserInp = document.getElementById('login_usuario');
             if (loginUserInp) loginUserInp.value = data.email || recoveryIdentificador;

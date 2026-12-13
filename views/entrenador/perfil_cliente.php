@@ -562,69 +562,112 @@ $grupoIconos = [
 }
 
 /* ═════════════════════════════════════════════════════════════
-   ESTILOS SWIPE DUAL: PESO CORPORAL <---> MEDIDAS CORPORALES
+   ESTILOS FADE DUAL: PESO CORPORAL <---> MEDIDAS CORPORALES
    ═════════════════════════════════════════════════════════════ */
 .xp-swipe-wrapper {
   position: relative;
   overflow: hidden;
   width: 100%;
   border-radius: 20px;
-  transition: height 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: height 0.34s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: height;
 }
 .xp-swipe-track {
-  display: flex;
-  align-items: flex-start;
-  width: 200%;
-  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
+  position: relative;
+  display: block;
+  width: 100%;
 }
 .xp-swipe-slide {
-  width: 50%;
-  flex-shrink: 0;
+  width: 100%;
   box-sizing: border-box;
-  vertical-align: top;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s ease;
 }
-.xp-card-slide-medidas {
+.xp-swipe-slide.is-active {
+  position: relative;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+.xp-card-dual {
   padding: 18px 20px;
 }
 @media (max-width: 480px) {
-  .xp-card-slide-medidas {
-    padding: 14px 12px !important;
+  .xp-card-dual {
+    padding: 16px 14px !important;
   }
 }
-.xp-link-medidas-header {
-  font-size: 0.95rem;
+.xp-dual-tabs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 14px;
+  flex-wrap: nowrap;
+}
+.xp-dual-tab-btn {
+  font-family: inherit;
+  font-size: 0.94rem;
   font-weight: 700;
-  color: #ffffff;
+  line-height: 1.2;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   text-decoration: none;
-  cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 8px;
-  transition: all 0.22s ease;
+  padding: 5px 8px;
+  margin: 0;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  transition: color 0.22s ease, opacity 0.22s ease, background 0.22s ease, border-color 0.22s ease;
   user-select: none;
 }
-.xp-link-medidas-header span {
-  color: #ffffff;
-  border-bottom: 1.5px dashed rgba(255, 255, 255, 0.45);
-  padding-bottom: 2px;
-  transition: border-color 0.2s ease, color 0.2s ease;
+.xp-dual-tab-btn i {
+  font-size: 1.15rem;
+  line-height: 1;
+  flex-shrink: 0;
 }
-.xp-link-medidas-header:hover {
-  background: rgba(255, 255, 255, 0.06);
-  transform: translateX(3px);
+.xp-dual-tab-btn.is-active {
+  color: #f8fafc;
+  opacity: 1;
+  cursor: default;
 }
-.xp-link-medidas-header:hover span {
-  border-bottom-color: #06b6d4;
-  color: #67e8f9;
+.xp-dual-tab-btn.is-muted {
+  color: #64748b;
+  opacity: 0.52;
+  cursor: pointer;
+}
+.xp-dual-tab-btn.is-muted i {
+  color: #64748b !important;
+  transition: color 0.22s ease;
+}
+.xp-dual-tab-btn.is-muted span {
+  color: inherit;
+  border-bottom: none;
+}
+.xp-dual-tab-btn.is-muted:hover {
+  color: #cbd5e1;
+  opacity: 0.88;
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.xp-dual-tab-btn.is-muted:hover i {
+  color: #9BA8AB !important;
 }
 .btn-xp-swipe-link {
-  background: rgba(168, 85, 247, 0.12);
-  border: 1px solid rgba(168, 85, 247, 0.35);
-  color: #c084fc;
+  background: rgba(155, 168, 171, 0.12);
+  border: 1px solid rgba(155, 168, 171, 0.35);
+  color: #CCD0CF;
   font-size: 0.8rem;
   font-weight: 600;
   border-radius: 9px;
@@ -636,8 +679,8 @@ $grupoIconos = [
   transition: all 0.2s ease;
 }
 .btn-xp-swipe-link:hover {
-  background: rgba(168, 85, 247, 0.22);
-  border-color: #a855f7;
+  background: rgba(155, 168, 171, 0.22);
+  border-color: #B5C0C3;
   color: #fff;
   transform: translateX(2px);
 }
@@ -684,9 +727,9 @@ $grupoIconos = [
   letter-spacing: 0.2px;
 }
 .btn-xp-quick-edit {
-  background: rgba(168, 85, 247, 0.12);
-  border: 1px solid rgba(168, 85, 247, 0.35);
-  color: #c084fc;
+  background: rgba(155, 168, 171, 0.12);
+  border: 1px solid rgba(155, 168, 171, 0.35);
+  color: #CCD0CF;
   border-radius: 8px;
   width: 28px;
   height: 28px;
@@ -698,11 +741,11 @@ $grupoIconos = [
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .btn-xp-quick-edit:hover {
-  background: rgba(168, 85, 247, 0.25);
+  background: rgba(155, 168, 171, 0.25);
   color: #fff;
-  border-color: #a855f7;
+  border-color: #B5C0C3;
   transform: translateY(-1px);
-  box-shadow: 0 0 10px rgba(168, 85, 247, 0.35);
+  box-shadow: none;
 }
 
 /* Controles de Edición Header (Reemplazan al botón Nueva Medición) */
@@ -730,7 +773,7 @@ $grupoIconos = [
 }
 .xp-bento-date-input {
   background: #181820;
-  border: 1px solid rgba(168, 85, 247, 0.4);
+  border: 1px solid rgba(155, 168, 171, 0.4);
   border-radius: 9px;
   color: #fff;
   padding: 0 8px;
@@ -775,20 +818,17 @@ $grupoIconos = [
   border-color: rgba(255, 255, 255, 0.25);
 }
 .btn-xp-hdr-guardar {
-  background: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
+  background: linear-gradient(135deg, #9BA8AB 0%, #B5C0C3 100%);
   border: none;
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(168, 85, 247, 0.3);
+  color: #06141B;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
 }
 .btn-xp-hdr-guardar:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(168, 85, 247, 0.5);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
 }
 
 @media (max-width: 480px) {
-  #slideMedidas .card-bento {
-    padding: 14px 12px !important;
-  }
   .xp-bento-date-input {
     padding: 0 6px;
     font-size: 0.74rem;
@@ -803,8 +843,8 @@ $grupoIconos = [
 }
 
 .btn-xp-nuevo-registro {
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.25) 0%, rgba(6, 182, 212, 0.2) 100%);
-  border: 1px solid rgba(168, 85, 247, 0.4);
+  background: linear-gradient(135deg, rgba(155, 168, 171, 0.25) 0%, rgba(6, 182, 212, 0.2) 100%);
+  border: 1px solid rgba(155, 168, 171, 0.4);
   color: #fff;
   font-size: 0.78rem;
   font-weight: 700;
@@ -819,9 +859,9 @@ $grupoIconos = [
   transition: all 0.2s ease;
 }
 .btn-xp-nuevo-registro:hover {
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.4) 0%, rgba(6, 182, 212, 0.35) 100%);
-  border-color: #c084fc;
-  box-shadow: 0 0 12px rgba(168, 85, 247, 0.35);
+  background: linear-gradient(135deg, rgba(155, 168, 171, 0.4) 0%, rgba(6, 182, 212, 0.35) 100%);
+  border-color: #CCD0CF;
+  box-shadow: none;
   transform: translateY(-1px);
 }
 
@@ -867,18 +907,18 @@ svg.silueta-interactive {
   filter: drop-shadow(0 0 3px rgba(34, 211, 238, 0.45));
 }
 .guide-line {
-  stroke: #c084fc;
-  stroke-width: 1.8;
+  stroke: rgba(255, 255, 255, 0.78);
+  stroke-width: 1.7;
   stroke-dasharray: 4, 3;
   fill: none;
   opacity: 0.95;
-  filter: drop-shadow(0 0 3px rgba(168, 85, 247, 0.5));
+  filter: none;
 }
 .pulse-dot {
-  fill: #c084fc;
-  stroke: #ffffff;
-  stroke-width: 1.5;
-  filter: drop-shadow(0 0 5px rgba(192, 132, 252, 0.85));
+  fill: #ffffff;
+  stroke: #9BA8AB;
+  stroke-width: 1.6;
+  filter: none;
 }
 
 /* Inputs numéricos dentro de SVG foreignObject e inline */
@@ -907,14 +947,14 @@ svg.silueta-interactive {
   width: 84px;
   height: 28px;
   background: rgba(18, 18, 23, 0.95);
-  border: 1.5px solid #a855f7;
+  border: 1.5px solid #B5C0C3;
   border-radius: 8px;
   color: #ffffff;
   font-size: 13px;
   font-weight: 700;
   text-align: center;
   outline: none;
-  box-shadow: 0 0 8px rgba(168, 85, 247, 0.35);
+  box-shadow: none;
   box-sizing: border-box;
   transition: all 0.2s ease;
 }
@@ -951,11 +991,11 @@ svg.silueta-interactive {
   border-radius: 4px;
 }
 .xp-hist-btn-item {
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
-  color: #cbd5e1;
+  border: 1px solid rgba(155, 168, 171, 0.38);
+  background: rgba(155, 168, 171, 0.14);
+  color: #9BA8AB;
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 700;
   border-radius: 10px;
   padding: 6px 12px;
   cursor: pointer;
@@ -966,14 +1006,19 @@ svg.silueta-interactive {
   transition: all 0.2s ease;
 }
 .xp-hist-btn-item:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  background: rgba(155, 168, 171, 0.26);
+  border-color: rgba(204, 208, 207, 0.6);
+  color: #CCD0CF;
 }
 .xp-hist-btn-item.active {
-  background: rgba(168, 85, 247, 0.2);
-  border-color: #a855f7;
-  color: #c084fc;
-  box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+  background: #9BA8AB;
+  border-color: #CCD0CF;
+  color: #06141B;
+  font-weight: 800;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.32);
+}
+.xp-hist-btn-item.active i {
+  color: #06141B !important;
 }
 
 /* Tabs Tren Superior / Inferior */
@@ -992,7 +1037,7 @@ svg.silueta-interactive {
   background: rgba(255,255,255,.1); color: #fff;
 }
 .st-tren-tab.superior.active, .st-tren-tab.inferior.active {
-  background: rgba(138,43,226,.2); color: #b388ff; border: 1px solid rgba(138,43,226,.4);
+  background: rgba(155, 168, 171, .2); color: #B5C0C3; border: 1px solid rgba(155, 168, 171, .4);
 }
 
 /* Chips de grupos musculares — Cuadrícula uniforme simétrica */
@@ -1033,10 +1078,10 @@ svg.silueta-interactive {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.st-grupo-chip:hover { border-color: rgba(138,43,226,.4); color: #d8b4fe; }
+.st-grupo-chip:hover { border-color: rgba(155, 168, 171, .4); color: #CCD0CF; }
 .st-grupo-chip.active-sup, .st-grupo-chip.active-inf {
-  background: rgba(138,43,226,.2); border-color: #8a2be2; color: #b388ff;
-  box-shadow: 0 0 10px rgba(138,43,226,.3);
+  background: rgba(155, 168, 171, .2); border-color: #9BA8AB; color: #B5C0C3;
+  box-shadow: none;
 }
 
 /* ── SELECTOR BENTO DE EJERCICIOS CON BUSCADOR ── */
@@ -1082,9 +1127,9 @@ svg.silueta-interactive {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: rgba(138, 43, 226, 0.18);
-  border: 1px solid rgba(138, 43, 226, 0.35);
-  color: #c4a3ff;
+  background: rgba(155, 168, 171, 0.18);
+  border: 1px solid rgba(155, 168, 171, 0.35);
+  color: #CCD0CF;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1122,9 +1167,9 @@ svg.silueta-interactive {
 .pm-ex-select-badge {
   font-size: 0.7rem;
   font-weight: 700;
-  color: #b388ff;
-  background: rgba(138, 43, 226, 0.15);
-  border: 1px solid rgba(138, 43, 226, 0.3);
+  color: #B5C0C3;
+  background: rgba(155, 168, 171, 0.15);
+  border: 1px solid rgba(155, 168, 171, 0.3);
   padding: 3px 8px;
   border-radius: 8px;
   white-space: nowrap;
@@ -1253,8 +1298,8 @@ svg.silueta-interactive {
 }
 .pm-picker-search input:focus {
   background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(138, 43, 226, 0.6);
-  box-shadow: 0 0 12px rgba(138, 43, 226, 0.25);
+  border-color: rgba(155, 168, 171, 0.6);
+  box-shadow: none;
 }
 .pm-picker-search-clear {
   position: absolute;
@@ -1290,13 +1335,13 @@ svg.silueta-interactive {
   text-align: left;
 }
 .pm-picker-item:hover {
-  background: rgba(138, 43, 226, 0.08);
+  background: rgba(155, 168, 171, 0.08);
   border-color: var(--border, rgba(255, 255, 255, 0.12));
   transform: translateX(2px);
 }
 .pm-picker-item.active {
-  background: rgba(138, 43, 226, 0.16);
-  border-color: rgba(138, 43, 226, 0.5);
+  background: rgba(155, 168, 171, 0.16);
+  border-color: rgba(155, 168, 171, 0.5);
 }
 .pm-picker-item-left {
   display: flex;
@@ -1311,7 +1356,7 @@ svg.silueta-interactive {
   line-height: 1.25;
 }
 .pm-picker-item.active .pm-picker-item-name {
-  color: #c4a3ff;
+  color: #CCD0CF;
 }
 .pm-picker-item-sub {
   font-size: 0.7rem;
@@ -1332,8 +1377,8 @@ svg.silueta-interactive {
   border-radius: 6px;
 }
 .pm-picker-item.active .pm-picker-badge {
-  color: #c4a3ff;
-  background: rgba(138, 43, 226, 0.25);
+  color: #CCD0CF;
+  background: rgba(155, 168, 171, 0.25);
 }
 .pm-picker-empty {
   padding: 24px 12px;
@@ -1484,9 +1529,9 @@ svg.silueta-interactive {
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: rgba(138, 43, 226, 0.15);
-  border: 1px solid rgba(138, 43, 226, 0.3);
-  color: #c084fc;
+  background: rgba(155, 168, 171, 0.15);
+  border: 1px solid rgba(155, 168, 171, 0.3);
+  color: #CCD0CF;
   display: grid;
   place-items: center;
   font-size: 1.25rem;
@@ -1541,18 +1586,18 @@ svg.silueta-interactive {
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
-  background: linear-gradient(135deg, #8a2be2, #9d4edd);
-  color: #fff !important;
+  background: linear-gradient(135deg, #9BA8AB, #B5C0C3);
+  color: #06141B !important;
   font-size: 0.82rem;
   font-weight: 700;
   border-radius: 12px;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(138, 43, 226, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
   transition: all 0.2s ease;
 }
 .cal-btn-asignar:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(138, 43, 226, 0.5);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
   color: #fff !important;
 }
 
@@ -1619,16 +1664,15 @@ svg.silueta-interactive {
 .cal-week-label {
   width: 20px !important;
   flex-shrink: 0 !important;
-  font-size: .48rem !important;
+  font-size: .66rem !important;
   font-weight: 700;
   color: #64748b;
-  text-transform: uppercase;
-  letter-spacing: .2px;
+  letter-spacing: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  writing-mode: vertical-lr;
-  transform: rotate(180deg);
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
 }
 .cal-week-cells {
   display: grid !important;
@@ -1666,28 +1710,28 @@ svg.silueta-interactive {
 }
 .cal-cell.fuera-mes { opacity: .28; }
 .cal-cell.hoy {
-  border-color: #8a2be2 !important;
-  background: rgba(138, 43, 226, 0.2) !important;
+  border-color: #9BA8AB !important;
+  background: rgba(155, 168, 171, 0.2) !important;
 }
 .cal-cell.hoy .cal-day-num { color: #fff; font-weight: 800; }
 .cal-cell.entrenado {
-  border-color: rgba(138,43,226,.35);
-  background: rgba(138,43,226,.12);
+  border-color: rgba(155, 168, 171, .35);
+  background: rgba(155, 168, 171, .12);
 }
 .cal-cell.entrenado .cal-day-num { color: #f1f5f9; font-weight: 700; }
 .cal-cell.entrenado:hover {
-  border-color: rgba(157,78,221,.7);
-  background: rgba(157,78,221,.22);
+  border-color: rgba(155, 168, 171, .7);
+  background: rgba(155, 168, 171, .22);
   transform: scale(1.05);
 }
 .cal-cell.selected {
-  border-color: #c084fc !important;
-  background: rgba(138,43,226,.28) !important;
-  box-shadow: 0 0 0 2px rgba(138,43,226,.45);
+  border-color: #CCD0CF !important;
+  background: rgba(155, 168, 171, .28) !important;
+  box-shadow: 0 0 0 2px rgba(155, 168, 171, .45);
 }
 .cal-cell.hoy.entrenado {
-  border-color: #a855f7 !important;
-  background: rgba(138, 43, 226, 0.3) !important;
+  border-color: #B5C0C3 !important;
+  background: rgba(155, 168, 171, 0.3) !important;
 }
 .cal-cell.planificado {
   border-color: rgba(251,191,36,.25);
@@ -1705,15 +1749,15 @@ svg.silueta-interactive {
   transform: scale(1.03);
 }
 .cal-cell:focus-visible {
-  outline: 2px solid #8a2be2;
+  outline: 2px solid #9BA8AB;
   outline-offset: 2px;
 }
 .cal-dot {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #a855f7;
-  box-shadow: 0 0 6px rgba(168, 85, 247, 0.9);
+  background: #B5C0C3;
+  box-shadow: none;
   flex-shrink: 0;
 }
 .cal-dot.incompleto {
@@ -1747,35 +1791,42 @@ svg.silueta-interactive {
 .cal-legend-item { display: inline-flex; align-items: center; gap: 6px; }
 .cal-legend-today {
   width: 8px; height: 8px; border-radius: 2px;
-  border: 1px solid #8a2be2; background: rgba(138, 43, 226, 0.35);
+  border: 1px solid #9BA8AB; background: rgba(155, 168, 171, 0.35);
 }
 
-/* ── Detalle de Rutina debajo del Calendario (Bento UI) ── */
+/* ── Detalle de Rutina debajo del Calendario (Bento UI Compacto) ── */
 .cal-rutina-dia-inline {
-  margin-top: 20px;
+  margin-top: 14px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-  padding: 18px 20px;
+  border-radius: 16px;
+  padding: 13px 14px;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   transition: all 0.25s ease;
+}
+.crdi-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
 }
 .crdi-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  padding-bottom: 12px;
-  margin-bottom: 16px;
+  padding-bottom: 9px;
+  margin-bottom: 10px;
   flex-wrap: wrap;
   gap: 8px;
 }
 .crdi-eyebrow {
   font-size: 0.72rem;
   font-weight: 800;
-  color: #8b5cf6;
+  color: #9BA8AB;
   text-transform: uppercase;
   letter-spacing: 0.8px;
   display: block;
@@ -1795,9 +1846,9 @@ svg.silueta-interactive {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(138, 43, 226, 0.18);
-  border: 1px solid rgba(138, 43, 226, 0.35);
-  color: #d8b4fe;
+  background: rgba(155, 168, 171, 0.18);
+  border: 1px solid rgba(155, 168, 171, 0.35);
+  color: #CCD0CF;
 }
 .crdi-badge.badge-completado {
   background: rgba(52, 211, 153, 0.15);
@@ -1823,17 +1874,9 @@ svg.silueta-interactive {
 /* ── Botón Discreto de Eliminar Rutina ── */
 .crdi-btn-del-rutina {
   background: rgba(239, 68, 68, 0.08);
-  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.25);
   color: #f87171;
-  font-size: 0.76rem;
-  font-weight: 700;
-  padding: 5px 12px;
-  border-radius: 8px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
   cursor: pointer;
-  transition: all 0.2s ease;
 }
 .crdi-btn-del-rutina:hover {
   background: rgba(239, 68, 68, 0.18);
@@ -1842,27 +1885,27 @@ svg.silueta-interactive {
   transform: translateY(-1px);
 }
 
-/* ── Barra de Días Programados (Estilo Atleta) ── */
+/* ── Barra de Días Programados (Estilo Atleta Compacto) ── */
 .crdi-days-bar {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: 6px;
+  margin-bottom: 10px;
   overflow-x: auto;
-  padding-bottom: 4px;
+  padding-bottom: 2px;
 }
 .crdi-day-chip {
-  padding: 8px 16px;
-  border-radius: 12px;
+  padding: 6px 12px;
+  border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.04);
   color: #94a3b8;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   transition: all 0.2s ease;
   white-space: nowrap;
 }
@@ -1872,39 +1915,40 @@ svg.silueta-interactive {
   border-color: rgba(255, 255, 255, 0.15);
 }
 .crdi-day-chip.active {
-  background: linear-gradient(135deg, #8a2be2, #9d4edd);
-  color: #fff;
+  background: linear-gradient(135deg, #9BA8AB, #B5C0C3);
+  color: #06141B;
   font-weight: 800;
   border-color: transparent;
-  box-shadow: 0 4px 12px rgba(138, 43, 226, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
 }
 
 .crdi-rutina-card {
   background: transparent !important;
   border: none !important;
-  padding: 0 0 10px 0 !important;
-  margin-bottom: 6px;
+  padding: 0 0 6px 0 !important;
+  margin-bottom: 4px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   flex-wrap: nowrap;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
 }
 .crdi-rutina-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
   margin-left: auto;
 }
 .crdi-btn-action {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 15px;
-  border-radius: 10px;
-  font-size: 0.82rem;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  font-size: 0.76rem;
   font-weight: 700;
   border: 1px solid transparent;
   cursor: pointer;
@@ -1913,34 +1957,34 @@ svg.silueta-interactive {
   white-space: nowrap;
 }
 .crdi-btn-guardar {
-  background: rgba(139, 92, 246, 0.16);
-  border-color: rgba(139, 92, 246, 0.35);
-  color: #d8b4fe;
+  background: rgba(155, 168, 171, 0.16);
+  border-color: rgba(155, 168, 171, 0.35);
+  color: #CCD0CF;
 }
 .crdi-btn-guardar:hover {
-  background: rgba(139, 92, 246, 0.28);
+  background: rgba(155, 168, 171, 0.28);
   color: #fff;
   transform: translateY(-1px);
 }
 .crdi-btn-actualizar {
-  background: linear-gradient(135deg, rgba(138, 43, 226, 0.25), rgba(168, 85, 247, 0.35));
-  border-color: rgba(168, 85, 247, 0.5);
+  background: linear-gradient(135deg, rgba(155, 168, 171, 0.25), rgba(155, 168, 171, 0.35));
+  border-color: rgba(155, 168, 171, 0.5);
   color: #fff;
 }
 .crdi-btn-actualizar:hover {
-  background: linear-gradient(135deg, #8a2be2, #9333ea);
+  background: linear-gradient(135deg, #9BA8AB, #9BA8AB);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(138, 43, 226, 0.35);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
 }
 .crdi-btn-guardar-cambios {
-  background: linear-gradient(135deg, #8a2be2, #a855f7);
-  color: #fff;
+  background: linear-gradient(135deg, #9BA8AB, #B5C0C3);
+  color: #06141B;
   font-weight: 800;
-  box-shadow: 0 4px 14px rgba(138, 43, 226, 0.4);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
 }
 .crdi-btn-guardar-cambios:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(138, 43, 226, 0.55);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
 }
 .crdi-btn-cancelar {
   background: rgba(255, 255, 255, 0.08);
@@ -1962,7 +2006,7 @@ svg.silueta-interactive {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .ex-block:hover {
-  border-color: rgba(138, 43, 226, 0.3);
+  border-color: rgba(155, 168, 171, 0.3);
 }
 .ex-block-head {
   display: flex;
@@ -1974,12 +2018,12 @@ svg.silueta-interactive {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(139,92,246,.15);
-  border: 1.5px solid rgba(139,92,246,.35);
+  background: rgba(155, 168, 171, .15);
+  border: 1.5px solid rgba(155, 168, 171, .35);
   display: grid;
   place-items: center;
   font-size: 1.15rem;
-  color: #d8b4fe;
+  color: #CCD0CF;
   flex-shrink: 0;
   position: relative;
   overflow: hidden;
@@ -2056,14 +2100,14 @@ svg.silueta-interactive {
   color: #fff;
 }
 .impl-chip.active {
-  background: rgba(139,92,246,0.18);
-  border-color: rgba(139,92,246,0.45);
-  color: #d8b4fe;
+  background: rgba(155, 168, 171, 0.18);
+  border-color: rgba(155, 168, 171, 0.45);
+  color: #CCD0CF;
 }
 .impl-chip.active[data-impl="mancuerna"] {
-  background: rgba(168,85,247,0.18);
-  border-color: rgba(168,85,247,0.5);
-  color: #c084fc;
+  background: rgba(155, 168, 171, 0.18);
+  border-color: rgba(155, 168, 171, 0.5);
+  color: #CCD0CF;
 }
 .impl-chip.active[data-impl="sin_peso"] {
   background: rgba(34,197,94,0.15);
@@ -2132,7 +2176,7 @@ svg.silueta-interactive {
 }
 .ex-rest-label {
   font-size: .78rem;
-  color: #a78bfa;
+  color: #B5C0C3;
   font-weight: 600;
 }
 .ex-rest-input {
@@ -2175,8 +2219,8 @@ svg.silueta-interactive {
   font-size: .58rem;
   padding: 1px 4px;
   border-radius: 4px;
-  background: rgba(139,92,246,.25);
-  color: #c4b5fd;
+  background: rgba(155, 168, 171, .25);
+  color: #CCD0CF;
   font-weight: 800;
 }
 .ex-block.rir-disabled .rir-status-pill {
@@ -2208,9 +2252,9 @@ svg.silueta-interactive {
   place-items: center;
   font-size: .83rem;
   font-weight: 800;
-  border: 1.5px solid rgba(139,92,246,.35);
-  background: rgba(139,92,246,.14);
-  color: #a78bfa;
+  border: 1.5px solid rgba(155, 168, 171, .35);
+  background: rgba(155, 168, 171, .14);
+  color: #B5C0C3;
   justify-self: center;
   cursor: pointer;
   padding: 0;
@@ -2218,7 +2262,7 @@ svg.silueta-interactive {
   transition: transform .15s, border-color .15s, background .15s;
 }
 .set-badge:active { transform: scale(.92); }
-.set-badge[data-type="normal"]        { background:rgba(139,92,246,.14); color:#a78bfa; border-color:rgba(139,92,246,.35); }
+.set-badge[data-type="normal"]        { background:rgba(155, 168, 171, .14); color:#B5C0C3; border-color:rgba(155, 168, 171, .35); }
 .set-badge[data-type="calentamiento"] { background:rgba(251,191,36,.16); color:#fbbf24; border-color:rgba(251,191,36,.4); }
 .set-badge[data-type="fallo"]         { background:rgba(248,113,113,.16); color:#f87171; border-color:rgba(248,113,113,.4); }
 .set-badge[data-type="drop"]          { background:rgba(96,165,250,.16); color:#60a5fa; border-color:rgba(96,165,250,.4); }
@@ -2240,7 +2284,7 @@ svg.silueta-interactive {
   transition: border-color 0.2s ease;
 }
 .set-input:focus {
-  border-color: #8a2be2;
+  border-color: #9BA8AB;
   background: rgba(255,255,255,0.08);
 }
 .set-input:disabled {
@@ -2255,18 +2299,18 @@ svg.silueta-interactive {
   width: calc(100% - 28px);
   margin: 10px 14px 14px;
   min-height: 40px;
-  background: rgba(139,92,246,.06);
-  border: 1.5px dashed rgba(139,92,246,.35);
+  background: rgba(155, 168, 171, .06);
+  border: 1.5px dashed rgba(155, 168, 171, .35);
   border-radius: 12px;
-  color: #d8b4fe;
+  color: #CCD0CF;
   font-size: .82rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 .btn-add-set:hover {
-  background: rgba(139,92,246,.14);
-  border-color: #8a2be2;
+  background: rgba(155, 168, 171, .14);
+  border-color: #9BA8AB;
   color: #fff;
 }
 
@@ -2570,17 +2614,17 @@ svg.silueta-interactive {
   line-height: 1.35;
 }
 
-/* ── Tarjetas de Ejercicios Limpias (Modo Lectura) ── */
+/* ── Tarjetas de Ejercicios Limpias y Compactas (Modo Lectura) ── */
 .crdi-ejercicios-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 6px;
 }
 .crdi-ej-card {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 16px;
-  margin-bottom: 12px;
+  border-radius: 12px;
+  margin-bottom: 0;
   overflow: hidden;
   transition: all 0.2s ease;
 }
@@ -2592,26 +2636,26 @@ svg.silueta-interactive {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 13px 18px;
+  padding: 9px 12px;
   cursor: pointer;
   user-select: none;
-  gap: 10px;
+  gap: 8px;
 }
 .crdi-ej-head-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 9px;
   min-width: 0;
   flex: 1;
 }
 .crdi-ej-num {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
   background: rgba(255, 255, 255, 0.06);
   display: grid;
   place-items: center;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 800;
   color: #9ca3af;
   flex-shrink: 0;
@@ -2622,45 +2666,45 @@ svg.silueta-interactive {
   min-width: 0;
 }
 .crdi-ej-nombre {
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: #fff;
-  line-height: 1.3;
+  line-height: 1.25;
   word-break: break-word;
 }
 .crdi-ej-head-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-shrink: 0;
 }
 .crdi-ej-chevron {
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   color: #64748b;
   transition: transform 0.25s ease;
 }
 .crdi-ej-card:not(.is-collapsed) .crdi-ej-chevron {
   transform: rotate(180deg);
-  color: #a78bfa;
+  color: #9BA8AB;
 }
 .crdi-ej-card:not(.is-collapsed) {
-  border-color: rgba(138, 43, 226, 0.35);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  border-color: rgba(155, 168, 171, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
 }
 .crdi-ej-body {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding 0.25s ease;
-  padding: 0 18px;
+  transition: max-height 0.26s cubic-bezier(0.4, 0, 0.2, 1), padding 0.22s ease;
+  padding: 0 12px;
 }
 .crdi-ej-card:not(.is-collapsed) .crdi-ej-body {
-  max-height: 480px;
+  max-height: 440px;
   overflow-y: auto !important;
   overflow-x: hidden !important;
   -webkit-overflow-scrolling: touch;
-  padding: 2px 18px 16px;
+  padding: 0 12px 10px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(138, 43, 226, 0.45) rgba(255, 255, 255, 0.02);
+  scrollbar-color: rgba(155, 168, 171, 0.45) rgba(255, 255, 255, 0.02);
 }
 .crdi-ej-card:not(.is-collapsed) .crdi-ej-body::-webkit-scrollbar {
   width: 6px;
@@ -2670,55 +2714,55 @@ svg.silueta-interactive {
   border-radius: 4px;
 }
 .crdi-ej-card:not(.is-collapsed) .crdi-ej-body::-webkit-scrollbar-thumb {
-  background: rgba(138, 43, 226, 0.4);
+  background: rgba(155, 168, 171, 0.4);
   border-radius: 4px;
 }
 .crdi-ej-card:not(.is-collapsed) .crdi-ej-body::-webkit-scrollbar-thumb:hover {
-  background: rgba(138, 43, 226, 0.7);
+  background: rgba(155, 168, 171, 0.7);
 }
 
-/* Tabla de series dentro del acordeón (Modo Lectura) */
+/* Tabla de series dentro del acordeón (Modo Lectura Compacto) */
 .crdi-series-table {
   width: 100%;
   display: flex;
   flex-direction: column;
-  margin-top: 6px;
+  margin-top: 2px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding-top: 8px;
+  padding-top: 5px;
 }
 .crdi-st-head {
   display: grid;
-  grid-template-columns: 50px 1fr 1fr 60px;
-  gap: 8px;
-  padding: 4px 6px;
-  font-size: 0.65rem;
+  grid-template-columns: 42px 1fr 1fr 54px;
+  gap: 6px;
+  padding: 2px 4px 4px;
+  font-size: 0.62rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #64748b;
 }
 .crdi-st-head.no-rir {
-  grid-template-columns: 50px 1fr 1fr;
+  grid-template-columns: 42px 1fr 1fr;
 }
 .crdi-st-row {
   display: grid;
-  grid-template-columns: 50px 1fr 1fr 60px;
-  gap: 8px;
+  grid-template-columns: 42px 1fr 1fr 54px;
+  gap: 6px;
   align-items: center;
-  padding: 7px 6px;
-  border-radius: 8px;
-  font-size: 0.82rem;
+  padding: 4px 4px;
+  border-radius: 6px;
+  font-size: 0.79rem;
   color: #cbd5e1;
 }
 .crdi-st-row.no-rir {
-  grid-template-columns: 50px 1fr 1fr;
+  grid-template-columns: 42px 1fr 1fr;
 }
 .crdi-st-row:nth-child(even) {
   background: rgba(255, 255, 255, 0.02);
 }
 .crdi-st-badge-serie {
   font-weight: 800;
-  color: #a78bfa;
+  color: #B5C0C3;
 }
 .crdi-st-val {
   font-weight: 700;
@@ -2738,17 +2782,17 @@ svg.silueta-interactive {
   padding: 13px 20px;
   border-radius: 12px;
   border: none;
-  background: linear-gradient(135deg, #8a2be2, #9333ea);
-  color: #fff;
+  background: linear-gradient(135deg, #9BA8AB, #9BA8AB);
+  color: #06141B;
   font-size: 0.92rem;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(138, 43, 226, 0.4);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
   transition: all 0.2s ease;
   width: 100%;
 }
 .crdi-btn-save-big:hover {
-  box-shadow: 0 6px 20px rgba(138, 43, 226, 0.6);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
   transform: translateY(-1px);
 }
 .crdi-empty-box {
@@ -2765,8 +2809,8 @@ svg.silueta-interactive {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #8a2be2;
-  color: #fff;
+  background: #9BA8AB;
+  color: #06141B;
   padding: 8px 16px;
   border-radius: 10px;
   font-size: 0.82rem;
@@ -2778,8 +2822,8 @@ svg.silueta-interactive {
   transition: transform 0.15s, background 0.15s;
 }
 .crdi-btn-asignar:hover {
-  background: #7922c7;
-  color: #fff;
+  background: #B5C0C3;
+  color: #06141B;
   transform: translateY(-1px);
 }
 
@@ -2810,7 +2854,7 @@ svg.silueta-interactive {
   overscroll-behavior: contain;
   box-sizing: border-box;
   background: #15151a !important;
-  border-top: 1px solid rgba(138, 43, 226, 0.3);
+  border-top: 1px solid rgba(155, 168, 171, 0.3);
   border-radius: 24px 24px 0 0;
   padding: 24px 20px 40px 20px;
   box-shadow: 0 -16px 48px rgba(0,0,0,.65);
@@ -2851,13 +2895,13 @@ svg.silueta-interactive {
   background: rgba(255,255,255,.07); color: #9ca3af;
 }
 .dia-modal-badge:empty { display: none; }
-.dia-modal-badge.modo-historial     { background: rgba(138,43,226,.18); color: #c4a3ff; }
+.dia-modal-badge.modo-historial     { background: rgba(155, 168, 171, .18); color: #CCD0CF; }
 .dia-modal-badge.modo-incompleta    { background: rgba(239,68,68,.2); color: #f87171; border: 1px solid rgba(239,68,68,.4); display: inline-flex; align-items: center; gap: 4px; }
-.dia-modal-badge.modo-hoy           { background: rgba(138,43,226,.30); color: #fff; }
+.dia-modal-badge.modo-hoy           { background: rgba(155, 168, 171, .30); color: #fff; }
 .dia-modal-badge.modo-planificacion { background: rgba(251,191,36,.15); color: #fbbf24; }
 .dia-modal-badge.est-completado     { background: rgba(74,222,128,.15); color: #4ade80; }
 .dia-modal-badge.est-parcial        { background: rgba(251,191,36,.15); color: #fbbf24; }
-.dia-modal-badge.est-pendiente      { background: rgba(167,139,250,.18); color: #c4b5fd; }
+.dia-modal-badge.est-pendiente      { background: rgba(155, 168, 171, .18); color: #CCD0CF; }
 
 .dm-incompleta-banner {
   display: flex; align-items: flex-start; gap: 12px;
@@ -2874,7 +2918,7 @@ svg.silueta-interactive {
   font-size: 1rem; transition: background .2s, color .2s;
 }
 .dia-modal-close:hover { background: rgba(255,255,255,.14); color: #fff; }
-.dia-modal-close:focus-visible, .dm-btn-rutina:focus-visible { outline: 2px solid #b388ff; outline-offset: 2px; }
+.dia-modal-close:focus-visible, .dm-btn-rutina:focus-visible { outline: 2px solid #B5C0C3; outline-offset: 2px; }
 .dia-modal-body { padding: 0; }
 .dia-modal-loading {
   display: flex; align-items: center; justify-content: center;
@@ -2883,25 +2927,25 @@ svg.silueta-interactive {
 @keyframes spin-modal { to { transform: rotate(360deg); } }
 .dia-modal-spinner {
   width: 22px; height: 22px; border-radius: 50%;
-  border: 2px solid rgba(255,255,255,.12); border-top-color: #8a2be2;
+  border: 2px solid rgba(255,255,255,.12); border-top-color: #9BA8AB;
   animation: spin-modal .7s linear infinite;
 }
 .dia-modal-empty { text-align: center; padding: 28px 8px 8px; color: #9ca3af; }
-.dia-modal-empty i { font-size: 2.2rem; display: block; margin-bottom: 12px; color: #6d4aa8; }
+.dia-modal-empty i { font-size: 2.2rem; display: block; margin-bottom: 12px; color: #9BA8AB; }
 .dia-modal-empty p { font-size: .88rem; line-height: 1.5; margin: 0; }
 .dia-modal-empty .dm-btn-rutina { margin-top: 18px; }
 
 /* Contenido modal */
 .dm-rutina {
   display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 12px;
-  background: rgba(138,43,226,.10); border: 1px solid rgba(138,43,226,.25); border-radius: 16px;
+  background: rgba(155, 168, 171, .10); border: 1px solid rgba(155, 168, 171, .25); border-radius: 16px;
 }
-.dm-rutina > i { font-size: 1.4rem; color: #b388ff; flex-shrink: 0; }
+.dm-rutina > i { font-size: 1.4rem; color: #B5C0C3; flex-shrink: 0; }
 .dm-rutina-nombre { font-size: .95rem; font-weight: 800; color: #fff; overflow-wrap: anywhere; }
 .dm-rutina-fecha  { font-size: .72rem; color: #9ca3af; margin-top: 2px; }
 .dm-section-label {
   font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
-  color: #a78bfa; margin: 0 0 8px;
+  color: #B5C0C3; margin: 0 0 8px;
 }
 .dm-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; }
 .dm-stat {
@@ -2923,7 +2967,7 @@ svg.silueta-interactive {
   font-size: .6rem; font-weight: 800; padding: 3px 9px; border-radius: 20px;
   display: inline-flex; align-items: center; gap: 4px; text-transform: capitalize;
 }
-.dm-equip { background: rgba(138,43,226,.2); color: #d8b4fe; border: 1px solid rgba(138,43,226,.35); }
+.dm-equip { background: rgba(155, 168, 171, .2); color: #CCD0CF; border: 1px solid rgba(155, 168, 171, .35); }
 .dm-grupo-chip { background: rgba(255,255,255,.07); color: #9ca3af; }
 .dm-table { width: 100%; border-collapse: collapse; }
 .dm-table th {
@@ -2942,7 +2986,7 @@ svg.silueta-interactive {
   width: 26px; height: 26px; border-radius: 50%;
   display: inline-grid; place-items: center;
   font-size: .72rem; font-weight: 900;
-  background: rgba(139,92,246,.18); color: #a78bfa;
+  background: rgba(155, 168, 171, .18); color: #B5C0C3;
 }
 .dm-set-badge[data-t="calentamiento"] { background: rgba(251,191,36,.18);  color: #fbbf24; }
 .dm-set-badge[data-t="fallo"]         { background: rgba(248,113,113,.18); color: #f87171; }
@@ -2956,16 +3000,16 @@ svg.silueta-interactive {
 .dm-btn-rutina {
   display: flex; align-items: center; justify-content: center; gap: 8px;
   width: 100%; box-sizing: border-box; padding: 14px; margin-top: 18px;
-  background: linear-gradient(135deg, #8a2be2, #9d4edd);
-  color: #fff; font-size: .92rem; font-weight: 800;
+  background: linear-gradient(135deg, #9BA8AB, #B5C0C3);
+  color: #06141B; font-size: .92rem; font-weight: 800;
   border: none; border-radius: 14px; cursor: pointer; text-decoration: none;
-  box-shadow: 0 6px 20px rgba(138,43,226,.4); transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32); transition: transform .2s, box-shadow .2s;
 }
-.dm-btn-rutina:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(138,43,226,.5); color: #fff; }
+.dm-btn-rutina:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32); color: #fff; }
 .dm-grafica-toggle-btn {
-  background: rgba(138, 43, 226, 0.15);
-  border: 1px solid rgba(138, 43, 226, 0.35);
-  color: #c084fc;
+  background: rgba(155, 168, 171, 0.15);
+  border: 1px solid rgba(155, 168, 171, 0.35);
+  color: #CCD0CF;
   font-size: 0.72rem;
   font-weight: 700;
   border-radius: 8px;
@@ -2978,8 +3022,8 @@ svg.silueta-interactive {
   margin-left: auto;
 }
 .dm-grafica-toggle-btn:hover {
-  background: rgba(138, 43, 226, 0.3);
-  border-color: #c084fc;
+  background: rgba(155, 168, 171, 0.3);
+  border-color: #CCD0CF;
   color: #fff;
 }
 .dm-grafica-sesion-wrap {
@@ -3088,7 +3132,7 @@ svg.silueta-interactive {
   background: rgba(255,255,255,.06);
   border: 1px solid rgba(255,255,255,.1);
   border-radius: 12px;
-  color: #c4b5fd;
+  color: #CCD0CF;
   font-size: .82rem;
   font-weight: 700;
   cursor: pointer;
@@ -3142,7 +3186,7 @@ svg.silueta-interactive {
   outline: none;
   box-sizing: border-box;
 }
-.pf-cats-search:focus { border-color: #8a2be2; }
+.pf-cats-search:focus { border-color: #9BA8AB; }
 .pf-cats-panel.hidden { display: none; }
 .pf-cat-section {
   font-size: .68rem;
@@ -3174,7 +3218,7 @@ svg.silueta-interactive {
   position: relative;
   transition: background .18s, border-color .18s, transform .15s;
 }
-.pf-cat-card:hover { background: rgba(139,92,246,.14); border-color: rgba(139,92,246,.42); }
+.pf-cat-card:hover { background: rgba(155, 168, 171, .14); border-color: rgba(155, 168, 171, .42); }
 .pf-cat-card:active { transform: scale(.97); }
 .pf-cat-card::after {
   content: '';
@@ -3192,11 +3236,11 @@ svg.silueta-interactive {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(139,92,246,.14);
+  background: rgba(155, 168, 171, .14);
   display: grid;
   place-items: center;
   font-size: 1.08rem;
-  color: #c4b5fd;
+  color: #CCD0CF;
   flex-shrink: 0;
 }
 .pf-ex-list {
@@ -3221,8 +3265,8 @@ svg.silueta-interactive {
 .pf-ex-item:hover { background: rgba(255,255,255,.06); }
 .pf-ex-item:active { transform: scale(.985); }
 .pf-ex-item.selected {
-  border-color: #8a2be2;
-  background: rgba(138,43,226,.14);
+  border-color: #9BA8AB;
+  background: rgba(155, 168, 171, .14);
 }
 .pf-ex-thumb {
   width: 44px;
@@ -3230,12 +3274,12 @@ svg.silueta-interactive {
   border-radius: 50%;
   flex-shrink: 0;
   overflow: hidden;
-  background: rgba(139,92,246,.15);
-  border: 1.5px solid rgba(139,92,246,.28);
+  background: rgba(155, 168, 171, .15);
+  border: 1.5px solid rgba(155, 168, 171, .28);
   display: grid;
   place-items: center;
   font-size: 1.15rem;
-  color: #c4b5fd;
+  color: #CCD0CF;
   position: relative;
 }
 .pf-ex-thumb img {
@@ -3267,14 +3311,14 @@ svg.silueta-interactive {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #8a2be2;
+  background: #9BA8AB;
   display: grid;
   place-items: center;
   flex-shrink: 0;
   opacity: 0;
   transform: scale(.5);
   transition: opacity .16s, transform .18s cubic-bezier(0.34,1.56,0.64,1);
-  color: #fff;
+  color: #06141B;
   font-size: .75rem;
 }
 .pf-ex-item.selected .pf-ex-check { opacity: 1; transform: scale(1); }
@@ -3297,14 +3341,14 @@ svg.silueta-interactive {
   gap: 8px;
   width: 100%;
   min-height: 50px;
-  background: linear-gradient(135deg, #8a2be2, #9d4edd);
+  background: linear-gradient(135deg, #9BA8AB, #B5C0C3);
   border: none;
   border-radius: 16px;
-  color: #fff;
+  color: #06141B;
   font-size: .96rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 6px 24px rgba(138,43,226,.45);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
 }
 .pf-cats-btn-confirm .confirm-count {
   background: rgba(255,255,255,.25);
@@ -3322,7 +3366,7 @@ svg.silueta-interactive {
 <div class="row justify-content-center">
   <div class="col-lg-8">
     <div class="aurora-card" style="padding: 24px; margin-bottom: 24px; border-radius: 20px; overflow: hidden; position: relative;">
-      <div class="aurora-glow" style="background:rgba(139,92,246,.07)"></div>
+      <div class="aurora-glow" style="background:rgba(155, 168, 171, .07)"></div>
       <!-- Top Action Bar (Volver + Acciones) -->
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;position:relative;z-index:2;gap:10px;">
         <button onclick="history.back()" class="btn-xp btn-secondary" style="padding:8px 14px;border-radius:12px;display:inline-flex;align-items:center;gap:6px;font-size:0.85rem;" title="Volver">
@@ -3345,31 +3389,18 @@ svg.silueta-interactive {
 
       <!-- Hero Atleta (Centrado, jerarquía limpia, sin comprimir) -->
       <div style="display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:20px;position:relative;z-index:2;">
-        <div class="atleta-avatar" style="width:64px;height:64px;font-size:1.6rem;margin-bottom:12px;background:linear-gradient(135deg,rgba(168,85,247,0.25),rgba(59,130,246,0.25));border:2px solid rgba(168,85,247,0.4);box-shadow:0 8px 24px rgba(139,92,246,0.25);">
+        <div class="atleta-avatar" style="width:64px;height:64px;font-size:1.6rem;margin-bottom:12px;background:linear-gradient(135deg,rgba(155, 168, 171, 0.25),rgba(59,130,246,0.25));border:2px solid rgba(155, 168, 171, 0.4);box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);">
           <?= mb_strtoupper(mb_substr($cliente['nombre'],0,1)) ?>
         </div>
-        <h2 style="font-size:1.35rem;font-weight:800;color:#f8fafc;margin:0 0 4px 0;letter-spacing:-0.02em;word-break:break-word;max-width:100%;">
+        <h2 style="font-size:1.35rem;font-weight:800;color:#f8fafc;margin:0 0 6px 0;letter-spacing:-0.02em;word-break:break-word;max-width:100%;">
           <?= e($cliente['nombre']) ?>
         </h2>
-        <div style="font-size:0.85rem;color:#94a3b8;margin-bottom:12px;word-break:break-all;">
-          <?= e($cliente['email']) ?>
-        </div>
 
-        <!-- Meta Pills (Métricas físicas y días - sin duplicar metas) -->
+        <?php if (($cliente['estado_cuenta'] ?? '') === 'pendiente'): ?>
         <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center;max-width:100%;">
-          <?php if (($cliente['estado_cuenta'] ?? '') === 'pendiente'): ?>
           <span class="atleta-meta-pill" style="border-color:#f59e0b;color:#f59e0b;background:rgba(245,158,11,0.12);font-weight:700;margin:0;"><i class="ti ti-clock"></i> Pendiente de activación</span>
-          <?php endif; ?>
-          <?php if($cliente['peso_kg']): ?>
-          <span class="atleta-meta-pill" style="margin:0;"><i class="ti ti-scale"></i> <?= $cliente['peso_kg'] ?> kg</span>
-          <?php endif; ?>
-          <?php if($cliente['altura_cm']): ?>
-          <span class="atleta-meta-pill" style="margin:0;"><i class="ti ti-ruler"></i> <?= $cliente['altura_cm'] ?> cm</span>
-          <?php endif; ?>
-          <?php if(!empty($diasAtleta)): ?>
-          <span class="atleta-meta-pill" style="margin:0;"><i class="ti ti-calendar-week"></i> <?= count($diasAtleta) ?> d&iacute;as/semana</span>
-          <?php endif; ?>
         </div>
+        <?php endif; ?>
       </div>
 
     <!-- Meta del Atleta (formato limpio solicitado) -->
@@ -3379,7 +3410,7 @@ svg.silueta-interactive {
     ?>
     <?php if ($metaTexto !== ''): ?>
     <div class="mb-3" style="padding:10px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;font-size:0.84rem;color:#e2e8f0;line-height:1.4;">
-      <strong style="color:#b388ff;font-weight:700;">Meta:</strong> <?= e($metaTexto) ?>
+      <strong style="color:#B5C0C3;font-weight:700;">Meta:</strong> <?= e($metaTexto) ?>
     </div>
     <?php endif; ?>
     <?php endif; ?>
@@ -3403,23 +3434,24 @@ svg.silueta-interactive {
     <!-- -- Tab: Stats -- -->
     <div class="xpf-panel <?= $tabInicial === 'stats' ? 'active' : '' ?>" id="panel-stats">
 
-      <!-- 1. BLOQUE DUAL: PESO CORPORAL Y MEDIDAS CORPORALES (SWIPE CONTAINER) -->
-      <div class="xp-swipe-wrapper mb-3" id="xpSwipeWrapper">
-        <div class="xp-swipe-track" id="xpSwipeTrack">
+      <!-- 1. BLOQUE DUAL: PESO CORPORAL Y MEDIDAS CORPORALES (TABS FIJOS + SWIPE CONTAINER) -->
+      <div class="card-bento mb-3 xp-card-dual">
+        <div class="xp-dual-tabs-row" style="margin-bottom:14px;">
+          <button type="button" id="xpTabBtnPeso" class="xp-dual-tab-btn is-active" onclick="window.xpSlideTo(0)" aria-current="true" title="Ver evolución de Peso">
+            <i class="ti ti-scale" style="color:#fb923c;"></i>
+            <span>Peso</span>
+          </button>
+          <button type="button" id="xpTabBtnMedidas" class="xp-dual-tab-btn is-muted" onclick="window.xpSlideTo(1)" aria-current="false" title="Ver Medidas corporales">
+            <i class="ti ti-ruler-measure" style="color:#06b6d4;"></i>
+            <span>Medidas</span>
+          </button>
+        </div>
 
-          <!-- SLIDE 1: EVOLUCIÓN DE PESO CORPORAL -->
-          <div class="xp-swipe-slide" id="slidePeso">
-            <div class="card-bento" style="padding:18px 20px;">
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-                <div style="font-size:0.95rem;font-weight:700;color:#e2e8f0;display:flex;align-items:center;gap:8px;">
-                  <i class="ti ti-scale" style="color:#fb923c;font-size:1.15rem;"></i> Peso Corporal
-                </div>
-                <a href="javascript:void(0)" onclick="window.xpSlideTo(1)" class="xp-link-medidas-header" title="Toca para ver Medidas Corporales">
-                  <i class="ti ti-ruler-measure" style="color:#06b6d4;font-size:1.15rem;"></i>
-                  <span>Medidas Corporales</span>
-                  <i class="ti ti-arrow-right" style="color:#06b6d4;font-size:0.9rem;margin-left:-2px;"></i>
-                </a>
-              </div>
+        <div class="xp-swipe-wrapper" id="xpSwipeWrapper">
+          <div class="xp-swipe-track" id="xpSwipeTrack">
+
+            <!-- SLIDE 1: EVOLUCIÓN DE PESO CORPORAL -->
+            <div class="xp-swipe-slide is-active" id="slidePeso">
 
               <?php if (!empty($pesoHistorial)): ?>
               <div class="pw-chart-wrap">
@@ -3440,12 +3472,7 @@ svg.silueta-interactive {
 
                 <!-- Gráfica Interactiva Trading Viewport -->
                 <div class="tc-wrap">
-                  <div class="tc-topbar">
-                    <div class="tc-hud" id="tcHudPeso">
-                      <span class="tc-hud-badge"><?= number_format($pesoActual, 1, '.', '') ?> <small>kg</small></span>
-                      <span class="tc-hud-date"><?= !empty($pesoUltimo['fecha']) ? date('d/m/Y', strtotime($pesoUltimo['fecha'])) : '' ?></span>
-                      <span class="tc-hud-diff <?= $deltaClass ?>"><?= ($delta > 0 ? '+' : '') . number_format($delta, 1, '.', '') ?> kg</span>
-                    </div>
+                  <div class="tc-topbar" style="justify-content:flex-end;">
                     <div class="tc-ranges">
                       <button type="button" class="tc-range-btn" data-range="1m">1M</button>
                       <button type="button" class="tc-range-btn" data-range="3m">3M</button>
@@ -3476,25 +3503,11 @@ svg.silueta-interactive {
               </div>
               <?php endif; ?>
             </div>
-          </div>
 
-          <!-- SLIDE 2: MEDIDAS CORPORALES Y SILUETA INTERACTIVA -->
-          <div class="xp-swipe-slide" id="slideMedidas">
-            <div class="card-bento xp-card-slide-medidas">
-              
-              <!-- Header Medidas: Back, Title & Controls -->
-              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-                <div style="display:flex;align-items:center;gap:12px;">
-                  <a href="javascript:void(0)" onclick="window.xpSlideTo(0)" class="xp-link-medidas-header" title="Toca para volver a Peso Corporal">
-                    <i class="ti ti-arrow-left" style="color:#fb923c;font-size:0.95rem;margin-right:-2px;"></i>
-                    <i class="ti ti-scale" style="color:#fb923c;font-size:1.15rem;"></i>
-                    <span>Peso Corporal</span>
-                  </a>
-                  <div style="font-size:0.95rem;font-weight:700;color:#e2e8f0;display:flex;align-items:center;gap:8px;">
-                    <i class="ti ti-ruler-measure" style="color:#06b6d4;font-size:1.2rem;"></i> Medidas Corporales
-                  </div>
-                </div>
-
+            <!-- SLIDE 2: MEDIDAS CORPORALES Y SILUETA INTERACTIVA -->
+            <div class="xp-swipe-slide" id="slideMedidas">
+              <!-- Controles de Medición -->
+              <div style="display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
                 <div class="xp-header-actions-wrap">
                   <!-- Botón Nueva Medición -->
                   <button type="button" class="btn-xp-nuevo-registro" id="btnNuevaMedicion" onclick="activarModoNuevaMedicion()" title="Registrar nuevas medidas">
@@ -3548,14 +3561,16 @@ svg.silueta-interactive {
                     </foreignObject>
                   </g>
 
-                  <!-- 2. SILUETA ANATÓMICA HUMANA FRONTAL (Centrada perfectamente en x=250) -->
+                  <!-- 2. SILUETA ANATÓMICA HUMANA FRONTAL BLANCA (Centrada perfectamente en x=250) -->
                   <?php
-                    $siluetaImgPath = BASE_DIR . '/assets/img/silueta_frontal.png';
-                    $siluetaImgSrc = file_exists($siluetaImgPath)
-                      ? 'data:image/png;base64,' . base64_encode(file_get_contents($siluetaImgPath))
-                      : url('assets/img/silueta_frontal.png');
+                    $siluetaBlancaPath = BASE_DIR . '/assets/img/silueta_frontal_blanca.png';
+                    $siluetaFallbackPath = BASE_DIR . '/assets/img/silueta_frontal.png';
+                    $siluetaUsePath = file_exists($siluetaBlancaPath) ? $siluetaBlancaPath : $siluetaFallbackPath;
+                    $siluetaImgSrc = file_exists($siluetaUsePath)
+                      ? 'data:image/png;base64,' . base64_encode(file_get_contents($siluetaUsePath))
+                      : url('assets/img/silueta_frontal_blanca.png');
                   ?>
-                  <image href="<?= $siluetaImgSrc ?>" x="140" y="42" width="220" height="436" style="opacity:0.95;filter:drop-shadow(0 0 5px rgba(168,85,247,0.4));" />
+                  <image href="<?= $siluetaImgSrc ?>" x="140" y="42" width="220" height="436" style="opacity:0.96;filter: none;" />
 
                   <!-- 3. CALLOUTS LATERALES CONECTADOS (Líneas visibles y nítidas, textos separados y legibles) -->
                   
@@ -3705,7 +3720,7 @@ svg.silueta-interactive {
               <div class="xp-historial-accordion-wrap">
                 <button type="button" class="btn-xp-nuevo-registro" onclick="xpToggleHistorialMedidas()" id="xpBtnToggleHistorial" style="width:100%;justify-content:space-between;background:rgba(255,255,255,0.03);border-color:rgba(255,255,255,0.08);margin-top:14px;">
                   <span style="display:flex;align-items:center;gap:6px;">
-                    <i class="ti ti-history" style="color:#a855f7;"></i> Historial de Mediciones (<span id="xpHistorialCount">0</span>)
+                    <i class="ti ti-history" style="color:#B5C0C3;"></i> Historial de Mediciones (<span id="xpHistorialCount">0</span>)
                   </span>
                   <i class="ti ti-chevron-down" id="xpHistChevron" style="transition:transform 0.2s ease;"></i>
                 </button>
@@ -3718,18 +3733,17 @@ svg.silueta-interactive {
                 </div>
               </div>
             </div>
-          </div>
 
-        </div><!-- /xpSwipeTrack -->
-      </div><!-- /xpSwipeWrapper -->
+          </div><!-- /xpSwipeTrack -->
+        </div><!-- /xpSwipeWrapper -->
+      </div><!-- /xp-card-dual -->
 
       <!-- = = = 2. BLOQUE: PROGRESO POR GRUPO MUSCULAR & RÉCORDS = = = -->
       <div class="card-bento mb-3" style="padding:18px 20px;">
         <div style="margin-bottom:14px;">
           <div style="font-size:0.95rem;font-weight:700;color:#e2e8f0;display:flex;align-items:center;gap:8px;">
-            <i class="ti ti-chart-area-line" style="color:var(--text-purple, #b388ff);font-size:1.15rem;"></i> Progreso por Grupo Muscular
+            <i class="ti ti-chart-area-line" style="color:var(--text-purple, #9BA8AB);font-size:1.15rem;"></i> Progreso por Grupo Muscular
           </div>
-          <div style="font-size:0.75rem;color:#94a3b8;margin-top:2px;">Mejores cargas y récords de fuerza alcanzados por el atleta</div>
         </div>
 
         <!-- Tabs Tren Superior / Inferior -->
@@ -3789,7 +3803,7 @@ svg.silueta-interactive {
             <div class="pm-picker-handle"></div>
             <div class="pm-picker-head">
               <div>
-                <div class="pm-picker-title"><i class="ti ti-barbell" style="color:var(--text-purple, #b388ff);margin-right:6px;"></i> Seleccionar Ejercicio</div>
+                <div class="pm-picker-title"><i class="ti ti-barbell" style="color:var(--text-purple, #B5C0C3);margin-right:6px;"></i> Seleccionar Ejercicio</div>
                 <div class="pm-picker-subtitle" id="pmPickerSubtitle">Grupo: Pecho</div>
               </div>
               <button type="button" class="pm-picker-close" onclick="cerrarModalSelectorEjercicio(null, true)">
@@ -3815,7 +3829,7 @@ svg.silueta-interactive {
         <div class="pm-summary-card" id="pmSummaryCard" style="display:none;margin-top:12px;">
           <div class="pm-summary-stat">
             <div class="pm-summary-lbl"><i class="ti ti-trophy" style="color:#fbbf24"></i> Peso Máximo</div>
-            <div class="pm-summary-val" id="pmStatMax" style="color:var(--text-purple, #b388ff)">—</div>
+            <div class="pm-summary-val" id="pmStatMax" style="color:var(--text-purple, #B5C0C3)">—</div>
             <div class="pm-summary-sub" id="pmStatMaxSub"></div>
           </div>
           <div class="pm-summary-stat">
@@ -3902,7 +3916,7 @@ svg.silueta-interactive {
           <div id="calWeeksContainer">
           <?php foreach ($semanas as $sIdx => $semana): ?>
           <div class="cal-week">
-            <div class="cal-week-label">Sem <?= $sIdx + 1 ?></div>
+            <div class="cal-week-label"><?= $sIdx + 1 ?></div>
             <div class="cal-week-cells">
               <?php foreach ($semana as $dia):
                 $fechaStr   = $dia->format('Y-m-d');
@@ -3952,20 +3966,15 @@ svg.silueta-interactive {
 
         <!-- Detalle de Rutina del Día Seleccionado (Debajo del Calendario) -->
         <div class="cal-rutina-dia-inline" id="calRutinaDiaInline">
-          <div class="crdi-header">
-            <div>
-              <span class="crdi-eyebrow">Rutina Asignada</span>
-              <h3 class="crdi-title" id="crdiTituloFecha">Cargando...</h3>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <div id="crdiBadge" class="crdi-badge" style="display:none;"></div>
-              <button type="button" class="crdi-btn-del-rutina" id="btnDelRutinaTop" style="display:none;" onclick="confirmarEliminarRutinaCompleta()" title="Eliminar rutina completa">
-                <i class="ti ti-trash"></i> Eliminar
-              </button>
-            </div>
+          <div class="crdi-top-row">
+            <span class="crdi-eyebrow" style="margin-bottom:0;">Rutina Asignada</span>
+            <div id="crdiBadge" class="crdi-badge" style="display:none;"></div>
           </div>
           <!-- Barra con solo los días en los que el atleta tiene rutina -->
-          <div class="crdi-days-bar" id="crdiDaysBar"></div>
+          <div class="crdi-days-bar" id="crdiDaysBar" style="margin-bottom:8px;"></div>
+          <div class="crdi-header">
+            <h3 class="crdi-title" id="crdiTituloFecha">Cargando...</h3>
+          </div>
           <div class="crdi-content" id="crdiContent">
             <div class="crdi-empty-box">
               <div class="dia-modal-spinner" aria-hidden="true"></div>
@@ -4013,7 +4022,6 @@ svg.silueta-interactive {
       <div class="xpay-modal xpay-modal-sm" role="dialog" aria-modal="true" aria-labelledby="xpayMontoTitle">
         <button type="button" class="xpay-close" data-xpay-close aria-label="Cerrar"><i class="ti ti-x" aria-hidden="true"></i></button>
         <h4 class="xpay-modal-title" id="xpayMontoTitle">Mensualidad del atleta</h4>
-        <p class="xpay-modal-sub">Define el monto mensual que pagará <?= e($cliente['nombre']) ?>.</p>
         <form id="xpayFormMonto" novalidate>
           <label class="xpay-field" for="xpayInputMonto">
             <span class="xpay-field-label">Monto (USD)</span>
@@ -4051,12 +4059,12 @@ svg.silueta-interactive {
 
     <style>
     /* ═════════════ PAGOS · Glassmorphism (scoped: xpay-) ═════════════ */
-    #panel-pagos { --xpay-row-h: 68px; --xpay-gap: 8px; --xpay-lilac: #8B5CF6; }
+    #panel-pagos { --xpay-row-h: 68px; --xpay-gap: 8px; --xpay-lilac: #9BA8AB; }
 
     /* Cabecera de suscripción */
     .xpay-sub { display:flex; align-items:center; gap:16px; padding:18px 20px; margin-bottom:22px; }
     .xpay-sub-icon { flex-shrink:0; width:46px; height:46px; display:grid; place-items:center; border-radius:14px;
-      font-size:1.35rem; color:#c4b5fd; background:rgba(139,92,246,.14); border:1px solid rgba(139,92,246,.28); }
+      font-size:1.35rem; color:#CCD0CF; background:rgba(155, 168, 171, .14); border:1px solid rgba(155, 168, 171, .28); }
     .xpay-sub-body { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
     .xpay-sub-label { font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#94a3b8; }
     .xpay-sub-amount { font-size:clamp(1.5rem,4vw,1.9rem); font-weight:800; letter-spacing:-.02em; color:#fff; line-height:1.15; }
@@ -4064,34 +4072,34 @@ svg.silueta-interactive {
 
     /* Botones */
     .xpay-btn-lilac { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:40px; padding:9px 16px;
-      border:1px solid rgba(139,92,246,.55); border-radius:12px; cursor:pointer; white-space:nowrap;
-      font-family:inherit; font-weight:600; font-size:.85rem; line-height:1; color:#fff;
-      background:linear-gradient(135deg,#8B5CF6,#7c3aed); box-shadow:0 6px 18px rgba(139,92,246,.28);
+      border:1px solid rgba(155, 168, 171, .55); border-radius:12px; cursor:pointer; white-space:nowrap;
+      font-family:inherit; font-weight:600; font-size:.85rem; line-height:1; color:#06141B;
+      background:linear-gradient(135deg,#9BA8AB,#9BA8AB); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
       transition:transform .2s ease, box-shadow .2s ease, filter .2s ease; }
-    .xpay-btn-lilac:hover { transform:translateY(-1px); box-shadow:0 10px 24px rgba(139,92,246,.4); filter:brightness(1.06); }
+    .xpay-btn-lilac:hover { transform:translateY(-1px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32); filter:brightness(1.06); }
     .xpay-btn-lilac:active { transform:translateY(0); }
     .xpay-btn-lilac:disabled { opacity:.7; cursor:progress; transform:none; }
     .xpay-btn-ghost { min-height:40px; padding:9px 16px; border-radius:12px; cursor:pointer; font-family:inherit; font-weight:600; font-size:.85rem; line-height:1;
       color:#cbd5e1; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); transition:background .2s ease; }
     .xpay-btn-ghost:hover { background:rgba(255,255,255,.1); }
     .xpay-btn-lilac:focus-visible, .xpay-btn-ghost:focus-visible, .xpay-close:focus-visible, .xpay-row:focus-visible, .xpay-list:focus-visible
-      { outline:2px solid rgba(196,181,253,.9); outline-offset:2px; }
+      { outline:2px solid rgba(155, 168, 171, .9); outline-offset:2px; }
 
     /* Encabezado de lista */
     .xpay-list-head { display:flex; align-items:center; gap:10px; margin:0 2px 12px; }
     .xpay-list-title { margin:0; font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#94a3b8; }
-    .xpay-count { padding:2px 9px; border-radius:99px; font-size:.7rem; font-weight:700; color:#c4b5fd;
-      background:rgba(139,92,246,.14); border:1px solid rgba(139,92,246,.25); }
+    .xpay-count { padding:2px 9px; border-radius:99px; font-size:.7rem; font-weight:700; color:#CCD0CF;
+      background:rgba(155, 168, 171, .14); border:1px solid rgba(155, 168, 171, .25); }
 
     /* Lista: EXACTAMENTE 5 filas visibles → 5×alto + 4×gap */
     .xpay-list { display:flex; flex-direction:column; gap:var(--xpay-gap);
       max-height:calc(var(--xpay-row-h) * 5 + var(--xpay-gap) * 4);
       overflow-y:auto; overflow-x:hidden; padding-right:6px; overscroll-behavior:contain;
-      scrollbar-width:thin; scrollbar-color:rgba(139,92,246,.45) transparent; }
+      scrollbar-width:thin; scrollbar-color:rgba(155, 168, 171, .45) transparent; }
     .xpay-list::-webkit-scrollbar { width:6px; }
     .xpay-list::-webkit-scrollbar-track { background:rgba(255,255,255,.02); border-radius:99px; }
-    .xpay-list::-webkit-scrollbar-thumb { background:rgba(139,92,246,.4); border-radius:99px; }
-    .xpay-list::-webkit-scrollbar-thumb:hover { background:rgba(139,92,246,.7); }
+    .xpay-list::-webkit-scrollbar-thumb { background:rgba(155, 168, 171, .4); border-radius:99px; }
+    .xpay-list::-webkit-scrollbar-thumb:hover { background:rgba(155, 168, 171, .7); }
 
     /* Fila de pago */
     .xpay-row { flex:0 0 var(--xpay-row-h); height:var(--xpay-row-h); width:100%; display:flex; align-items:center; gap:14px; padding:0 16px;
@@ -4099,7 +4107,7 @@ svg.silueta-interactive {
       background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); border-radius:16px;
       backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
       transition:background .2s ease, border-color .2s ease, transform .2s ease; }
-    .xpay-row:hover { background:rgba(255,255,255,.08); border-color:rgba(139,92,246,.4); transform:translateX(2px); }
+    .xpay-row:hover { background:rgba(255,255,255,.08); border-color:rgba(155, 168, 171, .4); transform:translateX(2px); }
     .xpay-row.is-locked { cursor:default; }
     .xpay-row.is-locked:hover { border-color:rgba(255,255,255,.12); transform:none; }
     .xpay-dot { flex-shrink:0; width:10px; height:10px; border-radius:50%; }
@@ -4110,8 +4118,8 @@ svg.silueta-interactive {
     .xpay-row-date { font-size:.76rem; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .xpay-row-amount { flex-shrink:0; font-size:1rem; font-weight:700; color:#fff; font-variant-numeric:tabular-nums; }
     .xpay-row-eye { flex-shrink:0; width:32px; height:32px; display:grid; place-items:center; border-radius:10px; font-size:1.05rem;
-      color:#c4b5fd; background:rgba(139,92,246,.12); transition:background .2s ease; }
-    .xpay-row:hover .xpay-row-eye { background:rgba(139,92,246,.28); }
+      color:#CCD0CF; background:rgba(155, 168, 171, .12); transition:background .2s ease; }
+    .xpay-row:hover .xpay-row-eye { background:rgba(155, 168, 171, .28); }
     .xpay-row.is-locked .xpay-row-eye { color:#475569; background:rgba(255,255,255,.04); }
 
 
@@ -4136,7 +4144,7 @@ svg.silueta-interactive {
     .xpay-modal { position:relative; width:100%; max-height:90vh; overflow-y:auto; padding:26px; color:#e2e8f0;
       background:rgba(24,24,40,.78); border:1px solid rgba(255,255,255,.1); border-radius:24px;
       box-shadow:0 30px 80px rgba(0,0,0,.55); transform:translateY(14px) scale(.97); transition:transform .3s cubic-bezier(.16,1,.3,1);
-      scrollbar-width:thin; scrollbar-color:rgba(139,92,246,.45) transparent; }
+      scrollbar-width:thin; scrollbar-color:rgba(155, 168, 171, .45) transparent; }
     .xpay-overlay.is-open .xpay-modal { transform:none; }
     .xpay-modal-sm { max-width:380px; }
     .xpay-modal-lg { max-width:520px; }
@@ -4151,9 +4159,9 @@ svg.silueta-interactive {
     .xpay-field-label { display:block; margin-bottom:8px; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#94a3b8; }
     .xpay-input-wrap { display:flex; align-items:center; gap:8px; padding:0 14px; border-radius:14px;
       background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); transition:border-color .2s ease, box-shadow .2s ease; }
-    .xpay-input-wrap:focus-within { border-color:var(--xpay-lilac); box-shadow:0 0 0 3px rgba(139,92,246,.22); }
+    .xpay-input-wrap:focus-within { border-color:var(--xpay-lilac); box-shadow:0 0 0 3px rgba(155, 168, 171, .22); }
     .xpay-input-wrap.has-error { border-color:#f87171; box-shadow:0 0 0 3px rgba(248,113,113,.18); }
-    .xpay-input-prefix { color:#a78bfa; font-weight:700; font-size:1.1rem; }
+    .xpay-input-prefix { color:#B5C0C3; font-weight:700; font-size:1.1rem; }
     .xpay-input-wrap input { flex:1; min-width:0; height:48px; border:0; outline:0; background:transparent; color:#fff;
       font-family:inherit; font-weight:700; font-size:1.2rem; line-height:1; font-variant-numeric:tabular-nums; }
     .xpay-input-wrap input::placeholder { color:#475569; font-weight:500; }
@@ -4164,15 +4172,15 @@ svg.silueta-interactive {
     @keyframes xpaySpin { to { transform:rotate(360deg); } }
 
     /* Visor de comprobante */
-    .xpay-ref { margin:14px 0 6px; padding:16px 18px; border-radius:18px; background:rgba(139,92,246,.1); border:1px solid rgba(139,92,246,.3); }
-    .xpay-ref-label { display:block; font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#a78bfa; margin-bottom:4px; }
+    .xpay-ref { margin:14px 0 6px; padding:16px 18px; border-radius:18px; background:rgba(155, 168, 171, .1); border:1px solid rgba(155, 168, 171, .3); }
+    .xpay-ref-label { display:block; font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#B5C0C3; margin-bottom:4px; }
     .xpay-ref-value { display:block; font-size:clamp(1.3rem,5vw,1.7rem); font-weight:800; letter-spacing:.02em; color:#fff; word-break:break-all; line-height:1.2; }
     .xpay-ref-value.is-empty { font-size:1rem; font-weight:600; color:#64748b; }
     .xpay-meta { display:flex; flex-wrap:wrap; gap:6px 16px; margin:10px 2px 16px; font-size:.82rem; color:#94a3b8; }
     .xpay-meta b { color:#e2e8f0; font-weight:600; }
     .xpay-proof { display:flex; flex-direction:column; align-items:center; gap:12px; min-height:120px; }
     .xpay-proof img { display:block; max-width:100%; max-height:52vh; object-fit:contain; border-radius:16px; border:1px solid rgba(255,255,255,.1); background:rgba(0,0,0,.25); }
-    .xpay-proof-link { display:inline-flex; align-items:center; gap:6px; font-size:.82rem; font-weight:600; color:#c4b5fd; text-decoration:none; }
+    .xpay-proof-link { display:inline-flex; align-items:center; gap:6px; font-size:.82rem; font-weight:600; color:#CCD0CF; text-decoration:none; }
     .xpay-proof-link:hover { text-decoration:underline; }
 
     @media (max-width:575px) {
@@ -4493,7 +4501,19 @@ function toggleHist(i) {
 function terminarSesionPerfil(sesId) {
   Xp.confirm('¿Terminar sesión?', 'Se marcará la rutina como completada.', async () => {
     const r = await Xp.post('entrenador/terminar-sesion', {sesion_id: sesId, notas: ''});
-    r.ok ? (Xp.toast('success', r.msg), setTimeout(() => location.reload(), 800)) : Xp.toast('error', r.msg);
+    if (r.ok) {
+      if (typeof window.xpInvalidateSwApiCache === 'function') window.xpInvalidateSwApiCache();
+      try {
+        if (window.XP_STATS_SNAPSHOT_ENT && window.XP_STATS_SNAPSHOT_ENT.dias_historial) {
+          delete window.XP_STATS_SNAPSHOT_ENT.dias_historial[fechaGlobalInline];
+        }
+        localStorage.removeItem('xprod_stats_ent_' + CLIENTE_ID_STATS);
+      } catch (_) {}
+      Xp.toast('success', r.msg);
+      cargarDetalleDiaInline(fechaGlobalInline);
+    } else {
+      Xp.toast('error', r.msg);
+    }
   });
 }
 
@@ -4662,7 +4682,7 @@ class TradingWeightChart {
   }
 
   resetHUD() {
-    if (!this.filteredPoints.length) return;
+    if (!this.hudEl || !this.filteredPoints.length) return;
     const last = this.filteredPoints[this.filteredPoints.length - 1];
     const first = this.filteredPoints[0];
     const diffTotal = last.peso - first.peso;
@@ -5006,7 +5026,7 @@ function renderPickerList(ejercicios, activeName) {
           <div class="pm-picker-item-sub">${fechaFmt}</div>
         </div>
         <div class="pm-picker-item-right">
-          ${isAct ? '<i class="ti ti-check" style="color:#b388ff;font-size:1.15rem;"></i>' : ''}
+          ${isAct ? '<i class="ti ti-check" style="color:#B5C0C3;font-size:1.15rem;"></i>' : ''}
         </div>
       </div>
     `;
@@ -5278,8 +5298,8 @@ function renderChartEjercicio(versionIdx = null) {
 
   const ctx = canvas.getContext('2d');
   const gradient = ctx.createLinearGradient(0, 0, 0, 200);
-  gradient.addColorStop(0, 'rgba(168, 85, 247, 0.9)');
-  gradient.addColorStop(1, 'rgba(138, 43, 226, 0.35)');
+  gradient.addColorStop(0, 'rgba(155, 168, 171, 0.9)');
+  gradient.addColorStop(1, 'rgba(155, 168, 171, 0.35)');
 
   const fechaPlugin = {
     id: 'fechaEncimaBarra',
@@ -5308,8 +5328,8 @@ function renderChartEjercicio(versionIdx = null) {
               fecha_iso: fechaIso
             };
 
-            ctx.fillStyle = 'rgba(30, 20, 50, 0.90)';
-            ctx.strokeStyle = 'rgba(192, 132, 252, 0.65)';
+            ctx.fillStyle = 'rgba(17, 33, 45, 0.90)';
+            ctx.strokeStyle = 'rgba(155, 168, 171, 0.65)';
             ctx.lineWidth = 1.2;
             ctx.beginPath();
             if (typeof ctx.roundRect === 'function') {
@@ -5339,7 +5359,7 @@ function renderChartEjercicio(versionIdx = null) {
         label: 'Repeticiones Logradas',
         data: datosReps,
         backgroundColor: gradient,
-        borderColor: '#c084fc',
+        borderColor: '#CCD0CF',
         borderWidth: 1.5,
         borderRadius: 8,
         maxBarThickness: 46
@@ -5414,7 +5434,7 @@ function renderChartEjercicio(versionIdx = null) {
         legend: { display: false },
         tooltip: {
           backgroundColor: 'rgba(15, 15, 20, 0.95)',
-          borderColor: 'rgba(168, 85, 247, 0.4)',
+          borderColor: 'rgba(155, 168, 171, 0.4)',
           borderWidth: 1,
           padding: 12,
           titleColor: '#fff',
@@ -5621,6 +5641,12 @@ if (document.readyState === 'complete') {
     const mesNom = MESES_LARGOS[parts[1] - 1];
     const anoNum = parts[0];
     return `${diaNom}, ${diaNum} de ${mesNom} de ${anoNum}`;
+  }
+
+  function formatoFechaSinDia(fechaStr) {
+    if (!fechaStr || !/^\d{4}-\d{2}-\d{2}$/.test(fechaStr)) return fechaStr;
+    const parts = fechaStr.split('-').map(Number);
+    return `${parts[2]} de ${MESES_LARGOS[parts[1] - 1]} de ${parts[0]}`;
   }
 
   // PORTAL JS: Mover backdrop y sheet a document.body para evitar clipping de fixed/overflow
@@ -5879,7 +5905,7 @@ if (document.readyState === 'complete') {
         html += `
           <div class="dm-ejercicio">
             <div class="dm-ex-name">
-              <i class="ti ti-barbell" style="color:var(--text-purple,#b388ff);font-size:.95rem" aria-hidden="true"></i>
+              <i class="ti ti-barbell" style="color:var(--text-purple,#B5C0C3);font-size:.95rem" aria-hidden="true"></i>
               <span style="flex:1;min-width:0">${esc(ej.nombre)}</span>
               ${equip ? `<span class="dm-equip"><i class="ti ti-tools" aria-hidden="true"></i>${equip}</span>` : ''}
               ${grupo ? `<span class="dm-grupo-chip">${grupo}</span>` : ''}
@@ -5925,7 +5951,7 @@ if (document.readyState === 'complete') {
 
             ${tieneSeries ? `
             <div class="dm-grafica-sesion-wrap" id="graficaWrap_${index}" style="display:none;margin-top:10px;padding:12px;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.06);border-radius:12px;">
-              <div style="font-size:0.75rem;font-weight:700;color:#c084fc;margin-bottom:6px;display:flex;align-items:center;gap:6px;">
+              <div style="font-size:0.75rem;font-weight:700;color:#CCD0CF;margin-bottom:6px;display:flex;align-items:center;gap:6px;">
                 <i class="ti ti-chart-bar"></i> Rendimiento por serie en este día (Repeticiones)
               </div>
               <canvas id="canvasSesion_${index}" height="130"></canvas>
@@ -5948,7 +5974,7 @@ if (document.readyState === 'complete') {
       if (data.rutina && data.rutina.id) {
         html += `
           <div style="margin-top:16px;">
-            <button type="button" class="dm-btn-rutina" style="width:100%;background:linear-gradient(135deg,rgba(139,92,246,0.25),rgba(168,85,247,0.3));border:1px solid rgba(168,85,247,0.5);color:#fff;" onclick="guardarRutinaAtletaComoPlantilla(${data.rutina.id}, '${esc(rutinaNombre)}')">
+            <button type="button" class="dm-btn-rutina" style="width:100%;background:linear-gradient(135deg,rgba(155, 168, 171, 0.25),rgba(155, 168, 171, 0.3));border:1px solid rgba(155, 168, 171, 0.5);color:#fff;" onclick="guardarRutinaAtletaComoPlantilla(${data.rutina.id}, '${esc(rutinaNombre)}')">
               <i class="ti ti-device-floppy" aria-hidden="true"></i> Guardar como plantilla
             </button>
           </div>
@@ -5982,7 +6008,7 @@ if (document.readyState === 'complete') {
         html += `
           <div class="dm-ejercicio">
             <div class="dm-ex-name">
-              <i class="ti ti-circle-dot" style="color:#a78bfa;font-size:.85rem" aria-hidden="true"></i>
+              <i class="ti ti-circle-dot" style="color:#B5C0C3;font-size:.85rem" aria-hidden="true"></i>
               <span style="flex:1;min-width:0">${esc(ej.nombre)}</span>
               ${equip ? `<span class="dm-equip"><i class="ti ti-tools" aria-hidden="true"></i>${equip}</span>` : ''}
               ${grupo ? `<span class="dm-grupo-chip">${grupo}</span>` : ''}
@@ -5998,7 +6024,7 @@ if (document.readyState === 'complete') {
 
       const rutinaId = (data.rutina && data.rutina.id) ? data.rutina.id : null;
       const btnGuardarPlantillaHtml = rutinaId ? `
-        <button type="button" class="dm-btn-rutina" style="flex:1;min-width:140px;background:linear-gradient(135deg,rgba(139,92,246,0.25),rgba(168,85,247,0.3));border:1px solid rgba(168,85,247,0.5);color:#fff;" onclick="guardarRutinaAtletaComoPlantilla(${rutinaId}, '${esc(data.rutina.nombre)}')">
+        <button type="button" class="dm-btn-rutina" style="flex:1;min-width:140px;background:linear-gradient(135deg,rgba(155, 168, 171, 0.25),rgba(155, 168, 171, 0.3));border:1px solid rgba(155, 168, 171, 0.5);color:#fff;" onclick="guardarRutinaAtletaComoPlantilla(${rutinaId}, '${esc(data.rutina.nombre)}')">
           <i class="ti ti-device-floppy" aria-hidden="true"></i> Guardar como plantilla
         </button>
       ` : '';
@@ -6065,7 +6091,7 @@ if (document.readyState === 'complete') {
       if (data.rutina && data.rutina.id) {
         html += `
           <div style="margin-top:16px;">
-            <button type="button" class="dm-btn-rutina" style="width:100%;background:linear-gradient(135deg,rgba(139,92,246,0.25),rgba(168,85,247,0.3));border:1px solid rgba(168,85,247,0.5);color:#fff;" onclick="guardarRutinaAtletaComoPlantilla(${data.rutina.id}, '${esc(rutinaNombre)}')">
+            <button type="button" class="dm-btn-rutina" style="width:100%;background:linear-gradient(135deg,rgba(155, 168, 171, 0.25),rgba(155, 168, 171, 0.3));border:1px solid rgba(155, 168, 171, 0.5);color:#fff;" onclick="guardarRutinaAtletaComoPlantilla(${data.rutina.id}, '${esc(rutinaNombre)}')">
               <i class="ti ti-device-floppy" aria-hidden="true"></i> Guardar como plantilla
             </button>
           </div>
@@ -6235,7 +6261,7 @@ if (document.readyState === 'complete') {
 
       semanasHtml += `
         <div class="cal-week">
-          <div class="cal-week-label">Sem ${w + 1}</div>
+          <div class="cal-week-label">${w + 1}</div>
           <div class="cal-week-cells">
             ${weekCellsHtml}
           </div>
@@ -6306,7 +6332,7 @@ if (document.readyState === 'complete') {
         text: 'No hay ninguna rutina asignada para eliminar.',
         background: '#121217',
         color: '#fff',
-        confirmButtonColor: '#8a2be2'
+        confirmButtonColor: '#9BA8AB'
       });
       return;
     }
@@ -6349,16 +6375,19 @@ if (document.readyState === 'complete') {
 
         const data = await res.json();
         if (data.ok) {
-          await Swal.fire({
-            icon: 'success',
-            title: 'Rutina eliminada',
-            text: data.msg || 'La rutina ha sido eliminada con éxito.',
-            timer: 1600,
-            showConfirmButton: false,
-            background: '#121217',
-            color: '#fff'
-          });
-          window.location.reload();
+          Swal.close();
+          if (typeof window.xpInvalidateSwApiCache === 'function') window.xpInvalidateSwApiCache();
+          try {
+            if (window.XP_STATS_SNAPSHOT_ENT && window.XP_STATS_SNAPSHOT_ENT.dias_historial) {
+              delete window.XP_STATS_SNAPSHOT_ENT.dias_historial[fechaGlobalInline];
+            }
+            localStorage.removeItem('xprod_stats_ent_' + CLIENTE_ID_STATS);
+          } catch (_) {}
+          await cargarDetalleDiaInline(fechaGlobalInline);
+          renderizarGridCalendario();
+          if (typeof Xp !== 'undefined' && typeof Xp.toast === 'function') {
+            Xp.toast('success', data.msg || 'La rutina ha sido eliminada con éxito.');
+          }
         } else {
           Swal.fire({
             icon: 'error',
@@ -6366,7 +6395,7 @@ if (document.readyState === 'complete') {
             text: data.msg || 'No se pudo eliminar la rutina.',
             background: '#121217',
             color: '#fff',
-            confirmButtonColor: '#8a2be2'
+            confirmButtonColor: '#9BA8AB'
           });
         }
       } catch (err) {
@@ -6376,7 +6405,7 @@ if (document.readyState === 'complete') {
           text: 'Ocurrió un error al intentar eliminar la rutina.',
           background: '#121217',
           color: '#fff',
-          confirmButtonColor: '#8a2be2'
+          confirmButtonColor: '#9BA8AB'
         });
       }
     }
@@ -6460,16 +6489,183 @@ if (document.readyState === 'complete') {
   }
 
   let skInlineDiaTimer = null;
+  function aplicarDetalleDiaInline(fecha, data) {
+    const badgeEl   = document.getElementById('crdiBadge');
+    const contentEl = document.getElementById('crdiContent');
+    if (!contentEl) return;
+
+    if (!data || !data.ok) {
+      if (badgeEl) {
+        badgeEl.className = 'crdi-badge badge-sin-rutina';
+        badgeEl.textContent = 'Error';
+      }
+      contentEl.innerHTML = `<div class="crdi-empty-box"><i class="ti ti-alert-triangle" style="color:#f87171"></i><p>${esc(data?.msg || 'Error al consultar el día')}</p></div>`;
+      return;
+    }
+
+    if (Array.isArray(data.dias_programados)) {
+      DIAS_PROGRAMADOS.length = 0;
+      data.dias_programados.forEach(d => DIAS_PROGRAMADOS.push(Number(d)));
+      if (window.XP_STATS_SNAPSHOT_ENT) {
+        window.XP_STATS_SNAPSHOT_ENT.dias_programados = [...DIAS_PROGRAMADOS];
+      }
+    }
+
+    if (badgeEl) {
+      badgeEl.className = 'crdi-badge';
+      badgeEl.style.display = 'inline-flex';
+      if (data.estado === 'completado') {
+        badgeEl.classList.add('badge-completado');
+        badgeEl.innerHTML = '<i class="ti ti-circle-check"></i> Completado';
+      } else if (data.estado === 'incompleta') {
+        badgeEl.classList.add('badge-incompleta');
+        badgeEl.innerHTML = '<i class="ti ti-clock-pause"></i> Rutina incompleta';
+      } else if (data.estado === 'sin_registro') {
+        badgeEl.style.display = 'none';
+        badgeEl.innerHTML = '';
+      } else if (data.estado === 'sin_rutina' || data.estado === 'sin_actividad') {
+        const dt = new Date(fecha + 'T00:00:00');
+        const dow = dt.getDay();
+        if (dow === 0 || dow === 6) {
+          badgeEl.classList.add('badge-descanso');
+          badgeEl.innerHTML = '<i class="ti ti-moon-stars"></i> Descanso';
+        } else {
+          badgeEl.classList.add('badge-sin-rutina');
+          badgeEl.innerHTML = '<i class="ti ti-calendar-off"></i> Sin Rutina';
+        }
+      } else if (data.estado === 'parcial') {
+        badgeEl.style.display = 'none';
+        badgeEl.innerHTML = '';
+      } else {
+        badgeEl.style.display = 'none';
+        badgeEl.innerHTML = '';
+      }
+    }
+
+    if (data.rutina && data.rutina.id) {
+      rutinaIdActual = data.rutina.id;
+    } else {
+      rutinaIdActual = null;
+    }
+
+    renderizarBarraDias(fecha);
+
+    if (data.rutina && Array.isArray(data.ejercicios) && data.ejercicios.length > 0) {
+      rutinaInlineState = {
+        fecha: fecha,
+        modo: data.modo || 'planificacion',
+        rutina_id: data.rutina.id,
+        nombre: data.rutina.nombre || 'Entrenamiento',
+        cardio_activo: data.rutina.cardio_activo ? 1 : 0,
+        cardio_tiempo: data.rutina.cardio_tiempo ? parseInt(data.rutina.cardio_tiempo) : 20,
+        cardio_indicaciones: data.rutina.cardio_indicaciones || '',
+        ejercicios: data.ejercicios.map((e, idx) => {
+          const safeRir = (val) => {
+            if (val === null || val === undefined || val === '') return null;
+            const n = parseInt(val, 10);
+            return isNaN(n) ? null : n;
+          };
+          const rirFallback = e.rir_desmarcado ? null : safeRir(e.rir);
+
+          const rawSets = (Array.isArray(e.series_detalle) && e.series_detalle.length > 0)
+            ? e.series_detalle
+            : (Array.isArray(e.series) ? e.series : []);
+          let sets = [];
+          if (rawSets.length > 0) {
+            sets = rawSets.map(s => {
+              const sRirParsed = safeRir(s.rir);
+              const sPesoParsed = (s.peso !== null && s.peso !== undefined && s.peso !== '' && !isNaN(parseFloat(s.peso))) ? parseFloat(s.peso) : null;
+              return {
+                numero: s.numero || 1,
+                tipo_serie: s.tipo_serie || s.tipo || 'normal',
+                peso: sPesoParsed,
+                reps: s.reps || e.repeticiones || '10',
+                rir: sRirParsed !== null ? sRirParsed : rirFallback,
+                unidad: s.unidad || e.unidad_carga || 'kg'
+              };
+            });
+          } else {
+            const numS = Math.max(1, parseInt(e.series_total || (typeof e.series === 'number' ? e.series : null) || 3, 10));
+            const matches = e.descripcion ? e.descripcion.match(/(\d+(?:\.\d+)?)/g) : null;
+            const pesosArr = matches ? matches.map(v => parseFloat(v)) : [];
+            for (let s = 1; s <= numS; s++) {
+              const pDef = pesosArr[s - 1] !== undefined ? pesosArr[s - 1] : (pesosArr.length > 0 ? pesosArr[pesosArr.length - 1] : null);
+              sets.push({
+                numero: s,
+                tipo_serie: 'normal',
+                peso: pDef,
+                reps: e.repeticiones || '10',
+                rir: rirFallback,
+                unidad: e.unidad_carga || 'kg'
+              });
+            }
+          }
+          const normDescansos = {};
+          if (e.descansos && typeof e.descansos === 'object' && !Array.isArray(e.descansos)) {
+            Object.entries(e.descansos).forEach(([k, v]) => {
+              const sK = parseInt(k, 10);
+              const sV = parseInt(v, 10);
+              if (sK >= 1 && sV > 0) normDescansos[String(sK)] = Math.min(3600, sV);
+            });
+          } else if (e.descanso_segundos && parseInt(e.descanso_segundos, 10) > 0 && sets.length > 0) {
+            normDescansos[String(sets.length)] = Math.min(3600, parseInt(e.descanso_segundos, 10));
+          }
+          return {
+            id: e.id,
+            nombre: e.nombre,
+            imagen_path: e.imagen_path || null,
+            series: sets.length,
+            repeticiones: e.repeticiones || '10',
+            rir: rirFallback,
+            peso: sets[0]?.peso || null,
+            tipo_implemento: e.tipo_implemento || 'barra',
+            unidad_carga: e.unidad_carga || 'kg',
+            descanso: e.descanso_segundos || null,
+            descansos: normDescansos,
+            series_detalle: sets
+          };
+        })
+      };
+      modoEdicionActivo = false;
+      renderizarRutinaInline();
+    } else {
+      rutinaInlineState = null;
+      const dt = new Date(fecha + 'T00:00:00');
+      const dow = dt.getDay();
+      if (dow === 0 || dow === 6) {
+        contentEl.innerHTML = `
+          <div class="crdi-empty-box">
+            <i class="ti ti-moon-stars" style="color:#38bdf8;"></i>
+            <h4 style="color:#fff;font-size:0.95rem;margin:0 0 4px;">Día de Descanso Programado</h4>
+            <p style="font-size:0.8rem;margin:0;">El atleta no tiene entrenamiento asignado para este día.</p>
+            <a href="${APP_URL_STATS}/entrenador/crear-rutina?atleta_id=${CLIENTE_ID_STATS}" class="crdi-btn-asignar" style="background:rgba(56,189,248,0.2);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;">
+              <i class="ti ti-plus"></i> Programar Rutina Especial
+            </a>
+          </div>
+        `;
+      } else {
+        contentEl.innerHTML = `
+          <div class="crdi-empty-box">
+            <i class="ti ti-calendar-off" style="color:#f87171;"></i>
+            <h4 style="color:#fff;font-size:0.95rem;margin:0 0 4px;">Sin Rutina Programada</h4>
+            <p style="font-size:0.8rem;margin:0;">No hay rutina asignada para este día de entrenamiento.</p>
+            <a href="${APP_URL_STATS}/entrenador/crear-rutina?atleta_id=${CLIENTE_ID_STATS}" class="crdi-btn-asignar">
+              <i class="ti ti-plus"></i> Asignar Rutina a este Atleta
+            </a>
+          </div>
+        `;
+      }
+    }
+  }
+
   async function cargarDetalleDiaInline(fecha) {
     fechaGlobalInline = fecha;
     const container = document.getElementById('calRutinaDiaInline');
     const titleEl   = document.getElementById('crdiTituloFecha');
-    const badgeEl   = document.getElementById('crdiBadge');
     const contentEl = document.getElementById('crdiContent');
-    const btnDelTop = document.getElementById('btnDelRutinaTop');
     if (!container || !contentEl) return;
 
-    titleEl.textContent = formatoFechaLarga(fecha);
+    titleEl.textContent = formatoFechaSinDia(fecha);
     if (skInlineDiaTimer) {
       clearTimeout(skInlineDiaTimer);
       skInlineDiaTimer = null;
@@ -6493,160 +6689,7 @@ if (document.readyState === 'complete') {
         skInlineDiaTimer = null;
       }
       const data = await res.json();
-
-      if (!data || !data.ok) {
-        badgeEl.className = 'crdi-badge badge-sin-rutina';
-        badgeEl.textContent = 'Error';
-        if (btnDelTop) btnDelTop.style.display = 'none';
-        contentEl.innerHTML = `<div class="crdi-empty-box"><i class="ti ti-alert-triangle" style="color:#f87171"></i><p>${esc(data?.msg || 'Error al consultar el día')}</p></div>`;
-        return;
-      }
-
-      badgeEl.className = 'crdi-badge';
-      badgeEl.style.display = 'inline-flex';
-      if (data.estado === 'completado') {
-        badgeEl.classList.add('badge-completado');
-        badgeEl.innerHTML = '<i class="ti ti-circle-check"></i> Completado';
-      } else if (data.estado === 'incompleta') {
-        badgeEl.classList.add('badge-incompleta');
-        badgeEl.innerHTML = '<i class="ti ti-clock-pause"></i> Rutina incompleta';
-      } else if (data.estado === 'sin_registro') {
-        badgeEl.style.display = 'none';
-        badgeEl.innerHTML = '';
-      } else if (data.estado === 'sin_rutina' || data.estado === 'sin_actividad') {
-        const dt = new Date(fecha + 'T00:00:00');
-        const dow = dt.getDay();
-        if (dow === 0 || dow === 6) {
-          badgeEl.classList.add('badge-descanso');
-          badgeEl.innerHTML = '<i class="ti ti-moon-stars"></i> Descanso';
-        } else {
-          badgeEl.classList.add('badge-sin-rutina');
-          badgeEl.innerHTML = '<i class="ti ti-calendar-off"></i> Sin Rutina';
-        }
-      } else if (data.estado === 'parcial') {
-        badgeEl.classList.add('badge-incompleta');
-        badgeEl.innerHTML = '<i class="ti ti-clock-play"></i> En Progreso';
-      } else {
-        badgeEl.style.display = 'none';
-        badgeEl.innerHTML = '';
-      }
-
-      if (data.rutina && data.rutina.id) {
-        rutinaIdActual = data.rutina.id;
-        if (btnDelTop) btnDelTop.style.display = 'inline-flex';
-      } else {
-        rutinaIdActual = null;
-        if (btnDelTop) btnDelTop.style.display = 'none';
-      }
-
-      renderizarBarraDias(fecha);
-
-      if (data.rutina && Array.isArray(data.ejercicios) && data.ejercicios.length > 0) {
-        rutinaInlineState = {
-          fecha: fecha,
-          modo: data.modo || 'planificacion',
-          rutina_id: data.rutina.id,
-          nombre: data.rutina.nombre || 'Entrenamiento',
-          cardio_activo: data.rutina.cardio_activo ? 1 : 0,
-          cardio_tiempo: data.rutina.cardio_tiempo ? parseInt(data.rutina.cardio_tiempo) : 20,
-          cardio_indicaciones: data.rutina.cardio_indicaciones || '',
-          ejercicios: data.ejercicios.map((e, idx) => {
-            const safeRir = (val) => {
-              if (val === null || val === undefined || val === '') return null;
-              const n = parseInt(val, 10);
-              return isNaN(n) ? null : n;
-            };
-            const rirFallback = e.rir_desmarcado ? null : safeRir(e.rir);
-
-            const rawSets = (Array.isArray(e.series_detalle) && e.series_detalle.length > 0)
-              ? e.series_detalle
-              : (Array.isArray(e.series) ? e.series : []);
-            let sets = [];
-            if (rawSets.length > 0) {
-              sets = rawSets.map(s => {
-                const sRirParsed = safeRir(s.rir);
-                const sPesoParsed = (s.peso !== null && s.peso !== undefined && s.peso !== '' && !isNaN(parseFloat(s.peso))) ? parseFloat(s.peso) : null;
-                return {
-                  numero: s.numero || 1,
-                  tipo_serie: s.tipo_serie || s.tipo || 'normal',
-                  peso: sPesoParsed,
-                  reps: s.reps || e.repeticiones || '10',
-                  rir: sRirParsed !== null ? sRirParsed : rirFallback,
-                  unidad: s.unidad || e.unidad_carga || 'kg'
-                };
-              });
-            } else {
-              const numS = Math.max(1, parseInt(e.series_total || (typeof e.series === 'number' ? e.series : null) || 3, 10));
-              const matches = e.descripcion ? e.descripcion.match(/(\d+(?:\.\d+)?)/g) : null;
-              const pesosArr = matches ? matches.map(v => parseFloat(v)) : [];
-              for (let s = 1; s <= numS; s++) {
-                const pDef = pesosArr[s - 1] !== undefined ? pesosArr[s - 1] : (pesosArr.length > 0 ? pesosArr[pesosArr.length - 1] : null);
-                sets.push({
-                  numero: s,
-                  tipo_serie: 'normal',
-                  peso: pDef,
-                  reps: e.repeticiones || '10',
-                  rir: rirFallback,
-                  unidad: e.unidad_carga || 'kg'
-                });
-              }
-            }
-            const normDescansos = {};
-            if (e.descansos && typeof e.descansos === 'object' && !Array.isArray(e.descansos)) {
-              Object.entries(e.descansos).forEach(([k, v]) => {
-                const sK = parseInt(k, 10);
-                const sV = parseInt(v, 10);
-                if (sK >= 1 && sV > 0) normDescansos[String(sK)] = Math.min(3600, sV);
-              });
-            } else if (e.descanso_segundos && parseInt(e.descanso_segundos, 10) > 0 && sets.length > 0) {
-              normDescansos[String(sets.length)] = Math.min(3600, parseInt(e.descanso_segundos, 10));
-            }
-            return {
-              id: e.id,
-              nombre: e.nombre,
-              imagen_path: e.imagen_path || null,
-              series: sets.length,
-              repeticiones: e.repeticiones || '10',
-              rir: rirFallback,
-              peso: sets[0]?.peso || null,
-              tipo_implemento: e.tipo_implemento || 'barra',
-              unidad_carga: e.unidad_carga || 'kg',
-              descanso: e.descanso_segundos || null,
-              descansos: normDescansos,
-              series_detalle: sets
-            };
-          })
-        };
-        modoEdicionActivo = false;
-        renderizarRutinaInline();
-      } else {
-        rutinaInlineState = null;
-        const dt = new Date(fecha + 'T00:00:00');
-        const dow = dt.getDay();
-        if (dow === 0 || dow === 6) {
-          contentEl.innerHTML = `
-            <div class="crdi-empty-box">
-              <i class="ti ti-moon-stars" style="color:#38bdf8;"></i>
-              <h4 style="color:#fff;font-size:0.95rem;margin:0 0 4px;">Día de Descanso Programado</h4>
-              <p style="font-size:0.8rem;margin:0;">El atleta no tiene entrenamiento asignado para este día.</p>
-              <a href="${APP_URL_STATS}/entrenador/crear-rutina?atleta_id=${CLIENTE_ID_STATS}" class="crdi-btn-asignar" style="background:rgba(56,189,248,0.2);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;">
-                <i class="ti ti-plus"></i> Programar Rutina Especial
-              </a>
-            </div>
-          `;
-        } else {
-          contentEl.innerHTML = `
-            <div class="crdi-empty-box">
-              <i class="ti ti-calendar-off" style="color:#f87171;"></i>
-              <h4 style="color:#fff;font-size:0.95rem;margin:0 0 4px;">Sin Rutina Programada</h4>
-              <p style="font-size:0.8rem;margin:0;">No hay rutina asignada para este día de entrenamiento.</p>
-              <a href="${APP_URL_STATS}/entrenador/crear-rutina?atleta_id=${CLIENTE_ID_STATS}" class="crdi-btn-asignar">
-                <i class="ti ti-plus"></i> Asignar Rutina a este Atleta
-              </a>
-            </div>
-          `;
-        }
-      }
+      aplicarDetalleDiaInline(fecha, data);
     } catch (err) {
       contentEl.innerHTML = `<div class="crdi-empty-box"><i class="ti ti-wifi-off"></i><p>Error de conexión al cargar la rutina.</p></div>`;
     }
@@ -6676,6 +6719,9 @@ if (document.readyState === 'complete') {
             </button>
             <button type="button" class="crdi-btn-action crdi-btn-cancelar" onclick="cancelarModoEdicionRutina()">
               <i class="ti ti-x"></i> Cancelar
+            </button>
+            <button type="button" class="crdi-btn-action crdi-btn-del-rutina" onclick="confirmarEliminarRutinaCompleta()" title="Eliminar rutina completa">
+              <i class="ti ti-trash"></i> Eliminar
             </button>
           `}
         </div>
@@ -6843,7 +6889,7 @@ if (document.readyState === 'complete') {
             </div>
 
             <div class="ex-rest-row" onclick="agregarDescansoEdicion(${idx})" role="button" tabindex="0">
-              <i class="ti ti-clock-plus" style="font-size:.98rem;color:#a78bfa;"></i>
+              <i class="ti ti-clock-plus" style="font-size:.98rem;color:#B5C0C3;"></i>
               <span class="ex-rest-label">Descanso <strong style="opacity:0.85;">${restCountEj > 0 ? `+ Agregar (${restCountEj}/${sets.length})` : '+ Agregar'}</strong></span>
             </div>
 
@@ -6871,7 +6917,7 @@ if (document.readyState === 'complete') {
       // Botón para agregar más ejercicios y Guardar
       html += `
         <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px;">
-          <button type="button" class="btn-add-set" style="width:100%;margin:0;min-height:48px;background:rgba(139,92,246,0.08);border:1.5px dashed rgba(139,92,246,0.4);" onclick="abrirModalAgregarEjercicio()">
+          <button type="button" class="btn-add-set" style="width:100%;margin:0;min-height:48px;background:rgba(155, 168, 171, 0.08);border:1.5px dashed rgba(155, 168, 171, 0.4);" onclick="abrirModalAgregarEjercicio()">
             <i class="ti ti-circle-plus"></i> + Agregar Ejercicio a la Rutina
           </button>
           <button type="button" class="crdi-btn-save-big" onclick="guardarCambiosRutinaEdicion()">
@@ -6988,7 +7034,7 @@ if (document.readyState === 'complete') {
               <div class="crdi-ej-head-left">
                 <span class="crdi-ej-num">${idx + 1}</span>
                 <div class="crdi-ej-titles">
-                  <span class="crdi-ej-nombre">${esc(ej.nombre)}${ej.equipamiento ? ` <span style="font-size:0.75rem;opacity:0.75;font-weight:400;color:#c4a3ff;">(${esc(ej.equipamiento)})</span>` : ''}</span>
+                  <span class="crdi-ej-nombre">${esc(ej.nombre)}${ej.equipamiento ? ` <span style="font-size:0.75rem;opacity:0.75;font-weight:400;color:#CCD0CF;">(${esc(ej.equipamiento)})</span>` : ''}</span>
                 </div>
               </div>
               <div class="crdi-ej-head-right">
@@ -7856,7 +7902,7 @@ if (document.readyState === 'complete') {
     obtenerCatalogoEjercicios();
   }
 
-  // Guardar cambios masivos en el backend
+  // Guardar cambios masivos en el backend (0ms Optimistic UI + 1 solo POST)
   async function guardarCambiosRutinaEdicion() {
     if (!rutinaInlineState || !rutinaInlineState.rutina_id) return;
 
@@ -7870,6 +7916,10 @@ if (document.readyState === 'complete') {
       });
       return;
     }
+
+    const prevState = JSON.parse(JSON.stringify(rutinaInlineState));
+    const cardioInd = rutinaInlineState.cardio_activo == 1 ? consolidarPasosCardioInline() : '';
+    rutinaInlineState.cardio_indicaciones = cardioInd;
 
     // Sincronizar cualquier valor de input que esté en pantalla
     document.querySelectorAll('#crdiContent .ex-block').forEach(block => {
@@ -7896,7 +7946,8 @@ if (document.readyState === 'complete') {
           tipo_serie: tipoVal,
           peso: pesoVal,
           reps: repsVal,
-          rir: rirVal
+          rir: rirVal,
+          unidad: ej.unidad_carga || 'kg'
         });
       });
 
@@ -7908,23 +7959,19 @@ if (document.readyState === 'complete') {
       sincronizarDescansosInlineDesdeDom(exIdx);
     });
 
-    Swal.fire({
-      title: 'Guardando rutina...',
-      text: 'Actualizando la rutina del atleta en el servidor.',
-      allowOutsideClick: false,
-      didOpen: () => Swal.showLoading(),
-      background: '#12121a',
-      color: '#ffffff'
-    });
+    // Render instantáneo al instante (0ms sin bloquear con modales de carga)
+    modoEdicionActivo = false;
+    renderizarRutinaInline();
 
     try {
       const payload = {
         csrf_token: typeof CSRF !== 'undefined' ? CSRF : '',
         rutina_id: rutinaInlineState.rutina_id,
         cliente_id: CLIENTE_ID_STATS,
+        fecha: fechaGlobalInline,
         cardio_activo: rutinaInlineState.cardio_activo,
         cardio_tiempo: rutinaInlineState.cardio_activo == 1 ? (rutinaInlineState.cardio_tiempo || 15) : null,
-        cardio_indicaciones: rutinaInlineState.cardio_activo == 1 ? consolidarPasosCardioInline() : null,
+        cardio_indicaciones: rutinaInlineState.cardio_activo == 1 ? cardioInd : null,
         ejercicios: rutinaInlineState.ejercicios.map((e, index) => ({
           id: e.id || 0,
           nombre: e.nombre,
@@ -7960,27 +8007,29 @@ if (document.readyState === 'complete') {
 
       const data = await res.json();
       if (data && data.ok) {
-        modoEdicionActivo = false;
+        if (typeof window.xpInvalidateSwApiCache === 'function') window.xpInvalidateSwApiCache();
         try {
           if (window.XP_STATS_SNAPSHOT_ENT && window.XP_STATS_SNAPSHOT_ENT.dias_historial) {
             delete window.XP_STATS_SNAPSHOT_ENT.dias_historial[fechaGlobalInline];
           }
           localStorage.removeItem('xprod_stats_ent_' + CLIENTE_ID_STATS);
         } catch (_) {}
-        Swal.fire({
-          icon: 'success',
-          title: '¡Rutina Actualizada!',
-          text: data.msg || 'La rutina del atleta fue actualizada exitosamente.',
-          timer: 2000,
-          showConfirmButton: false,
-          background: '#12121a',
-          color: '#ffffff'
-        });
-        cargarDetalleDiaInline(fechaGlobalInline);
+
+        if (data.detalle && data.detalle.ok) {
+          aplicarDetalleDiaInline(fechaGlobalInline, data.detalle);
+        }
+        if (typeof Xp !== 'undefined' && typeof Xp.toast === 'function') {
+          Xp.toast('success', 'Rutina actualizada');
+        } else if (typeof window.mostrarToast === 'function') {
+          window.mostrarToast('Rutina actualizada');
+        }
       } else {
         throw new Error(data?.msg || 'Error al actualizar la rutina.');
       }
     } catch(err) {
+      rutinaInlineState = prevState;
+      modoEdicionActivo = true;
+      renderizarRutinaInline();
       Swal.fire({
         icon: 'error',
         title: 'Error',
@@ -8089,7 +8138,7 @@ async function guardarRutinaAtletaComoPlantilla(rutinaId, nombreRutina) {
     showCancelButton: true,
     confirmButtonText: 'Guardar plantilla',
     cancelButtonText: 'Cancelar',
-    confirmButtonColor: '#8b5cf6',
+    confirmButtonColor: '#9BA8AB',
     cancelButtonColor: '#475569',
     background: '#12121a',
     color: '#ffffff',
@@ -8143,7 +8192,7 @@ async function guardarRutinaAtletaComoPlantilla(rutinaId, nombreRutina) {
             icon: 'info',
             title: 'Plantilla existente',
             text: data.msg || 'Ya existe una plantilla con estas características.',
-            confirmButtonColor: '#8b5cf6',
+            confirmButtonColor: '#9BA8AB',
             background: '#12121a',
             color: '#ffffff'
           });
@@ -8197,8 +8246,8 @@ function toggleGraficaSesion(idx) {
 
     const ctx = canvas.getContext('2d');
     const grad = ctx.createLinearGradient(0, 0, 0, 130);
-    grad.addColorStop(0, 'rgba(168, 85, 247, 0.85)');
-    grad.addColorStop(1, 'rgba(138, 43, 226, 0.25)');
+    grad.addColorStop(0, 'rgba(155, 168, 171, 0.85)');
+    grad.addColorStop(1, 'rgba(155, 168, 171, 0.25)');
 
     window.chartsSesion[idx] = new Chart(canvas, {
       type: 'bar',
@@ -8208,7 +8257,7 @@ function toggleGraficaSesion(idx) {
           label: 'Repeticiones',
           data: dataReps,
           backgroundColor: grad,
-          borderColor: '#c084fc',
+          borderColor: '#CCD0CF',
           borderWidth: 1.5,
           borderRadius: 6,
           maxBarThickness: 36
@@ -8279,7 +8328,7 @@ function eliminarAtletaPerfil(uid, nombre) {
           text: r.msg || 'El atleta ha sido eliminado del sistema.',
           background: '#151c2e',
           color: '#e2e8f0',
-          confirmButtonColor: '#8a2be2'
+          confirmButtonColor: '#9BA8AB'
         }).then(() => {
           window.location.href = '<?= APP_URL ?>/entrenador/clientes';
         });
@@ -8301,7 +8350,7 @@ async function exportarExcelAtleta(clienteId, atletaNombre) {
         <p style="margin-bottom:14px;">Se generará una exportación completa de <strong>${escapeHtml(atletaNombre)}</strong> en formato <strong>.xlsx</strong> nativo con 3 hojas organizadas:</p>
         <div style="display:flex; flex-direction:column; gap:8px; text-align:left; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:12px 16px;">
           <div style="display:flex; align-items:center; gap:8px; color:#e2e8f0; font-size:0.82rem;">
-            <i class="ti ti-layout-grid" style="color:#a855f7; font-size:1.1rem;"></i>
+            <i class="ti ti-layout-grid" style="color:#B5C0C3; font-size:1.1rem;"></i>
             <span><strong>Hoja 1: Macrociclo</strong> (Semanas, fechas, peso, rutinas y series editables)</span>
           </div>
           <div style="display:flex; align-items:center; gap:8px; color:#e2e8f0; font-size:0.82rem;">
@@ -8420,8 +8469,7 @@ window.xpUpdateSwipeHeight = function(slideIndex = window.xpCurrentSlideIndex) {
   if (!wrapper || !slidePeso || !slideMedidas) return;
 
   const targetSlide = (slideIndex === 1) ? slideMedidas : slidePeso;
-  const card = targetSlide.querySelector('.card-bento') || targetSlide;
-  const h = card.offsetHeight || targetSlide.offsetHeight;
+  const h = targetSlide.offsetHeight;
   if (h > 0) {
     wrapper.style.height = h + 'px';
   }
@@ -8431,18 +8479,29 @@ function xpUpdateSwipeHeight(slideIndex) {
 }
 
 /**
- * Desliza suavemente entre la tarjeta de Peso Corporal y Medidas Corporales con transición sincronizada
+ * Transición suave de desvanecimiento (fade) entre Peso Corporal y Medidas Corporales
  */
 window.xpSlideTo = function(slideIndex) {
-  const track = document.getElementById('xpSwipeTrack');
-  if (!track) return;
-  window.xpCurrentSlideIndex = slideIndex;
-  if (slideIndex === 1) {
-    track.style.transform = 'translateX(-50%)';
-  } else {
-    track.style.transform = 'translateX(0%)';
+  const slidePeso = document.getElementById('slidePeso');
+  const slideMedidas = document.getElementById('slideMedidas');
+  const btnPeso = document.getElementById('xpTabBtnPeso');
+  const btnMedidas = document.getElementById('xpTabBtnMedidas');
+  if (!slidePeso || !slideMedidas) return;
+  const targetIdx = (slideIndex === 1) ? 1 : 0;
+  window.xpCurrentSlideIndex = targetIdx;
+  slidePeso.classList.toggle('is-active', targetIdx === 0);
+  slideMedidas.classList.toggle('is-active', targetIdx === 1);
+  if (btnPeso) {
+    btnPeso.classList.toggle('is-active', targetIdx === 0);
+    btnPeso.classList.toggle('is-muted', targetIdx !== 0);
+    btnPeso.setAttribute('aria-current', targetIdx === 0 ? 'true' : 'false');
   }
-  xpUpdateSwipeHeight(slideIndex);
+  if (btnMedidas) {
+    btnMedidas.classList.toggle('is-active', targetIdx === 1);
+    btnMedidas.classList.toggle('is-muted', targetIdx !== 1);
+    btnMedidas.setAttribute('aria-current', targetIdx === 1 ? 'true' : 'false');
+  }
+  xpUpdateSwipeHeight(targetIdx);
 };
 function xpSlideTo(slideIndex) {
   window.xpSlideTo(slideIndex);
@@ -8691,7 +8750,7 @@ async function guardarMedicionInline() {
       icon: 'warning',
       title: 'Fecha Requerida',
       text: 'Por favor indica la fecha correspondiente a esta medición.',
-      confirmButtonColor: '#a855f7',
+      confirmButtonColor: '#B5C0C3',
       background: '#121217',
       color: '#fff',
       customClass: { popup: 'card-bento' }
@@ -8728,7 +8787,7 @@ async function guardarMedicionInline() {
       icon: 'warning',
       title: 'Medidas vacías',
       text: 'Por favor ingresa al menos una medida corporal para guardar el registro.',
-      confirmButtonColor: '#a855f7',
+      confirmButtonColor: '#B5C0C3',
       background: '#121217',
       color: '#fff',
       customClass: { popup: 'card-bento' }
@@ -8884,7 +8943,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
   </div>
   <div class="pf-bs-item" onclick="aplicarTipoSerieInline('normal')" role="button" tabindex="0">
-    <span class="pf-bs-badge-pill" style="background:rgba(139,92,246,.18);color:#a78bfa" aria-hidden="true">1</span>
+    <span class="pf-bs-badge-pill" style="background:rgba(155, 168, 171, .18);color:#B5C0C3" aria-hidden="true">1</span>
     <div>
       <div style="font-weight:700">Normal</div>
       <div style="font-size:.75rem;color:#94a3b8;margin-top:2px">Serie estándar con reps y peso</div>

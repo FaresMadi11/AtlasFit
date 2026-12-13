@@ -19,7 +19,7 @@
   $diasSemana   = ['Mon'=>'Lun','Tue'=>'Mar','Wed'=>'Mié','Thu'=>'Jue','Fri'=>'Vie','Sat'=>'Sáb','Sun'=>'Dom'];
 
   // Colores de avatar por letra (paleta armoniosa)
-  $avatarPalette = ['#6366f1','#8b5cf6','#ec4899','#f43f5e','#f97316','#eab308','#22c55e','#14b8a6','#0ea5e9','#3b82f6'];
+  $avatarPalette = ['#6366f1','#9BA8AB','#ec4899','#f43f5e','#f97316','#eab308','#22c55e','#14b8a6','#0ea5e9','#3b82f6'];
   function avatarColor(string $name, array $palette): string {
     return $palette[ord(mb_strtoupper(mb_substr($name,0,1))) % count($palette)];
   }
@@ -482,8 +482,354 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   padding: 2px 2px 1px;
   position: relative;
+}
+.cdd-btn-inline-update {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  min-height: 24px;
+  border-radius: 7px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: rgba(155, 168, 171, 0.12);
+  border: 1px solid rgba(155, 168, 171, 0.32);
+  color: #CCD0CF;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+.cdd-btn-inline-update i {
+  font-size: 0.78rem;
+  color: #9BA8AB;
+}
+.cdd-btn-inline-update:hover {
+  background: #9BA8AB;
+  border-color: #CCD0CF;
+  color: #06141B;
+}
+.cdd-btn-inline-update:hover i {
+  color: #06141B;
+}
+
+/* ── Editor Inline de Rutina dentro del Drawer de Asistencias ── */
+.asist-inline-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 0 6px;
+}
+.asist-ed-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.asist-ed-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.asist-ed-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  transition: all 0.18s ease;
+}
+.asist-ed-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.asist-ed-btn.is-save {
+  background: #9BA8AB;
+  border-color: #CCD0CF;
+  color: #06141B;
+  font-weight: 800;
+}
+.asist-ed-btn.is-save:hover {
+  background: #CCD0CF;
+  color: #06141B;
+}
+.asist-inline-editor .ex-block {
+  background: rgba(14, 18, 26, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.asist-inline-editor .ex-block-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px 8px;
+}
+.asist-inline-editor .ex-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(155, 168, 171, 0.14);
+  border: 1.5px solid rgba(155, 168, 171, 0.35);
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  color: #CCD0CF;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.asist-inline-editor .ex-name {
+  flex: 1;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #fff;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.asist-inline-editor .ex-btn-dots {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.asist-inline-editor .ex-btn-dots:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.asist-inline-editor .ex-impl-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 12px 10px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+  margin-bottom: 6px;
+}
+.asist-inline-editor .ex-impl-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+@media (min-width: 640px) {
+  .asist-inline-editor .ex-impl-chips {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.asist-inline-editor .impl-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  color: #94a3b8;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 6px 8px;
+  min-height: 34px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.asist-inline-editor .impl-chip.active {
+  background: rgba(155, 168, 171, 0.2);
+  border-color: rgba(155, 168, 171, 0.5);
+  color: #CCD0CF;
+}
+.asist-inline-editor .impl-chip.active[data-impl="sin_peso"] {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: rgba(34, 197, 94, 0.4);
+  color: #4ade80;
+}
+.asist-inline-editor .impl-chip.active[data-impl="polea_maquina"] {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+}
+.asist-inline-editor .ex-unit-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 3px 5px 3px 9px;
+}
+.asist-inline-editor .unit-toggle-text {
+  font-size: 0.64rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+}
+.asist-inline-editor .unit-pills-group {
+  display: inline-flex;
+  gap: 4px;
+}
+.asist-inline-editor .unit-pill-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #94a3b8;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.asist-inline-editor .unit-pill-btn.active {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #38bdf8;
+}
+.asist-inline-editor .ex-rest-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px 8px;
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #9BA8AB;
+}
+.asist-inline-editor .set-cols,
+.asist-inline-editor .set-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 6px;
+  padding: 5px 12px;
+  align-items: center;
+}
+.asist-inline-editor .set-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+.asist-inline-editor .set-col-label {
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  text-align: center;
+}
+.asist-inline-editor .rir-toggle-header {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  user-select: none;
+}
+.asist-inline-editor .rir-status-pill {
+  font-size: 0.56rem;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(155, 168, 171, 0.22);
+  color: #CCD0CF;
+  font-weight: 800;
+}
+.asist-inline-editor .ex-block.rir-disabled .rir-status-pill {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+.asist-inline-editor .ex-block.rir-disabled .set-input-rir {
+  opacity: 0.22;
+  pointer-events: none;
+}
+.asist-inline-editor .set-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  border: 1.5px solid rgba(155, 168, 171, 0.38);
+  background: rgba(155, 168, 171, 0.14);
+  color: #CCD0CF;
+  justify-self: center;
+  cursor: pointer;
+  padding: 0;
+}
+.asist-inline-editor .set-badge[data-type="calentamiento"] { background: rgba(251, 191, 36, 0.16); color: #fbbf24; border-color: rgba(251, 191, 36, 0.4); }
+.asist-inline-editor .set-badge[data-type="fallo"]         { background: rgba(248, 113, 113, 0.16); color: #f87171; border-color: rgba(248, 113, 113, 0.4); }
+.asist-inline-editor .set-badge[data-type="drop"]          { background: rgba(96, 165, 250, 0.16); color: #60a5fa; border-color: rgba(96, 165, 250, 0.4); }
+.asist-inline-editor .set-input {
+  width: 100%;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  padding: 6px 4px;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  box-sizing: border-box;
+}
+.asist-inline-editor .set-input:focus {
+  border-color: #9BA8AB;
+}
+.asist-inline-editor .btn-add-set {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: calc(100% - 24px);
+  margin: 8px 12px 12px;
+  min-height: 36px;
+  background: rgba(155, 168, 171, 0.08);
+  border: 1.5px dashed rgba(155, 168, 171, 0.35);
+  border-radius: 10px;
+  color: #CCD0CF;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.asist-inline-editor .btn-add-set:hover {
+  background: rgba(155, 168, 171, 0.16);
+  color: #fff;
+}
+.asist-ed-cardio-panel {
+  background: rgba(18, 18, 26, 0.9);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  border-radius: 13px;
+  padding: 10px 12px;
+}
+.asist-ed-cardio-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.asist-ed-cardio-pill.active {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #fff;
 }
 .cdd-group-title {
   display: inline-flex;
@@ -491,13 +837,13 @@
   gap: 6px;
   font-size: 0.68rem;
   font-weight: 800;
-  color: var(--text-purple, #b388ff);
+  color: var(--text-purple, #B5C0C3);
   text-transform: uppercase;
   letter-spacing: 0.7px;
 }
 .cdd-group-title i {
   font-size: 0.88rem;
-  color: var(--accent-primary, #8a2be2);
+  color: var(--accent-primary, #9BA8AB);
 }
 .cdd-group-pill {
   font-size: 0.65rem;
@@ -522,14 +868,14 @@
   letter-spacing: 0.3px;
 }
 .wd-impl-mancuerna {
-  background: rgba(168, 85, 247, 0.16);
-  color: #c084fc;
-  border: 1px solid rgba(168, 85, 247, 0.35);
+  background: rgba(155, 168, 171, 0.16);
+  color: #CCD0CF;
+  border: 1px solid rgba(155, 168, 171, 0.35);
 }
 .wd-impl-barra {
-  background: rgba(138, 43, 226, 0.15);
-  color: #d8b4fe;
-  border: 1px solid rgba(138, 43, 226, 0.3);
+  background: rgba(155, 168, 171, 0.15);
+  color: #CCD0CF;
+  border: 1px solid rgba(155, 168, 171, 0.3);
 }
 .wd-impl-polea {
   background: rgba(56, 189, 248, 0.15);
@@ -734,8 +1080,8 @@
   font-size: 0.74rem;
   font-weight: 800;
   user-select: none;
-  background: rgba(139, 92, 246, 0.14);
-  color: #c4b5fd;
+  background: rgba(155, 168, 171, 0.14);
+  color: #CCD0CF;
   margin: 0 auto;
 }
 .cdd-box-num.is-warmup {
@@ -796,8 +1142,8 @@
   border-radius: 5px;
   font-size: 0.68rem;
   font-weight: 800;
-  background: rgba(168, 85, 247, 0.12);
-  color: #d8b4fe;
+  background: rgba(155, 168, 171, 0.12);
+  color: #CCD0CF;
 }
 .cdd-data-done {
   display: inline-flex;
@@ -912,7 +1258,7 @@
 }
 .cdd-bs-item i {
   font-size: 1.25rem;
-  color: var(--text-purple, #b388ff);
+  color: var(--text-purple, #B5C0C3);
   width: 24px;
   flex-shrink: 0;
   text-align: center;
@@ -971,9 +1317,9 @@
 .cdd-ej-summary-pill {
   font-size: 0.68rem;
   font-weight: 700;
-  color: #a78bfa;
-  background: rgba(139, 92, 246, 0.12);
-  border: 1px solid rgba(139, 92, 246, 0.25);
+  color: #B5C0C3;
+  background: rgba(155, 168, 171, 0.12);
+  border: 1px solid rgba(155, 168, 171, 0.25);
   border-radius: 99px;
   padding: 3px 9px;
 }
@@ -991,7 +1337,7 @@
   height: 34px;
   border-radius: 9px;
   background: rgba(255, 255, 255, 0.04);
-  border: 1.5px solid rgba(139, 92, 246, 0.35);
+  border: 1.5px solid rgba(155, 168, 171, 0.35);
   overflow: hidden;
   position: relative;
   display: grid;
@@ -1003,8 +1349,8 @@
 }
 .cdd-ej-thumb-btn:hover {
   transform: scale(1.05);
-  border-color: #b388ff;
-  box-shadow: 0 0 12px rgba(139, 92, 246, 0.35);
+  border-color: #B5C0C3;
+  box-shadow: none;
 }
 .cdd-ej-thumb-btn:active {
   transform: scale(0.96);
@@ -1016,13 +1362,13 @@
   display: block;
 }
 .cdd-ej-thumb-placeholder {
-  color: #a78bfa;
+  color: #B5C0C3;
   font-size: 1.05rem;
   display: grid;
   place-items: center;
   width: 100%;
   height: 100%;
-  background: rgba(139, 92, 246, 0.08);
+  background: rgba(155, 168, 171, 0.08);
 }
 .cdd-ej-thumb-zoom-icon {
   position: absolute;
@@ -1061,9 +1407,9 @@
   transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .cdd-live-input:focus {
-  border-color: #8a2be2;
-  background: rgba(138, 43, 226, 0.14);
-  box-shadow: 0 0 0 2px rgba(138, 43, 226, 0.22);
+  border-color: #9BA8AB;
+  background: rgba(155, 168, 171, 0.14);
+  box-shadow: 0 0 0 2px rgba(155, 168, 171, 0.22);
 }
 .cdd-live-input:hover:not(:focus) {
   border-color: rgba(255, 255, 255, 0.18);
@@ -1163,9 +1509,9 @@
 }
 .cdd-live-input.cdd-live-rir {
   max-width: 36px;
-  color: #e9d5ff;
-  border-color: rgba(139, 92, 246, 0.35);
-  background: rgba(139, 92, 246, 0.1);
+  color: #E2E8E9;
+  border-color: rgba(155, 168, 171, 0.35);
+  background: rgba(155, 168, 171, 0.1);
 }
 
 /* ════ MODAL BENTO UI DETALLE DE EJERCICIO ════ */
@@ -1192,13 +1538,13 @@
   width: min(92vw, 560px);
   height: min(88vh, 740px);
   background: #0d0f18;
-  border: 1px solid rgba(138, 43, 226, 0.35);
+  border: 1px solid rgba(155, 168, 171, 0.35);
   border-radius: 22px;
   z-index: 10051;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75), 0 0 24px rgba(138, 43, 226, 0.15);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
   opacity: 0;
   visibility: hidden;
   transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1228,7 +1574,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  color: #b388ff;
+  color: #B5C0C3;
 }
 .cdd-modal-title {
   margin: 0;
@@ -1349,7 +1695,7 @@
   transition: background 0.18s, transform 0.18s;
 }
 .cdd-carousel-arrow:hover {
-  background: rgba(138, 43, 226, 0.65);
+  background: rgba(155, 168, 171, 0.65);
   transform: translateY(-50%) scale(1.08);
 }
 .cdd-carousel-arrow.prev { left: 10px; }
@@ -1373,8 +1719,8 @@
 }
 .cdd-carousel-dot.active {
   width: 20px;
-  background: #b388ff;
-  box-shadow: 0 0 8px rgba(179, 136, 255, 0.6);
+  background: #B5C0C3;
+  box-shadow: none;
 }
 
 /* ── MITAD INFERIOR: Pestañas Indicaciones & Configuración (52%) ── */
@@ -1414,8 +1760,8 @@
 }
 .cdd-modal-tab-btn.is-active {
   color: #ffffff;
-  border-bottom-color: #8a2be2;
-  background: rgba(138, 43, 226, 0.08);
+  border-bottom-color: #9BA8AB;
+  background: rgba(155, 168, 171, 0.08);
 }
 .cdd-modal-tab-panes {
   flex: 1;
@@ -1450,9 +1796,9 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: rgba(138, 43, 226, 0.2);
-  border: 1px solid rgba(138, 43, 226, 0.4);
-  color: #c4b5fd;
+  background: rgba(155, 168, 171, 0.2);
+  border: 1px solid rgba(155, 168, 171, 0.4);
+  color: #CCD0CF;
   font-weight: 800;
   font-size: 0.8rem;
   display: grid;
@@ -1512,7 +1858,7 @@
   <!-- -- HEADER (PREMIUM BENTO UI) -- -->
   <div class="sys-top-header premium-header">
     <div class="user-info-group">
-      <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd)); display: grid; place-items: center; color: #fff; flex-shrink: 0; box-shadow: 0 4px 14px rgba(138, 43, 226, 0.35); font-size: 1.25rem;">
+      <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3)); display: grid; place-items: center; color: #06141B; flex-shrink: 0; font-size: 1.25rem;">
         <i class="ti ti-calendar-check"></i>
       </div>
       <div class="user-text-wrap">
@@ -1881,7 +2227,7 @@ async function verificarRapido(e, sesionId, btn) {
           icon: 'error',
           title: 'Error al verificar',
           text: msg,
-          confirmButtonColor: '#8a2be2'
+          confirmButtonColor: '#9BA8AB'
         });
       } else {
         alert(msg);
@@ -1897,7 +2243,7 @@ async function verificarRapido(e, sesionId, btn) {
         icon: 'error',
         title: 'Error de conexión',
         text: msg,
-        confirmButtonColor: '#8a2be2'
+        confirmButtonColor: '#9BA8AB'
       });
     } else {
       alert(msg);
@@ -2219,13 +2565,13 @@ function iniciarPolling() {
     if (!navigator.onLine) return;
     if (document.hidden || document.visibilityState !== 'visible') return;
     if (activeDrawerFetches > 0) return;
-    if (document.querySelector('.swal2-container, .drill-modal.open, .cdd-bs-sheet.is-open, .cdd-modal-backdrop.is-open, input:focus, textarea:focus')) return;
+    if (document.querySelector('.swal2-container, .drill-modal.open, .cdd-bs-sheet.is-open, .cdd-modal-backdrop.is-open, .asist-inline-editor, .xp-rw-overlay.is-open, input:focus, textarea:focus')) return;
     cargarDatosPorFecha(fechaGlobal, true);
   }, 12000);
 }
 
 /* Paleta de colores para avatares */
-const PALETTE = ['#6366f1','#8b5cf6','#ec4899','#f43f5e','#f97316','#eab308','#22c55e','#14b8a6','#0ea5e9','#3b82f6'];
+const PALETTE = ['#6366f1','#9BA8AB','#ec4899','#f43f5e','#f97316','#eab308','#22c55e','#14b8a6','#0ea5e9','#3b82f6'];
 function renderDiasMiniBar(diasEstado) {
   if (!diasEstado || !Array.isArray(diasEstado) || diasEstado.length === 0) return '';
   const badges = diasEstado.map(d => {
@@ -2427,21 +2773,12 @@ async function resolverSolicitudRutinaInline(solicitudId, clienteId, accion, btn
     const data = await res.json();
     if (data.ok) {
       rutinaAtletaCache.clear();
-      if (typeof Swal !== 'undefined') {
-        Swal.fire({
-          icon: 'success',
-          title: accion === 'aprobar' ? 'Cambio aprobado' : 'Solicitud rechazada',
-          text: data.msg || '',
-          timer: 1600,
-          showConfirmButton: false,
-          background: '#111827',
-          color: '#fff'
-        });
+      if (typeof window.xpInvalidateSwApiCache === 'function') window.xpInvalidateSwApiCache();
+      if (typeof Xp !== 'undefined' && typeof Xp.toast === 'function') {
+        Xp.toast('success', accion === 'aprobar' ? 'Cambio aprobado' : 'Solicitud rechazada');
       }
       if (typeof cargarDatosPorFecha === 'function') {
-        cargarDatosPorFecha(fechaGlobal, false);
-      } else {
-        setTimeout(() => window.location.reload(), 900);
+        cargarDatosPorFecha(fechaGlobal, true);
       }
     } else {
       if (btnEl) btnEl.disabled = false;
@@ -2566,9 +2903,6 @@ async function guardarSerieEntrenador(clienteId, ejercicioId, numSerie, tipoImp,
     if (window.XpSync && typeof window.XpSync.enqueue === 'function') {
       window.XpSync.enqueue({ url: endpointUrl, format: 'json', data: payload, label: `Serie ${numSerie} (Atleta #${clienteId})` });
     }
-    if (typeof Swal !== 'undefined') {
-      Swal.fire({ toast: true, position: 'top-end', icon: 'info', title: `Serie ${numSerie} guardada offline`, showConfirmButton: false, timer: 1800, background: '#141724', color: '#fff' });
-    }
   };
 
   if (!navigator.onLine) {
@@ -2649,18 +2983,6 @@ async function toggleSerieCheckEntrenador(clienteId, ejercicioId, numSerie, tipo
     if (window.XpSync && typeof window.XpSync.enqueue === 'function') {
       window.XpSync.enqueue({ url: endpointUrl, format: 'json', data: payload, label: `Serie ${numSerie} (${newChecked ? 'hecha' : 'desmarcada'})` });
     }
-    if (typeof Swal !== 'undefined') {
-      Swal.fire({
-        toast: true,
-        position: 'top-end',
-        icon: 'info',
-        title: newChecked ? `Serie ${numSerie} guardada offline` : `Serie ${numSerie} desmarcada offline`,
-        showConfirmButton: false,
-        timer: 1800,
-        background: '#141724',
-        color: '#fff'
-      });
-    }
   };
 
   if (!navigator.onLine) {
@@ -2689,30 +3011,7 @@ async function toggleSerieCheckEntrenador(clienteId, ejercicioId, numSerie, tipo
     if (data.rutina_completada) {
       rutinaAtletaCache.delete(`${clienteId}_${fechaGlobal}_0`);
       rutinaAtletaCache.delete(`${clienteId}_${fechaGlobal}`);
-      if (typeof Swal !== 'undefined') {
-        Swal.fire({
-          toast: true,
-          position: 'top-end',
-          icon: 'success',
-          title: 'Rutina completada por el entrenador',
-          showConfirmButton: false,
-          timer: 2000,
-          background: '#141724',
-          color: '#fff'
-        });
-      }
       cargarDatosPorFecha(fechaGlobal, true);
-    } else if (typeof Swal !== 'undefined') {
-      Swal.fire({
-        toast: true,
-        position: 'top-end',
-        icon: newChecked ? 'success' : 'info',
-        title: newChecked ? `Serie ${numSerie} completada` : `Serie ${numSerie} desmarcada`,
-        showConfirmButton: false,
-        timer: 1600,
-        background: '#141724',
-        color: '#fff'
-      });
     }
   } catch (err) {
     if (!navigator.onLine || err instanceof TypeError || /failed to fetch|network/i.test(String(err && err.message || ''))) {
@@ -3114,15 +3413,27 @@ function renderRutinaDrawer(drawer, data, modoTab) {
     gruposMap.get(grupo).push(ej);
   });
 
+  const cidDrawer = parseInt(data.cliente_id || (ejercicios[0]?.cliente_id ?? 0) || (drawer?.id?.replace(/\D+/g, '') || 0), 10);
+  const rutIdDrawer = parseInt(data.rutina?.id || ejercicios[0]?.rutina_id || 0, 10);
+
   let ejHtml = '';
   if (ejercicios.length === 0) {
+    const emptyEditBtn = (rutIdDrawer > 0 && cidDrawer > 0 && drawer?.id)
+      ? `<div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
+           <button type="button" class="cdd-btn-inline-update" onclick="activarEdicionRutinaAsistencias(${cidDrawer}, ${rutIdDrawer}, '${esc(drawer.id)}')" title="Actualizar rutina de este atleta">
+             <i class="ti ti-edit"></i><span>Actualizar</span>
+           </button>
+         </div>`
+      : '';
     ejHtml = `
+      ${emptyEditBtn}
       <div class="cdd-empty">
         <i class="ti ti-clipboard-x"></i>
         <span>No hay ejercicios registrados para esta sesión.</span>
       </div>`;
   } else {
     let globalIdx = 1;
+    let isFirstGroup = true;
     ejHtml = '<div class="cdd-grupos-container">';
     gruposMap.forEach((ejsGrupo, grupoNombre) => {
       const icono = getGrupoIcono(grupoNombre);
@@ -3134,6 +3445,16 @@ function renderRutinaDrawer(drawer, data, modoTab) {
         totalSeriesGrupo = ejsGrupo.reduce((acc, ej) => acc + (parseInt(ej.series_total || ej.series || 0)), 0);
       }
 
+      const inlineUpdateBtnHtml = (isFirstGroup && rutIdDrawer > 0 && cidDrawer > 0 && drawer?.id)
+        ? `<button type="button" class="cdd-btn-inline-update"
+                   onclick="activarEdicionRutinaAsistencias(${cidDrawer}, ${rutIdDrawer}, '${esc(drawer.id)}')"
+                   title="Actualizar rutina de este atleta">
+             <i class="ti ti-edit"></i>
+             <span>Actualizar</span>
+           </button>`
+        : '';
+      isFirstGroup = false;
+
       ejHtml += `
         <div class="cdd-group-block">
           <div class="cdd-group-header">
@@ -3141,6 +3462,7 @@ function renderRutinaDrawer(drawer, data, modoTab) {
               <i class="ti ${icono}"></i>
               <span>${esc(grupoNombre.toUpperCase())}</span>
             </div>
+            ${inlineUpdateBtnHtml}
           </div>
           <div class="cdd-ejercicios">
       `;
@@ -3452,7 +3774,7 @@ function renderRutinaDrawer(drawer, data, modoTab) {
     const cidSol = parseInt(data.cliente_id || 0, 10);
     const tipoTxt = data.solicitud_pendiente.tipo_modificacion === 'permanente' ? 'Permanente' : 'Solo por hoy';
     solicitudBarHtml = `
-      <div class="cdd-sol-bar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:11px 14px;margin-bottom:14px;border-radius:14px;background:linear-gradient(135deg,rgba(245,158,11,0.14),rgba(139,92,246,0.12));border:1px solid rgba(251,191,36,0.35);">
+      <div class="cdd-sol-bar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:11px 14px;margin-bottom:14px;border-radius:14px;background:linear-gradient(135deg,rgba(245,158,11,0.14),rgba(155, 168, 171, 0.12));border:1px solid rgba(251,191,36,0.35);">
         <div style="display:flex;align-items:center;gap:8px;">
           <i class="ti ti-adjustments-alt" style="color:#fbbf24;font-size:1.15rem;"></i>
           <span style="font-size:0.8rem;color:#fef3c7;font-weight:700;">Solicitud de modificación (${tipoTxt})</span>
@@ -3757,7 +4079,7 @@ function abrirOpcionesEjercicioDrawer(ejId, rutinaId, nombre, series, reps, rir,
   currentExOpts = { ejId, rutinaId, nombre, series, reps, rir, imp, clienteId };
   const titleEl = document.getElementById('sheetExDrawerTitle');
   if (titleEl) {
-    titleEl.innerHTML = `<i class="ti ti-barbell" style="color:var(--text-purple,#b388ff)"></i> ${esc(nombre)}`;
+    titleEl.innerHTML = `<i class="ti ti-barbell" style="color:var(--text-purple,#B5C0C3)"></i> ${esc(nombre)}`;
   }
   const overlay = document.getElementById('overlayExDrawer');
   const sheet = document.getElementById('sheetExDrawer');
@@ -3836,7 +4158,7 @@ async function ejecutarEditarParametros() {
     showCancelButton: true,
     confirmButtonText: '<i class="ti ti-check"></i> Guardar Cambios',
     cancelButtonText: 'Cancelar',
-    confirmButtonColor: '#8a2be2',
+    confirmButtonColor: '#9BA8AB',
     cancelButtonColor: 'rgba(255,255,255,0.1)',
     preConfirm: () => {
       const newSeries = parseInt(document.getElementById('swalSeries').value || '1');
@@ -3951,7 +4273,7 @@ async function ejecutarReemplazarEjercicio() {
     showCancelButton: true,
     confirmButtonText: '<i class="ti ti-refresh"></i> Reemplazar',
     cancelButtonText: 'Cancelar',
-    confirmButtonColor: '#8a2be2',
+    confirmButtonColor: '#9BA8AB',
     cancelButtonColor: 'rgba(255,255,255,0.1)',
     didOpen: () => {
       const sel = document.getElementById('swalSelectCat');
@@ -4103,6 +4425,7 @@ function actualizarEjercicioEnCache(clienteId, ejId, camposNuevos) {
       };
     });
 
+    if (typeof window.xpInvalidateSwApiCache === 'function') window.xpInvalidateSwApiCache();
     const drawer = document.getElementById(`drawer-pen-${clienteId}`) || document.getElementById(`drawer-comp-${clienteId}`);
     if (drawer) {
       const modo = drawer.id.includes('pen') ? 'pendiente' : 'completada';
@@ -4118,10 +4441,874 @@ function eliminarEjercicioDeCache(clienteId, ejId) {
   if (!data || !Array.isArray(data.ejercicios)) return;
 
   data.ejercicios = data.ejercicios.filter(e => parseInt(e.id || 0) !== ejId);
+  if (typeof window.xpInvalidateSwApiCache === 'function') window.xpInvalidateSwApiCache();
+  asistActualizarResumenTarjeta(clienteId, data.ejercicios.length);
   const drawer = document.getElementById(`drawer-pen-${clienteId}`) || document.getElementById(`drawer-comp-${clienteId}`);
   if (drawer) {
     const modo = drawer.id.includes('pen') ? 'pendiente' : 'completada';
     renderRutinaDrawer(drawer, data, modo);
+  }
+}
+
+function asistActualizarResumenTarjeta(cid, count) {
+  const wrap = document.getElementById(`item-pen-${cid}`);
+  if (!wrap) return;
+  const sub = wrap.querySelector('.cd-card-sub');
+  if (sub && sub.textContent.includes('Sin iniciar')) {
+    sub.innerHTML = `Sin iniciar &nbsp;&middot;&nbsp; ${count} ejercicio${count !== 1 ? 's' : ''}`;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   EDITOR INLINE DE RUTINA EN ASISTENCIAS → RUTINAS (MISMA LÓGICA PERFIL)
+   ═══════════════════════════════════════════════════════════════════════ */
+const asistInlineEditStates = new Map();
+
+async function asegurarCatalogoAsistencias() {
+  if (Array.isArray(catalogoGlobalCache) && catalogoGlobalCache.length > 0) {
+    return catalogoGlobalCache;
+  }
+  try {
+    const res = await fetch('<?= APP_URL ?>/entrenador/api-catalogo-list');
+    const d = await res.json();
+    if (Array.isArray(d)) catalogoGlobalCache = d;
+    else if (d && d.ok) catalogoGlobalCache = d.extra || d.data || d.catalogos || d.ejercicios || [];
+    else catalogoGlobalCache = [];
+  } catch (_) {
+    catalogoGlobalCache = [];
+  }
+  return catalogoGlobalCache;
+}
+
+function asistInferImplemento(ex) {
+  let impl = ex.tipo_implemento || null;
+  let unit = ex.unidad_carga || 'kg';
+  if (!impl) {
+    const nomLower = (ex.nombre || '').toLowerCase();
+    if (nomLower.includes('mancuerna') || nomLower.includes('dumbbell')) {
+      impl = 'mancuerna'; unit = 'kg';
+    } else if (nomLower.includes('polea') || nomLower.includes('cable') || nomLower.includes('maquina') || nomLower.includes('máquina') || nomLower.includes('prensa') || nomLower.includes('jalon') || nomLower.includes('jalón')) {
+      impl = 'polea_maquina'; unit = (unit === 'placas') ? 'placas' : 'kg';
+    } else if (nomLower.includes('dominada') || nomLower.includes('fondo') || nomLower.includes('flexion') || nomLower.includes('flexión') || nomLower.includes('push up') || nomLower.includes('pull up') || nomLower.includes('abdominal') || nomLower.includes('crunch') || nomLower.includes('plancha') || nomLower.includes('bodyweight')) {
+      impl = 'sin_peso'; unit = 'ninguna';
+    } else {
+      impl = 'barra'; unit = 'kg';
+    }
+  }
+  if (impl === 'sin_peso') unit = 'ninguna';
+  return { impl, unit };
+}
+
+function asistSyncInputsAndRestsFromDom(drawerId) {
+  const st = asistInlineEditStates.get(drawerId);
+  const drawer = document.getElementById(drawerId);
+  if (!st || !drawer) return;
+
+  const cardioStepsWrap = drawer.querySelector('.asist-cardio-steps');
+  if (cardioStepsWrap) {
+    const lines = [];
+    cardioStepsWrap.querySelectorAll('.asist-cardio-step-inp').forEach(inp => {
+      const v = inp.value.trim();
+      if (v) lines.push(v);
+    });
+    st.cardio_indicaciones = lines.join('\n');
+  }
+
+  drawer.querySelectorAll('.asist-inline-editor .ex-block').forEach(block => {
+    const exIdx = parseInt(block.dataset.idx, 10);
+    const ej = st.ejercicios[exIdx];
+    if (!ej) return;
+
+    const rows = block.querySelectorAll('.set-row');
+    const sets = [];
+    rows.forEach((r, sIdx) => {
+      const badgeEl = r.querySelector('.set-badge');
+      const wInp = r.querySelector('.set-input-weight');
+      const rInp = r.querySelector('.set-input-reps');
+      const rirInp = r.querySelector('.set-input-rir');
+      const existing = (Array.isArray(ej.series_detalle) && ej.series_detalle[sIdx]) ? ej.series_detalle[sIdx] : {};
+      const tipoVal = (badgeEl && badgeEl.dataset.type) ? badgeEl.dataset.type : (existing.tipo_serie || 'normal');
+      const pesoVal = (wInp && wInp.value !== '' && !wInp.disabled) ? parseFloat(wInp.value) : null;
+      const repsVal = (rInp && rInp.value !== '') ? rInp.value.trim() : '10';
+      const rirVal  = (rirInp && rirInp.value !== '' && !rirInp.disabled) ? parseInt(rirInp.value, 10) : null;
+      sets.push({
+        numero: sIdx + 1,
+        tipo_serie: tipoVal,
+        peso: pesoVal,
+        reps: repsVal,
+        rir: rirVal,
+        unidad: ej.unidad_carga || 'kg'
+      });
+    });
+
+    ej.series_detalle = sets;
+    ej.series = sets.length;
+    ej.repeticiones = sets[0]?.reps || '10';
+    ej.peso = sets[0]?.peso ?? null;
+    ej.rir = block.classList.contains('rir-disabled') ? null : (sets[0]?.rir ?? 2);
+
+    const body = block.querySelector('.sets-body');
+    if (body) {
+      const map = {};
+      let curSet = 0;
+      let firstRest = null;
+      Array.from(body.children).forEach(ch => {
+        if (ch.classList.contains('set-row')) {
+          curSet++;
+        } else if (ch.classList.contains('xp-rest-builder-row') && curSet >= 1) {
+          const sec = Math.max(0, Math.min(3600, parseInt(ch.dataset.segundos || '0', 10) || 0));
+          map[String(curSet)] = sec;
+          if (firstRest === null && sec > 0) firstRest = sec;
+        }
+      });
+      ej.descansos = map;
+      ej.descanso = firstRest;
+    }
+  });
+}
+
+async function activarEdicionRutinaAsistencias(cid, rutId, drawerId) {
+  const drawer = document.getElementById(drawerId);
+  if (!drawer || !cid || !rutId) return;
+
+  const buildEditStateFromData = (data) => {
+    const safeRir = (val) => (val === null || val === undefined || val === '') ? null : (isNaN(parseInt(val, 10)) ? null : parseInt(val, 10));
+    const ejerciciosEdit = (Array.isArray(data.ejercicios) ? data.ejercicios : []).map(e => {
+      const rirFallback = e.rir_desmarcado ? null : safeRir(e.rir);
+      const rawSets = (Array.isArray(e.series_detalle) && e.series_detalle.length > 0) ? e.series_detalle : (Array.isArray(e.series) ? e.series : []);
+      let sets = rawSets.map((s, sIdx) => ({
+        numero: s.numero || (sIdx + 1),
+        tipo_serie: s.tipo_serie || s.tipo || 'normal',
+        peso: (s.peso_objetivo != null && !isNaN(parseFloat(s.peso_objetivo)))
+          ? parseFloat(s.peso_objetivo)
+          : ((s.peso !== null && s.peso !== undefined && s.peso !== '' && !isNaN(parseFloat(s.peso))) ? parseFloat(s.peso) : null),
+        reps: String(s.reps_objetivo || s.reps || e.repeticiones || '10'),
+        rir: rirFallback === null ? null : (safeRir(s.rir_objetivo ?? s.rir) !== null ? safeRir(s.rir_objetivo ?? s.rir) : rirFallback),
+        unidad: s.unidad || e.unidad_carga || 'kg'
+      }));
+      if (!sets.length) {
+        const totalS = Math.max(1, parseInt(e.series_total || e.series || 3, 10));
+        for (let i = 1; i <= totalS; i++) {
+          sets.push({ numero: i, tipo_serie: 'normal', peso: null, reps: String(e.repeticiones || '10'), rir: rirFallback, unidad: e.unidad_carga || 'kg' });
+        }
+      }
+      const normDesc = {};
+      if (e.descansos && typeof e.descansos === 'object' && !Array.isArray(e.descansos)) {
+        Object.entries(e.descansos).forEach(([k, v]) => {
+          const sK = parseInt(k, 10);
+          const sV = parseInt(v, 10);
+          if (sK >= 1 && sV > 0) normDesc[String(sK)] = Math.min(3600, sV);
+        });
+      } else if (e.descanso_segundos && parseInt(e.descanso_segundos, 10) > 0 && sets.length > 0) {
+        normDesc[String(sets.length)] = Math.min(3600, parseInt(e.descanso_segundos, 10));
+      }
+      return {
+        id: e.id || 0,
+        nombre: e.nombre || '',
+        imagen_path: e.imagen_path || null,
+        grupo_muscular: e.grupo_muscular || '',
+        series: sets.length,
+        repeticiones: e.repeticiones || '10',
+        rir: rirFallback,
+        peso: sets[0]?.peso ?? null,
+        tipo_implemento: e.tipo_implemento || 'barra',
+        unidad_carga: e.unidad_carga || 'kg',
+        descanso: e.descanso_segundos || null,
+        descansos: normDesc,
+        series_detalle: sets
+      };
+    });
+
+    asistInlineEditStates.set(drawerId, {
+      cid: Number(cid),
+      rutina_id: Number(data.rutina.id || rutId),
+      modoTab: drawerId.includes('comp') ? 'completada' : 'pendiente',
+      cardio_activo: data.rutina.cardio_activo ? 1 : 0,
+      cardio_tiempo: data.rutina.cardio_tiempo ? parseInt(data.rutina.cardio_tiempo, 10) : 15,
+      cardio_indicaciones: data.rutina.cardio_indicaciones || 'Trote a ritmo constante y controlado',
+      ejercicios: ejerciciosEdit
+    });
+    renderEditorInlineAsistencias(drawerId);
+  };
+
+  // Apertura instantánea a 0ms si ya tenemos la rutina en caché y no es historial cerrado
+  const cachedBase = rutinaAtletaCache.get(getRutinaCacheKey(cid, fechaGlobal, 0));
+  if (
+    cachedBase && cachedBase.ok && cachedBase.rutina &&
+    Number(cachedBase.rutina.id) === Number(rutId) &&
+    cachedBase.estado !== 'completado' &&
+    Array.isArray(cachedBase.ejercicios) && cachedBase.ejercicios.length > 0
+  ) {
+    buildEditStateFromData(cachedBase);
+    return;
+  }
+
+  const prevHtml = drawer.innerHTML;
+  drawer.innerHTML = `<div style="padding:18px;text-align:center;color:#94a3b8;font-size:0.82rem;"><i class="ti ti-loader" style="display:inline-block;margin-right:6px;"></i>Cargando editor de rutina...</div>`;
+
+  try {
+    const res = await fetch(`<?= APP_URL ?>/entrenador/api-dia-detalle?cliente_id=${cid}&fecha=${encodeURIComponent(fechaGlobal)}&programada=1&rutina_id=${encodeURIComponent(rutId)}&_t=${Date.now()}`, { cache: 'no-store' });
+    const data = await res.json();
+    if (!data || !data.ok || !data.rutina) {
+      throw new Error(data?.msg || 'No se pudo cargar la rutina programada.');
+    }
+    buildEditStateFromData(data);
+  } catch (err) {
+    drawer.innerHTML = prevHtml;
+    if (typeof Swal !== 'undefined') {
+      Swal.fire({ icon: 'error', title: 'Error', text: err.message || 'No se pudo iniciar la edición.', background: '#12121a', color: '#fff' });
+    }
+  }
+}
+
+function renderEditorInlineAsistencias(drawerId) {
+  const drawer = document.getElementById(drawerId);
+  const st = asistInlineEditStates.get(drawerId);
+  if (!drawer || !st) return;
+
+  const dEsc = esc(drawerId);
+  const pasosLines = String(st.cardio_indicaciones || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  if (!pasosLines.length) pasosLines.push('Trote a ritmo constante y controlado');
+
+  let html = `<div class="asist-inline-editor" data-drawer-id="${dEsc}">
+    <div class="asist-ed-topbar">
+      <button type="button" class="cr-cardio-toggle ${st.cardio_activo == 1 ? 'active' : ''}" onclick="asistToggleCardio('${dEsc}')">
+        <i class="ti ti-run"></i><span>Cardio</span>
+        <span class="cr-cardio-switch"><span class="cr-cardio-knob"></span></span>
+      </button>
+      <div class="asist-ed-actions">
+        <button type="button" class="asist-ed-btn is-save" onclick="asistGuardarEdicion('${dEsc}')">
+          <i class="ti ti-device-floppy"></i> Guardar cambios
+        </button>
+        <button type="button" class="asist-ed-btn" onclick="asistCancelarEdicion('${dEsc}')">
+          <i class="ti ti-x"></i> Cancelar
+        </button>
+      </div>
+    </div>
+
+    <div class="asist-ed-cardio-panel" style="${st.cardio_activo == 1 ? 'display:block;' : 'display:none;'}">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <span style="font-size:0.8rem;font-weight:800;color:#fff;"><i class="ti ti-flame" style="color:#ef4444;"></i> Trote / Cardio (${st.cardio_tiempo || 15} min)</span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          ${[10,15,20,30,45].map(m => `<button type="button" class="asist-ed-cardio-pill ${Number(st.cardio_tiempo) === m ? 'active' : ''}" onclick="asistSetCardioMin('${dEsc}', ${m})">${m}m</button>`).join('')}
+        </div>
+      </div>
+      <div class="asist-cardio-steps" style="display:flex;flex-direction:column;gap:5px;">
+        ${pasosLines.map((p, pIdx) => `
+          <div style="display:flex;align-items:center;gap:6px;background:rgba(0,0,0,0.25);padding:4px 8px;border-radius:8px;">
+            <span style="font-size:0.7rem;font-weight:800;color:#ef4444;">${pIdx + 1}.</span>
+            <input type="text" class="asist-cardio-step-inp" value="${esc(p)}" placeholder="Indicación de cardio..." style="flex:1;background:transparent;border:none;color:#fff;font-size:0.76rem;outline:none;">
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;">`;
+
+  st.ejercicios.forEach((ej, idx) => {
+    const impl = ej.tipo_implemento || 'barra';
+    const hasRir = ej.rir !== null && ej.rir !== undefined;
+    const sets = Array.isArray(ej.series_detalle) ? ej.series_detalle : [];
+    const uEj = (ej.unidad_carga || 'kg').toLowerCase();
+    let labelColWeight = 'PESO (KG)';
+    if (impl === 'sin_peso' || uEj === 'ninguna') labelColWeight = 'SIN PESO';
+    else if (uEj === 'placas') labelColWeight = 'PLACAS';
+    else if (uEj === 'lbs') labelColWeight = (impl === 'mancuerna') ? 'LBS ×2' : 'PESO (LBS)';
+    else if (impl === 'mancuerna') labelColWeight = 'KG ×2';
+
+    const ejDescMap = (ej.descansos && typeof ej.descansos === 'object') ? ej.descansos : {};
+    let workingNum = 0;
+    let setRowsHtml = '';
+
+    sets.forEach((s, sIdx) => {
+      const wVal = (s.peso !== null && s.peso !== undefined && s.peso !== '') ? s.peso : '';
+      const rVal = (s.reps !== null && s.reps !== undefined) ? s.reps : '';
+      const rirVal = (hasRir && s.rir !== null && s.rir !== undefined) ? s.rir : '';
+      const pPh = (impl === 'sin_peso' || uEj === 'ninguna') ? 'Sin peso' : (uEj === 'placas' ? 'Placas' : (uEj === 'lbs' ? 'Lbs' : 'Kg'));
+      const tipoSerie = (s.tipo_serie || s.tipo || 'normal').toLowerCase();
+      if (tipoSerie !== 'calentamiento') workingNum++;
+      const badgeTxt = tipoSerie === 'calentamiento' ? 'W' : (tipoSerie === 'fallo' ? 'F' : (tipoSerie === 'drop' ? 'D' : String(workingNum || (sIdx + 1))));
+
+      setRowsHtml += `
+        <div class="set-row" data-serie-idx="${sIdx}">
+          <button type="button" class="set-badge" data-type="${esc(tipoSerie)}" onclick="asistCambiarTipoSerie('${dEsc}', ${idx}, ${sIdx})" title="Cambiar tipo o eliminar serie">${badgeTxt}</button>
+          <input type="number" step="${uEj === 'placas' ? '1' : '0.5'}" class="set-input set-input-weight" value="${wVal}" placeholder="${pPh}" ${impl === 'sin_peso' ? 'disabled' : ''}>
+          <input type="text" class="set-input set-input-reps" value="${esc(rVal)}" placeholder="10">
+          <input type="number" min="0" max="5" class="set-input set-input-rir" value="${rirVal}" placeholder="RIR" ${!hasRir ? 'disabled' : ''}>
+        </div>`;
+
+      const slotKey = String(sIdx + 1);
+      if (Object.prototype.hasOwnProperty.call(ejDescMap, slotKey)) {
+        const dSec = Math.max(0, Math.min(3600, parseInt(ejDescMap[slotKey], 10) || 0));
+        const mmss = (typeof window.xpFormatRestMMSS === 'function') ? window.xpFormatRestMMSS(dSec) : '00:00';
+        setRowsHtml += `
+          <div class="xp-rest-builder-row" data-drawer-id="${dEsc}" data-ej-idx="${idx}" data-segundos="${dSec}" data-after-serie="${slotKey}" draggable="false">
+            <span class="xp-rest-drag-handle" title="Arrastra entre series o hasta el final" aria-label="Mover descanso">
+              <i class="ti ti-grip-vertical"></i>
+            </span>
+            <button type="button" class="xp-rest-time-box ${dSec === 0 ? 'is-zero' : ''}" onclick="asistAbrirWheelDescanso('${dEsc}', ${idx}, this.closest('.xp-rest-builder-row'))" title="Toca para elegir minutos y segundos">${mmss}</button>
+            <button type="button" class="xp-rest-del-btn" onclick="asistEliminarDescanso('${dEsc}', ${idx}, this.closest('.xp-rest-builder-row'))" title="Quitar descanso"><i class="ti ti-x"></i></button>
+          </div>`;
+      }
+    });
+
+    const restCountEj = Object.keys(ejDescMap).length;
+    const thumbSrc = ej.imagen_path
+      ? (/^https?:\/\//i.test(String(ej.imagen_path)) ? String(ej.imagen_path) : `<?= APP_URL ?>/${String(ej.imagen_path)}`)
+      : '';
+    const thumbHtml = thumbSrc
+      ? `<img src="${esc(thumbSrc)}" alt="${esc(ej.nombre)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" loading="lazy">`
+      : '<i class="ti ti-barbell"></i>';
+
+    html += `
+      <div class="ex-block ${!hasRir ? 'rir-disabled' : ''}" data-idx="${idx}">
+        <div class="ex-block-head">
+          <div class="ex-thumb">${thumbHtml}</div>
+          <div class="ex-name">${esc(ej.nombre)}</div>
+          <button type="button" class="ex-btn-dots" onclick="asistOpcionesEjercicioInline('${dEsc}', ${idx})" title="Reemplazar o eliminar ejercicio">
+            <i class="ti ti-dots-vertical"></i>
+          </button>
+        </div>
+
+        <div class="ex-impl-toolbar">
+          <div class="ex-impl-chips">
+            <button type="button" class="impl-chip ${impl === 'mancuerna' ? 'active' : ''}" data-impl="mancuerna" onclick="asistCambiarImpl('${dEsc}', ${idx}, 'mancuerna')"><i class="ti ti-barbell"></i> Mancuernas (×2)</button>
+            <button type="button" class="impl-chip ${impl === 'barra' ? 'active' : ''}" data-impl="barra" onclick="asistCambiarImpl('${dEsc}', ${idx}, 'barra')"><i class="ti ti-barbell-off"></i> Barra / Libre</button>
+            <button type="button" class="impl-chip ${impl === 'polea_maquina' ? 'active' : ''}" data-impl="polea_maquina" onclick="asistCambiarImpl('${dEsc}', ${idx}, 'polea_maquina')"><i class="ti ti-circuit-switch-open"></i> Polea / Máq</button>
+            <button type="button" class="impl-chip ${impl === 'sin_peso' ? 'active' : ''}" data-impl="sin_peso" onclick="asistCambiarImpl('${dEsc}', ${idx}, 'sin_peso')"><i class="ti ti-user-check"></i> Sin peso</button>
+          </div>
+          <div class="ex-unit-toggle" style="${impl !== 'sin_peso' ? 'display:flex;' : 'display:none;'}">
+            <span class="unit-toggle-text">Unidad</span>
+            <div class="unit-pills-group">
+              <button type="button" class="unit-pill-btn ${uEj === 'kg' ? 'active' : ''}" onclick="asistCambiarUnidad('${dEsc}', ${idx}, 'kg')">KG</button>
+              <button type="button" class="unit-pill-btn ${uEj === 'lbs' ? 'active' : ''}" onclick="asistCambiarUnidad('${dEsc}', ${idx}, 'lbs')">LBS</button>
+              <button type="button" class="unit-pill-btn ${uEj === 'placas' ? 'active' : ''}" style="${impl === 'polea_maquina' ? '' : 'display:none;'}" onclick="asistCambiarUnidad('${dEsc}', ${idx}, 'placas')">Placas</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ex-rest-row" onclick="asistAgregarDescanso('${dEsc}', ${idx})" role="button" tabindex="0">
+          <i class="ti ti-clock-plus"></i>
+          <span>Descanso <strong>${restCountEj > 0 ? `+ Agregar (${restCountEj}/${sets.length})` : '+ Agregar'}</strong></span>
+        </div>
+
+        <div class="set-cols">
+          <div class="set-col-label">SERIE</div>
+          <div class="set-col-label">${labelColWeight}</div>
+          <div class="set-col-label">REPS</div>
+          <div class="set-col-label rir-toggle-header" onclick="asistToggleRir('${dEsc}', ${idx})" title="Activar / Desactivar RIR">
+            RIR <span class="rir-status-pill">${hasRir ? 'ON' : 'OFF'}</span>
+          </div>
+        </div>
+
+        <div class="sets-body" data-ej-idx="${idx}">${setRowsHtml}</div>
+
+        <button type="button" class="btn-add-set" onclick="asistAgregarSerie('${dEsc}', ${idx})">
+          <i class="ti ti-plus"></i> Agregar Serie
+        </button>
+      </div>`;
+  });
+
+  html += `</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+      <button type="button" class="btn-add-set" style="width:100%;margin:0;min-height:42px;" onclick="asistAgregarEjercicioCatalogo('${dEsc}')">
+        <i class="ti ti-circle-plus"></i> + Agregar Ejercicio a la Rutina
+      </button>
+      <button type="button" class="asist-ed-btn is-save" style="width:100%;justify-content:center;min-height:42px;font-size:0.84rem;" onclick="asistGuardarEdicion('${dEsc}')">
+        <i class="ti ti-device-floppy"></i> Guardar Rutina Actualizada
+      </button>
+    </div>
+  </div>`;
+
+  drawer.innerHTML = html;
+  if (typeof window.xpBindRestRowDrag === 'function') {
+    drawer.querySelectorAll('.xp-rest-builder-row').forEach(rEl => {
+      window.xpBindRestRowDrag(rEl, () => asistSyncInputsAndRestsFromDom(drawerId));
+    });
+  }
+}
+
+function asistToggleCardio(drawerId) {
+  asistSyncInputsAndRestsFromDom(drawerId);
+  const st = asistInlineEditStates.get(drawerId);
+  if (!st) return;
+  st.cardio_activo = st.cardio_activo == 1 ? 0 : 1;
+  renderEditorInlineAsistencias(drawerId);
+}
+
+function asistSetCardioMin(drawerId, mins) {
+  asistSyncInputsAndRestsFromDom(drawerId);
+  const st = asistInlineEditStates.get(drawerId);
+  if (!st) return;
+  st.cardio_tiempo = mins;
+  renderEditorInlineAsistencias(drawerId);
+}
+
+function asistCambiarImpl(drawerId, idx, nuevoImpl) {
+  asistSyncInputsAndRestsFromDom(drawerId);
+  const st = asistInlineEditStates.get(drawerId);
+  if (!st || !st.ejercicios[idx]) return;
+  const ej = st.ejercicios[idx];
+  ej.tipo_implemento = nuevoImpl;
+  if (nuevoImpl === 'sin_peso') {
+    ej.unidad_carga = 'ninguna';
+    ej.series_detalle.forEach(s => { s.peso = null; s.unidad = 'ninguna'; });
+  } else if (ej.unidad_carga === 'ninguna' || (ej.unidad_carga === 'placas' && nuevoImpl !== 'polea_maquina')) {
+    ej.unidad_carga = 'kg';
+    ej.series_detalle.forEach(s => { s.unidad = 'kg'; });
+  }
+  renderEditorInlineAsistencias(drawerId);
+}
+
+function asistCambiarUnidad(drawerId, idx, nuevaU) {
+  asistSyncInputsAndRestsFromDom(drawerId);
+  const st = asistInlineEditStates.get(drawerId);
+  if (!st || !st.ejercicios[idx]) return;
+  st.ejercicios[idx].unidad_carga = nuevaU;
+  st.ejercicios[idx].series_detalle.forEach(s => { s.unidad = nuevaU; });
+  renderEditorInlineAsistencias(drawerId);
+}
+
+function asistToggleRir(drawerId, idx) {
+  asistSyncInputsAndRestsFromDom(drawerId);
+  const st = asistInlineEditStates.get(drawerId);
+  if (!st || !st.ejercicios[idx]) return;
+  const ej = st.ejercicios[idx];
+  if (ej.rir !== null && ej.rir !== undefined) {
+    ej.rir = null;
+    ej.series_detalle.forEach(s => { s.rir = null; });
+  } else {
+    ej.rir = 2;
+    ej.series_detalle.forEach(s => { s.rir = 2; });
+  }
+  renderEditorInlineAsistencias(drawerId);
+}
+
+function asistAgregarSerie(drawerId, idx) {
+  asistSyncInputsAndRestsFromDom(drawerId);
+  const st = asistInlineEditStates.get(drawerId);
+  if (!st || !st.ejercicios[idx]) return;
+  const ej = st.ejercicios[idx];
+  const last = ej.series_detalle[ej.series_detalle.length - 1] || {};
+  ej.series_detalle.push({
+    numero: ej.series_detalle.length + 1,
+    tipo_serie: 'normal',
+    peso: last.peso ?? ej.peso ?? null,
+    reps: last.reps || ej.repeticiones || '10',
+    rir: last.rir !== undefined ? last.rir : ej.rir,
+    unidad: ej.unidad_carga || 'kg'
+  });
+  ej.series = ej.series_detalle.length;
+  renderEditorInlineAsistencias(drawerId);
+}
+
+function asistAgregarDescanso(drawerId, idx) {
+  asistSyncInputsAndRestsFromDom(drawerId);
+  const st = asistInlineEditStates.get(drawerId);
+  if (!st || !st.ejercicios[idx]) return;
+  const ej = st.ejercicios[idx];
+  const setsLen = ej.series_detalle.length;
+  if (setsLen < 1) return;
+  if (!ej.descansos || typeof ej.descansos !== 'object') ej.descansos = {};
+  if (Object.keys(ej.descansos).length >= setsLen) return;
+  for (let s = setsLen; s >= 1; s--) {
+    if (!Object.prototype.hasOwnProperty.call(ej.descansos, String(s))) {
+      ej.descansos[String(s)] = 0;
+      break;
+    }
+  }
+  renderEditorInlineAsistencias(drawerId);
+}
+
+function asistAbrirWheelDescanso(drawerId, idx, restRowEl) {
+  if (!restRowEl || typeof window.xpOpenRestWheelModal !== 'function') return;
+  const curSec = parseInt(restRowEl.dataset.segundos || '0', 10) || 0;
+  window.xpOpenRestWheelModal(curSec, (newSec, mmss) => {
+    restRowEl.dataset.segundos = String(newSec);
+    const btn = restRowEl.querySelector('.xp-rest-time-box');
+    if (btn) {
+      btn.textContent = mmss;
+      btn.classList.toggle('is-zero', newSec === 0);
+    }
+    asistSyncInputsAndRestsFromDom(drawerId);
+  });
+}
+
+function asistEliminarDescanso(drawerId, idx, restRowEl) {
+  if (!restRowEl) return;
+  restRowEl.remove();
+  asistSyncInputsAndRestsFromDom(drawerId);
+  renderEditorInlineAsistencias(drawerId);
+}
+
+async function asistCambiarTipoSerie(drawerId, idx, sIdx) {
+  asistSyncInputsAndRestsFromDom(drawerId);
+  const st = asistInlineEditStates.get(drawerId);
+  if (!st || !st.ejercicios[idx] || !st.ejercicios[idx].series_detalle[sIdx]) return;
+  const ej = st.ejercicios[idx];
+
+  await Swal.fire({
+    title: `Serie ${sIdx + 1}`,
+    showCancelButton: true,
+    cancelButtonText: 'Cerrar',
+    showConfirmButton: false,
+    background: '#12121a',
+    color: '#fff',
+    html: `
+      <div style="display:flex;flex-direction:column;gap:7px;margin-top:10px;text-align:left;">
+        <button type="button" class="asist-ed-btn" style="width:100%;justify-content:flex-start;padding:9px 12px;" onclick="window._asistSerieAct='calentamiento';Swal.close();"><strong style="color:#fbbf24;width:22px;">W</strong> Calentamiento</button>
+        <button type="button" class="asist-ed-btn" style="width:100%;justify-content:flex-start;padding:9px 12px;" onclick="window._asistSerieAct='normal';Swal.close();"><strong style="color:#CCD0CF;width:22px;">1</strong> Serie Normal</button>
+        <button type="button" class="asist-ed-btn" style="width:100%;justify-content:flex-start;padding:9px 12px;" onclick="window._asistSerieAct='fallo';Swal.close();"><strong style="color:#f87171;width:22px;">F</strong> Al Fallo</button>
+        <button type="button" class="asist-ed-btn" style="width:100%;justify-content:flex-start;padding:9px 12px;" onclick="window._asistSerieAct='drop';Swal.close();"><strong style="color:#60a5fa;width:22px;">D</strong> Drop Set</button>
+        ${ej.series_detalle.length > 1 ? `<button type="button" class="asist-ed-btn" style="width:100%;justify-content:flex-start;padding:9px 12px;color:#f87171;border-color:rgba(239,68,68,0.35);" onclick="window._asistSerieAct='eliminar';Swal.close();"><i class="ti ti-trash"></i> Eliminar esta serie</button>` : ''}
+      </div>`
+  });
+
+  const act = window._asistSerieAct;
+  window._asistSerieAct = null;
+  if (!act) return;
+  if (act === 'eliminar') {
+    if (ej.series_detalle.length <= 1) return;
+    ej.series_detalle.splice(sIdx, 1);
+    ej.series_detalle.forEach((s, i) => { s.numero = i + 1; });
+    ej.series = ej.series_detalle.length;
+    if (ej.descansos) {
+      const nextD = {};
+      Object.entries(ej.descansos).forEach(([k, v]) => {
+        const sk = parseInt(k, 10);
+        if (sk >= 1 && sk <= ej.series) nextD[String(sk)] = v;
+      });
+      ej.descansos = nextD;
+    }
+  } else {
+    ej.series_detalle[sIdx].tipo_serie = act;
+  }
+  renderEditorInlineAsistencias(drawerId);
+}
+
+async function asistOpcionesEjercicioInline(drawerId, idx) {
+  asistSyncInputsAndRestsFromDom(drawerId);
+  const st = asistInlineEditStates.get(drawerId);
+  if (!st || !st.ejercicios[idx]) return;
+  const ej = st.ejercicios[idx];
+
+  await Swal.fire({
+    title: esc(ej.nombre),
+    showCancelButton: true,
+    cancelButtonText: 'Cancelar',
+    showConfirmButton: false,
+    background: '#12121a',
+    color: '#fff',
+    html: `
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+        <button type="button" class="asist-ed-btn" style="width:100%;justify-content:flex-start;padding:10px 14px;" onclick="window._asistEjAct='reemplazar';Swal.close();">
+          <i class="ti ti-replace" style="color:#38bdf8;"></i> Reemplazar por otro ejercicio
+        </button>
+        <button type="button" class="asist-ed-btn" style="width:100%;justify-content:flex-start;padding:10px 14px;color:#f87171;border-color:rgba(239,68,68,0.35);" onclick="window._asistEjAct='eliminar';Swal.close();">
+          <i class="ti ti-trash"></i> Eliminar ejercicio de la rutina
+        </button>
+      </div>`
+  });
+
+  const act = window._asistEjAct;
+  window._asistEjAct = null;
+  if (act === 'eliminar') {
+    st.ejercicios.splice(idx, 1);
+    renderEditorInlineAsistencias(drawerId);
+  } else if (act === 'reemplazar') {
+    await asistAbrirSelectorCatalogoModal(drawerId, idx);
+  }
+}
+
+async function asistAgregarEjercicioCatalogo(drawerId) {
+  asistSyncInputsAndRestsFromDom(drawerId);
+  await asistAbrirSelectorCatalogoModal(drawerId, null);
+}
+
+async function asistAbrirSelectorCatalogoModal(drawerId, replaceIdx) {
+  const st = asistInlineEditStates.get(drawerId);
+  if (!st) return;
+  const cat = await asegurarCatalogoAsistencias();
+
+  const { value: chosen } = await Swal.fire({
+    title: replaceIdx !== null ? 'Reemplazar Ejercicio' : 'Agregar Ejercicio',
+    background: '#12121a',
+    color: '#fff',
+    showCancelButton: true,
+    confirmButtonText: replaceIdx !== null ? 'Reemplazar' : 'Agregar',
+    cancelButtonText: 'Cancelar',
+    confirmButtonColor: '#9BA8AB',
+    html: `
+      <input id="asistCatFilter" type="search" placeholder="Buscar ejercicio en catálogo..." style="width:100%;height:40px;padding:0 12px;margin-bottom:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:#fff;outline:none;">
+      <div id="asistCatList" style="max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;text-align:left;"></div>
+      <input id="asistCatCustom" type="text" placeholder="O escribe un nombre personalizado..." style="width:100%;height:38px;padding:0 12px;margin-top:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:#fff;outline:none;font-size:0.82rem;">
+    `,
+    didOpen: () => {
+      const listEl = document.getElementById('asistCatList');
+      const filterInp = document.getElementById('asistCatFilter');
+      const customInp = document.getElementById('asistCatCustom');
+      window._asistPickedCat = null;
+
+      const renderItems = (q) => {
+        const normQ = (q || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+        const filtered = cat.filter(c => {
+          if (!normQ) return true;
+          const n = String(c.nombre || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          const g = String(c.grupo_muscular || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          return n.includes(normQ) || g.includes(normQ);
+        }).slice(0, 60);
+
+        listEl.innerHTML = filtered.length
+          ? filtered.map((c, i) => `
+              <button type="button" data-cidx="${i}" class="asist-cat-opt" style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:9px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);color:#e2e8f0;font-size:0.82rem;font-weight:700;cursor:pointer;text-align:left;">
+                <span>${esc(c.nombre)}</span>
+                <small style="color:#94a3b8;font-weight:600;">${esc(c.grupo_muscular || '')}</small>
+              </button>`).join('')
+          : '<div style="padding:14px;text-align:center;color:#64748b;font-size:0.8rem;">Sin coincidencias en catálogo</div>';
+
+        listEl.querySelectorAll('.asist-cat-opt').forEach((btn, bIdx) => {
+          btn.addEventListener('click', () => {
+            window._asistPickedCat = filtered[bIdx];
+            if (customInp) customInp.value = filtered[bIdx].nombre;
+            listEl.querySelectorAll('.asist-cat-opt').forEach(b => {
+              b.style.borderColor = 'rgba(255,255,255,0.08)';
+              b.style.background = 'rgba(255,255,255,0.03)';
+            });
+            btn.style.borderColor = '#9BA8AB';
+            btn.style.background = 'rgba(155, 168, 171, 0.2)';
+          });
+        });
+      };
+
+      renderItems('');
+      filterInp?.addEventListener('input', () => renderItems(filterInp.value));
+    },
+    preConfirm: () => {
+      const customVal = document.getElementById('asistCatCustom')?.value.trim() || '';
+      if (window._asistPickedCat && (!customVal || customVal === window._asistPickedCat.nombre)) {
+        return window._asistPickedCat;
+      }
+      if (!customVal) {
+        Swal.showValidationMessage('Selecciona o escribe un ejercicio');
+        return false;
+      }
+      return { nombre: customVal, imagen_path: null, tipo_implemento: null, unidad_carga: null };
+    }
+  });
+
+  if (!chosen) return;
+  const { impl, unit } = asistInferImplemento(chosen);
+
+  if (replaceIdx !== null && st.ejercicios[replaceIdx]) {
+    const t = st.ejercicios[replaceIdx];
+    t.nombre = chosen.nombre;
+    t.imagen_path = chosen.imagen_path || null;
+    t.tipo_implemento = impl;
+    t.unidad_carga = unit;
+  } else {
+    st.ejercicios.push({
+      id: 0,
+      nombre: chosen.nombre,
+      imagen_path: chosen.imagen_path || null,
+      series: 3,
+      repeticiones: '10',
+      rir: 2,
+      peso: null,
+      tipo_implemento: impl,
+      unidad_carga: unit,
+      descanso: null,
+      descansos: {},
+      series_detalle: [1, 2, 3].map(n => ({ numero: n, tipo_serie: 'normal', peso: null, reps: '10', rir: 2, unidad: unit }))
+    });
+  }
+  renderEditorInlineAsistencias(drawerId);
+}
+
+async function asistCancelarEdicion(drawerId) {
+  const st = asistInlineEditStates.get(drawerId);
+  asistInlineEditStates.delete(drawerId);
+  const drawer = document.getElementById(drawerId);
+  if (!drawer || !st) return;
+  try {
+    const res = await fetch(`<?= APP_URL ?>/entrenador/api-dia-detalle?cliente_id=${st.cid}&fecha=${encodeURIComponent(fechaGlobal)}&_t=${Date.now()}`, { cache: 'no-store' });
+    const d = await res.json();
+    rutinaAtletaCache.set(getRutinaCacheKey(st.cid, fechaGlobal, 0), d);
+    renderRutinaDrawer(drawer, d, st.modoTab);
+  } catch (_) {}
+}
+
+async function asistGuardarEdicion(drawerId) {
+  asistSyncInputsAndRestsFromDom(drawerId);
+  const st = asistInlineEditStates.get(drawerId);
+  const drawer = document.getElementById(drawerId);
+  if (!st || !drawer) return;
+
+  if (!st.ejercicios.length) {
+    Swal.fire({ icon: 'warning', title: 'Rutina vacía', text: 'Agrega al menos un ejercicio antes de guardar.', background: '#12121a', color: '#fff' });
+    return;
+  }
+
+  const baseKey = getRutinaCacheKey(st.cid, fechaGlobal, 0);
+  const prevCached = rutinaAtletaCache.get(baseKey);
+  const prevEjMap = new Map();
+  if (prevCached && Array.isArray(prevCached.ejercicios)) {
+    prevCached.ejercicios.forEach(e => {
+      if (e && e.id) prevEjMap.set(Number(e.id), e);
+    });
+  }
+
+  // Construcción inmediata 0ms (Optimistic UI) antes de enviar la petición HTTP
+  const optimisticData = {
+    ok: true,
+    modo: (prevCached && prevCached.modo) ? prevCached.modo : 'hoy',
+    estado: (prevCached && prevCached.estado) ? prevCached.estado : 'pendiente',
+    cliente_id: st.cid,
+    notas: (prevCached && prevCached.notas) ? prevCached.notas : '',
+    solicitud_pendiente: (prevCached && prevCached.solicitud_pendiente) ? prevCached.solicitud_pendiente : null,
+    rutina: {
+      id: st.rutina_id,
+      nombre: (prevCached && prevCached.rutina && prevCached.rutina.nombre) ? prevCached.rutina.nombre : 'Rutina',
+      cardio_activo: st.cardio_activo,
+      cardio_tiempo: st.cardio_activo == 1 ? (st.cardio_tiempo || 15) : null,
+      cardio_indicaciones: st.cardio_activo == 1 ? (st.cardio_indicaciones || '') : ''
+    },
+    ejercicios: st.ejercicios.map((e, index) => {
+      const oldEj = e.id ? prevEjMap.get(Number(e.id)) : null;
+      const oldSets = (oldEj && Array.isArray(oldEj.series_detalle)) ? oldEj.series_detalle : [];
+      const hasRir = e.rir !== null && e.rir !== undefined;
+      return {
+        id: e.id || 0,
+        rutina_id: st.rutina_id,
+        nombre: e.nombre,
+        imagen_path: e.imagen_path || (oldEj ? oldEj.imagen_path : null),
+        grupo_muscular: e.grupo_muscular || (oldEj ? oldEj.grupo_muscular : 'General') || 'General',
+        equipamiento: oldEj ? oldEj.equipamiento : '',
+        series: e.series,
+        series_total: e.series,
+        repeticiones: e.repeticiones,
+        rir: e.rir,
+        rir_desmarcado: !hasRir,
+        peso: e.peso,
+        peso_objetivo: e.peso,
+        tipo_implemento: e.tipo_implemento || 'barra',
+        unidad_carga: e.unidad_carga || 'kg',
+        descanso_segundos: e.descanso || null,
+        descansos: (e.descansos && typeof e.descansos === 'object') ? e.descansos : {},
+        orden: index + 1,
+        series_detalle: (Array.isArray(e.series_detalle) ? e.series_detalle : []).map((s, sIdx) => {
+          const oldSet = oldSets[sIdx] || {};
+          return {
+            numero: s.numero || (sIdx + 1),
+            tipo: s.tipo_serie || 'normal',
+            tipo_serie: s.tipo_serie || 'normal',
+            peso: (s.peso !== null && s.peso !== undefined && s.peso !== '') ? s.peso : null,
+            peso_objetivo: (s.peso !== null && s.peso !== undefined && s.peso !== '') ? s.peso : null,
+            reps: s.reps || e.repeticiones || '10',
+            reps_objetivo: s.reps || e.repeticiones || '10',
+            rir: hasRir ? s.rir : null,
+            rir_objetivo: hasRir ? s.rir : null,
+            rir_realizado: oldSet.rir_realizado ?? null,
+            unidad: e.unidad_carga || 'kg',
+            completado: Boolean(oldSet.completado)
+          };
+        })
+      };
+    })
+  };
+
+  asistInlineEditStates.delete(drawerId);
+  rutinaAtletaCache.set(baseKey, optimisticData);
+  renderRutinaDrawer(drawer, optimisticData, st.modoTab);
+  asistActualizarResumenTarjeta(st.cid, st.ejercicios.length);
+
+  try {
+    const payload = {
+      csrf_token: window.CSRF || '',
+      rutina_id: st.rutina_id,
+      cliente_id: st.cid,
+      fecha: fechaGlobal,
+      cardio_activo: st.cardio_activo,
+      cardio_tiempo: st.cardio_activo == 1 ? (st.cardio_tiempo || 15) : null,
+      cardio_indicaciones: st.cardio_activo == 1 ? (st.cardio_indicaciones || '') : null,
+      ejercicios: st.ejercicios.map((e, index) => ({
+        id: e.id || 0,
+        nombre: e.nombre,
+        series: e.series,
+        repeticiones: e.repeticiones,
+        rir: e.rir,
+        rir_desmarcado: (e.rir === null || e.rir === undefined),
+        peso: e.peso,
+        tipo_implemento: e.tipo_implemento || 'barra',
+        unidad_carga: e.unidad_carga || 'kg',
+        descanso_segundos: e.descanso || null,
+        descansos: (e.descansos && typeof e.descansos === 'object') ? e.descansos : {},
+        orden: index + 1,
+        series_detalle: (Array.isArray(e.series_detalle) ? e.series_detalle : []).map((s, sIdx) => ({
+          numero_serie: s.numero || (sIdx + 1),
+          tipo_serie: s.tipo_serie || 'normal',
+          peso: (s.peso !== null && s.peso !== undefined && s.peso !== '' && !isNaN(parseFloat(s.peso))) ? parseFloat(s.peso) : null,
+          reps: (s.reps !== null && s.reps !== undefined && s.reps !== '') ? String(s.reps).trim() : (e.repeticiones || '10'),
+          rir: (s.rir !== null && s.rir !== undefined && s.rir !== '' && !isNaN(parseInt(s.rir, 10))) ? parseInt(s.rir, 10) : null
+        }))
+      }))
+    };
+
+    const res = await fetch('<?= APP_URL ?>/entrenador/api-actualizar-rutina-completa', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-TOKEN': window.CSRF || '',
+        'X-Requested-With': 'XMLHttpRequest'
+      },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!data || !data.ok) throw new Error(data?.msg || 'No se pudo actualizar la rutina.');
+
+    rutinaAtletaCache.delete(`${st.cid}_${fechaGlobal}_1`);
+    rutinaAtletaCache.delete(`${st.cid}_${fechaGlobal}`);
+    if (typeof window.xpInvalidateSwApiCache === 'function') window.xpInvalidateSwApiCache();
+
+    // Si hay algún ejercicio abierto, conservarlo abierto al sincronizar con la respuesta real del backend
+    const expandedNames = new Set(
+      Array.from(drawer.querySelectorAll('.cdd-ejercicio-card:not(.is-collapsed) .cdd-ej-nombre'))
+        .map(el => el.textContent.trim())
+    );
+
+    if (data.detalle && data.detalle.ok) {
+      data.detalle.cliente_id = st.cid;
+      rutinaAtletaCache.set(baseKey, data.detalle);
+      renderRutinaDrawer(drawer, data.detalle, st.modoTab);
+      if (expandedNames.size > 0) {
+        drawer.querySelectorAll('.cdd-ejercicio-card').forEach(card => {
+          const nomEl = card.querySelector('.cdd-ej-nombre');
+          if (nomEl && expandedNames.has(nomEl.textContent.trim())) {
+            card.classList.remove('is-collapsed');
+          }
+        });
+      }
+      if (Array.isArray(data.detalle.ejercicios)) {
+        asistActualizarResumenTarjeta(st.cid, data.detalle.ejercicios.length);
+      }
+    }
+
+    if (typeof Xp !== 'undefined' && typeof Xp.toast === 'function') {
+      Xp.toast('success', 'Rutina actualizada');
+    } else if (typeof window.mostrarToast === 'function') {
+      window.mostrarToast('Rutina actualizada');
+    }
+  } catch (err) {
+    if (prevCached) rutinaAtletaCache.set(baseKey, prevCached);
+    else rutinaAtletaCache.delete(baseKey);
+    asistInlineEditStates.set(drawerId, st);
+    renderEditorInlineAsistencias(drawerId);
+    Swal.fire({
+      icon: 'error',
+      title: 'Error',
+      text: err.message || 'No se pudo guardar la rutina.',
+      background: '#12121a',
+      color: '#fff'
+    });
   }
 }
 </script>

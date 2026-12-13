@@ -300,7 +300,7 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
 <div class="notif-dropdown" id="xpGlobalNotifDropdown" role="dialog" aria-labelledby="xpNotifTitle" aria-hidden="true" onclick="event.stopPropagation()">
   <div class="notif-dd-header">
     <div class="notif-dd-title" id="xpNotifTitle">
-      <i class="ti ti-bell-ringing" style="color:#a855f7;"></i>
+      <i class="ti ti-bell-ringing" style="color:#B5C0C3;"></i>
       <span>Notificaciones</span>
       <span class="notif-dd-count" id="xpNotifHeaderCount" style="<?= $unreadNav > 0 ? '' : 'display:none;' ?>"><?= $unreadNav ?> nuevas</span>
     </div>
@@ -443,7 +443,7 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
     if (!notifs || notifs.length === 0) {
       body.innerHTML = `
         <div class="notif-empty">
-          <i class="ti ti-bell-z" style="font-size:2.4rem; opacity:0.35; margin-bottom:8px; color:#a855f7;"></i>
+          <i class="ti ti-bell-z" style="font-size:2.4rem; opacity:0.35; margin-bottom:8px; color:#B5C0C3;"></i>
           <p style="margin:0; font-size:0.9rem; color:#94a3b8; font-weight:500;">Todo al día</p>
           <span style="font-size:0.75rem; color:#64748b; margin-top:4px;">No tienes notificaciones pendientes</span>
         </div>`;
@@ -498,13 +498,13 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
               </div>` : ''}
             ${isSolicitudReg && enlace ? `
               <div style="margin-top:6px;">
-                <span style="display:inline-flex; align-items:center; gap:4px; font-size:0.72rem; color:#c084fc; background:rgba(138,43,226,0.14); border:1px solid rgba(138,43,226,0.28); padding:2px 8px; border-radius:6px; font-weight:600;">
+                <span style="display:inline-flex; align-items:center; gap:4px; font-size:0.72rem; color:#CCD0CF; background:rgba(155, 168, 171, 0.14); border:1px solid rgba(155, 168, 171, 0.28); padding:2px 8px; border-radius:6px; font-weight:600;">
                   Revisar atleta <i class="ti ti-arrow-right" style="font-size:0.7rem;"></i>
                 </span>
               </div>` : ''}
             ${isRutinaMod && enlace ? `
               <div style="margin-top:6px;">
-                <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.73rem; color:#fff; background:linear-gradient(135deg, #8b5cf6, #6d28d9); border:1px solid rgba(167,139,250,0.4); padding:3px 10px; border-radius:7px; font-weight:700; box-shadow:0 2px 8px rgba(139,92,246,0.28);">
+                <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.73rem; color:#06141B; background:linear-gradient(135deg, #9BA8AB, #9BA8AB); border:1px solid rgba(155, 168, 171, 0.4); padding:3px 10px; border-radius:7px; font-weight:700; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);">
                   <i class="ti ti-barbell" style="font-size:0.76rem;"></i> Ver rutina <i class="ti ti-arrow-right" style="font-size:0.7rem;"></i>
                 </span>
               </div>` : ''}
@@ -666,7 +666,7 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
           text: data.msg || 'Atleta activado exitosamente.',
           background: '#111827',
           color: '#fff',
-          confirmButtonColor: '#8a2be2'
+          confirmButtonColor: '#9BA8AB'
         });
         const actionsContainer = btnElement.closest('.notif-actions');
         if (actionsContainer) {
@@ -682,7 +682,7 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
           text: data.msg || 'No se pudo procesar la solicitud.',
           background: '#111827',
           color: '#fff',
-          confirmButtonColor: '#8a2be2'
+          confirmButtonColor: '#9BA8AB'
         });
         btnElement.innerText = originalText;
         btnElement.disabled = false;
@@ -695,7 +695,7 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
         text: 'Error de red o conexión.',
         background: '#111827',
         color: '#fff',
-        confirmButtonColor: '#8a2be2'
+        confirmButtonColor: '#9BA8AB'
       });
       btnElement.innerText = originalText;
       btnElement.disabled = false;
@@ -733,7 +733,7 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
           text: data.msg || 'Solicitud procesada correctamente.',
           background: '#111827',
           color: '#fff',
-          confirmButtonColor: '#8a2be2'
+          confirmButtonColor: '#9BA8AB'
         });
         if (actionsContainer) {
           actionsContainer.innerHTML = accion === 'aprobar'
@@ -751,7 +751,7 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
           text: data.msg || 'No se pudo procesar la solicitud.',
           background: '#111827',
           color: '#fff',
-          confirmButtonColor: '#8a2be2'
+          confirmButtonColor: '#9BA8AB'
         });
         btnElement.innerHTML = originalHtml;
         allBtns.forEach(b => b.disabled = false);
@@ -764,7 +764,7 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
         text: 'Error de red o conexión.',
         background: '#111827',
         color: '#fff',
-        confirmButtonColor: '#8a2be2'
+        confirmButtonColor: '#9BA8AB'
       });
       btnElement.innerHTML = originalHtml;
       allBtns.forEach(b => b.disabled = false);
@@ -780,15 +780,26 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
   $membresiaHeader = obtenerEstadoMembresiaEntrenador((int)($_SESSION['user_id'] ?? 0));
   if (!empty($membresiaHeader['mostrar_banner'])):
     $esGracia = (($membresiaHeader['tipo_banner'] ?? '') === 'gracia');
+    if ($esGracia):
 ?>
-  <div class="xp-membresia-banner <?= $esGracia ? 'is-grace' : 'is-reminder' ?>" role="status" style="margin: 0 0 16px 0; padding: 13px 16px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: <?= $esGracia ? 'rgba(245, 158, 11, 0.14)' : 'rgba(138, 43, 226, 0.14)' ?>; border: 1px solid <?= $esGracia ? 'rgba(245, 158, 11, 0.42)' : 'rgba(138, 43, 226, 0.42)' ?>; box-shadow: 0 8px 24px rgba(0,0,0,0.22);">
+  <div class="xp-membresia-banner is-grace" role="status" style="margin: 0 0 16px 0; padding: 14px 18px; border-radius: 14px; display: flex; align-items: flex-start; gap: 13px; background: #fcebea; border: 1px solid rgba(155, 28, 28, 0.08); box-shadow: none;">
+    <i class="ti ti-alert-circle" aria-hidden="true" style="color: #9b1c1c; font-size: 1.45rem; line-height: 1; flex-shrink: 0; margin-top: 2px;"></i>
+    <div style="display:flex; flex-direction:column; gap:3px; min-width:0;">
+      <strong style="font-size:0.98rem; font-weight:800; color:#111111; line-height:1.25;">Suscripción vencida</strong>
+      <span style="font-size:0.86rem; font-weight:400; color:#1f1f1f; line-height:1.38;">
+        <?= e($membresiaHeader['mensaje_alerta'] ?? '') ?>
+      </span>
+    </div>
+  </div>
+<?php else: ?>
+  <div class="xp-membresia-banner is-reminder" role="status" style="margin: 0 0 16px 0; padding: 13px 16px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: rgba(155, 168, 171, 0.14); border: 1px solid rgba(155, 168, 171, 0.42); box-shadow: 0 8px 24px rgba(0,0,0,0.22);">
     <div style="display:flex; align-items:center; gap:12px; flex:1; min-width:220px;">
-      <div style="width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; background: <?= $esGracia ? 'rgba(245, 158, 11, 0.22)' : 'rgba(138, 43, 226, 0.24)' ?>; color: <?= $esGracia ? '#fbbf24' : '#d8b4fe' ?>; font-size:1.25rem;">
-        <i class="ti <?= $esGracia ? 'ti-alert-triangle' : 'ti-calendar-event' ?>"></i>
+      <div style="width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; background: rgba(155, 168, 171, 0.24); color: #CCD0CF; font-size:1.25rem;">
+        <i class="ti ti-calendar-event"></i>
       </div>
       <div style="display:flex; flex-direction:column; gap:2px;">
-        <span style="font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.6px; color: <?= $esGracia ? '#d97706' : 'var(--accent-light, #c084fc)' ?>;">
-          <?= $esGracia ? 'Periodo de Gracia Activo (7 Días)' : 'Recordatorio de Membresía Mensual' ?>
+        <span style="font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.6px; color: var(--accent-light, #CCD0CF);">
+          Recordatorio de Membresía Mensual
         </span>
         <span style="font-size:0.86rem; color:var(--text, #f8fafc); font-weight:500; line-height:1.35;">
           <?= e($membresiaHeader['mensaje_alerta'] ?? '') ?>
@@ -799,7 +810,7 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
       Corte: <?= e(date('d/m/Y', strtotime((string)$membresiaHeader['fecha_proximo_pago']))) ?>
     </span>
   </div>
-<?php endif; endif; ?>
+<?php endif; endif; endif; ?>
 <?php if ($flash): ?>
   <div id="flashMsg" class="flash-msg flash-<?= e($flash['type']) ?>">
     <i class="ti ti-<?= $flash['type'] === 'success' ? 'check' : 'alert-circle' ?>"></i>

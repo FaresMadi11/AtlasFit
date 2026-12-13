@@ -2,7 +2,7 @@
 // views/admin/gestion.php — Módulo 2: Gestión de Entrenadores, Membresías y Atletas Asignados
 require BASE_DIR . '/views/layout/header.php';
 
-$avatarPalette = ['#7c3aed','#ec4899','#f97316','#10b981','#3b82f6','#ef4444','#8b5cf6','#06b6d4','#f59e0b','#6366f1'];
+$avatarPalette = ['#9BA8AB','#ec4899','#f97316','#10b981','#3b82f6','#ef4444','#9BA8AB','#06b6d4','#f59e0b','#6366f1'];
 $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     ? contarNotificacionesNoLeidas((int)($_SESSION['user_id'] ?? 0), 'admin')
     : 0;
@@ -11,13 +11,13 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
 <!-- ── HEADER COMPACTO (ESTILO MIS ATLETAS) ── -->
 <div class="sys-top-header premium-header">
   <div class="user-info-group">
-    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd)); display: grid; place-items: center; color: #fff; flex-shrink: 0; box-shadow: 0 4px 14px rgba(138, 43, 226, 0.35); font-size: 1.25rem;">
+    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3)); display: grid; place-items: center; color: #06141B; flex-shrink: 0; font-size: 1.25rem;">
       <i class="ti ti-users-group"></i>
     </div>
     <div class="user-text-wrap">
       <h1 class="sys-top-title user-name-gradient" title="Gestión de Entrenadores" style="font-size: 1.12rem !important; font-weight: 800; color: var(--text, #fff); margin: 0; line-height: 1.25; display:flex; align-items:center; gap:8px;">
         <span class="user-name-text">Entrenadores</span>
-        <span class="cl-count-badge" id="saTotalCountBadge" style="font-size: 0.72rem; padding: 2px 8px; border-radius: 10px; background: rgba(138,43,226,0.25); color: #d8b4fe; border: 1px solid rgba(138,43,226,0.4);"><?= count($entrenadores) ?></span>
+        <span class="cl-count-badge" id="saTotalCountBadge" style="font-size: 0.72rem; padding: 2px 8px; border-radius: 10px; background: rgba(155, 168, 171, 0.25); color: #CCD0CF; border: 1px solid rgba(155, 168, 171, 0.4);"><?= count($entrenadores) ?></span>
       </h1>
       <p style="font-size: .74rem; font-weight: 500; color: #94a3af; margin: 2px 0 0; letter-spacing: 0.2px; line-height: 1.2;">
         Control de membresías, códigos y atletas por entrenador
@@ -139,9 +139,9 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
   </section>
 
   <!-- Indicador de filtro activo -->
-  <div id="saActiveFilterBanner" style="display:none; align-items:center; justify-content:space-between; gap:10px; padding:7px 12px; border-radius:11px; background:rgba(138,43,226,0.12); border:1px solid rgba(168,85,247,0.35); font-size:0.76rem; color:#e9d5ff; font-weight:700;">
+  <div id="saActiveFilterBanner" style="display:none; align-items:center; justify-content:space-between; gap:10px; padding:7px 12px; border-radius:11px; background:rgba(155, 168, 171, 0.12); border:1px solid rgba(155, 168, 171, 0.35); font-size:0.76rem; color:#E2E8E9; font-weight:700;">
     <span id="saActiveFilterText">Filtrando entrenadores</span>
-    <button type="button" onclick="resetFiltroEstado()" style="background:none; border:none; color:#c084fc; font-size:0.75rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
+    <button type="button" onclick="resetFiltroEstado()" style="background:none; border:none; color:#CCD0CF; font-size:0.75rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
       <i class="ti ti-x"></i> Ver todos
     </button>
   </div>
@@ -218,7 +218,7 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     <div id="saEmptyFilterState" style="display:none; text-align:center; padding:38px 20px; border-radius:18px; background:rgba(255,255,255,0.02); border:1px dashed rgba(255,255,255,0.1); margin-top:12px;">
       <i class="ti ti-user-search" style="font-size:2rem; color:#94a3b8; display:block; margin-bottom:8px;"></i>
       <p style="margin:0; font-size:0.9rem; font-weight:700; color:#e2e8f0;">No se encontraron entrenadores con ese filtro</p>
-      <button type="button" onclick="limpiarBusquedaEntrenadores(); resetFiltroEstado();" style="margin-top:10px; padding:7px 14px; border-radius:10px; background:rgba(138,43,226,0.2); border:1px solid rgba(168,85,247,0.4); color:#e9d5ff; font-size:0.78rem; font-weight:700; cursor:pointer;">
+      <button type="button" onclick="limpiarBusquedaEntrenadores(); resetFiltroEstado();" style="margin-top:10px; padding:7px 14px; border-radius:10px; background:rgba(155, 168, 171, 0.2); border:1px solid rgba(155, 168, 171, 0.4); color:#E2E8E9; font-size:0.78rem; font-weight:700; cursor:pointer;">
         Mostrar todos los entrenadores
       </button>
     </div>
@@ -321,11 +321,11 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
                   <?php endif; ?>
                 </div>
                 <?php if ($mpTipo === 'Pago Móvil'): ?>
-                  <div><i class="ti ti-building-bank" style="color:#a855f7;"></i> Banco: <strong><?= e($mp['banco'] ?? '--') ?></strong></div>
-                  <div><i class="ti ti-phone" style="color:#a855f7;"></i> Teléfono: <strong><?= e($mp['telefono'] ?? '--') ?></strong> &bull; Cédula: <strong><?= e($mp['cedula'] ?? '--') ?></strong></div>
+                  <div><i class="ti ti-building-bank" style="color:#B5C0C3;"></i> Banco: <strong><?= e($mp['banco'] ?? '--') ?></strong></div>
+                  <div><i class="ti ti-phone" style="color:#B5C0C3;"></i> Teléfono: <strong><?= e($mp['telefono'] ?? '--') ?></strong> &bull; Cédula: <strong><?= e($mp['cedula'] ?? '--') ?></strong></div>
                 <?php elseif ($mpTipo === 'Transferencia Bancaria'): ?>
-                  <div><i class="ti ti-building-bank" style="color:#a855f7;"></i> Banco: <strong><?= e($mp['banco'] ?? '--') ?></strong></div>
-                  <div><i class="ti ti-credit-card" style="color:#a855f7;"></i> Cuenta: <strong><?= e($mp['numero_cuenta'] ?? '--') ?></strong> &bull; Tel: <strong><?= e($mp['telefono'] ?? '--') ?></strong></div>
+                  <div><i class="ti ti-building-bank" style="color:#B5C0C3;"></i> Banco: <strong><?= e($mp['banco'] ?? '--') ?></strong></div>
+                  <div><i class="ti ti-credit-card" style="color:#B5C0C3;"></i> Cuenta: <strong><?= e($mp['numero_cuenta'] ?? '--') ?></strong> &bull; Tel: <strong><?= e($mp['telefono'] ?? '--') ?></strong></div>
                 <?php elseif ($mpTipo === 'Binance'): ?>
                   <div><i class="ti ti-currency-bitcoin" style="color:#f59e0b;"></i> ID Binance: <strong><?= e($mp['numero_cuenta'] ?? '--') ?></strong> &bull; Correo: <strong><?= e($mp['correo_binance'] ?? '--') ?></strong></div>
                 <?php elseif ($mpTipo === 'Efectivo' && !empty($mp['monto_bs'])): ?>
@@ -343,7 +343,7 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
       <!-- Código y Link de Invitación -->
       <div class="sa-ref-box">
         <div class="sa-ref-head">
-          <span><i class="ti ti-link" style="color:#a855f7;"></i> Código & Link</span>
+          <span><i class="ti ti-link" style="color:#B5C0C3;"></i> Código & Link</span>
           <span class="sa-ref-sub">Auto-asigna atletas</span>
         </div>
         <div class="sa-ref-row">
@@ -432,7 +432,7 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
   <div class="sa-modal sa-modal-atletas">
     <div class="sa-modal-header">
       <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-        <div style="width:36px; height:36px; border-radius:10px; background:rgba(138,43,226,0.2); color:#d8b4fe; display:grid; place-items:center; font-size:1.1rem; flex-shrink:0;">
+        <div style="width:36px; height:36px; border-radius:10px; background:rgba(155, 168, 171, 0.2); color:#CCD0CF; display:grid; place-items:center; font-size:1.1rem; flex-shrink:0;">
           <i class="ti ti-users"></i>
         </div>
         <div style="min-width:0;">
@@ -462,7 +462,7 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
   <div class="sa-modal">
     <div class="sa-modal-header" style="margin-bottom:14px;">
       <h3 id="modalEntTitle" style="margin:0; font-size:1.05rem; font-weight:800; color:#fff; display:flex; align-items:center; gap:8px;">
-        <i class="ti ti-user-check" style="color:#a855f7;"></i> Designar / Crear Entrenador
+        <i class="ti ti-user-check" style="color:#B5C0C3;"></i> Designar / Crear Entrenador
       </h3>
       <button type="button" onclick="cerrarModalEntrenador()" class="sa-modal-close" aria-label="Cerrar modal">
         <i class="ti ti-x"></i>
@@ -544,7 +544,7 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     <button type="button"
             class="fab-option"
             id="fabOptCrearEntrenador"
-            style="--opt-color:#8B5CF6; background:none; border:none; cursor:pointer; width:100%; text-align:left;"
+            style="--opt-color:#9BA8AB; background:none; border:none; cursor:pointer; width:100%; text-align:left;"
             onclick="cerrarFab(); abrirModalEntrenador();"
             title="Designar / Crear Entrenador">
       <i class="ti ti-user-plus"></i>
@@ -616,9 +616,9 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     box-shadow: 0 4px 16px rgba(34, 197, 94, 0.18);
   }
   .sa-shortcut-btn.active.is-warn-purple {
-    border-color: #c084fc;
-    background: rgba(168, 85, 247, 0.15);
-    box-shadow: 0 4px 16px rgba(168, 85, 247, 0.22);
+    border-color: #CCD0CF;
+    background: rgba(155, 168, 171, 0.15);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
   }
   .sa-shortcut-btn.active.is-grace {
     border-color: #fbbf24;
@@ -646,8 +646,8 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     color: #4ade80;
   }
   .sa-shortcut-btn.is-warn-purple .sa-sc-icon {
-    background: rgba(168, 85, 247, 0.18);
-    color: #c084fc;
+    background: rgba(155, 168, 171, 0.18);
+    color: #CCD0CF;
   }
   .sa-shortcut-btn.is-grace .sa-sc-icon {
     background: rgba(245, 158, 11, 0.18);
@@ -701,7 +701,7 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     transition: border-color 0.18s ease;
   }
   .cl-search-wrap:focus-within {
-    border-color: #a855f7;
+    border-color: #B5C0C3;
   }
   .cl-search-icon {
     display: flex;
@@ -762,7 +762,7 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
   }
   .ig-card:hover {
     transform: translateY(-2px);
-    border-color: rgba(168, 85, 247, 0.45);
+    border-color: rgba(155, 168, 171, 0.45);
   }
   .ig-card.is-suspended {
     border-color: rgba(239, 68, 68, 0.38);
@@ -826,15 +826,15 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     text-align: center;
     font-size: 0.72rem;
     font-weight: 600;
-    color: var(--accent, #a855f7);
+    color: var(--accent, #B5C0C3);
     padding: 6px 0;
     border-radius: 8px;
-    background: rgba(139, 92, 246, 0.1);
-    border: 1px solid rgba(139, 92, 246, 0.25);
+    background: rgba(155, 168, 171, 0.1);
+    border: 1px solid rgba(155, 168, 171, 0.25);
     transition: background 0.15s;
   }
   .ig-card:hover .ig-btn {
-    background: rgba(139, 92, 246, 0.2);
+    background: rgba(155, 168, 171, 0.2);
   }
 
   /* Etiqueta discreta de estado (Al día, Aviso, Prórroga, Suspendido) */
@@ -856,9 +856,9 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     border: 1px solid rgba(34, 197, 94, 0.32);
   }
   .sa-status-tag.is-aviso {
-    background: rgba(168, 85, 247, 0.16);
-    color: #c084fc;
-    border: 1px solid rgba(168, 85, 247, 0.36);
+    background: rgba(155, 168, 171, 0.16);
+    color: #CCD0CF;
+    border: 1px solid rgba(155, 168, 171, 0.36);
   }
   .sa-status-tag.is-prorroga {
     background: rgba(245, 158, 11, 0.16);
@@ -1004,12 +1004,12 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     transition: all 0.16s ease;
   }
   .sa-btn-athletes-shortcut:hover {
-    background: rgba(138, 43, 226, 0.15);
-    border-color: rgba(168, 85, 247, 0.45);
+    background: rgba(155, 168, 171, 0.15);
+    border-color: rgba(155, 168, 171, 0.45);
     color: #ffffff;
   }
   .sa-btn-athletes-shortcut i {
-    color: #a855f7;
+    color: #B5C0C3;
     font-size: 0.95rem;
   }
 
@@ -1022,9 +1022,9 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     height: 20px;
     padding: 0 6px;
     border-radius: 6px;
-    background: rgba(138, 43, 226, 0.24);
-    border: 1px solid rgba(168, 85, 247, 0.5);
-    color: #e9d5ff;
+    background: rgba(155, 168, 171, 0.24);
+    border: 1px solid rgba(155, 168, 171, 0.5);
+    color: #E2E8E9;
     font-size: 0.72rem;
     font-weight: 800;
     line-height: 1;
@@ -1054,7 +1054,7 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     letter-spacing: 0.4px;
   }
   .sa-ref-sub {
-    color: #c084fc;
+    color: #CCD0CF;
     font-size: 0.64rem;
   }
 
@@ -1070,9 +1070,9 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     flex: 1;
     min-width: 0;
     background: rgba(0, 0, 0, 0.35);
-    border: 1px solid rgba(168, 85, 247, 0.32);
+    border: 1px solid rgba(155, 168, 171, 0.32);
     border-radius: 9px;
-    color: #e9d5ff;
+    color: #E2E8E9;
     font-family: monospace;
     font-size: 0.8rem;
     font-weight: 800;
@@ -1097,15 +1097,15 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     border-radius: 9px;
     font-size: 0.72rem;
     font-weight: 700;
-    background: rgba(138, 43, 226, 0.18);
-    color: #d8b4fe;
-    border: 1px solid rgba(138, 43, 226, 0.35);
+    background: rgba(155, 168, 171, 0.18);
+    color: #CCD0CF;
+    border: 1px solid rgba(155, 168, 171, 0.35);
     cursor: pointer;
     transition: all 0.15s ease;
     white-space: nowrap;
   }
   .sa-mini-btn:hover {
-    background: rgba(138, 43, 226, 0.32);
+    background: rgba(155, 168, 171, 0.32);
     color: #ffffff;
   }
 
@@ -1134,12 +1134,12 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     cursor: pointer;
   }
   .sa-date-cell.is-clickable-date:hover {
-    border-color: rgba(168, 85, 247, 0.55);
+    border-color: rgba(155, 168, 171, 0.55);
     background: rgba(25, 26, 42, 0.95);
   }
   .sa-date-cell.is-aviso-cell {
-    border-color: rgba(168, 85, 247, 0.22);
-    background: rgba(168, 85, 247, 0.04);
+    border-color: rgba(155, 168, 171, 0.22);
+    background: rgba(155, 168, 171, 0.04);
   }
   .sa-date-cell.is-pago-cell {
     border-color: rgba(255, 255, 255, 0.16);
@@ -1162,7 +1162,7 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     white-space: nowrap;
     cursor: inherit;
   }
-  .is-aviso-cell .sa-date-tag { color: #c084fc; }
+  .is-aviso-cell .sa-date-tag { color: #CCD0CF; }
   .is-pago-cell .sa-date-tag  { color: #e2e8f0; }
   .is-corte-cell .sa-date-tag { color: #fbbf24; }
 
@@ -1229,9 +1229,9 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
   }
 
   .sa-btn-primary {
-    background: linear-gradient(135deg, #8a2be2, #6d28d9);
-    color: #ffffff;
-    box-shadow: 0 6px 16px rgba(138, 43, 226, 0.3);
+    background: linear-gradient(135deg, #9BA8AB, #9BA8AB);
+    color: #06141B;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
   }
   .sa-btn-primary:hover {
     transform: translateY(-1px);
@@ -1294,7 +1294,7 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     width: 100%;
     max-width: 500px;
     background: #13131f;
-    border: 1px solid rgba(168, 85, 247, 0.35);
+    border: 1px solid rgba(155, 168, 171, 0.35);
     border-radius: 20px;
     padding: 20px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
@@ -1440,8 +1440,8 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     cursor: pointer;
   }
   .sa-tab-btn.active {
-    background: #8a2be2;
-    color: #ffffff;
+    background: #9BA8AB;
+    color: #06141B;
   }
 
   .sa-field label {
@@ -1467,7 +1467,7 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
   }
   .sa-field input:focus,
   .sa-field select:focus {
-    border-color: #a855f7;
+    border-color: #B5C0C3;
   }
   /* Evitar que el autocompletado del navegador ponga fondo blanco y oculte las letras blancas */
   .sa-field input:-webkit-autofill,
@@ -1502,25 +1502,25 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     height: 56px;
     border-radius: 16px;
     border: none;
-    background: #8B5CF6;
-    color: #FFFFFF;
+    background: #9BA8AB;
+    color: #06141B;
     font-size: 1.5rem;
     display: grid;
     place-items: center;
     cursor: pointer;
-    box-shadow: 0 8px 16px rgba(139, 92, 246, 0.4) !important;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.32) !important;
     transition: transform .25s cubic-bezier(.4,0,.2,1),
                 background .2s, box-shadow .2s, opacity .2s;
   }
   .fab-main:hover,
   .fab-main:active {
     transform: scale(1.05) translateY(-2px);
-    background: #7c3aed;
-    box-shadow: 0 12px 24px rgba(139, 92, 246, 0.5) !important;
+    background: #9BA8AB;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.32) !important;
   }
   .fab-main.is-open {
     transform: rotate(45deg) scale(1.05);
-    background: #7c3aed;
+    background: #9BA8AB;
   }
 
   #fabIcon {
@@ -1565,8 +1565,8 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: rgba(139, 92, 246, 0.16);
-    color: var(--opt-color, #a855f7);
+    background: rgba(155, 168, 171, 0.16);
+    color: var(--opt-color, #B5C0C3);
     display: grid;
     place-items: center;
     font-size: 1.1rem;
@@ -1577,7 +1577,7 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     background: rgba(255, 255, 255, 0.06);
   }
   .fab-option:hover i {
-    background: rgba(139, 92, 246, 0.28);
+    background: rgba(155, 168, 171, 0.28);
     transform: scale(1.08);
   }
 
@@ -1628,7 +1628,7 @@ const SA_ENTRENADORES_ATLETAS = <?= json_encode(
     JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
 ) ?>;
 
-const SA_AVATAR_COLORS = ['#7c3aed','#ec4899','#f97316','#10b981','#3b82f6','#ef4444','#8b5cf6','#06b6d4','#f59e0b','#6366f1'];
+const SA_AVATAR_COLORS = ['#9BA8AB','#ec4899','#f97316','#10b981','#3b82f6','#ef4444','#9BA8AB','#06b6d4','#f59e0b','#6366f1'];
 
 let saActiveStatusFilter = '';
 let fabOpen = false;
@@ -1857,7 +1857,7 @@ function abrirModalAtletasEntrenador(eid) {
             <div class="ig-info">
               <div class="ig-name" title="${saEscHtml(atl.nombre)}">${saEscHtml(shortName)}</div>
               <div class="ig-micro" title="${saEscHtml(atl.email || '')}">${saEscHtml(atl.email || 'Sin correo')}</div>
-              <div class="ig-micro" style="color:#c084fc; font-weight:700; margin-top:2px;">${saEscHtml(micro)}</div>
+              <div class="ig-micro" style="color:#CCD0CF; font-weight:700; margin-top:2px;">${saEscHtml(micro)}</div>
             </div>
             <div class="ig-btn-wrap" style="margin-top:6px;">
               <span class="ig-btn"><i class="ti ti-id"></i> Ver Ficha</span>
@@ -1893,7 +1893,7 @@ function verFichaDetalladaAtletaAdmin(eid, idx) {
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;border-radius:9px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);font-size:0.76rem;">
         <div>
           <strong style="color:#fff;">${saEscHtml(r.titulo)}</strong>
-          <span style="color:#a855f7;font-weight:700;margin-left:6px;">(${saEscHtml(saFormatearDiasRutina(r.dias_semana))})</span>
+          <span style="color:#B5C0C3;font-weight:700;margin-left:6px;">(${saEscHtml(saFormatearDiasRutina(r.dias_semana))})</span>
         </div>
         <span style="color:#94a3b8;font-weight:700;">${Number(r.total_ejercicios || 0)} ej.${Number(r.cardio_activo || 0) === 1 ? ` + Cardio ${Number(r.cardio_tiempo || 10)}m` : ''}</span>
       </div>
@@ -1904,13 +1904,13 @@ function verFichaDetalladaAtletaAdmin(eid, idx) {
   const asi = a.asistencias_resumen || {};
 
   box.innerHTML = `
-    <div style="background:linear-gradient(145deg, rgba(138,43,226,0.14), rgba(15,16,28,0.96)); border:1px solid rgba(168,85,247,0.4); border-radius:16px; padding:14px; position:relative;">
+    <div style="background:linear-gradient(145deg, rgba(155, 168, 171, 0.14), rgba(15,16,28,0.96)); border:1px solid rgba(155, 168, 171, 0.4); border-radius:16px; padding:14px; position:relative;">
       <button type="button" onclick="document.getElementById('saAtletaDetalleInlineBox').style.display='none'"
               style="position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;border:none;background:rgba(255,255,255,0.08);color:#cbd5e1;cursor:pointer;display:grid;place-items:center;">
         <i class="ti ti-x"></i>
       </button>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-right:32px;">
-        <div style="width:42px;height:42px;border-radius:11px;background:#7c3aed;color:#fff;font-weight:800;display:grid;place-items:center;font-size:1.05rem;flex-shrink:0;">
+        <div style="width:42px;height:42px;border-radius:11px;background:#9BA8AB;color:#06141B;font-weight:800;display:grid;place-items:center;font-size:1.05rem;flex-shrink:0;">
           ${saEscHtml(String(a.nombre || 'A').charAt(0).toUpperCase())}
         </div>
         <div style="min-width:0;">
@@ -1937,7 +1937,7 @@ function verFichaDetalladaAtletaAdmin(eid, idx) {
         </div>
         <div style="background:rgba(255,255,255,0.04);padding:8px 10px;border-radius:10px;">
           <div style="font-size:0.62rem;color:#94a3b8;text-transform:uppercase;font-weight:700;">Objetivo</div>
-          <div style="font-size:0.78rem;color:#d8b4fe;font-weight:800;">${saEscHtml(a.objetivo || '--')}</div>
+          <div style="font-size:0.78rem;color:#CCD0CF;font-weight:800;">${saEscHtml(a.objetivo || '--')}</div>
         </div>
         <div style="background:rgba(255,255,255,0.04);padding:8px 10px;border-radius:10px;">
           <div style="font-size:0.62rem;color:#94a3b8;text-transform:uppercase;font-weight:700;">Asistencias</div>
@@ -1952,7 +1952,7 @@ function verFichaDetalladaAtletaAdmin(eid, idx) {
         </div>
       </div>
 
-      <div style="font-size:0.7rem;font-weight:800;color:#c084fc;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">
+      <div style="font-size:0.7rem;font-weight:800;color:#CCD0CF;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">
         <i class="ti ti-barbell"></i> Rutinas Activas (${ruts.length})
       </div>
       <div style="display:flex;flex-direction:column;gap:5px;">
@@ -2297,7 +2297,7 @@ async function gestionarSolicitudEntrenador(usuarioId, accion, btnEl) {
         text: data.msg || 'Acción procesada correctamente.',
         background: '#12131f',
         color: '#fff',
-        confirmButtonColor: '#8a2be2',
+        confirmButtonColor: '#9BA8AB',
         timer: accion === 'aprobar' ? 2200 : 1800,
         showConfirmButton: accion === 'aprobar'
       });

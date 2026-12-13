@@ -47,9 +47,9 @@ $totalNotifs = count($notificaciones ?? []);
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: rgba(139, 92, 246, 0.18);
-  border: 1px solid rgba(167, 139, 250, 0.35);
-  color: #c4b5fd;
+  background: rgba(155, 168, 171, 0.18);
+  border: 1px solid rgba(155, 168, 171, 0.35);
+  color: #CCD0CF;
   display: grid;
   place-items: center;
   font-size: 1.3rem;
@@ -82,8 +82,8 @@ $totalNotifs = count($notificaciones ?? []);
   transition: all 0.2s ease;
 }
 .nh-back-btn:hover {
-  background: rgba(139, 92, 246, 0.16);
-  border-color: rgba(167, 139, 250, 0.38);
+  background: rgba(155, 168, 171, 0.16);
+  border-color: rgba(155, 168, 171, 0.38);
   color: var(--text, #fff);
 }
 .nh-filters {
@@ -108,8 +108,8 @@ $totalNotifs = count($notificaciones ?? []);
   transition: all 0.2s ease;
 }
 .nh-filter-pill.active, .nh-filter-pill:hover {
-  background: rgba(139, 92, 246, 0.22);
-  border-color: rgba(167, 139, 250, 0.5);
+  background: rgba(155, 168, 171, 0.22);
+  border-color: rgba(155, 168, 171, 0.5);
   color: var(--text, #fff);
 }
 .nh-group-block {
@@ -127,7 +127,7 @@ $totalNotifs = count($notificaciones ?? []);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #a78bfa;
+  color: #B5C0C3;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -135,7 +135,7 @@ $totalNotifs = count($notificaciones ?? []);
 .nh-group-line {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, rgba(167, 139, 250, 0.3), transparent);
+  background: linear-gradient(90deg, rgba(155, 168, 171, 0.3), transparent);
   margin-left: 12px;
 }
 .nh-list {
@@ -171,9 +171,9 @@ $totalNotifs = count($notificaciones ?? []);
   place-items: center;
   font-size: 1.15rem;
   flex-shrink: 0;
-  background: rgba(139, 92, 246, 0.14);
-  border: 1px solid rgba(139, 92, 246, 0.3);
-  color: #c4b5fd;
+  background: rgba(155, 168, 171, 0.14);
+  border: 1px solid rgba(155, 168, 171, 0.3);
+  color: #CCD0CF;
   margin-top: 2px;
 }
 .nh-icon-box.cat-solicitud {
@@ -210,8 +210,8 @@ $totalNotifs = count($notificaciones ?? []);
   letter-spacing: 0.05em;
   padding: 2px 9px;
   border-radius: 6px;
-  background: rgba(139, 92, 246, 0.16);
-  color: #c4b5fd;
+  background: rgba(155, 168, 171, 0.16);
+  color: #CCD0CF;
 }
 .nh-cat-badge.cat-solicitud {
   background: rgba(245, 158, 11, 0.16);
@@ -266,10 +266,10 @@ $totalNotifs = count($notificaciones ?? []);
   border-radius: 9px;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #fff;
-  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-  border: 1px solid rgba(167, 139, 250, 0.4);
-  box-shadow: 0 2px 10px rgba(139, 92, 246, 0.25);
+  color: #06141B;
+  background: linear-gradient(135deg, #9BA8AB, #9BA8AB);
+  border: 1px solid rgba(155, 168, 171, 0.4);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
   text-decoration: none;
 }
 </style>
@@ -300,7 +300,7 @@ $totalNotifs = count($notificaciones ?? []);
 
   <?php if (empty($notificaciones)): ?>
     <div class="aurora-card" style="padding:56px 24px; text-align:center; border-radius:24px;">
-      <i class="ti ti-bell-off" style="font-size:3.2rem; color:#a78bfa; opacity:0.45; margin-bottom:12px; display:inline-block;"></i>
+      <i class="ti ti-bell-off" style="font-size:3.2rem; color:#B5C0C3; opacity:0.45; margin-bottom:12px; display:inline-block;"></i>
       <h3 style="color:#fff; font-weight:800; font-size:1.1rem; margin-bottom:6px;">Sin notificaciones registradas</h3>
       <p style="color:#94a3b8; font-size:0.86rem; max-width:380px; margin:0 auto;">
         Aquí se mostrarán las solicitudes de modificación de rutina, asistencias completadas y pagos de tus atletas.

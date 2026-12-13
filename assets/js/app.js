@@ -474,7 +474,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <div class="xp-sk-element" style="width:34px; height:34px; border-radius:10px;"></div>
             </div>
           </div>
-          <div style="padding:20px; background:rgba(255,255,255,0.03); border:1px solid rgba(138,43,226,0.25); border-radius:22px; margin-top:14px; display:flex; flex-direction:column; gap:12px;">
+          <div style="padding:20px; background:rgba(255,255,255,0.03); border:1px solid rgba(155, 168, 171, 0.25); border-radius:22px; margin-top:14px; display:flex; flex-direction:column; gap:12px;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <div class="xp-sk-element xp-sk-pill" style="width:95px; height:22px; opacity:0.6;"></div>
               <div class="xp-sk-element" style="width:45px; height:14px; opacity:0.4;"></div>
@@ -782,6 +782,17 @@ const Xp = {
 };
 window.Xp = Xp;
 
+window.xpInvalidateSwApiCache = function(patterns) {
+  try {
+    if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.controller.postMessage({
+        type: 'INVALIDATE_API_CACHE',
+        patterns: Array.isArray(patterns) ? patterns : null
+      });
+    }
+  } catch (_) {}
+};
+
 // Toast Glassmorphism flotante global
 window.mostrarToast = function(mensaje) {
   const prev = document.getElementById('xpFloatingToast');
@@ -792,7 +803,7 @@ window.mostrarToast = function(mensaje) {
   toast.className = 'xp-toast-pill';
   const ico = document.createElement('i');
   ico.className = 'ti ti-circle-check bx bx-check-circle';
-  ico.style.cssText = 'color:#b388ff;font-size:1.15rem;display:inline-flex;align-items:center;';
+  ico.style.cssText = 'color:#B5C0C3;font-size:1.15rem;display:inline-flex;align-items:center;';
   const span = document.createElement('span');
   span.textContent = mensaje || 'Datos de Pago Móvil copiados';
   toast.appendChild(ico);
@@ -855,7 +866,7 @@ if (regForm) {
       Swal.fire({
         icon: 'success', title: 'Cuenta registrada', text: r.msg,
         background: '#111827', color: '#fff',
-        confirmButtonText: 'Entendido', confirmButtonColor: '#8B5CF6',
+        confirmButtonText: 'Entendido', confirmButtonColor: '#9BA8AB',
       }).then(() => { location.href = r.redirect; });
     }
     else Xp.toast('error', r.msg);

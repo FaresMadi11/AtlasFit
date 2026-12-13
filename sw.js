@@ -2,7 +2,7 @@
 //  Atlas Fit — Service Worker (Offline-First 3 Vistas + Fast Race)
 // ══════════════════════════════════════════════════════════════
 
-const SW_VER = new URL(self.location.href).searchParams.get('v') || '5.3';
+const SW_VER = new URL(self.location.href).searchParams.get('v') || '5.4';
 const STATIC_CACHE = 'atlas-fit-static-' + SW_VER;
 const USER_CACHE   = 'atlas-fit-user-' + SW_VER;
 const META_PATH    = '/__atlas_offline_meta__';
@@ -129,7 +129,8 @@ const PRECACHE_ASSETS = [
   './assets/img/icon-maskable-512.png',
   './assets/img/favicon.svg',
   './assets/img/favicon-32.png',
-  './assets/img/apple-touch-icon.png'
+  './assets/img/apple-touch-icon.png',
+  './assets/img/silueta_frontal_blanca.png'
 ];
 
 // Instalación: Precarga fresca del App Shell en STATIC_CACHE
@@ -165,6 +166,23 @@ self.addEventListener('message', event => {
   } else if (event.data.type === 'CLEAR_CACHES') {
     event.waitUntil(
       caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k))))
+    );
+  } else if (event.data.type === 'INVALIDATE_API_CACHE') {
+    const patterns = Array.isArray(event.data.patterns) && event.data.patterns.length
+      ? event.data.patterns.map(p => String(p).toLowerCase())
+      : ['/api-dia-detalle', '/asistencias-data', '/grafica-ejercicio'];
+    event.waitUntil(
+      caches.open(USER_CACHE).then(async cache => {
+        const keys = await cache.keys();
+        await Promise.all(
+          keys
+            .filter(req => {
+              const u = String(req.url || '').toLowerCase();
+              return patterns.some(pat => u.includes(pat));
+            })
+            .map(req => cache.delete(req))
+        );
+      }).catch(() => {})
     );
   }
 });
@@ -392,7 +410,7 @@ self.addEventListener('fetch', event => {
             if (rescued) return rescued;
           }
           return new Response(
-            `<!DOCTYPE html><html lang="es" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Sin Conexión – Atlas Fit</title><style>body{background:#0a0a0f;color:#fff;font-family:system-ui,-apple-system,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px;text-align:center}.card{background:rgba(20,20,30,0.9);border:1px solid rgba(138,43,226,0.35);border-radius:22px;padding:28px 22px;max-width:360px}h1{font-size:1.25rem;margin:0 0 8px}p{color:#94a3b8;font-size:.86rem;line-height:1.5;margin:0 0 20px}.btn{background:linear-gradient(135deg,#8a2be2,#6d28d9);color:#fff;padding:11px 22px;border-radius:12px;border:none;font-weight:700;cursor:pointer}</style></head><body><div class="card"><h1>Sin conexión</h1><p>Inicia sesión una vez con internet para guardar tu cuenta y usar Atlas Fit sin datos.</p><button onclick="window.location.reload()" class="btn">Reintentar</button></div></body></html>`,
+            `<!DOCTYPE html><html lang="es" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Sin Conexión – Atlas Fit</title><style>body{background:#0a0a0f;color:#fff;font-family:system-ui,-apple-system,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px;text-align:center}.card{background:rgba(20,20,30,0.9);border:1px solid rgba(155,168,171,0.35);border-radius:22px;padding:28px 22px;max-width:360px}h1{font-size:1.25rem;margin:0 0 8px}p{color:#94a3b8;font-size:.86rem;line-height:1.5;margin:0 0 20px}.btn{background:linear-gradient(135deg,#9BA8AB,#B5C0C3);color:#06141B;padding:11px 22px;border-radius:12px;border:none;font-weight:700;cursor:pointer}</style></head><body><div class="card"><h1>Sin conexión</h1><p>Inicia sesión una vez con internet para guardar tu cuenta y usar Atlas Fit sin datos.</p><button onclick="window.location.reload()" class="btn">Reintentar</button></div></body></html>`,
             { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
           );
         }
@@ -401,7 +419,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // ── REGLA 1.5: APIs DE LECTURA (Fast-Race 600ms con clave normalizada sin _t/t y respaldo en USER_CACHE) ──
+  // ── REGLA 1.5: APIs DE LECTURA (Network-First si trae _t/no-store; Fast-Race en navegación estándar) ──
   const isReadOnlyApi = (
     pathname.includes('/api-') ||
     pathname.includes('api_') ||
@@ -414,6 +432,7 @@ self.addEventListener('fetch', event => {
       const normUrl = normalizeApiCacheUrl(req.url);
       const cacheKeyReq = new Request(normUrl);
       const cached = (await userCache.match(cacheKeyReq)) || (await userCache.match(req));
+      const forceFresh = url.searchParams.has('_t') || req.cache === 'no-store' || req.headers.get('X-Fresh-Fetch') === '1';
       const netPromise = fetch(req).then(networkResponse => {
         const ct = (networkResponse.headers.get('content-type') || '').toLowerCase();
         const finalUrl = (networkResponse.url || req.url).toLowerCase();
@@ -422,9 +441,22 @@ self.addEventListener('fetch', event => {
         }
         return networkResponse;
       });
-      if (cached) {
+      if (forceFresh) {
+        const freshTimeout = (self.navigator && self.navigator.onLine === false) ? 200 : 8000;
         try {
-          const netRes = await fetchWithTimeout(netPromise, 600);
+          return await fetchWithTimeout(netPromise, freshTimeout);
+        } catch (_) {
+          netPromise.catch(() => {});
+          if (cached) return cached;
+          return new Response(JSON.stringify({ ok: false, offline: true, msg: 'Sin conexión a internet' }), {
+            headers: { 'Content-Type': 'application/json; charset=utf-8' }
+          });
+        }
+      }
+      if (cached) {
+        const raceTimeout = (self.navigator && self.navigator.onLine === false) ? 150 : 2500;
+        try {
+          const netRes = await fetchWithTimeout(netPromise, raceTimeout);
           if (netRes && (netRes.status === 401 || netRes.status === 403)) return netRes;
           return netRes;
         } catch (_) {
@@ -511,7 +543,7 @@ self.addEventListener('fetch', event => {
         const lateFallback = await resolveOfflineHtml(userCache, req, pathname);
         if (lateFallback) return lateFallback;
         return new Response(
-          `<!DOCTYPE html><html lang="es" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Modo Sin Conexión – Atlas Fit</title><style>body{background:#0a0a0f;color:#fff;font-family:system-ui,-apple-system,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box;text-align:center}.card{background:rgba(20,20,30,0.88);border:1px solid rgba(138,43,226,0.32);border-radius:24px;padding:30px 22px;max-width:380px;box-shadow:0 12px 40px rgba(0,0,0,0.6)}h1{font-size:1.28rem;color:#f8fafc;margin:0 0 10px 0;font-weight:800}.icon{width:54px;height:54px;border-radius:16px;background:rgba(138,43,226,0.18);border:1px solid rgba(138,43,226,0.35);color:#c084fc;display:grid;place-items:center;font-size:1.65rem;margin:0 auto 16px}p{color:#94a3b8;font-size:.86rem;line-height:1.5;margin:0 0 22px}.actions{display:flex;gap:10px;justify-content:center}.btn{background:linear-gradient(135deg,#8a2be2,#6d28d9);color:#fff;padding:11px 18px;border-radius:12px;text-decoration:none;font-weight:700;cursor:pointer;border:none;font-size:0.86rem}.btn-sec{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#e2e8f0}</style></head><body><div class="card"><div class="icon">⚡</div><h1>Sección no guardada offline</h1><p>Esta vista puntual aún no está en tu caché local. Ábrela una vez con señal para guardarla o vuelve a la pantalla anterior.</p><div class="actions"><button onclick="history.back()" class="btn btn-sec">Volver</button><button onclick="window.location.reload()" class="btn">Reintentar</button></div></div></body></html>`,
+          `<!DOCTYPE html><html lang="es" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Modo Sin Conexión – Atlas Fit</title><style>body{background:#0a0a0f;color:#fff;font-family:system-ui,-apple-system,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box;text-align:center}.card{background:rgba(20,20,30,0.88);border:1px solid rgba(155,168,171,0.32);border-radius:24px;padding:30px 22px;max-width:380px;box-shadow:0 12px 40px rgba(0,0,0,0.6)}h1{font-size:1.28rem;color:#f8fafc;margin:0 0 10px 0;font-weight:800}.icon{width:54px;height:54px;border-radius:16px;background:rgba(155,168,171,0.18);border:1px solid rgba(155,168,171,0.35);color:#CCD0CF;display:grid;place-items:center;font-size:1.65rem;margin:0 auto 16px}p{color:#94a3b8;font-size:.86rem;line-height:1.5;margin:0 0 22px}.actions{display:flex;gap:10px;justify-content:center}.btn{background:linear-gradient(135deg,#9BA8AB,#B5C0C3);color:#06141B;padding:11px 18px;border-radius:12px;text-decoration:none;font-weight:700;cursor:pointer;border:none;font-size:0.86rem}.btn-sec{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#e2e8f0}</style></head><body><div class="card"><div class="icon">⚡</div><h1>Sección no guardada offline</h1><p>Esta vista puntual aún no está en tu caché local. Ábrela una vez con señal para guardarla o vuelve a la pantalla anterior.</p><div class="actions"><button onclick="history.back()" class="btn btn-sec">Volver</button><button onclick="window.location.reload()" class="btn">Reintentar</button></div></div></body></html>`,
           { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
         );
       }

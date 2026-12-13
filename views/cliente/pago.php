@@ -35,7 +35,7 @@ require __DIR__ . '/../layout/header.php';
   gap: 10px;
 }
 .cp-bento-title i {
-  color: var(--accent-light, #b388ff);
+  color: var(--accent-light, #B5C0C3);
 }
 
 /* ── Grid Métodos de Pago ── */
@@ -58,14 +58,14 @@ require __DIR__ . '/../layout/header.php';
 }
 .cp-metodo-box:hover {
   transform: translateY(-2px);
-  border-color: rgba(168, 85, 247, 0.4);
+  border-color: rgba(155, 168, 171, 0.4);
 }
 .cp-metodo-box::before {
   content: '';
   position: absolute;
   top: 0; left: 0;
   width: 4px; height: 100%;
-  background: linear-gradient(180deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd));
+  background: linear-gradient(180deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3));
   border-radius: 0 4px 4px 0;
 }
 .cp-metodo-head {
@@ -84,7 +84,7 @@ require __DIR__ . '/../layout/header.php';
 }
 .cp-metodo-tipo i {
   font-size: 1.15rem;
-  color: var(--accent-light, #b388ff);
+  color: var(--accent-light, #B5C0C3);
 }
 .cp-metodo-detail {
   font-size: 0.83rem;
@@ -94,7 +94,7 @@ require __DIR__ . '/../layout/header.php';
   gap: 6px;
 }
 .cp-metodo-detail i {
-  color: var(--accent-light, #b388ff);
+  color: var(--accent-light, #B5C0C3);
   font-size: 0.9rem;
   width: 16px;
   text-align: center;
@@ -164,9 +164,9 @@ require __DIR__ . '/../layout/header.php';
 
 /* ── Botones de Acción ── */
 .btn-cp-subir {
-  background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd));
+  background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3));
   border: none;
-  color: #fff;
+  color: #06141B;
   padding: 7px 14px;
   border-radius: 10px;
   font-size: 0.8rem;
@@ -175,7 +175,7 @@ require __DIR__ . '/../layout/header.php';
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  box-shadow: 0 4px 14px rgba(138, 43, 226, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
   transition: all 0.2s ease;
 }
 .btn-cp-subir:hover {
@@ -197,9 +197,9 @@ require __DIR__ . '/../layout/header.php';
   transition: all 0.2s ease;
 }
 .btn-cp-ver:hover {
-  background: rgba(138, 43, 226, 0.25);
+  background: rgba(155, 168, 171, 0.25);
   color: #fff;
-  border-color: rgba(138, 43, 226, 0.45);
+  border-color: rgba(155, 168, 171, 0.45);
 }
 
 /* ── Mobile Cards (< 768px) ── */
@@ -273,7 +273,7 @@ require __DIR__ . '/../layout/header.php';
   width: 100%;
   max-width: 440px;
   background: #121217;
-  border: 1px solid rgba(138, 43, 226, 0.4);
+  border: 1px solid rgba(155, 168, 171, 0.4);
   border-radius: 20px;
   padding: 24px;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
@@ -293,7 +293,7 @@ require __DIR__ . '/../layout/header.php';
   gap: 10px;
 }
 .modal-pago-title i {
-  color: var(--accent-light, #b388ff);
+  color: var(--accent-light, #B5C0C3);
 }
 .cp-form-group {
   margin-bottom: 14px;
@@ -321,15 +321,15 @@ require __DIR__ . '/../layout/header.php';
 }
 .cp-form-group input:focus,
 .cp-form-group textarea:focus {
-  border-color: rgba(168, 85, 247, 0.6);
-  box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.2);
+  border-color: rgba(155, 168, 171, 0.6);
+  box-shadow: 0 0 0 3px rgba(155, 168, 171, 0.2);
 }
 </style>
 
 <!-- ── HEADER DE MIS PAGOS (PREMIUM BENTO UI) ── -->
 <div class="sys-top-header premium-header">
   <div class="user-info-group">
-    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd)); display: grid; place-items: center; color: #fff; flex-shrink: 0; box-shadow: 0 4px 14px rgba(138, 43, 226, 0.35); font-size: 1.25rem;">
+    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3)); display: grid; place-items: center; color: #06141B; flex-shrink: 0; font-size: 1.25rem;">
       <i class="ti ti-credit-card"></i>
     </div>
     <div class="user-text-wrap">
@@ -414,7 +414,7 @@ require __DIR__ . '/../layout/header.php';
 
     <?php if(empty($pagos)): ?>
       <div style="text-align:center; padding:40px 20px; color:#94a3af;">
-        <i class="ti ti-receipt-off" style="font-size:2.5rem; opacity:0.35; color:#a855f7; display:block; margin-bottom:12px;"></i>
+        <i class="ti ti-receipt-off" style="font-size:2.5rem; opacity:0.35; color:#B5C0C3; display:block; margin-bottom:12px;"></i>
         <p style="margin:0; font-size:0.95rem;">No tienes pagos registrados aún.</p>
       </div>
     <?php else: ?>

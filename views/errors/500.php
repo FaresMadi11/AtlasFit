@@ -18,7 +18,7 @@
     }
     .card {
       background: rgba(20, 20, 30, 0.85);
-      border: 1px solid rgba(138, 43, 226, 0.3);
+      border: 1px solid rgba(155, 168, 171, 0.3);
       border-radius: 24px;
       padding: 32px 24px;
       max-width: 400px;
@@ -27,8 +27,8 @@
     h1 { font-size: 1.4rem; margin: 0 0 10px; font-weight: 800; }
     p { color: #94a3b8; font-size: 0.9rem; line-height: 1.5; margin: 0 0 24px; }
     .btn {
-      background: linear-gradient(135deg, #8a2be2, #6d28d9);
-      color: #fff;
+      background: linear-gradient(135deg, #9BA8AB, #9BA8AB);
+      color: #06141B;
       padding: 12px 24px;
       border-radius: 12px;
       text-decoration: none;

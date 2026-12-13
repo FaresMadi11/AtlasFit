@@ -583,10 +583,10 @@ function obtenerEstadoMembresiaEntrenador(int $entrenadorId, bool $forceRefresh 
             $tipoBanner      = 'gracia';
             $tituloAlerta    = 'Período de Gracia de Membresía';
             if ($diasGraciaRestantes <= 0) {
-                $mensajeAlerta = "Tu fecha de pago fue el {$fechaPagoFmt}. Hoy es tu último día de gracia antes de que la web se ponga en suspensión.";
+                $mensajeAlerta = "Venció el {$fechaPagoFmt}. Hoy es tu último día antes de pausar la web.";
             } else {
                 $dTxt = $diasGraciaRestantes === 1 ? '1 día' : "{$diasGraciaRestantes} días";
-                $mensajeAlerta = "Tu membresía venció el {$fechaPagoFmt}. Tienes {$dTxt} de prórroga (hasta el {$fechaLimiteFmt}) para realizar el pago antes de que la web se pause.";
+                $mensajeAlerta = "Venció el {$fechaPagoFmt}. Tienes {$dTxt} (hasta el {$fechaLimiteFmt}) para pagar antes de pausar la web.";
             }
         } elseif ($diasParaPago <= 7) {
             // Semana previa a la fecha de pago (días 0 a 7 antes)

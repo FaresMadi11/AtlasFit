@@ -15,8 +15,8 @@ $csrf                 = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
 ?>
 <style>
 .xp-theme-cfg-card {
-  background: linear-gradient(155deg, color-mix(in srgb, var(--accent-primary, #8a2be2) 13%, #111218) 0%, rgba(15, 16, 22, 0.94) 68%) !important;
-  border: 1px solid color-mix(in srgb, var(--accent-primary, #8a2be2) 30%, rgba(255, 255, 255, 0.08)) !important;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--accent-primary, #9BA8AB) 13%, #111218) 0%, rgba(15, 16, 22, 0.94) 68%) !important;
+  border: 1px solid color-mix(in srgb, var(--accent-primary, #9BA8AB) 30%, rgba(255, 255, 255, 0.08)) !important;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28) !important;
   border-radius: 22px;
   padding: 18px 22px;
@@ -61,12 +61,12 @@ $csrf                 = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
   transition: all 0.2s ease;
 }
 .xp-paleta-toggle-btn:hover {
-  background: rgba(138, 43, 226, 0.16);
-  border-color: rgba(168, 85, 247, 0.4);
+  background: rgba(155, 168, 171, 0.16);
+  border-color: rgba(155, 168, 171, 0.4);
 }
 .xp-paleta-chevron {
   font-size: 1.1rem;
-  color: var(--accent-light, #b388ff);
+  color: var(--accent-light, #B5C0C3);
   transition: transform 0.25s ease;
 }
 .xp-theme-cfg-card.is-open .xp-paleta-chevron {
@@ -82,8 +82,8 @@ $csrf                 = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
   padding: 6px 8px 6px 14px;
 }
 .xp-paleta-scope-box.is-global {
-  background: rgba(138, 43, 226, 0.14);
-  border-color: rgba(168, 85, 247, 0.42);
+  background: rgba(155, 168, 171, 0.14);
+  border-color: rgba(155, 168, 171, 0.42);
 }
 .xp-paleta-scope-lbl {
   font-size: 0.74rem;
@@ -94,7 +94,7 @@ $csrf                 = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
   gap: 6px;
 }
 .xp-paleta-scope-box.is-global .xp-paleta-scope-lbl {
-  color: #e9d5ff;
+  color: #E2E8E9;
 }
 .xp-bento-switch {
   position: relative;
@@ -130,9 +130,9 @@ $csrf                 = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
 }
 .xp-bento-switch input:checked + .xp-bento-slider {
-  background: linear-gradient(135deg, #8a2be2, #6d28d9);
-  border-color: rgba(216, 180, 254, 0.55);
-  box-shadow: 0 0 16px rgba(138, 43, 226, 0.45);
+  background: linear-gradient(135deg, #9BA8AB, #9BA8AB);
+  border-color: rgba(155, 168, 171, 0.55);
+  box-shadow: none;
 }
 .xp-bento-switch input:checked + .xp-bento-slider::before {
   transform: translateX(23px);
@@ -145,7 +145,7 @@ $csrf                 = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
   <div class="xp-paleta-header-row" onclick="toggleXpPaletaCollapse(event)" role="button" tabindex="0" aria-expanded="false" aria-controls="xpPaletaCollapseBody" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleXpPaletaCollapse(event);}">
     <div style="min-width: 0; flex: 1;">
       <h3 style="margin: 0; font-size: 1.05rem; color: #fff; display: flex; align-items: center; gap: 8px; font-weight: 800;">
-        <i class="ti ti-palette" style="color:var(--accent-primary, #8a2be2); font-size: 1.25rem;"></i> Apariencia y Paleta de Colores
+        <i class="ti ti-palette" style="color:var(--accent-primary, #9BA8AB); font-size: 1.25rem;"></i> Apariencia y Paleta de Colores
       </h3>
       <div id="xpPaletaSubtitulo" style="font-size:0.74rem; color:var(--muted); font-weight:500; margin-top:3px;">
         <?php if ($xpPaletaEsAdmin): ?>
@@ -184,15 +184,15 @@ $csrf                 = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
         <div class="xp-theme-card-head">
           <div class="xp-theme-info">
             <div class="xp-theme-name">Estilo Clásico Atlas Fit</div>
-            <div class="xp-theme-desc">Morado Eléctrico, estética nocturna y wallpapers góticos</div>
+            <div class="xp-theme-desc">Acero mineral #9BA8AB, estética nocturna limpia y alto contraste</div>
           </div>
           <span class="xp-theme-badge" id="badgeThemeClassic"><i class="ti ti-check"></i> Activo</span>
         </div>
         <div class="xp-theme-swatches">
           <span class="xp-swatch" style="background:#09090B;" title="Fondo #09090B"></span>
           <span class="xp-swatch" style="background:#121217;" title="Tarjetas #121217"></span>
-          <span class="xp-swatch" style="background:#8a2be2;" title="Acento #8a2be2"></span>
-          <span class="xp-swatch" style="background:#b388ff;" title="Luz #b388ff"></span>
+          <span class="xp-swatch" style="background:#9BA8AB;" title="Acento #9BA8AB"></span>
+          <span class="xp-swatch" style="background:#B5C0C3;" title="Luz #B5C0C3"></span>
           <span class="xp-swatch" style="background:#F4F4F5;" title="Texto #F4F4F5"></span>
         </div>
       </div>
@@ -335,7 +335,7 @@ async function solicitarCambioTema(nuevoTema, nombre) {
     showCancelButton: true,
     confirmButtonText: 'Sí, cambiar estilo',
     cancelButtonText: 'Cancelar',
-    confirmButtonColor: '#8a2be2',
+    confirmButtonColor: '#9BA8AB',
     cancelButtonColor: '#475569',
     background: '#121217',
     color: '#ffffff'

@@ -50,7 +50,7 @@ $url = APP_URL . '/public/producto?id=' . $producto['id'];
         p { color: #aaa; font-size: 1rem; line-height: 1.5; }
         .price {
             font-size: 1.8rem;
-            color: #e81cff;
+            color: #9BA8AB;
             font-weight: bold;
             margin-top: 20px;
         }

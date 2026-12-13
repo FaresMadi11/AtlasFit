@@ -168,12 +168,12 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 .wd-serie-row:focus-within {
-  background: rgba(168, 85, 247, 0.08) !important;
+  background: rgba(155, 168, 171, 0.08) !important;
 }
 .wd-input-reps:focus,
 .wd-input-kg:focus {
-  border-color: rgba(168, 85, 247, 0.55) !important;
-  box-shadow: 0 0 12px rgba(168, 85, 247, 0.22) !important;
+  border-color: rgba(155, 168, 171, 0.55) !important;
+  box-shadow: none;
   outline: none !important;
 }
 
@@ -185,8 +185,8 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   }
   .wd-ex-card:hover {
     transform: translate3d(0, -2px, 0);
-    border-color: rgba(168, 85, 247, 0.35) !important;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(168, 85, 247, 0.12) !important;
+    border-color: rgba(155, 168, 171, 0.35) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45) !important;
   }
   .wd-btn-iniciar-sesion {
     transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
@@ -222,8 +222,8 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   font-size: .68rem; font-weight: 800; padding: 4px 12px; border-radius: 20px;
   text-transform: capitalize; flex-shrink: 0;
 }
-.badge-pendiente   { background: rgba(138,43,226,.15); color: var(--text-purple, #b388ff); border: 1px solid rgba(138,43,226,.3); }
-.badge-en_progreso { background: rgba(157,78,221,.2);  color: #d8b4fe; border: 1px solid rgba(157,78,221,.4); }
+.badge-pendiente   { background: rgba(155, 168, 171, .15); color: var(--text-purple, #B5C0C3); border: 1px solid rgba(155, 168, 171, .3); }
+.badge-en_progreso { background: rgba(155, 168, 171, .2);  color: #CCD0CF; border: 1px solid rgba(155, 168, 171, .4); }
 .badge-completada  { background: rgba(74,222,128,.15);  color: #4ade80; }
 
 /* ── Barra de progreso ── */
@@ -236,17 +236,17 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
 }
 .wd-progress-fill {
   height: 100%; border-radius: 99px;
-  background: linear-gradient(90deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd));
+  background: linear-gradient(90deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3));
   transition: width .5s ease;
 }
 .wd-progress-label {
-  font-size: .7rem; font-weight: 700; color: var(--text-purple, #b388ff); white-space: nowrap;
+  font-size: .7rem; font-weight: 700; color: var(--text-purple, #B5C0C3); white-space: nowrap;
 }
 
 /* ── Descripción ── */
 .wd-desc {
   margin: 14px 16px;
-  background: var(--accent-bg, rgba(138,43,226,.15)); border-left: 3px solid var(--accent-primary, #8a2be2);
+  background: var(--accent-bg, rgba(155, 168, 171, .15)); border-left: 3px solid var(--accent-primary, #9BA8AB);
   border-radius: 0 12px 12px 0; padding: 10px 14px;
   font-size: .82rem; color: #cbd5e1; display: flex; gap: 8px; align-items: flex-start;
 }
@@ -262,7 +262,7 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   transition: border-color .25s;
 }
 .wd-ex-card.done   { border-color: rgba(74,222,128,.25); }
-.wd-ex-card.active { border-color: rgba(138,43,226,.4); }
+.wd-ex-card.active { border-color: rgba(155, 168, 171, .4); }
 
 /* Header del acordeón */
 .wd-ex-header {
@@ -289,12 +289,12 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   transition: all .25s;
 }
 .wd-ex-card.done   .wd-ex-num { background: linear-gradient(135deg,#4ade80,#22c55e); color:#000; }
-.wd-ex-card.active .wd-ex-num { background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd)); color:#fff; }
+.wd-ex-card.active .wd-ex-num { background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3)); color:#06141B; }
 
 .wd-ex-info   { flex: 1; min-width: 0; }
 .wd-ex-name   { font-size: .92rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wd-ex-meta   { font-size: .7rem; color: #6b7280; margin-top: 2px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-.wd-ex-meta span { color: var(--text-purple, #b388ff); }
+.wd-ex-meta span { color: var(--text-purple, #B5C0C3); }
 
 /* Progreso de series (right) */
 .wd-ex-progress {
@@ -306,7 +306,7 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   background: rgba(255,255,255,.1); transition: background .3s;
 }
 .wd-pip.done { background: #4ade80; }
-.wd-pip.partial { background: var(--text-purple, #b388ff); }
+.wd-pip.partial { background: var(--text-purple, #B5C0C3); }
 .wd-chevron {
   font-size: .85rem; color: #4b5563; transition: transform .25s;
 }
@@ -325,11 +325,11 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
 
 /* Nota biomecánica */
 .wd-biomecanica {
-  background: var(--accent-bg, rgba(138,43,226,.15)); border-left: 3px solid var(--accent-primary, #8a2be2);
+  background: var(--accent-bg, rgba(155, 168, 171, .15)); border-left: 3px solid var(--accent-primary, #9BA8AB);
   border-radius: 0 10px 10px 0; padding: 9px 12px; margin-bottom: 12px;
-  font-size: .78rem; color: #e9d5ff; line-height: 1.5;
+  font-size: .78rem; color: #E2E8E9; line-height: 1.5;
 }
-.wd-biomecanica strong { color: var(--text-purple, #b388ff); }
+.wd-biomecanica strong { color: var(--text-purple, #B5C0C3); }
 
 /* ── Tabla de series ── */
 .wd-series-table { width: 100%; border-collapse: collapse; }
@@ -382,9 +382,9 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
 .wd-input-kg { width: 62px; }
 .wd-input-rir {
   width: 40px;
-  color: #e9d5ff;
-  border-color: rgba(138,43,226,.35);
-  background: rgba(138,43,226,.1);
+  color: #E2E8E9;
+  border-color: rgba(155, 168, 171, .35);
+  background: rgba(155, 168, 171, .1);
 }
 @media (max-width: 420px) {
   .wd-input-reps { width: 46px; font-size: .8rem; }
@@ -436,14 +436,14 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   vertical-align: middle;
 }
 .wd-impl-mancuerna {
-  background: rgba(168,85,247,.16);
-  color: #c084fc;
-  border: 1px solid rgba(168,85,247,.35);
+  background: rgba(155, 168, 171, .16);
+  color: #CCD0CF;
+  border: 1px solid rgba(155, 168, 171, .35);
 }
 .wd-impl-barra {
-  background: rgba(138,43,226,.15);
-  color: #d8b4fe;
-  border: 1px solid rgba(138,43,226,.3);
+  background: rgba(155, 168, 171, .15);
+  color: #CCD0CF;
+  border: 1px solid rgba(155, 168, 171, .3);
 }
 .wd-impl-polea {
   background: rgba(56,189,248,.15);
@@ -503,7 +503,7 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
 .wd-mancuerna-x2-hint {
   font-size: .62rem;
   font-weight: 700;
-  color: #c084fc;
+  color: #CCD0CF;
   text-align: center;
   margin-top: 3px;
   display: block;
@@ -607,7 +607,7 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
 .rl-tabs::-webkit-scrollbar { display: none; }
 .rl-tab {
   flex: 1; padding: 10px 0; border-radius: 14px;
-  background: #8a2be2; border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #9BA8AB; border: 1px solid rgba(255, 255, 255, 0.08);
   color: #f3f3f3ff; font-size: .85rem; font-weight: 700;
   text-align: center; cursor: pointer; transition: all .2s;
   min-width: 50px; text-decoration: none; display: inline-block;
@@ -617,8 +617,8 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   color: #fff;
 }
 .rl-tab.active {
-  background: var(--accent-bg, rgba(138,43,226,.18)); color: var(--text-purple, #b388ff);
-  border-color: var(--accent-primary, #8a2be2);
+  background: var(--accent-bg, rgba(155, 168, 171, .18)); color: var(--text-purple, #B5C0C3);
+  border-color: var(--accent-primary, #9BA8AB);
 }
 /* ── Modal reproductor de media ── */
 .wd-media-btn {
@@ -707,11 +707,11 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   font-size: .95rem; cursor: pointer; flex-shrink: 0;
   transition: all .2s ease;
 }
-.wd-btn-edit-toggle:hover { background: rgba(138,43,226,.18); border-color: rgba(138,43,226,.35); color: #c084fc; }
+.wd-btn-edit-toggle:hover { background: rgba(155, 168, 171, .18); border-color: rgba(155, 168, 171, .35); color: #CCD0CF; }
 .wd-btn-edit-toggle.active {
-  background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd));
-  border-color: transparent; color: #fff;
-  box-shadow: 0 2px 10px rgba(138,43,226,.35);
+  background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3));
+  border-color: transparent; color: #06141B;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
 }
 
 /* ── Tres Puntos de Ejercicio (Ocultos por defecto, activados en Modo Edición) ── */
@@ -722,15 +722,15 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   color: #9ca3af; font-size: 1rem; cursor: pointer; flex-shrink: 0;
   transition: all .2s ease;
 }
-.ex-btn-dots:hover { background: rgba(138,43,226,.2); color: #fff; border-color: rgba(138,43,226,.4); }
+.ex-btn-dots:hover { background: rgba(155, 168, 171, .2); color: #fff; border-color: rgba(155, 168, 171, .4); }
 
 #ejerciciosList.modo-edicion .ex-btn-dots {
   display: inline-flex !important;
   animation: pulseEditDots .25s ease;
 }
 #ejerciciosList.modo-edicion .wd-ex-card {
-  border-color: rgba(138,43,226,.35);
-  box-shadow: 0 2px 12px rgba(138,43,226,.1);
+  border-color: rgba(155, 168, 171, .35);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.32);
 }
 @keyframes pulseEditDots {
   0% { transform: scale(0.8); opacity: 0; }
@@ -743,13 +743,13 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
 }
 .btn-add-ej-action {
   width: 100%; padding: 14px 18px; border-radius: 16px;
-  background: rgba(138,43,226,.1); border: 1.5px dashed rgba(138,43,226,.4);
-  color: var(--text-purple, #b388ff); font-size: .88rem; font-weight: 800;
+  background: rgba(155, 168, 171, .1); border: 1.5px dashed rgba(155, 168, 171, .4);
+  color: var(--text-purple, #B5C0C3); font-size: .88rem; font-weight: 800;
   display: flex; align-items: center; justify-content: center; gap: 8px;
   cursor: pointer; transition: all .2s ease;
 }
 .btn-add-ej-action:hover {
-  background: rgba(138,43,226,.2); border-color: var(--accent-primary, #8a2be2);
+  background: rgba(155, 168, 171, .2); border-color: var(--accent-primary, #9BA8AB);
   color: #fff; transform: translateY(-1px);
 }
 
@@ -819,8 +819,8 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   pointer-events: auto;
   background: rgba(18, 18, 22, 0.96);
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(138, 43, 226, 0.4);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), 0 0 24px rgba(138, 43, 226, 0.25);
+  border: 1px solid rgba(155, 168, 171, 0.4);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
   border-radius: 18px;
   padding: 12px 16px;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -830,7 +830,7 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   font-size: .8rem; font-weight: 800; color: #fff;
   display: flex; align-items: center; gap: 6px;
 }
-.wd-bcf-badge i { color: #c084fc; font-size: 1rem; }
+.wd-bcf-badge i { color: #CCD0CF; font-size: 1rem; }
 .wd-bcf-sub {
   font-size: .7rem; color: #9ca3af;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;
@@ -847,12 +847,12 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
 .wd-bcf-btn-cancel:hover { background: rgba(239,68,68,.2); color: #f87171; border-color: rgba(239,68,68,.4); }
 .wd-bcf-btn-save {
   padding: 9px 16px; border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd));
-  border: none; color: #fff; font-size: .82rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3));
+  border: none; color: #06141B; font-size: .82rem; font-weight: 800;
   display: flex; align-items: center; gap: 6px; cursor: pointer;
-  box-shadow: 0 4px 16px rgba(138,43,226,.35); transition: all .2s;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32); transition: all .2s;
 }
-.wd-bcf-btn-save:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(138,43,226,.45); }
+.wd-bcf-btn-save:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32); }
 
 /* ── Categorías y Filtro en Modal de Reemplazo Pro (2 Columnas) ── */
 .reemplazo-cat-header {
@@ -860,8 +860,8 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.06);
 }
 .rch-cat-badge {
-  font-size: .75rem; font-weight: 800; color: #c084fc;
-  background: rgba(168,85,247,.14); border: 1px solid rgba(168,85,247,.3);
+  font-size: .75rem; font-weight: 800; color: #CCD0CF;
+  background: rgba(155, 168, 171, .14); border: 1px solid rgba(155, 168, 171, .3);
   padding: 5px 11px; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px;
 }
 .btn-toggle-cats {
@@ -870,7 +870,7 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   padding: 6px 12px; border-radius: 10px; cursor: pointer;
   display: inline-flex; align-items: center; gap: 6px; transition: all .2s;
 }
-.btn-toggle-cats:hover { background: rgba(138,43,226,.2); border-color: rgba(138,43,226,.4); color: #fff; }
+.btn-toggle-cats:hover { background: rgba(155, 168, 171, .2); border-color: rgba(155, 168, 171, .4); color: #fff; }
 
 .drill-btn-back {
   background: rgba(255,255,255,0.06);
@@ -899,11 +899,11 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   box-sizing: border-box; user-select: none;
 }
 .btn-categoria:hover {
-  background: rgba(138,43,226,0.15); border-color: rgba(138,43,226,0.45);
+  background: rgba(155, 168, 171, 0.15); border-color: rgba(155, 168, 171, 0.45);
   transform: translateY(-2px);
 }
 .btn-categoria:active { transform: scale(0.98); }
-.btn-categoria i { font-size: 1.25rem; color: var(--accent-primary, #8a2be2); flex-shrink: 0; }
+.btn-categoria i { font-size: 1.25rem; color: var(--accent-primary, #9BA8AB); flex-shrink: 0; }
 .btn-categoria span {
   font-weight: 700; color: #fff; font-size: 0.84rem;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -925,7 +925,7 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   box-sizing: border-box; user-select: none;
 }
 .card-ej-reemplazo:hover {
-  background: rgba(138,43,226,0.14); border-color: rgba(138,43,226,0.45);
+  background: rgba(155, 168, 171, 0.14); border-color: rgba(155, 168, 171, 0.45);
   transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.35);
 }
 .card-ej-reemplazo:active { transform: scale(0.98); }
@@ -936,7 +936,7 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
 .card-ej-reemplazo-meta {
   display: flex; align-items: center; gap: 5px; font-size: 0.68rem; font-weight: 600; color: #a1a1aa;
 }
-.card-ej-reemplazo-meta i { font-size: 0.8rem; color: var(--text-purple, #b388ff); }
+.card-ej-reemplazo-meta i { font-size: 0.8rem; color: var(--text-purple, #B5C0C3); }
 
 .drill-search-mini {
   width: 100%; padding: 10px 14px;
@@ -944,7 +944,7 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   border-radius: 12px; color: #fff; font-size: .88rem; outline: none; box-sizing: border-box;
   transition: border-color 0.2s;
 }
-.drill-search-mini:focus { border-color: var(--accent-primary, #8a2be2); }
+.drill-search-mini:focus { border-color: var(--accent-primary, #9BA8AB); }
 
 /* ── Botón Minimalista de Posponer / Aplazar Rutina ── */
 .wd-btn-posponer-toggle {
@@ -956,9 +956,9 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   margin-right: 4px;
 }
 .wd-btn-posponer-toggle:hover {
-  background: rgba(138,43,226,.18);
-  border-color: rgba(138,43,226,.35);
-  color: #c084fc;
+  background: rgba(155, 168, 171, .18);
+  border-color: rgba(155, 168, 171, .35);
+  color: #CCD0CF;
   transform: scale(1.04);
 }
 .wd-btn-posponer-toggle.is-active {
@@ -1070,13 +1070,13 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
 }
 .btn-dt-ir {
   display: inline-flex; align-items: center; gap: 6px;
-  background: linear-gradient(135deg, #8a2be2, #6b21a8);
-  color: #fff !important; padding: 10px 18px; border-radius: 12px;
+  background: linear-gradient(135deg, #9BA8AB, #B5C0C3);
+  color: #06141B !important; padding: 10px 18px; border-radius: 12px;
   font-size: 0.88rem; font-weight: 700; text-decoration: none;
   transition: transform .2s, box-shadow .2s;
-  box-shadow: 0 4px 14px rgba(138,43,226,0.3);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
 }
-.btn-dt-ir:hover { transform: translateY(-2px); color: #fff !important; }
+.btn-dt-ir:hover { transform: translateY(-2px); color: #06141B !important; }
 .btn-dt-revertir {
   display: inline-flex; align-items: center; gap: 6px;
   background: rgba(255,255,255,0.06);
@@ -1125,9 +1125,9 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   width: 44px;
   height: 44px;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(138, 43, 226, 0.25), rgba(59, 130, 246, 0.25));
-  border: 1px solid rgba(138, 43, 226, 0.4);
-  color: #c084fc;
+  background: linear-gradient(135deg, rgba(155, 168, 171, 0.25), rgba(59, 130, 246, 0.25));
+  border: 1px solid rgba(155, 168, 171, 0.4);
+  color: #CCD0CF;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1192,16 +1192,16 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   transform: translateY(-2px);
 }
 .wd-dia-card.selected {
-  background: linear-gradient(135deg, rgba(138, 43, 226, 0.2), rgba(59, 130, 246, 0.15));
-  border-color: var(--accent-primary, #8a2be2);
-  box-shadow: 0 4px 18px rgba(138, 43, 226, 0.3);
+  background: linear-gradient(135deg, rgba(155, 168, 171, 0.2), rgba(59, 130, 246, 0.15));
+  border-color: var(--accent-primary, #9BA8AB);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.32);
 }
 .wd-dia-badge-top {
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #c4b5fd;
+  color: #CCD0CF;
   margin-bottom: 4px;
 }
 .wd-dia-card.selected .wd-dia-badge-top {
@@ -1244,8 +1244,8 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--accent-primary, #8a2be2);
-  color: #fff;
+  background: var(--accent-primary, #9BA8AB);
+  color: #06141B;
   font-size: 0.7rem;
   align-items: center;
   justify-content: center;
@@ -1264,9 +1264,9 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   width: 100%;
   padding: 13px;
   border-radius: 14px;
-  background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd));
+  background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3));
   border: none;
-  color: #fff;
+  color: #06141B;
   font-weight: 700;
   font-size: 0.92rem;
   display: flex;
@@ -1275,7 +1275,7 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
   gap: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 15px rgba(138, 43, 226, 0.35);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.32);
 }
 .btn-posponer-confirmar:hover:not(:disabled) {
   opacity: 0.94;
@@ -1330,7 +1330,7 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
 <!-- ── HEADER DE BIENVENIDA / AGENDA (PREMIUM BENTO UI) ── -->
 <div class="sys-top-header premium-header">
   <div class="user-info-group">
-    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd)); display: grid; place-items: center; color: #fff; flex-shrink: 0; box-shadow: 0 4px 14px rgba(138, 43, 226, 0.35);">
+    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3)); display: grid; place-items: center; color: #06141B; flex-shrink: 0; ">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="3" height="6" rx="1.5" fill="currentColor" fill-opacity="0.25"/><rect x="5" y="6" width="3" height="12" rx="1.5" fill="currentColor"/><line x1="8" y1="12" x2="16" y2="12" stroke-width="2.5"/><rect x="16" y="6" width="3" height="12" rx="1.5" fill="currentColor"/><rect x="19" y="9" width="3" height="6" rx="1.5" fill="currentColor" fill-opacity="0.25"/></svg>
     </div>
     <?php 
@@ -1395,7 +1395,7 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
     $esOrigenAplazado  = isset($aplazamientosPorDiaOrigen[$i]);
   ?>
     <a href="<?= $url ?>" class="rl-tab <?= $i === $diaActivo ? 'active' : '' ?>" 
-       style="<?= $esDiaHoy ? 'border-color:var(--accent-primary, #8a2be2);' : '' ?>"
+       style="<?= $esDiaHoy ? 'border-color:var(--accent-primary, #9BA8AB);' : '' ?>"
        title="<?= $esDestinoAplazado ? 'Rutina aplazada para este día' : ($esOrigenAplazado ? 'Rutina trasladada' : '') ?>">
       <?= $diasNombre[$i] ?? "Día $i" ?>
       <?php if ($esDestinoAplazado): ?>
@@ -2201,7 +2201,7 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
          data-categoria-nombre="<?= $cNom ?>"
          data-nombre="<?= strtolower(e($eNom)) ?>">
       <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
-        <i class="ti ti-plus" style="color:var(--text-purple, #b388ff);flex-shrink:0;"></i>
+        <i class="ti ti-plus" style="color:var(--text-purple, #B5C0C3);flex-shrink:0;"></i>
         <span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><?= e($eNom) ?></span>
       </div>
       <span style="font-size:0.68rem;color:#6b7280;background:rgba(255,255,255,0.06);padding:2px 7px;border-radius:6px;flex-shrink:0;">
@@ -2332,13 +2332,13 @@ function actualizarBotonesModoEdicion() {
       if (btnIniciar) {
         btnIniciar.innerHTML = '<i class="ti ti-send"></i> Solicitar Modificación';
         btnIniciar.onclick = ejecutarAccionCambiosRutina;
-        btnIniciar.style.background = 'linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd))';
-        btnIniciar.style.boxShadow = '0 4px 18px rgba(138,43,226,.35)';
+        btnIniciar.style.background = 'linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3))';
+        btnIniciar.style.boxShadow = '0 4px 18px rgba(155, 168, 171, .35)';
       }
       if (banner) {
         const bannerTitle = banner.querySelector('.wd-start-session-title');
         const bannerSub = banner.querySelector('.wd-start-session-sub');
-        if (bannerTitle) bannerTitle.innerHTML = '<i class="ti ti-pencil" style="color:var(--text-purple, #b388ff)"></i> Modo Edición Activo';
+        if (bannerTitle) bannerTitle.innerHTML = '<i class="ti ti-pencil" style="color:var(--text-purple, #B5C0C3)"></i> Modo Edición Activo';
         if (bannerSub) bannerSub.textContent = 'Envía tu propuesta a tu entrenador antes de iniciar la sesión.';
       }
       // Al pie de la página, asegurar botón de acción "Solicitar Modificación" habilitado
@@ -2348,8 +2348,8 @@ function actualizarBotonesModoEdicion() {
         btnBottomMod.className = 'wd-btn-finish';
         btnBottomMod.id = 'btnBottomModAction';
         btnBottomMod.onclick = ejecutarAccionCambiosRutina;
-        btnBottomMod.style.background = 'linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd))';
-        btnBottomMod.style.boxShadow = '0 4px 18px rgba(138,43,226,.35)';
+        btnBottomMod.style.background = 'linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3))';
+        btnBottomMod.style.boxShadow = '0 4px 18px rgba(155, 168, 171, .35)';
         btnBottomMod.innerHTML = '<i class="ti ti-send"></i> Solicitar Modificación';
         finishWrap.appendChild(btnBottomMod);
       } else if (btnBottomMod) {
@@ -2366,16 +2366,16 @@ function actualizarBotonesModoEdicion() {
       if (btnFinish) {
         btnFinish.innerHTML = '<i class="ti ti-device-floppy"></i> Guardar';
         btnFinish.onclick = ejecutarAccionCambiosRutina;
-        btnFinish.style.background = 'linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd))';
-        btnFinish.style.boxShadow = '0 4px 18px rgba(138,43,226,.35)';
+        btnFinish.style.background = 'linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3))';
+        btnFinish.style.boxShadow = '0 4px 18px rgba(155, 168, 171, .35)';
       } else if (finishWrap) {
         btnFinish = document.createElement('button');
         btnFinish.type = 'button';
         btnFinish.className = 'wd-btn-finish';
         btnFinish.id = 'btnFinish';
         btnFinish.onclick = ejecutarAccionCambiosRutina;
-        btnFinish.style.background = 'linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd))';
-        btnFinish.style.boxShadow = '0 4px 18px rgba(138,43,226,.35)';
+        btnFinish.style.background = 'linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3))';
+        btnFinish.style.boxShadow = '0 4px 18px rgba(155, 168, 171, .35)';
         btnFinish.innerHTML = '<i class="ti ti-device-floppy"></i> Guardar';
         finishWrap.appendChild(btnFinish);
       }
@@ -3062,7 +3062,7 @@ function confirmarAgregarEjercicio(catEj) {
               <td style="text-align:center">
                 <input type="number" min="0" max="900" step="0.5" class="wd-input-kg ${isLocked ? 'locked-pre-session' : ''}" id="peso_${newId}_${s}" placeholder="Kg" ${isLocked ? 'disabled' : ''}>
               </td>
-              <td style="text-align:center"><span style="font-size:0.75rem;color:#c4b5fd;font-weight:700;background:rgba(138,43,226,0.12);padding:2px 6px;border-radius:6px;border:1px solid rgba(138,43,226,0.25);">—</span></td>
+              <td style="text-align:center"><span style="font-size:0.75rem;color:#CCD0CF;font-weight:700;background:rgba(155, 168, 171, 0.12);padding:2px 6px;border-radius:6px;border:1px solid rgba(155, 168, 171, 0.25);">—</span></td>
               <td style="text-align:right">
                 <button class="wd-btn-serie ${isLocked ? 'pre-session-btn' : ''}" id="btnSerie${newId}_${s}" onclick="guardarSerie('${newId}', ${s}, this)" ${isLocked ? 'disabled' : ''} title="${isLocked ? 'Inicia la rutina para registrar series' : 'Guardar serie'}">
                   <i class="ti ti-check"></i>
@@ -3590,15 +3590,15 @@ async function ejecutarAccionCambiosRutina() {
           Elige cómo deseas que tu entrenador aplique esta propuesta:
         </p>
         <div style="display:flex;flex-direction:column;gap:10px;text-align:left;">
-          <label style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.05);border:1.5px solid rgba(138,43,226,0.3);cursor:pointer;">
-            <input type="radio" name="swal_forma_edicion" value="temporal" checked style="accent-color:#8a2be2;width:18px;height:18px;">
+          <label style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.05);border:1.5px solid rgba(155, 168, 171, 0.3);cursor:pointer;">
+            <input type="radio" name="swal_forma_edicion" value="temporal" checked style="accent-color:#9BA8AB;width:18px;height:18px;">
             <div>
               <strong style="color:#fff;font-size:0.88rem;display:block;">Solo por hoy</strong>
               <span style="color:#9ca3af;font-size:0.72rem;">Válida únicamente para la sesión de hoy sin alterar las siguientes semanas.</span>
             </div>
           </label>
           <label style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.1);cursor:pointer;">
-            <input type="radio" name="swal_forma_edicion" value="permanente" style="accent-color:#8a2be2;width:18px;height:18px;">
+            <input type="radio" name="swal_forma_edicion" value="permanente" style="accent-color:#9BA8AB;width:18px;height:18px;">
             <div>
               <strong style="color:#fff;font-size:0.88rem;display:block;">Permanente</strong>
               <span style="color:#9ca3af;font-size:0.72rem;">Actualiza tu plantilla de entrenamiento para todas las semanas futuras.</span>
@@ -3609,7 +3609,7 @@ async function ejecutarAccionCambiosRutina() {
       showCancelButton: true,
       confirmButtonText: '<i class="ti ti-send"></i> Solicitar Modificación',
       cancelButtonText: 'Cancelar',
-      confirmButtonColor: '#8a2be2',
+      confirmButtonColor: '#9BA8AB',
       background: '#121216',
       color: '#fff',
       preConfirm: () => {
@@ -3650,7 +3650,7 @@ async function ejecutarAccionCambiosRutina() {
           text: 'Tu entrenador ha recibido la petición en su panel de Alertas.',
           background: '#121216',
           color: '#fff',
-          confirmButtonColor: '#8a2be2'
+          confirmButtonColor: '#9BA8AB'
         });
       } else if (data.offline || !navigator.onLine) {
         hayCambiosPendientes = false;
@@ -3668,7 +3668,7 @@ async function ejecutarAccionCambiosRutina() {
           text: 'Tu solicitud se sincronizará automáticamente cuando tengas conexión.',
           background: '#121216',
           color: '#fff',
-          confirmButtonColor: '#8a2be2'
+          confirmButtonColor: '#9BA8AB'
         });
       } else {
         Swal.fire({ icon: 'error', title: 'Error', text: data.msg || 'No se pudo enviar la solicitud.', background: '#121216', color: '#fff' });
@@ -3690,7 +3690,7 @@ async function ejecutarAccionCambiosRutina() {
         text: 'Tu solicitud se sincronizará automáticamente cuando tengas conexión.',
         background: '#121216',
         color: '#fff',
-        confirmButtonColor: '#8a2be2'
+        confirmButtonColor: '#9BA8AB'
       });
     } finally {
       btnsAccion.forEach(b => {

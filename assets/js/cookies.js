@@ -126,7 +126,7 @@
         banner.innerHTML = `
             <div class="ck-inner">
                 <span class="ck-icon" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#b388ff; vertical-align:middle;"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M7 13v.01"/><path d="M12 16v.01"/><path d="M16 12v.01"/></svg>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#B5C0C3; vertical-align:middle;"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M7 13v.01"/><path d="M12 16v.01"/><path d="M16 12v.01"/></svg>
                 </span>
                 <div class="ck-text-area">
                     <div class="ck-title">Tu privacidad importa</div>

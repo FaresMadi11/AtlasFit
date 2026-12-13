@@ -14,13 +14,13 @@ require __DIR__ . '/../layout/header.php';
 // Paleta de colores para gráficas (hasta 8 ejercicios)
 $chartColors = [
     'rgba(163,230,53,1)',   'rgba(56,189,248,1)',   'rgba(251,146,60,1)',
-    'rgba(167,139,250,1)',  'rgba(251,191,36,1)',   'rgba(74,222,128,1)',
-    'rgba(240,171,252,1)',  'rgba(248,113,113,1)',
+    'rgba(155, 168, 171, 1)',  'rgba(251,191,36,1)',   'rgba(74,222,128,1)',
+    'rgba(155, 168, 171, 1)',  'rgba(248,113,113,1)',
 ];
 $chartBg = [
     'rgba(125,211,252,0.2)', 'rgba(56,189,248,0.2)', 'rgba(251,146,60,0.2)',
-    'rgba(167,139,250,0.2)','rgba(251,191,36,0.2)', 'rgba(74,222,128,0.2)',
-    'rgba(240,171,252,0.2)','rgba(248,113,113,0.2)',
+    'rgba(155, 168, 171, 0.2)','rgba(251,191,36,0.2)', 'rgba(74,222,128,0.2)',
+    'rgba(155, 168, 171, 0.2)','rgba(248,113,113,0.2)',
 ];
 
 // Grupos musculares definidos
@@ -205,8 +205,8 @@ $grupoIconos = [
 .st-tren-tab.active {
   background: #252525; color: #fff;
 }
-.st-tren-tab.superior.active { color: var(--text-purple, #b388ff); }
-.st-tren-tab.inferior.active { color: var(--text-purple, #b388ff); }
+.st-tren-tab.superior.active { color: var(--text-purple, #B5C0C3); }
+.st-tren-tab.inferior.active { color: var(--text-purple, #B5C0C3); }
 
 /* Chips de grupos musculares — Cuadrícula uniforme simétrica */
 .st-grupo-chips {
@@ -246,12 +246,12 @@ $grupoIconos = [
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.st-grupo-chip:hover { border-color: rgba(138,43,226,.4); color: #d8b4fe; }
+.st-grupo-chip:hover { border-color: rgba(155, 168, 171, .4); color: #CCD0CF; }
 .st-grupo-chip.active-sup {
-  background: var(--accent-bg, rgba(138,43,226,.15)); border-color: var(--accent-primary, #8a2be2); color: var(--text-purple, #b388ff);
+  background: var(--accent-bg, rgba(155, 168, 171, .15)); border-color: var(--accent-primary, #9BA8AB); color: var(--text-purple, #B5C0C3);
 }
 .st-grupo-chip.active-inf {
-  background: var(--accent-bg, rgba(138,43,226,.15)); border-color: var(--accent-primary, #8a2be2); color: var(--text-purple, #b388ff);
+  background: var(--accent-bg, rgba(155, 168, 171, .15)); border-color: var(--accent-primary, #9BA8AB); color: var(--text-purple, #B5C0C3);
 }
 
 /* Chart container */
@@ -337,10 +337,10 @@ $grupoIconos = [
   width: 100% !important; box-sizing: border-box !important;
 }
 .cal-week-label {
-  width: 28px !important; flex-shrink: 0 !important; font-size: .56rem !important; font-weight: 700;
-  color: #475569; text-transform: uppercase; letter-spacing: .3px;
+  width: 22px !important; flex-shrink: 0 !important; font-size: .68rem !important; font-weight: 700;
+  color: #64748b; letter-spacing: 0;
   display: flex; align-items: center; justify-content: center;
-  writing-mode: vertical-lr; transform: rotate(180deg);
+  writing-mode: horizontal-tb !important; transform: none !important;
 }
 .cal-week-cells {
   display: grid !important; grid-template-columns: repeat(7, 1fr) !important; gap: 4px !important; flex: 1 1 auto !important;
@@ -362,40 +362,40 @@ $grupoIconos = [
 }
 .cal-cell.fuera-mes { opacity: .3; }
 .cal-cell.hoy {
-  border-color: #8a2be2 !important;
-  background: rgba(138, 43, 226, 0.2) !important;
+  border-color: #9BA8AB !important;
+  background: rgba(155, 168, 171, 0.2) !important;
 }
 .cal-cell.hoy .cal-day-num { color: #fff; font-weight: 800; }
 .cal-cell.entrenado {
   cursor: pointer;
-  border-color: rgba(138,43,226,.3);
-  background: rgba(138,43,226,.08);
+  border-color: rgba(155, 168, 171, .3);
+  background: rgba(155, 168, 171, .08);
 }
 .cal-cell.entrenado .cal-day-num { color: #e2e8f0; }
 .cal-cell.entrenado:hover {
-  border-color: rgba(157,78,221,.6);
-  background: rgba(157,78,221,.15);
+  border-color: rgba(155, 168, 171, .6);
+  background: rgba(155, 168, 171, .15);
   transform: scale(1.05);
 }
 .cal-cell.selected {
-  border-color: var(--accent-primary, #8a2be2) !important;
-  background: var(--accent-bg, rgba(138,43,226,.2)) !important;
-  box-shadow: 0 0 0 2px rgba(138,43,226,.35);
+  border-color: var(--accent-primary, #9BA8AB) !important;
+  background: var(--accent-bg, rgba(155, 168, 171, .2)) !important;
+  box-shadow: 0 0 0 2px rgba(155, 168, 171, .35);
 }
 .cal-cell.hoy.entrenado {
-  border-color: #8a2be2 !important;
-  background: rgba(138, 43, 226, 0.25) !important;
+  border-color: #9BA8AB !important;
+  background: rgba(155, 168, 171, 0.25) !important;
 }
 
 /* Celda con rutina planificada (día futuro) */
 .cal-cell.planificado {
   cursor: pointer;
-  border-color: rgba(138,43,226,.25);
+  border-color: rgba(155, 168, 171, .25);
 }
 .cal-cell.planificado .cal-day-num { color: #9ca3af; }
 .cal-cell.planificado:hover {
-  border-color: rgba(138,43,226,.45);
-  background: rgba(138,43,226,.08);
+  border-color: rgba(155, 168, 171, .45);
+  background: rgba(155, 168, 171, .08);
   transform: scale(1.05);
 }
 .cal-cell.clickable {
@@ -407,15 +407,15 @@ $grupoIconos = [
   transform: scale(1.02);
 }
 .cal-cell:focus-visible {
-  outline: 2px solid #8a2be2;
+  outline: 2px solid #9BA8AB;
   outline-offset: 2px;
 }
 
 /* Punto de actividad: punto morado brillante solo si existe rutina completada real en BD */
 .cal-dot {
   width: 5px; height: 5px; border-radius: 50%;
-  background: #a855f7;
-  box-shadow: 0 0 6px rgba(168, 85, 247, 0.85);
+  background: #B5C0C3;
+  box-shadow: none;
   flex-shrink: 0;
 }
 .cal-cell.hoy .cal-dot { background: #fff; box-shadow: 0 0 6px rgba(255, 255, 255, 0.9); }
@@ -438,7 +438,7 @@ $grupoIconos = [
 /* Punto tenue para rutinas programadas hoy / futuro */
 .cal-dot-plan {
   width: 5px; height: 5px; border-radius: 50%;
-  background: rgba(179, 136, 255, 0.45);
+  background: rgba(155, 168, 171, 0.45);
   flex-shrink: 0;
 }
 .cal-legend {
@@ -450,7 +450,7 @@ $grupoIconos = [
 .cal-legend-item { display: inline-flex; align-items: center; gap: 6px; }
 .cal-legend-today {
   width: 8px; height: 8px; border-radius: 2px;
-  border: 1px solid #8a2be2; background: rgba(138, 43, 226, 0.35);
+  border: 1px solid #9BA8AB; background: rgba(155, 168, 171, 0.35);
 }
 
 /* ── MODAL DE DÍA (Bottom-Sheet) ──────────────────────────────────
@@ -485,7 +485,7 @@ $grupoIconos = [
   overscroll-behavior: contain;
   box-sizing: border-box;
   background: #15151a !important;
-  border-top: 1px solid rgba(138, 43, 226, 0.3);
+  border-top: 1px solid rgba(155, 168, 171, 0.3);
   border-radius: 24px 24px 0 0;
   padding: 24px 20px 40px 20px;
   box-shadow: 0 -16px 48px rgba(0,0,0,.65);
@@ -528,13 +528,13 @@ $grupoIconos = [
   background: rgba(255,255,255,.07); color: #9ca3af;
 }
 .dia-modal-badge:empty { display: none; }
-.dia-modal-badge.modo-historial     { background: rgba(138,43,226,.18); color: #c4a3ff; }
+.dia-modal-badge.modo-historial     { background: rgba(155, 168, 171, .18); color: #CCD0CF; }
 .dia-modal-badge.modo-incompleta    { background: rgba(249,115,22,.2); color: #fb923c; border: 1px solid rgba(249,115,22,.35); display: inline-flex; align-items: center; gap: 4px; }
-.dia-modal-badge.modo-hoy           { background: rgba(138,43,226,.30); color: #fff; }
+.dia-modal-badge.modo-hoy           { background: rgba(155, 168, 171, .30); color: #fff; }
 .dia-modal-badge.modo-planificacion { background: rgba(251,191,36,.15); color: #fbbf24; }
 .dia-modal-badge.est-completado     { background: rgba(74,222,128,.15); color: #4ade80; }
 .dia-modal-badge.est-parcial        { background: rgba(251,191,36,.15); color: #fbbf24; }
-.dia-modal-badge.est-pendiente      { background: rgba(167,139,250,.18); color: #c4b5fd; }
+.dia-modal-badge.est-pendiente      { background: rgba(155, 168, 171, .18); color: #CCD0CF; }
 .dia-modal-badge.est-programado     { background: rgba(251,191,36,.12); color: #fbbf24; }
 
 .dm-incompleta-banner {
@@ -552,7 +552,7 @@ $grupoIconos = [
   font-size: 1rem; transition: background .2s, color .2s;
 }
 .dia-modal-close:hover { background: rgba(255,255,255,.14); color: #fff; }
-.dia-modal-close:focus-visible, .dm-btn-rutina:focus-visible { outline: 2px solid #b388ff; outline-offset: 2px; }
+.dia-modal-close:focus-visible, .dm-btn-rutina:focus-visible { outline: 2px solid #B5C0C3; outline-offset: 2px; }
 .dia-modal-body { padding: 0; }
 
 .dia-modal-loading {
@@ -562,25 +562,25 @@ $grupoIconos = [
 @keyframes spin-modal { to { transform: rotate(360deg); } }
 .dia-modal-spinner {
   width: 22px; height: 22px; border-radius: 50%;
-  border: 2px solid rgba(255,255,255,.12); border-top-color: #8a2be2;
+  border: 2px solid rgba(255,255,255,.12); border-top-color: #9BA8AB;
   animation: spin-modal .7s linear infinite;
 }
 .dia-modal-empty { text-align: center; padding: 28px 8px 8px; color: #9ca3af; }
-.dia-modal-empty i { font-size: 2.2rem; display: block; margin-bottom: 12px; color: #6d4aa8; }
+.dia-modal-empty i { font-size: 2.2rem; display: block; margin-bottom: 12px; color: #9BA8AB; }
 .dia-modal-empty p { font-size: .88rem; line-height: 1.5; margin: 0; }
 .dia-modal-empty .dm-btn-rutina { margin-top: 18px; }
 
 /* Cabecera de rutina + estadísticas rápidas */
 .dm-rutina {
   display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 12px;
-  background: rgba(138,43,226,.10); border: 1px solid rgba(138,43,226,.25); border-radius: 16px;
+  background: rgba(155, 168, 171, .10); border: 1px solid rgba(155, 168, 171, .25); border-radius: 16px;
 }
-.dm-rutina > i { font-size: 1.4rem; color: #b388ff; flex-shrink: 0; }
+.dm-rutina > i { font-size: 1.4rem; color: #B5C0C3; flex-shrink: 0; }
 .dm-rutina-nombre { font-size: .95rem; font-weight: 800; color: #fff; overflow-wrap: anywhere; }
 .dm-rutina-fecha  { font-size: .72rem; color: #9ca3af; margin-top: 2px; }
 .dm-section-label {
   font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
-  color: #a78bfa; margin: 0 0 8px;
+  color: #B5C0C3; margin: 0 0 8px;
 }
 .dm-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; }
 .dm-stat {
@@ -604,7 +604,7 @@ $grupoIconos = [
   font-size: .6rem; font-weight: 800; padding: 3px 9px; border-radius: 20px;
   display: inline-flex; align-items: center; gap: 4px; text-transform: capitalize;
 }
-.dm-equip { background: rgba(138,43,226,.2); color: #d8b4fe; border: 1px solid rgba(138,43,226,.35); }
+.dm-equip { background: rgba(155, 168, 171, .2); color: #CCD0CF; border: 1px solid rgba(155, 168, 171, .35); }
 .dm-grupo-chip { background: rgba(255,255,255,.07); color: #9ca3af; }
 
 /* Series reales */
@@ -625,7 +625,7 @@ $grupoIconos = [
   width: 26px; height: 26px; border-radius: 50%;
   display: inline-grid; place-items: center;
   font-size: .72rem; font-weight: 900;
-  background: rgba(139,92,246,.18); color: #a78bfa;
+  background: rgba(155, 168, 171, .18); color: #B5C0C3;
 }
 .dm-set-badge[data-t="calentamiento"] { background: rgba(251,191,36,.18);  color: #fbbf24; }
 .dm-set-badge[data-t="fallo"]         { background: rgba(248,113,113,.18); color: #f87171; }
@@ -643,12 +643,12 @@ $grupoIconos = [
 .dm-btn-rutina {
   display: flex; align-items: center; justify-content: center; gap: 8px;
   width: 100%; box-sizing: border-box; padding: 14px; margin-top: 18px;
-  background: linear-gradient(135deg, #8a2be2, #9d4edd);
-  color: #fff; font-size: .92rem; font-weight: 800;
+  background: linear-gradient(135deg, #9BA8AB, #B5C0C3);
+  color: #06141B; font-size: .92rem; font-weight: 800;
   border: none; border-radius: 14px; cursor: pointer; text-decoration: none;
-  box-shadow: 0 6px 20px rgba(138,43,226,.4); transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32); transition: transform .2s, box-shadow .2s;
 }
-.dm-btn-rutina:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(138,43,226,.5); color: #fff; }
+.dm-btn-rutina:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32); color: #fff; }
 
 
 /* Panel de detalle */
@@ -708,9 +708,9 @@ $grupoIconos = [
 
 /* Botón y contenedor para gráfica de sesión en modal */
 .dm-grafica-toggle-btn {
-  background: rgba(138, 43, 226, 0.15);
-  border: 1px solid rgba(138, 43, 226, 0.35);
-  color: #c084fc;
+  background: rgba(155, 168, 171, 0.15);
+  border: 1px solid rgba(155, 168, 171, 0.35);
+  color: #CCD0CF;
   font-size: 0.72rem;
   font-weight: 700;
   border-radius: 8px;
@@ -723,8 +723,8 @@ $grupoIconos = [
   margin-left: auto;
 }
 .dm-grafica-toggle-btn:hover {
-  background: rgba(138, 43, 226, 0.3);
-  border-color: #c084fc;
+  background: rgba(155, 168, 171, 0.3);
+  border-color: #CCD0CF;
   color: #fff;
 }
 .dm-grafica-sesion-wrap {
@@ -739,7 +739,7 @@ $grupoIconos = [
 <!-- ── HEADER DE ESTADÍSTICAS (PREMIUM BENTO UI) ── -->
 <div class="sys-top-header premium-header">
   <div class="user-info-group">
-    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd)); display: grid; place-items: center; color: #fff; flex-shrink: 0; box-shadow: 0 4px 14px rgba(138, 43, 226, 0.35); font-size: 1.2rem;">
+    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3)); display: grid; place-items: center; color: #06141B; flex-shrink: 0; font-size: 1.2rem;">
       <i class="ti ti-chart-bar"></i>
     </div>
     <div class="user-text-wrap">
@@ -785,7 +785,7 @@ $grupoIconos = [
 <div class="st-section">
 <div class="st-section-box">
   <div class="st-section-title">
-    <i class="ti ti-calendar-week" style="color:var(--text-purple, #b388ff)"></i> Historial Semanal
+    <i class="ti ti-calendar-week" style="color:var(--text-purple, #B5C0C3)"></i> Historial Semanal
   </div>
 
   <!-- Navegación de mes -->
@@ -869,7 +869,7 @@ $grupoIconos = [
       $semNum = (int)$primerDiaSemana->format('W');
     ?>
     <div class="cal-week">
-      <div class="cal-week-label">Sem <?= $sIdx + 1 ?></div>
+      <div class="cal-week-label"><?= $sIdx + 1 ?></div>
       <div class="cal-week-cells">
         <?php foreach ($semana as $dia):
           $fechaStr   = $dia->format('Y-m-d');
@@ -1140,7 +1140,7 @@ $grupoIconos = [
     const semanasVisibles = semanas.slice(0, 6);
     let html = '';
     semanasVisibles.forEach((semana, sIdx) => {
-      html += `<div class="cal-week"><div class="cal-week-label">Sem ${sIdx + 1}</div><div class="cal-week-cells">`;
+      html += `<div class="cal-week"><div class="cal-week-label">${sIdx + 1}</div><div class="cal-week-cells">`;
       semana.forEach(dia => {
         const fechaStr = fmtIso(dia);
         const diaNum   = dia.getDate();
@@ -1521,7 +1521,7 @@ $grupoIconos = [
         html += `
           <div class="dm-ejercicio">
             <div class="dm-ex-name">
-              <i class="ti ti-barbell" style="color:var(--text-purple,#b388ff);font-size:.95rem" aria-hidden="true"></i>
+              <i class="ti ti-barbell" style="color:var(--text-purple,#B5C0C3);font-size:.95rem" aria-hidden="true"></i>
               <span style="flex:1;min-width:0">${esc(ej.nombre)}</span>
               ${equip ? `<span class="dm-equip"><i class="ti ti-tools" aria-hidden="true"></i>${equip}</span>` : ''}
               ${grupo ? `<span class="dm-grupo-chip">${grupo}</span>` : ''}
@@ -1572,7 +1572,7 @@ $grupoIconos = [
 
             ${tieneSeries ? `
             <div class="dm-grafica-sesion-wrap" id="graficaWrap_${index}" style="display:none;margin-top:10px;padding:12px;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.06);border-radius:12px;">
-              <div style="font-size:0.75rem;font-weight:700;color:#c084fc;margin-bottom:6px;display:flex;align-items:center;gap:6px;">
+              <div style="font-size:0.75rem;font-weight:700;color:#CCD0CF;margin-bottom:6px;display:flex;align-items:center;gap:6px;">
                 <i class="ti ti-chart-bar"></i> Rendimiento por serie en este día (Repeticiones)
               </div>
               <canvas id="canvasSesion_${index}" height="130"></canvas>
@@ -1620,7 +1620,7 @@ $grupoIconos = [
         html += `
           <div class="dm-ejercicio">
             <div class="dm-ex-name">
-              <i class="ti ti-circle-dot" style="color:#a78bfa;font-size:.85rem" aria-hidden="true"></i>
+              <i class="ti ti-circle-dot" style="color:#B5C0C3;font-size:.85rem" aria-hidden="true"></i>
               <span style="flex:1;min-width:0">${esc(ej.nombre)}</span>
               ${equip ? `<span class="dm-equip"><i class="ti ti-tools" aria-hidden="true"></i>${equip}</span>` : ''}
               ${grupo ? `<span class="dm-grupo-chip">${grupo}</span>` : ''}
@@ -2246,7 +2246,7 @@ function cerrarHistorialPeso(event, force) {
 .pm-metric-tab.active,
 .pm-metric-tab.active.blue,
 .pm-metric-tab.active.purple {
-  background: var(--accent-bg, rgba(138,43,226,.15)); border-color: var(--accent-primary, #8a2be2); color: var(--text-purple, #b388ff);
+  background: var(--accent-bg, rgba(155, 168, 171, .15)); border-color: var(--accent-primary, #9BA8AB); color: var(--text-purple, #B5C0C3);
 }
 
 /* ── Selector de ejercicios ── */
@@ -2261,7 +2261,7 @@ function cerrarHistorialPeso(event, force) {
 }
 .pm-ex-btn:hover { border-color: rgba(255,255,255,.2); color: #e2e8f0; }
 .pm-ex-btn.active {
-  background: var(--accent-bg, rgba(138,43,226,.15)); border-color: var(--accent-primary, #8a2be2); color: var(--text-purple, #b388ff);
+  background: var(--accent-bg, rgba(155, 168, 171, .15)); border-color: var(--accent-primary, #9BA8AB); color: var(--text-purple, #B5C0C3);
 }
 .pm-ex-empty {
   font-size: .78rem; color: #374151; padding: 6px 0; display: flex; align-items: center; gap: 6px;
@@ -2322,7 +2322,7 @@ function cerrarHistorialPeso(event, force) {
   border-radius: 4px;
 }
 .pm-marcas-list::-webkit-scrollbar-thumb {
-  background: rgba(138, 43, 226, 0.4);
+  background: rgba(155, 168, 171, 0.4);
   border-radius: 4px;
 }
 /* ── Salón de Récords · 3 Mejores Series en Fila Horizontal ── */
@@ -2458,7 +2458,7 @@ function cerrarHistorialPeso(event, force) {
 <div class="st-section">
   <div class="st-section-box">
   <div class="st-section-title">
-    <i class="ti ti-chart-area-line" style="color:var(--text-purple, #b388ff)"></i> Progreso por grupo muscular
+    <i class="ti ti-chart-area-line" style="color:var(--text-purple, #B5C0C3)"></i> Progreso por grupo muscular
   </div>
   <div class="st-section-sub">Selecciona un grupo y un ejercicio para ver tu evolución</div>
 
@@ -2508,7 +2508,7 @@ function cerrarHistorialPeso(event, force) {
   <div class="pm-summary-card" id="pmSummaryCard" style="display:none;margin-top:12px;">
     <div class="pm-summary-stat">
       <div class="pm-summary-lbl"><i class="ti ti-trophy" style="color:#fbbf24"></i> Peso Máximo</div>
-      <div class="pm-summary-val" id="pmStatMax" style="color:var(--text-purple, #b388ff)">—</div>
+      <div class="pm-summary-val" id="pmStatMax" style="color:var(--text-purple, #B5C0C3)">—</div>
       <div class="pm-summary-sub" id="pmStatMaxSub"></div>
     </div>
     <div class="pm-summary-stat">
@@ -2813,8 +2813,8 @@ function renderChartEjercicio(versionIdx = null) {
 
   const ctx = canvas.getContext('2d');
   const gradient = ctx.createLinearGradient(0, 0, 0, 200);
-  gradient.addColorStop(0, 'rgba(168, 85, 247, 0.9)');
-  gradient.addColorStop(1, 'rgba(138, 43, 226, 0.35)');
+  gradient.addColorStop(0, 'rgba(155, 168, 171, 0.9)');
+  gradient.addColorStop(1, 'rgba(155, 168, 171, 0.35)');
 
   // Plugin para imprimir la pastilla interactiva de fecha directamente arriba de cada barra
   const fechaPlugin = {
@@ -2846,8 +2846,8 @@ function renderChartEjercicio(versionIdx = null) {
             };
 
             // Pastilla con efecto glow sutil
-            ctx.fillStyle = 'rgba(30, 20, 50, 0.90)';
-            ctx.strokeStyle = 'rgba(192, 132, 252, 0.65)';
+            ctx.fillStyle = 'rgba(17, 33, 45, 0.90)';
+            ctx.strokeStyle = 'rgba(155, 168, 171, 0.65)';
             ctx.lineWidth = 1.2;
             ctx.beginPath();
             if (typeof ctx.roundRect === 'function') {
@@ -2878,7 +2878,7 @@ function renderChartEjercicio(versionIdx = null) {
         label: 'Repeticiones Logradas',
         data: datosReps,
         backgroundColor: gradient,
-        borderColor: '#c084fc',
+        borderColor: '#CCD0CF',
         borderWidth: 1.5,
         borderRadius: 8,
         maxBarThickness: 46
@@ -2957,7 +2957,7 @@ function renderChartEjercicio(versionIdx = null) {
         legend: { display: false },
         tooltip: {
           backgroundColor: 'rgba(15, 15, 20, 0.95)',
-          borderColor: 'rgba(168, 85, 247, 0.4)',
+          borderColor: 'rgba(155, 168, 171, 0.4)',
           borderWidth: 1,
           padding: 12,
           titleColor: '#fff',
@@ -3068,8 +3068,8 @@ function toggleGraficaSesion(idx) {
 
     const ctx = canvas.getContext('2d');
     const grad = ctx.createLinearGradient(0, 0, 0, 130);
-    grad.addColorStop(0, 'rgba(168, 85, 247, 0.85)');
-    grad.addColorStop(1, 'rgba(138, 43, 226, 0.25)');
+    grad.addColorStop(0, 'rgba(155, 168, 171, 0.85)');
+    grad.addColorStop(1, 'rgba(155, 168, 171, 0.25)');
 
     window.chartsSesion[idx] = new Chart(canvas, {
       type: 'bar',
@@ -3079,7 +3079,7 @@ function toggleGraficaSesion(idx) {
           label: 'Repeticiones',
           data: dataReps,
           backgroundColor: grad,
-          borderColor: '#c084fc',
+          borderColor: '#CCD0CF',
           borderWidth: 1.5,
           borderRadius: 6,
           maxBarThickness: 36

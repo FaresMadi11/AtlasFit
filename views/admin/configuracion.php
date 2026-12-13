@@ -7,7 +7,7 @@ require BASE_DIR . '/views/layout/header.php';
 <!-- ── HEADER DE CONFIGURACIÓN (SOLO BOTÓN DE DESLOGUEO, SIN NOTIFICACIONES) ── -->
 <div class="sys-top-header premium-header">
   <div class="user-info-group">
-    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd)); display: grid; place-items: center; color: #fff; flex-shrink: 0; box-shadow: 0 4px 14px rgba(138, 43, 226, 0.35); font-size: 1.25rem;">
+    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3)); display: grid; place-items: center; color: #06141B; flex-shrink: 0; font-size: 1.25rem;">
       <i class="ti ti-settings"></i>
     </div>
     <div class="user-text-wrap">
@@ -88,7 +88,7 @@ require BASE_DIR . '/views/layout/header.php';
   }
 
   .sa-msg-opt-btn:focus-visible {
-    outline: 2px solid #c084fc;
+    outline: 2px solid #CCD0CF;
     outline-offset: 2px;
   }
   .sa-msg-opt-btn.is-suspension:focus-visible {
@@ -146,32 +146,32 @@ require BASE_DIR . '/views/layout/header.php';
 
   /* ── COLOR OPCIÓN: AVISO (Púrpura / Violeta Institucional) ── */
   .sa-msg-opt-btn.is-aviso .sa-opt-icon {
-    background: rgba(168, 85, 247, 0.14);
-    color: #c084fc;
-    border: 1px solid rgba(168, 85, 247, 0.3);
+    background: rgba(155, 168, 171, 0.14);
+    color: #CCD0CF;
+    border: 1px solid rgba(155, 168, 171, 0.3);
   }
   .sa-msg-opt-btn.is-aviso.active {
-    background: rgba(168, 85, 247, 0.16);
-    border: 1.5px solid rgba(168, 85, 247, 0.55);
+    background: rgba(155, 168, 171, 0.16);
+    border: 1.5px solid rgba(155, 168, 171, 0.55);
     color: #f8fafc;
-    box-shadow: 0 8px 26px rgba(168, 85, 247, 0.25);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
   }
   .sa-msg-opt-btn.is-aviso.active .sa-opt-icon {
-    background: #8b5cf6;
-    color: #ffffff;
-    border-color: #a855f7;
-    box-shadow: 0 0 16px rgba(139, 92, 246, 0.45);
+    background: #9BA8AB;
+    color: #06141B;
+    border-color: #B5C0C3;
+    box-shadow: none;
   }
   .sa-msg-opt-btn.is-aviso.active .sa-opt-title {
-    color: #e9d5ff;
+    color: #E2E8E9;
   }
   .sa-msg-opt-btn.is-aviso.active .sa-opt-sub {
-    color: #c084fc;
+    color: #CCD0CF;
   }
   .sa-msg-opt-btn.is-aviso.active .sa-opt-check {
-    background: #a855f7;
-    border-color: #a855f7;
-    color: #ffffff;
+    background: #B5C0C3;
+    border-color: #B5C0C3;
+    color: #06141B;
   }
 
   /* ── COLOR OPCIÓN: SUSPENSIÓN (Rojo Institucional) ── */
@@ -237,8 +237,8 @@ require BASE_DIR . '/views/layout/header.php';
 
   .sa-cfg-input:focus,
   .sa-cfg-select:focus {
-    border-color: #a855f7;
-    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
+    border-color: #B5C0C3;
+    box-shadow: 0 0 0 3px rgba(155, 168, 171, 0.18);
   }
 
   .sa-cfg-input.is-suspension:focus {
@@ -258,15 +258,15 @@ require BASE_DIR . '/views/layout/header.php';
   }
 
   .sa-preview-box.is-aviso {
-    background: rgba(168, 85, 247, 0.08);
-    border: 1px solid rgba(168, 85, 247, 0.35);
+    background: rgba(155, 168, 171, 0.08);
+    border: 1px solid rgba(155, 168, 171, 0.35);
   }
   .sa-preview-box.is-aviso .sa-prev-icon {
-    background: rgba(168, 85, 247, 0.18);
-    color: #c084fc;
+    background: rgba(155, 168, 171, 0.18);
+    color: #CCD0CF;
   }
   .sa-preview-box.is-aviso .sa-prev-tag {
-    color: #c084fc;
+    color: #CCD0CF;
   }
 
   .sa-preview-box.is-suspension {
@@ -323,12 +323,12 @@ require BASE_DIR . '/views/layout/header.php';
     transition: all 0.2s ease;
   }
   .sa-btn-save.is-aviso {
-    background: linear-gradient(135deg, #8a2be2, #9333ea);
-    box-shadow: 0 8px 22px rgba(138, 43, 226, 0.38);
+    background: linear-gradient(135deg, #9BA8AB, #9BA8AB);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
   }
   .sa-btn-save.is-aviso:hover {
     transform: translateY(-1px);
-    box-shadow: 0 12px 28px rgba(138, 43, 226, 0.5);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
   }
 
   .sa-btn-save.is-suspension {
@@ -383,7 +383,7 @@ require BASE_DIR . '/views/layout/header.php';
     <!-- Alcance: Todos o entrenador específico -->
     <div class="sa-cfg-field">
       <label for="cfgAlcanceEntrenador">
-        <i class="ti ti-users" id="cfgAlcanceIcon" style="color:#a855f7;"></i> Aplicar configuración a
+        <i class="ti ti-users" id="cfgAlcanceIcon" style="color:#B5C0C3;"></i> Aplicar configuración a
       </label>
       <select id="cfgAlcanceEntrenador" class="sa-cfg-select" onchange="cambiarAlcanceMensaje(this.value)">
         <option value="todos"
@@ -410,7 +410,7 @@ require BASE_DIR . '/views/layout/header.php';
     <!-- Campo dinámico de Mensaje -->
     <div class="sa-cfg-field">
       <label for="cfgInputMensaje" id="cfgLabelMensaje">
-        <i class="ti ti-bell" id="cfgLabelIcon" style="color:#c084fc;"></i>
+        <i class="ti ti-bell" id="cfgLabelIcon" style="color:#CCD0CF;"></i>
         <span id="cfgLabelTexto">MENSAJE DE AVISO (PREVIO A FECHA DE PAGO)</span>
       </label>
       <input type="text"
@@ -507,7 +507,7 @@ require BASE_DIR . '/views/layout/header.php';
                 <div style="min-width:0;">
                   <strong class="atleta-fullname" style="display:block;"><?= e($a['nombre'] ?? '') ?></strong>
                   <?php if (!empty($a['entrenador_nombre'])): ?>
-                    <span style="font-size:0.7rem;color:#a855f7;font-weight:600;">Coach: <?= e($a['entrenador_nombre']) ?></span>
+                    <span style="font-size:0.7rem;color:#B5C0C3;font-weight:600;">Coach: <?= e($a['entrenador_nombre']) ?></span>
                   <?php endif; ?>
                 </div>
               </div>
@@ -575,16 +575,16 @@ require BASE_DIR . '/views/layout/header.php';
   .gu-table th:last-child, .gu-table td:last-child { padding-right: 0; }
   .atleta-row { cursor: pointer; transition: background .18s; }
   .atleta-row:hover { background: rgba(255,255,255,0.04); }
-  .atleta-row.is-selected { background: rgba(139,92,246,0.06); }
+  .atleta-row.is-selected { background: rgba(155, 168, 171, 0.06); }
   .atleta-name-cell { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .atleta-fullname { line-height: 1.25; overflow-wrap: break-word; min-width: 0; }
   .atleta-avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #0ea5e9); display: grid; place-items: center; font-size: .75rem; font-weight: 800; color: #0b0e1a; flex-shrink: 0; }
   .gu-muted { color: var(--muted); font-size: .8rem; }
   .gu-email-cell { overflow-wrap: anywhere; word-break: break-word; line-height: 1.3; }
   .gu-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .7rem; font-weight: 700; }
-  .gu-badge-on  { background: rgba(139,92,246,.15); color: var(--accent); }
+  .gu-badge-on  { background: rgba(155, 168, 171, .15); color: var(--accent); }
   .gu-badge-off { background: rgba(239,68,68,.15); color: #f87171; }
-  .atleta-panel { margin-bottom: 16px; background: linear-gradient(135deg, rgba(139,92,246,0.08), rgba(14,165,233,0.06)); border: 1px solid rgba(139,92,246,0.2); border-radius: 16px; padding: 20px; position: relative; }
+  .atleta-panel { margin-bottom: 16px; background: linear-gradient(135deg, rgba(155, 168, 171, 0.08), rgba(14,165,233,0.06)); border: 1px solid rgba(155, 168, 171, 0.2); border-radius: 16px; padding: 20px; position: relative; }
   .panel-close { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.08); border: none; color: var(--muted); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; }
   .panel-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
   .panel-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #0ea5e9); display: grid; place-items: center; font-size: 1.1rem; font-weight: 800; color: #0b0e1a; flex-shrink: 0; }
@@ -636,7 +636,7 @@ function cambiarTipoMensaje(tipo) {
     btnAviso?.setAttribute('aria-checked', 'true');
     btnSusp?.setAttribute('aria-checked', 'false');
 
-    if (lblIcon) { lblIcon.className = 'ti ti-bell'; lblIcon.style.color = '#c084fc'; }
+    if (lblIcon) { lblIcon.className = 'ti ti-bell'; lblIcon.style.color = '#CCD0CF'; }
     if (lblTexto) lblTexto.textContent = 'MENSAJE DE AVISO (PREVIO A FECHA DE PAGO)';
 
     inp?.classList.remove('is-suspension');

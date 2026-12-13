@@ -62,7 +62,7 @@ define('XP_REST_COMPONENTS_RENDERED', true);
   gap: 8px;
 }
 .xp-rw-title i {
-  color: var(--accent-light, #a78bfa);
+  color: var(--accent-light, #B5C0C3);
   font-size: 1.1rem;
 }
 .xp-rw-close {
@@ -187,10 +187,10 @@ define('XP_REST_COMPONENTS_RENDERED', true);
   color: #fff;
 }
 .xp-rw-btn-ok {
-  background: linear-gradient(135deg, var(--accent, #8b5cf6), var(--accent-hover, #7c3aed));
-  border-color: rgba(167, 139, 250, 0.45);
-  color: #ffffff;
-  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.35);
+  background: linear-gradient(135deg, var(--accent, #9BA8AB), var(--accent-hover, #9BA8AB));
+  border-color: rgba(155, 168, 171, 0.45);
+  color: #06141B;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
 }
 .xp-rw-btn-ok:hover {
   filter: brightness(1.08);
@@ -215,7 +215,7 @@ define('XP_REST_COMPONENTS_RENDERED', true);
   cursor: grab;
 }
 .xp-rest-builder-row.is-dragging {
-  background: rgba(139, 92, 246, 0.12);
+  background: rgba(155, 168, 171, 0.12);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
   position: relative;
   z-index: 30;
@@ -268,8 +268,8 @@ define('XP_REST_COMPONENTS_RENDERED', true);
   border-color: rgba(255, 255, 255, 0.14);
 }
 .xp-rest-time-box:hover {
-  border-color: rgba(167, 139, 250, 0.65);
-  background: rgba(139, 92, 246, 0.16);
+  border-color: rgba(155, 168, 171, 0.65);
+  background: rgba(155, 168, 171, 0.16);
 }
 .xp-rest-del-btn {
   width: 30px;
@@ -327,7 +327,7 @@ define('XP_REST_COMPONENTS_RENDERED', true);
 .xp-rt-word {
   font-size: 0.68rem;
   font-weight: 700;
-  color: #a78bfa;
+  color: #B5C0C3;
   letter-spacing: 0.02em;
   line-height: 1;
 }
@@ -343,7 +343,7 @@ define('XP_REST_COMPONENTS_RENDERED', true);
   line-height: 1;
 }
 .xp-rt-bar.is-running .xp-rt-clock {
-  color: #e9d5ff;
+  color: #E2E8E9;
 }
 .xp-rt-bar.is-finished .xp-rt-clock {
   color: #6ee7b7;
@@ -385,14 +385,14 @@ define('XP_REST_COMPONENTS_RENDERED', true);
   transition: all 0.15s ease;
 }
 .xp-rt-btn:hover:not(:disabled) {
-  background: rgba(139, 92, 246, 0.22);
-  border-color: rgba(167, 139, 250, 0.5);
+  background: rgba(155, 168, 171, 0.22);
+  border-color: rgba(155, 168, 171, 0.5);
   color: #ffffff;
 }
 .xp-rt-btn-play {
-  background: rgba(139, 92, 246, 0.2);
-  border-color: rgba(167, 139, 250, 0.42);
-  color: #e9d5ff;
+  background: rgba(155, 168, 171, 0.2);
+  border-color: rgba(155, 168, 171, 0.42);
+  color: #E2E8E9;
 }
 .xp-rt-btn-play.is-playing {
   background: rgba(245, 158, 11, 0.2);

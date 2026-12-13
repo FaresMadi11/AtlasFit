@@ -4609,7 +4609,16 @@ function entApiActualizarRutinaCompleta(): void {
     }
     $ejercicios = $ejerciciosValidos;
 
-    CatalogoService::asegurarColumnasScope($db);
+    $hayNuevosEjs = false;
+    foreach ($ejercicios as $ejItem) {
+        if ((int)($ejItem['id'] ?? 0) === 0) {
+            $hayNuevosEjs = true;
+            break;
+        }
+    }
+    if ($hayNuevosEjs) {
+        CatalogoService::asegurarColumnasScope($db);
+    }
     try {
         $db->beginTransaction();
 
@@ -4791,7 +4800,14 @@ function entApiActualizarRutinaCompleta(): void {
         }
 
         $db->commit();
-        jsonOut(true, 'Rutina actualizada correctamente.');
+        $fechaReq = trim((string)($payload['fecha'] ?? date('Y-m-d')));
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $fechaReq)) {
+            $fechaReq = date('Y-m-d');
+        }
+        $detalleActualizado = obtenerDetalleDia($db, (int)$rutinaRow['cliente_id'], $fechaReq, 'entrenador', false, $rutinaId);
+        $detalleActualizado['cliente_id'] = (int)$rutinaRow['cliente_id'];
+        $detalleActualizado['dias_programados'] = entObtenerDiasProgramados($db, (int)$rutinaRow['cliente_id']);
+        jsonOut(true, 'Rutina actualizada correctamente.', ['detalle' => $detalleActualizado]);
     } catch (\Throwable $e) {
         if ($db->inTransaction()) {
             $db->rollBack();

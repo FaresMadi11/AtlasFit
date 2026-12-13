@@ -4,7 +4,7 @@ require __DIR__ . '/../layout/header.php';
 ?><!-- ── HEADER DE CONFIGURACIÓN (PREMIUM BENTO UI) ── -->
 <div class="sys-top-header premium-header">
   <div class="user-info-group">
-    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd)); display: grid; place-items: center; color: #fff; flex-shrink: 0; box-shadow: 0 4px 14px rgba(138, 43, 226, 0.35); font-size: 1.25rem;">
+    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3)); display: grid; place-items: center; color: #06141B; flex-shrink: 0; font-size: 1.25rem;">
       <i class="ti ti-settings"></i>
     </div>
     <div class="user-text-wrap">
@@ -268,8 +268,8 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
 <style>
 /* ── Tienda Toggle & Colores Predominantes por Componente ── */
 .xp-store-cfg-card {
-  background: linear-gradient(155deg, rgba(138, 43, 226, 0.13) 0%, rgba(15, 16, 22, 0.94) 68%) !important;
-  border: 1px solid rgba(168, 85, 247, 0.28) !important;
+  background: linear-gradient(155deg, rgba(155, 168, 171, 0.13) 0%, rgba(15, 16, 22, 0.94) 68%) !important;
+  border: 1px solid rgba(155, 168, 171, 0.28) !important;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28) !important;
   transition: background 0.28s ease, border-color 0.28s ease !important;
 }
@@ -287,9 +287,9 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
   width: 42px;
   height: 42px;
   border-radius: 13px;
-  background: linear-gradient(135deg, rgba(138, 43, 226, 0.28), rgba(99, 102, 241, 0.22));
-  border: 1px solid rgba(168, 85, 247, 0.42);
-  color: #d8b4fe;
+  background: linear-gradient(135deg, rgba(155, 168, 171, 0.28), rgba(99, 102, 241, 0.22));
+  border: 1px solid rgba(155, 168, 171, 0.42);
+  color: #CCD0CF;
   display: grid;
   place-items: center;
   font-size: 1.3rem;
@@ -330,8 +330,8 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
 
 /* ── Tarjeta Código y Link de Entrenador ── */
 .xp-ref-cfg-card {
-  background: linear-gradient(155deg, rgba(138, 43, 226, 0.14) 0%, rgba(15, 16, 22, 0.94) 68%) !important;
-  border: 1px solid rgba(168, 85, 247, 0.30) !important;
+  background: linear-gradient(155deg, rgba(155, 168, 171, 0.14) 0%, rgba(15, 16, 22, 0.94) 68%) !important;
+  border: 1px solid rgba(155, 168, 171, 0.30) !important;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28) !important;
 }
 .xp-ref-head {
@@ -344,9 +344,9 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
   width: 42px;
   height: 42px;
   border-radius: 13px;
-  background: rgba(138, 43, 226, 0.22);
-  border: 1px solid rgba(168, 85, 247, 0.45);
-  color: #d8b4fe;
+  background: rgba(155, 168, 171, 0.22);
+  border: 1px solid rgba(155, 168, 171, 0.45);
+  color: #CCD0CF;
   display: grid;
   place-items: center;
   font-size: 1.35rem;
@@ -395,9 +395,9 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
   color: #fff;
 }
 .xp-ref-input.is-code.is-editing {
-  background: rgba(138, 43, 226, 0.14);
-  border-color: rgba(168, 85, 247, 0.7);
-  box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.22);
+  background: rgba(155, 168, 171, 0.14);
+  border-color: rgba(155, 168, 171, 0.7);
+  box-shadow: 0 0 0 3px rgba(155, 168, 171, 0.22);
 }
 .xp-ref-btn {
   padding: 10px 13px;
@@ -416,7 +416,7 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
   outline: none;
 }
 .xp-ref-btn:focus-visible {
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.35);
+  box-shadow: 0 0 0 3px rgba(155, 168, 171, 0.35);
 }
 .xp-ref-edit-hint.is-hidden {
   display: none !important;
@@ -432,12 +432,12 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
   cursor: not-allowed;
 }
 .xp-ref-btn-soft {
-  background: rgba(168, 85, 247, 0.16);
-  border-color: rgba(168, 85, 247, 0.38);
-  color: #e9d5ff;
+  background: rgba(155, 168, 171, 0.16);
+  border-color: rgba(155, 168, 171, 0.38);
+  color: #E2E8E9;
 }
 .xp-ref-btn-soft:hover:not(:disabled) {
-  background: rgba(168, 85, 247, 0.28);
+  background: rgba(155, 168, 171, 0.28);
   color: #fff;
 }
 .xp-ref-btn-ghost {
@@ -450,9 +450,9 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
   color: #fff;
 }
 .xp-ref-btn-primary {
-  background: linear-gradient(135deg, #8a2be2, #6d28d9);
-  color: #fff;
-  box-shadow: 0 4px 14px rgba(138, 43, 226, 0.36);
+  background: linear-gradient(135deg, #9BA8AB, #9BA8AB);
+  color: #06141B;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
 }
 .xp-ref-btn-primary:hover:not(:disabled) {
   filter: brightness(1.08);
@@ -531,7 +531,7 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
 .gu-table th:last-child, .gu-table td:last-child { padding-right: 0; }
 .atleta-row { cursor: pointer; transition: background .18s; }
 .atleta-row:hover { background: rgba(255,255,255,0.04); }
-.atleta-row.is-selected { background: rgba(139,92,246,0.06); }
+.atleta-row.is-selected { background: rgba(155, 168, 171, 0.06); }
 .atleta-name-cell { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .atleta-fullname { line-height: 1.25; overflow-wrap: break-word; min-width: 0; }
 .atleta-avatar {
@@ -548,8 +548,8 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
 }
 .gu-dash { color: rgba(255,255,255,0.25); }
 .gu-tag {
-  display: inline-block; background: rgba(139,92,246,.12);
-  border: 1px solid rgba(139,92,246,.25); color: var(--accent);
+  display: inline-block; background: rgba(155, 168, 171, .12);
+  border: 1px solid rgba(155, 168, 171, .25); color: var(--accent);
   border-radius: 6px; padding: 2px 8px; font-size: .7rem; font-weight: 600;
   max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
@@ -557,14 +557,14 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
   display: inline-block; padding: 3px 10px; border-radius: 999px;
   font-size: .7rem; font-weight: 700;
 }
-.gu-badge-on  { background: rgba(139,92,246,.15); color: var(--accent); }
+.gu-badge-on  { background: rgba(155, 168, 171, .15); color: var(--accent); }
 .gu-badge-off { background: rgba(239,68,68,.15); color: #f87171; }
 
 /* ── Panel de Detalle ── */
 .atleta-panel {
   margin-bottom: 16px;
-  background: linear-gradient(135deg, rgba(139,92,246,0.08), rgba(14,165,233,0.06));
-  border: 1px solid rgba(139,92,246,0.2);
+  background: linear-gradient(135deg, rgba(155, 168, 171, 0.08), rgba(14,165,233,0.06));
+  border: 1px solid rgba(155, 168, 171, 0.2);
   border-radius: 16px; padding: 20px;
   animation: panelIn .25s ease;
   position: relative;
@@ -645,7 +645,7 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
   flex-direction: column;
   align-items: center;
   background: radial-gradient(ellipse at center, rgba(14,22,40,0.9), rgba(8,12,24,0.95));
-  border: 1px solid rgba(139,92,246,0.08);
+  border: 1px solid rgba(155, 168, 171, 0.08);
   border-radius: 16px;
   padding: 16px;
   width: 100%;
@@ -692,10 +692,10 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
   paint-order: stroke fill;
 }
 .mz:hover {
-  fill: rgba(139,92,246,0.45);
-  stroke: #8B5CF6;
+  fill: rgba(155, 168, 171, 0.45);
+  stroke: #9BA8AB;
   stroke-width: 1.8;
-  filter: drop-shadow(0 0 6px rgba(139,92,246,0.55));
+  filter: none;
 }
 .mz.sel {
   fill: rgba(11,209,209,0.55) !important;
@@ -704,9 +704,9 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
   filter: drop-shadow(0 0 10px rgba(11,209,209,0.75)) !important;
 }
 .mz.hovered {
-  fill: rgba(139,92,246,0.38) !important;
-  stroke: #8B5CF6 !important;
-  filter: drop-shadow(0 0 5px rgba(139,92,246,0.5));
+  fill: rgba(155, 168, 171, 0.38) !important;
+  stroke: #9BA8AB !important;
+  filter: none;
 }
 /* anatomy SVG base */
 .anatomy-svg {
@@ -722,8 +722,8 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
   display: inline-flex; align-items: center; gap: 5px;
   padding: 4px 10px; border-radius: 20px;
   font-size: .72rem; font-weight: 700; text-transform: capitalize;
-  background: rgba(139,92,246,.15); color: #8B5CF6;
-  border: 1px solid rgba(139,92,246,.3);
+  background: rgba(155, 168, 171, .15); color: #9BA8AB;
+  border: 1px solid rgba(155, 168, 171, .3);
 }
 .catsil-chip button {
   background: none; border: none; color: inherit; padding: 0; cursor: pointer;
@@ -753,12 +753,12 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
   text-transform: capitalize; display: flex; align-items: center; gap: 8px;
 }
 .catsil-panel-add {
-  background: rgba(139,92,246,.1); color: var(--accent);
-  border: 1px solid rgba(139,92,246,.2); border-radius: 8px;
+  background: rgba(155, 168, 171, .1); color: var(--accent);
+  border: 1px solid rgba(155, 168, 171, .2); border-radius: 8px;
   padding: 6px 10px; font-size: .75rem; font-weight: 700; cursor: pointer;
   display: flex; align-items: center; gap: 4px; transition: all .2s;
 }
-.catsil-panel-add:hover { background: rgba(139,92,246,.2); }
+.catsil-panel-add:hover { background: rgba(155, 168, 171, .2); }
 
 .catsil-ej-list { display: flex; flex-direction: column; gap: 8px; }
 
@@ -768,7 +768,7 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
   background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06);
   border-radius: 12px; padding: 10px 12px; transition: border-color .18s;
 }
-.cat-ej-card:hover { border-color: rgba(139,92,246,.3); }
+.cat-ej-card:hover { border-color: rgba(155, 168, 171, .3); }
 .cat-ej-thumb {
   width: 60px; height: 50px; border-radius: 8px; overflow: hidden; flex-shrink: 0; position: relative;
   background: rgba(255,255,255,.06); display: grid; place-items: center;
@@ -779,7 +779,7 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
   display: grid; place-items: center; font-size: 1rem; color: #fff;
 }
 .cat-ej-video-placeholder {
-  width: 100%; height: 100%; background: rgba(139,92,246,.1);
+  width: 100%; height: 100%; background: rgba(155, 168, 171, .1);
   display: grid; place-items: center; font-size: 1.4rem; color: var(--accent);
 }
 .cat-ej-no-media { width: 100%; height: 100%; display: grid; place-items: center; font-size: 1.4rem; color: rgba(255,255,255,.2); }
@@ -792,17 +792,17 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
   display: inline-flex; align-items: center; gap: 3px; font-size: .62rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
 }
 .cat-badge-img { background: rgba(56,189,248,.12); color: #38bdf8; border: 1px solid rgba(56,189,248,.25); }
-.cat-badge-vid { background: rgba(139,92,246,.12); color: var(--accent); border: 1px solid rgba(139,92,246,.25); }
+.cat-badge-vid { background: rgba(155, 168, 171, .12); color: var(--accent); border: 1px solid rgba(155, 168, 171, .25); }
 .cat-badge-yt  { background: rgba(255,0,0,.1); color: #ff4040; border: 1px solid rgba(255,0,0,.2); }
 
 .cat-ej-card { cursor: pointer; }
 .cat-ej-chevron {
   width: 28px; height: 28px; border-radius: 8px;
-  background: rgba(139,92,246,.08); color: rgba(139,92,246,.5);
+  background: rgba(155, 168, 171, .08); color: rgba(155, 168, 171, .5);
   display: grid; place-items: center; font-size: .9rem; flex-shrink: 0;
   transition: all .18s;
 }
-.cat-ej-card:hover .cat-ej-chevron { background: rgba(139,92,246,.18); color: var(--accent); transform: translateX(3px); }
+.cat-ej-card:hover .cat-ej-chevron { background: rgba(155, 168, 171, .18); color: var(--accent); transform: translateX(3px); }
 
 /* Botón sin grupo */
 .catsil-singrupo-btn {
@@ -825,7 +825,7 @@ require __DIR__ . '/../partials/cfg_paleta_colores.php';
   border: 1.5px dashed rgba(255,255,255,.15); border-radius: 12px; padding: 18px 14px;
   text-align: center; cursor: pointer; transition: border-color .2s, background .2s;
 }
-.media-upload-zone:hover { border-color: rgba(139,92,246,.4); background: rgba(139,92,246,.04); }
+.media-upload-zone:hover { border-color: rgba(155, 168, 171, .4); background: rgba(155, 168, 171, .04); }
 .media-upload-icon { font-size: 1.6rem; color: var(--muted); margin-bottom: 6px; }
 .media-upload-text { font-size: .8rem; font-weight: 600; color: #9ca3af; }
 .media-upload-sub  { font-size: .7rem; color: var(--muted); margin-top: 3px; }
@@ -1034,7 +1034,7 @@ function eliminarAtleta(uid, nombre) {
           text: r.msg || 'El atleta ha sido eliminado del sistema.',
           background: '#151c2e',
           color: '#e2e8f0',
-          confirmButtonColor: '#8a2be2'
+          confirmButtonColor: '#9BA8AB'
         });
         closePanel();
         // Animación suave de salida para la fila correspondiente

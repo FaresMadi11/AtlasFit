@@ -16,7 +16,7 @@ if (!empty($metaDetalle) && empty($metaDetalle['omitido'])) {
             'titulo'         => $objetivo,
             'categoria'      => 'general',
             'icono'          => 'ti-target',
-            'color'          => '#8a2be2',
+            'color'          => '#9BA8AB',
             'subnivel'       => null,
             'custom_texto'   => null,
             'omitido'        => false,
@@ -80,8 +80,8 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
   margin: 0 16px 14px;
   padding: 18px 20px;
   border-radius: 22px;
-  background: linear-gradient(135deg, rgba(32, 18, 54, 0.82) 0%, rgba(14, 9, 24, 0.90) 100%);
-  border: 1px solid rgba(138, 43, 226, 0.32);
+  background: linear-gradient(135deg, rgba(17, 33, 45, 0.82) 0%, rgba(14, 9, 24, 0.90) 100%);
+  border: 1px solid rgba(155, 168, 171, 0.32);
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -96,7 +96,7 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
   right: -40px;
   width: 150px;
   height: 150px;
-  background: radial-gradient(circle, rgba(138, 43, 226, 0.30) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(155, 168, 171, 0.30) 0%, transparent 70%);
   pointer-events: none;
   filter: blur(20px);
 }
@@ -123,9 +123,9 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: #c4b5fd;
-  background: rgba(138, 43, 226, 0.2);
-  border: 1px solid rgba(138, 43, 226, 0.35);
+  color: #CCD0CF;
+  background: rgba(155, 168, 171, 0.2);
+  border: 1px solid rgba(155, 168, 171, 0.35);
   padding: 4px 10px;
   border-radius: 999px;
 }
@@ -207,16 +207,16 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
   cursor: pointer;
 }
 .hwc-btn.primary {
-  background: linear-gradient(135deg, #8a2be2 0%, #7c3aed 100%);
-  color: #ffffff;
-  box-shadow: 0 4px 18px rgba(138, 43, 226, 0.42);
+  background: linear-gradient(135deg, #9BA8AB 0%, #9BA8AB 100%);
+  color: #06141B;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.32);
   border: 1px solid rgba(255, 255, 255, 0.18);
 }
 .hwc-btn.primary:hover {
-  background: linear-gradient(135deg, #9d4edd 0%, #8b5cf6 100%);
+  background: linear-gradient(135deg, #B5C0C3 0%, #9BA8AB 100%);
   transform: translateY(-2px);
-  box-shadow: 0 8px 26px rgba(138, 43, 226, 0.58);
-  color: #ffffff;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
+  color: #06141B;
 }
 .hwc-btn.completed {
   background: rgba(34, 197, 94, 0.14);
@@ -250,7 +250,7 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
   padding: 20px 20px 14px;
   display: flex; justify-content: space-between; align-items: flex-start;
 }
-.db-greeting { font-size: .82rem; color: var(--text-purple, #b388ff); font-weight: 500; margin-bottom: 2px; }
+.db-greeting { font-size: .82rem; color: var(--text-purple, #B5C0C3); font-weight: 500; margin-bottom: 2px; }
 .db-welcome  { font-size: 1.6rem; font-weight: 900; color: #fff; line-height: 1.2; }
 .db-actions  { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
 .db-icon-btn {
@@ -287,12 +287,12 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
 .db-edit-weight-btn {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 4px 9px; border-radius: 20px;
-  background: var(--accent-bg, rgba(138,43,226,0.15)); border: 1px solid var(--accent-primary, #8a2be2);
-  color: var(--text-purple, #b388ff); font-size: 0.7rem; font-weight: 700;
+  background: var(--accent-bg, rgba(155, 168, 171, 0.15)); border: 1px solid var(--accent-primary, #9BA8AB);
+  color: var(--text-purple, #B5C0C3); font-size: 0.7rem; font-weight: 700;
   text-decoration: none; transition: all 0.2s ease; flex-shrink: 0; white-space: nowrap;
 }
 .db-edit-weight-btn:hover {
-  background: var(--accent-primary, #8a2be2); color: #fff; transform: translateY(-1px);
+  background: var(--accent-primary, #9BA8AB); color: #06141B; transform: translateY(-1px);
 }
 .db-stat-label { font-size: .68rem; color: var(--text2, #6b7280); margin-top: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
 .db-stat-value {
@@ -311,7 +311,7 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
   font-size: .62rem; color: #9ca3af; font-weight: 600; white-space: nowrap;
 }
 .db-peso-side .delta-txt {
-  font-size: .78rem; font-weight: 800; color: var(--text-purple, #b388ff); white-space: nowrap;
+  font-size: .78rem; font-weight: 800; color: var(--text-purple, #B5C0C3); white-space: nowrap;
 }
 @media (max-width: 480px) {
   .db-stat-value { font-size: 1.35rem; }
@@ -330,7 +330,7 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
 }
 .db-quote-tag {
   display: inline-flex; align-items: center; gap: 5px;
-  font-size: 0.68rem; font-weight: 800; color: var(--text-purple, #b388ff);
+  font-size: 0.68rem; font-weight: 800; color: var(--text-purple, #B5C0C3);
   text-transform: uppercase; letter-spacing: 0.5px;
 }
 .db-quote-shuffle {
@@ -338,7 +338,7 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
   cursor: pointer; padding: 2px 4px; font-size: 0.9rem;
   border-radius: 6px; transition: all 0.2s ease;
 }
-.db-quote-shuffle:hover { color: var(--accent-hover, #9d4edd); transform: rotate(45deg); }
+.db-quote-shuffle:hover { color: var(--accent-hover, #B5C0C3); transform: rotate(45deg); }
 .db-quote-body { margin-top: auto; }
 .db-quote-text {
   font-size: 0.77rem; font-weight: 500; color: #e2e8f0;
@@ -347,7 +347,7 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
 .db-quote-author {
-  font-size: 0.65rem; font-weight: 700; color: var(--text-purple, #b388ff);
+  font-size: 0.65rem; font-weight: 700; color: var(--text-purple, #B5C0C3);
   margin-top: 5px; letter-spacing: 0.3px; text-transform: uppercase;
 }
 
@@ -464,9 +464,9 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
   letter-spacing: 0.6px;
   padding: 2px 8px;
   border-radius: 999px;
-  color: #c4b5fd;
-  background: rgba(138, 43, 226, 0.18);
-  border: 1px solid rgba(138, 43, 226, 0.3);
+  color: #CCD0CF;
+  background: rgba(155, 168, 171, 0.18);
+  border: 1px solid rgba(155, 168, 171, 0.3);
   margin-bottom: 5px;
 }
 .meta-step-title {
@@ -567,10 +567,10 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
 /* Estado Activo / Seleccionado (Identidad morada) */
 .goal-chip.selected,
 .goal-chip.active {
-  border-color: #8a2be2 !important;
-  background: rgba(138, 43, 226, 0.16) !important;
+  border-color: #9BA8AB !important;
+  background: rgba(155, 168, 171, 0.16) !important;
   color: #fff !important;
-  box-shadow: 0 4px 18px rgba(138, 43, 226, 0.22) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.32) !important;
   transform: translateY(-1px);
   outline: none !important;
 }
@@ -579,7 +579,7 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
 .goal-chip.active .goal-chip-icon,
 .goal-chip.selected .goal-chip-icon i,
 .goal-chip.active .goal-chip-icon i {
-  color: #c4b5fd !important;
+  color: #CCD0CF !important;
   transform: scale(1.08);
 }
 
@@ -905,7 +905,7 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
   <div class="bento-meta-card bento-hover-lift" id="bentoMetaActiveCard" style="<?= $tieneMetaActiva ? 'display:block;' : 'display:none;' ?>">
     <div class="bento-meta-active-header" id="btnToggleActiveMetaDetail" onclick="toggleActiveMetaDetail()">
       <div class="bento-meta-active-left">
-        <div class="bento-meta-icon-badge" id="bentoActiveIconBadge" style="color: <?= e($metaDetalle['color'] ?? '#8a2be2') ?>; border-color: <?= e($metaDetalle['color'] ?? '#8a2be2') ?>55; box-shadow: 0 0 20px <?= e($metaDetalle['color'] ?? '#8a2be2') ?>33;">
+        <div class="bento-meta-icon-badge" id="bentoActiveIconBadge" style="color: <?= e($metaDetalle['color'] ?? '#9BA8AB') ?>; border-color: <?= e($metaDetalle['color'] ?? '#9BA8AB') ?>55; box-shadow: 0 0 20px <?= e($metaDetalle['color'] ?? '#9BA8AB') ?>33;">
           <i class="ti <?= e($metaDetalle['icono'] ?? 'ti-target') ?>" id="bentoActiveIcon"></i>
         </div>
         <div class="bento-meta-active-titles">
@@ -915,7 +915,7 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
           </div>
           <div class="bento-meta-active-sub" id="bentoActiveSub">
             <?php if (!empty($metaDetalle['subnivel'])): ?>
-              <span class="badge" style="background:rgba(138,43,226,0.2);color:#c4b5fd;font-weight:700;border:1px solid rgba(138,43,226,0.3);padding:3px 8px;border-radius:6px;">
+              <span class="badge" style="background:rgba(155, 168, 171, 0.2);color:#CCD0CF;font-weight:700;border:1px solid rgba(155, 168, 171, 0.3);padding:3px 8px;border-radius:6px;">
                 <i class="ti <?= e($metaDetalle['subnivel']['icono'] ?? 'ti-sparkles') ?>"></i> <?= e($metaDetalle['subnivel']['titulo']) ?>
               </span>
             <?php elseif (!empty($metaDetalle['custom_texto'])): ?>
@@ -1009,10 +1009,10 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
   display: flex; align-items: center; gap: 8px;
   font-size: 1.05rem; font-weight: 700; color: var(--text, #fff); letter-spacing: 0.5px;
 }
-.t-header-left i { font-size: 1.35rem; color: var(--text-purple, #b388ff); }
+.t-header-left i { font-size: 1.35rem; color: var(--text-purple, #B5C0C3); }
 .t-header-right { display: flex; align-items: center; gap: 6px; }
 .t-chevron {
-  font-size: 1.3rem; color: var(--text-purple, #b388ff);
+  font-size: 1.3rem; color: var(--text-purple, #B5C0C3);
   transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 #tiendaSection.open .t-chevron {
@@ -1042,8 +1042,8 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
   border: none; background: transparent; letter-spacing: 0.5px;
 }
 .t-filter-btn.active {
-  background: var(--accent-primary, #8a2be2); color: var(--btn-text, #fff); font-weight: 700;
-  box-shadow: 0 2px 10px rgba(138,43,226,0.35);
+  background: var(--accent-primary, #9BA8AB); color: var(--btn-text, #fff); font-weight: 700;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
 }
 
 .t-grid {
@@ -1089,7 +1089,7 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
 .t-card-glass::before {
   content: ""; position: absolute; inset: -60px; z-index: -1;
   background: radial-gradient(circle at 30% 20%, rgba(120, 170, 255, 0.3), transparent 45%),
-              radial-gradient(circle at 70% 80%, rgba(160, 90, 255, 0.25), transparent 50%);
+              radial-gradient(circle at 70% 80%, rgba(155, 168, 171, 0.25), transparent 50%);
   filter: blur(18px); opacity: 0; transition: opacity 250ms ease;
 }
 @media (hover: hover) {
@@ -1564,7 +1564,7 @@ function renderDashboardMetaSelector(containerId) {
             <div class="goal-chip-title">Aumentar fuerza máxima</div>
           </div>
 
-          <div class="goal-chip ${selectedGoalTemp === 'recomposicion' ? 'selected' : ''}" data-id="recomposicion" data-title="Recomposición corporal" data-category="recomposicion" data-icon="ti-refresh" data-color="#a855f7" role="button" tabindex="0">
+          <div class="goal-chip ${selectedGoalTemp === 'recomposicion' ? 'selected' : ''}" data-id="recomposicion" data-title="Recomposición corporal" data-category="recomposicion" data-icon="ti-refresh" data-color="#B5C0C3" role="button" tabindex="0">
             <span class="goal-chip-icon"><i class="ti ti-refresh"></i></span>
             <div class="goal-chip-title">Recomposición corporal</div>
           </div>
@@ -1835,15 +1835,15 @@ async function saveDashboardMeta(containerId) {
       if (titleEl) titleEl.textContent = res.meta.titulo;
       if (iconEl) iconEl.className = 'ti ' + (res.meta.icono || 'ti-target');
       if (badgeEl) {
-        badgeEl.style.color = res.meta.color || '#8a2be2';
-        badgeEl.style.borderColor = (res.meta.color || '#8a2be2') + '55';
-        badgeEl.style.boxShadow = `0 0 20px ${(res.meta.color || '#8a2be2')}33`;
+        badgeEl.style.color = res.meta.color || '#9BA8AB';
+        badgeEl.style.borderColor = (res.meta.color || '#9BA8AB') + '55';
+        badgeEl.style.boxShadow = `0 0 20px ${(res.meta.color || '#9BA8AB')}33`;
       }
 
       if (subEl) {
         if (res.meta.subnivel) {
           const safeSubIcon = /^[a-z0-9\-]+$/i.test(String(res.meta.subnivel.icono || '')) ? String(res.meta.subnivel.icono) : 'ti-sparkles';
-          subEl.innerHTML = `<span class="badge" style="background:rgba(138,43,226,0.2);color:#c4b5fd;font-weight:700;border:1px solid rgba(138,43,226,0.3);padding:3px 8px;border-radius:6px;"><i class="ti ${safeSubIcon}"></i> ${xpEscapeHtml(res.meta.subnivel.titulo || '')}</span>`;
+          subEl.innerHTML = `<span class="badge" style="background:rgba(155, 168, 171, 0.2);color:#CCD0CF;font-weight:700;border:1px solid rgba(155, 168, 171, 0.3);padding:3px 8px;border-radius:6px;"><i class="ti ${safeSubIcon}"></i> ${xpEscapeHtml(res.meta.subnivel.titulo || '')}</span>`;
         } else if (res.meta.custom_texto) {
           subEl.innerHTML = `<span class="badge" style="background:rgba(236,72,153,0.15);color:#f472b6;font-weight:700;border:1px solid rgba(236,72,153,0.3);padding:3px 8px;border-radius:6px;">Personalizado</span>`;
         } else {
@@ -1882,7 +1882,7 @@ async function saveDashboardMeta(containerId) {
           text: 'Tu nuevo objetivo se ha guardado exitosamente.',
           background: '#111827',
           color: '#fff',
-          confirmButtonColor: '#8a2be2',
+          confirmButtonColor: '#9BA8AB',
           timer: 2000,
           showConfirmButton: false
         });

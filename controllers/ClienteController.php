@@ -2937,7 +2937,7 @@ function cliApiGuardarMeta(): void {
     $titulo      = sanitizeInput($body['titulo'] ?? '', 100);
     $categoria   = sanitizeInput($body['categoria'] ?? 'general', 50);
     $icono       = sanitizeInput($body['icono'] ?? 'ti-target', 50);
-    $color       = sanitizeInput($body['color'] ?? '#8a2be2', 30);
+    $color       = sanitizeInput($body['color'] ?? '#9BA8AB', 30);
     $customTexto = !empty($body['custom_texto']) ? sanitizeInput((string)$body['custom_texto'], 255) : null;
     $omitido     = !empty($body['omitido']);
 

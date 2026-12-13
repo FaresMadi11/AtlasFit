@@ -51,13 +51,13 @@
 }
 
 .xp-cd-trigger:hover {
-  border-color: rgba(168, 85, 247, 0.48);
+  border-color: rgba(155, 168, 171, 0.48);
 }
 
 .xp-cd-trigger:focus-visible,
 .xp-cd-trigger.is-open {
-  border-color: var(--accent, #8a2be2);
-  box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.22);
+  border-color: var(--accent, #9BA8AB);
+  box-shadow: 0 0 0 3px rgba(155, 168, 171, 0.22);
 }
 
 .xp-cd-trigger.is-placeholder .xp-cd-value {
@@ -79,7 +79,7 @@
   transform: translateY(-50%);
   width: 15px;
   height: 15px;
-  color: var(--accent-light, #a78bfa);
+  color: var(--accent-light, #B5C0C3);
   pointer-events: none;
   display: inline-flex;
   align-items: center;
@@ -143,9 +143,9 @@
   max-height: calc(100dvh - 20px);
   overflow-y: auto;
   background: var(--bg2, rgba(16, 17, 27, 0.98));
-  border: 1px solid rgba(168, 85, 247, 0.28);
+  border: 1px solid rgba(155, 168, 171, 0.28);
   border-radius: 18px;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78), 0 0 28px rgba(138, 43, 226, 0.16);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78), 0 0 28px rgba(155, 168, 171, 0.16);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   padding: 12px;
@@ -191,8 +191,8 @@
 }
 
 .xp-cd-nav:hover {
-  background: rgba(138, 43, 226, 0.2);
-  border-color: rgba(168, 85, 247, 0.45);
+  background: rgba(155, 168, 171, 0.2);
+  border-color: rgba(155, 168, 171, 0.45);
   color: #ffffff;
 }
 
@@ -272,16 +272,16 @@
 }
 
 .xp-cd-day.is-today:not(.is-selected) {
-  border-color: rgba(168, 85, 247, 0.55);
-  color: var(--accent-light, #c084fc);
+  border-color: rgba(155, 168, 171, 0.55);
+  color: var(--accent-light, #CCD0CF);
   font-weight: 800;
 }
 
 .xp-cd-day.is-selected {
-  background: linear-gradient(135deg, var(--accent, #8a2be2), var(--accent-hover, #6d28d9));
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--accent, #9BA8AB), var(--accent-hover, #9BA8AB));
+  color: #06141B;
   font-weight: 800;
-  box-shadow: 0 4px 12px rgba(138, 43, 226, 0.42);
+  box-shadow: 0 4px 12px rgba(155, 168, 171, 0.42);
 }
 
 .xp-cd-months {
@@ -305,15 +305,15 @@
 }
 
 .xp-cd-month-btn:hover {
-  background: rgba(138, 43, 226, 0.18);
-  border-color: rgba(168, 85, 247, 0.45);
+  background: rgba(155, 168, 171, 0.18);
+  border-color: rgba(155, 168, 171, 0.45);
   color: #ffffff;
 }
 
 .xp-cd-month-btn.is-active {
-  background: linear-gradient(135deg, var(--accent, #8a2be2), var(--accent-hover, #6d28d9));
+  background: linear-gradient(135deg, var(--accent, #9BA8AB), var(--accent-hover, #9BA8AB));
   border-color: transparent;
-  color: #ffffff;
+  color: #06141B;
 }
 
 .xp-cd-foot {
@@ -345,13 +345,13 @@
 }
 
 .xp-cd-foot-btn.is-accent {
-  background: rgba(138, 43, 226, 0.16);
-  border-color: rgba(168, 85, 247, 0.35);
-  color: var(--accent-light, #d8b4fe);
+  background: rgba(155, 168, 171, 0.16);
+  border-color: rgba(155, 168, 171, 0.35);
+  color: var(--accent-light, #CCD0CF);
 }
 
 .xp-cd-foot-btn.is-accent:hover {
-  background: rgba(138, 43, 226, 0.28);
+  background: rgba(155, 168, 171, 0.28);
   color: #ffffff;
 }
 

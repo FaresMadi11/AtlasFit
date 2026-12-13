@@ -26,7 +26,7 @@ $esPausaManual = !empty($membresiaSusp['pausado_manualmente']);
     body {
       min-height: 100vh;
       font-family: 'Inter', sans-serif;
-      background: radial-gradient(circle at 20% 20%, rgba(138, 43, 226, 0.16), transparent 45%),
+      background: radial-gradient(circle at 20% 20%, rgba(155, 168, 171, 0.16), transparent 45%),
                   radial-gradient(circle at 80% 80%, rgba(239, 68, 68, 0.12), transparent 50%),
                   #05050a;
       color: #f8fafc;
@@ -146,9 +146,9 @@ $esPausaManual = !empty($membresiaSusp['pausado_manualmente']);
       border: none;
     }
     .btn-susp-reload {
-      background: linear-gradient(135deg, #8a2be2, #6d28d9);
-      color: #fff;
-      box-shadow: 0 6px 20px rgba(138, 43, 226, 0.35);
+      background: linear-gradient(135deg, #9BA8AB, #9BA8AB);
+      color: #06141B;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
     }
     .btn-susp- logout, .btn-susp-logout {
       background: rgba(255, 255, 255, 0.07);
@@ -183,7 +183,7 @@ $esPausaManual = !empty($membresiaSusp['pausado_manualmente']);
     </div>
 
     <p class="susp-note">
-      <i class="ti ti-shield-check" style="color:#a855f7;"></i>
+      <i class="ti ti-shield-check" style="color:#B5C0C3;"></i>
       Tus atletas, rutinas, historiales de cargas y estadísticas están 100% resguardados. En cuanto el administrador registre tu pago mensual, tu acceso se reactivará de inmediato.
     </p>
 

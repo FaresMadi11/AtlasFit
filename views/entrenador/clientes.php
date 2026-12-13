@@ -5,7 +5,7 @@
 <!-- ── HEADER DE ATLETAS (PREMIUM BENTO UI) ── -->
 <div class="sys-top-header premium-header">
   <div class="user-info-group">
-    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd)); display: grid; place-items: center; color: #fff; flex-shrink: 0; box-shadow: 0 4px 14px rgba(138, 43, 226, 0.35); font-size: 1.25rem;">
+    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3)); display: grid; place-items: center; color: #06141B; flex-shrink: 0; font-size: 1.25rem;">
       <i class="ti ti-users"></i>
     </div>
     <div class="user-text-wrap">
@@ -101,7 +101,7 @@
   <!-- ── GRID DE ATLETAS (desktop) / LISTA INSTAGRAM (mobile) ── -->
   <div class="atletas-grid" id="atletasGrid">
     <?php
-    $colors = ['#7c3aed','#ec4899','#f97316','#10b981','#3b82f6','#ef4444','#8b5cf6','#06b6d4','#f59e0b','#6366f1'];
+    $colors = ['#9BA8AB','#ec4899','#f97316','#10b981','#3b82f6','#ef4444','#9BA8AB','#06b6d4','#f59e0b','#6366f1'];
     foreach($clientes as $i => $c):
       $parts     = explode(' ', trim($c['nombre']));
       $firstName = $parts[0] ?? '';
@@ -145,7 +145,7 @@
 .cl-eyebrow { font-size:0.72rem; color:var(--muted); font-weight:500; letter-spacing:0.08em; text-transform:uppercase; }
 .cl-title { font-size:1.6rem; color:var(--text); font-weight:700; margin:0; letter-spacing:-0.03em; display:flex; align-items:center; gap:10px; line-height:1.1; }
 .cl-count-badge { display:inline-flex; align-items:center; justify-content:center; min-width:26px; height:22px; padding:0 7px; border-radius:100px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.1); font-size:0.72rem; font-weight:600; color:var(--muted); font-variant-numeric:tabular-nums; }
-.cl-add-btn { display:inline-flex; align-items:center; gap:7px; padding:9px 16px; border-radius:10px; background:var(--accent,#8B5CF6); color:#0b0e1a; font-size:0.85rem; font-weight:600; text-decoration:none; transition:opacity 0.15s,transform 0.15s; white-space:nowrap; box-shadow:none !important; }
+.cl-add-btn { display:inline-flex; align-items:center; gap:7px; padding:9px 16px; border-radius:10px; background:var(--accent,#9BA8AB); color:#0b0e1a; font-size:0.85rem; font-weight:600; text-decoration:none; transition:opacity 0.15s,transform 0.15s; white-space:nowrap; box-shadow:none !important; }
 .cl-add-btn:hover { opacity:0.88; transform:translateY(-1px); }
 .cl-add-btn:active { transform:scale(0.97); }
 .cl-add-label { display:inline; }

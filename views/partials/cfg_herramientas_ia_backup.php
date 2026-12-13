@@ -55,7 +55,7 @@ $csrf                  = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
 }
 .cfg-quick-card:hover {
   background: rgba(255,255,255,0.09);
-  border-color: rgba(168, 85, 247, 0.35);
+  border-color: rgba(155, 168, 171, 0.35);
   transform: translateY(-2px);
   box-shadow: 0 10px 30px rgba(0,0,0,0.35);
   color: #fff;
@@ -121,7 +121,7 @@ $csrf                  = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
 /* ── Estilos Bento UI para el Importador Inteligente IA ── */
 .xp-ia-import-card {
   background: rgba(18, 18, 23, 0.94);
-  border: 1px solid rgba(138, 43, 226, 0.28);
+  border: 1px solid rgba(155, 168, 171, 0.28);
   border-radius: 20px;
   padding: 24px;
   position: relative;
@@ -133,7 +133,7 @@ $csrf                  = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 2px;
-  background: linear-gradient(90deg, #8a2be2, #4f46e5, #06b6d4);
+  background: linear-gradient(90deg, #9BA8AB, #4f46e5, #06b6d4);
 }
 .xp-ia-card-header {
   display: flex;
@@ -145,12 +145,12 @@ $csrf                  = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #8a2be2, #4f46e5);
+  background: linear-gradient(135deg, #9BA8AB, #B5C0C3);
   display: grid;
   place-items: center;
-  color: #fff;
+  color: #06141B;
   font-size: 1.45rem;
-  box-shadow: 0 6px 18px rgba(138, 43, 226, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
   flex-shrink: 0;
 }
 .xp-ia-title-box { flex: 1; }
@@ -164,9 +164,9 @@ $csrf                  = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  background: rgba(138, 43, 226, 0.18);
-  color: #c4a3ff;
-  border: 1px solid rgba(138, 43, 226, 0.3);
+  background: rgba(155, 168, 171, 0.18);
+  color: #CCD0CF;
+  border: 1px solid rgba(155, 168, 171, 0.3);
 }
 .xp-ia-label {
   display: block;
@@ -187,12 +187,12 @@ $csrf                  = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .xp-ia-select:focus {
-  border-color: var(--accent-primary, #8a2be2);
-  box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.25);
+  border-color: var(--accent-primary, #9BA8AB);
+  box-shadow: 0 0 0 3px rgba(155, 168, 171, 0.25);
 }
 .xp-dropzone {
   background: rgba(10, 10, 14, 0.65);
-  border: 2px dashed rgba(138, 43, 226, 0.4);
+  border: 2px dashed rgba(155, 168, 171, 0.4);
   border-radius: 14px;
   padding: 16px 20px;
   cursor: pointer;
@@ -202,8 +202,8 @@ $csrf                  = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
   align-items: center;
 }
 .xp-dropzone:hover, .xp-dropzone.dragover {
-  border-color: #a855f7;
-  background: rgba(138, 43, 226, 0.08);
+  border-color: #B5C0C3;
+  background: rgba(155, 168, 171, 0.08);
   transform: translateY(-1px);
 }
 .xp-dropzone-inner {
@@ -220,28 +220,28 @@ $csrf                  = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
   display: grid;
   place-items: center;
   font-size: 1.4rem;
-  color: #c4a3ff;
+  color: #CCD0CF;
   flex-shrink: 0;
 }
 .xp-dropzone-text { display: flex; flex-direction: column; }
 .xp-dropzone-text strong { font-size: 0.85rem; color: #fff; font-weight: 700; }
 .xp-dropzone-text span { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
 .xp-ia-submit-btn {
-  background: linear-gradient(135deg, var(--accent-primary, #8a2be2), #4f46e5);
+  background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), #B5C0C3);
   border: none;
   border-radius: 12px;
   padding: 11px 22px;
-  color: #fff;
+  color: #06141B;
   font-size: 0.88rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(138, 43, 226, 0.35);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
   transition: transform 0.18s, box-shadow 0.18s, opacity 0.18s;
 }
-.xp-ia-submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(138, 43, 226, 0.5); }
+.xp-ia-submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32); }
 .xp-ia-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
 /* ── Modal de Staging / Mesa de Verificación ── */
@@ -263,7 +263,7 @@ body.xp-modal-active, html.xp-modal-active { overflow: hidden !important; height
 }
 .xp-staging-dialog {
   background: #111117;
-  border: 1px solid rgba(138, 43, 226, 0.35);
+  border: 1px solid rgba(155, 168, 171, 0.35);
   border-radius: 20px;
   width: 100%;
   max-width: 880px;
@@ -354,9 +354,9 @@ body.xp-modal-active, html.xp-modal-active { overflow: hidden !important; height
 .xp-sum-lbl { font-size: 0.68rem; color: var(--muted); font-weight: 500; }
 .xp-staging-accordion-trigger {
   padding: 10px 18px;
-  background: rgba(138, 43, 226, 0.1);
+  background: rgba(155, 168, 171, 0.1);
   border: none;
-  border-bottom: 1px solid rgba(138, 43, 226, 0.2);
+  border-bottom: 1px solid rgba(155, 168, 171, 0.2);
   color: #fff;
   display: flex;
   align-items: center;
@@ -368,7 +368,7 @@ body.xp-modal-active, html.xp-modal-active { overflow: hidden !important; height
   transition: background 0.2s;
   flex-shrink: 0;
 }
-.xp-staging-accordion-trigger:hover { background: rgba(138, 43, 226, 0.18); }
+.xp-staging-accordion-trigger:hover { background: rgba(155, 168, 171, 0.18); }
 .xp-acc-trigger-left { display: flex; align-items: center; gap: 8px; }
 .xp-acc-icon { transition: transform 0.25s ease; font-size: 1.1rem; }
 .xp-acc-icon.is-collapsed { transform: rotate(-90deg); }
@@ -383,12 +383,12 @@ body.xp-modal-active, html.xp-modal-active { overflow: hidden !important; height
   min-height: 0;
   display: block !important;
   scrollbar-width: thin;
-  scrollbar-color: rgba(138, 43, 226, 0.45) rgba(255, 255, 255, 0.02);
+  scrollbar-color: rgba(155, 168, 171, 0.45) rgba(255, 255, 255, 0.02);
 }
 .xp-staging-body::-webkit-scrollbar { width: 7px; }
 .xp-staging-body::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); border-radius: 4px; }
-.xp-staging-body::-webkit-scrollbar-thumb { background: rgba(138, 43, 226, 0.4); border-radius: 4px; }
-.xp-staging-body::-webkit-scrollbar-thumb:hover { background: rgba(138, 43, 226, 0.7); }
+.xp-staging-body::-webkit-scrollbar-thumb { background: rgba(155, 168, 171, 0.4); border-radius: 4px; }
+.xp-staging-body::-webkit-scrollbar-thumb:hover { background: rgba(155, 168, 171, 0.7); }
 .xp-session-card {
   display: block !important;
   width: 100% !important;
@@ -401,8 +401,8 @@ body.xp-modal-active, html.xp-modal-active { overflow: hidden !important; height
   flex-shrink: 0 !important;
   transition: all 0.2s ease;
 }
-.xp-session-card:hover { border-color: rgba(138, 43, 226, 0.45); }
-.xp-session-card.is-open { border-color: rgba(138, 43, 226, 0.65); box-shadow: 0 4px 20px rgba(138, 43, 226, 0.15); }
+.xp-session-card:hover { border-color: rgba(155, 168, 171, 0.45); }
+.xp-session-card.is-open { border-color: rgba(155, 168, 171, 0.65); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.32); }
 .xp-session-head {
   padding: 14px 18px !important;
   min-height: 52px !important;
@@ -418,10 +418,10 @@ body.xp-modal-active, html.xp-modal-active { overflow: hidden !important; height
 }
 .xp-session-head:hover { background: rgba(255, 255, 255, 0.06); }
 .xp-session-card.is-open .xp-session-head {
-  background: rgba(138, 43, 226, 0.12);
+  background: rgba(155, 168, 171, 0.12);
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
-.xp-session-date { font-weight: 800; font-size: 0.88rem; color: #c4a3ff; display: inline-flex; align-items: center; gap: 8px; }
+.xp-session-date { font-weight: 800; font-size: 0.88rem; color: #CCD0CF; display: inline-flex; align-items: center; gap: 8px; }
 .xp-session-title { font-size: 0.84rem; font-weight: 600; color: #e2e8f0; display: inline-flex; align-items: center; gap: 6px; }
 .xp-session-exercises {
   padding: 16px 18px;
@@ -446,7 +446,7 @@ body.xp-modal-active, html.xp-modal-active { overflow: hidden !important; height
   transition: all 0.18s ease;
   user-select: none;
 }
-.xp-mini-btn:hover { background: rgba(138, 43, 226, 0.25); border-color: rgba(138, 43, 226, 0.55); color: #fff; transform: translateY(-1px); }
+.xp-mini-btn:hover { background: rgba(155, 168, 171, 0.25); border-color: rgba(155, 168, 171, 0.55); color: #fff; transform: translateY(-1px); }
 .xp-ej-item { background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 12px; padding: 14px 18px; }
 .xp-ej-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 6px; }
 .xp-ej-name { font-size: 0.88rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; }
@@ -454,8 +454,8 @@ body.xp-modal-active, html.xp-modal-active { overflow: hidden !important; height
 .xp-ej-badge-custom { font-size: 0.7rem; padding: 3px 9px; border-radius: 7px; font-weight: 700; background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
 .xp-series-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .xp-serie-pill {
-  background: rgba(138, 43, 226, 0.12);
-  border: 1px solid rgba(138, 43, 226, 0.28);
+  background: rgba(155, 168, 171, 0.12);
+  border: 1px solid rgba(155, 168, 171, 0.28);
   border-radius: 8px;
   padding: 6px 12px;
   font-size: 0.78rem;
@@ -493,9 +493,9 @@ body.xp-modal-active, html.xp-modal-active { overflow: hidden !important; height
 }
 .xp-staging-btn-cancel:hover { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
 .xp-staging-btn-confirm {
-  background: linear-gradient(135deg, var(--accent-primary, #8a2be2), #4f46e5);
+  background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), #B5C0C3);
   border: none;
-  color: #fff;
+  color: #06141B;
   padding: 11px 20px;
   border-radius: 12px;
   font-size: 0.86rem;
@@ -504,12 +504,12 @@ body.xp-modal-active, html.xp-modal-active { overflow: hidden !important; height
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(138, 43, 226, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
   transition: all 0.18s;
   flex: 1 1 auto;
   justify-content: center;
 }
-.xp-staging-btn-confirm:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(138, 43, 226, 0.5); }
+.xp-staging-btn-confirm:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32); }
 @media (max-width: 480px) {
   .xp-staging-footer { padding: 10px 12px; }
   .xp-staging-btn-cancel span, .xp-staging-btn-confirm span { font-size: 0.8rem; }
@@ -530,7 +530,7 @@ body.xp-modal-active, html.xp-modal-active { overflow: hidden !important; height
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 2px;
-  background: linear-gradient(90deg, #10b981, #06b6d4, #8a2be2);
+  background: linear-gradient(90deg, #10b981, #06b6d4, #9BA8AB);
 }
 .xp-backup-icon-box {
   width: 48px;
@@ -603,7 +603,7 @@ body.xp-modal-active, html.xp-modal-active { overflow: hidden !important; height
 <div class="cfg-quick-grid<?= $xpHerramientasEsAdmin ? ' cfg-quick-grid-admin' : '' ?>">
   <?php if (!$xpHerramientasEsAdmin): ?>
     <a href="<?= APP_URL ?>/entrenador/pagos-recibidos" class="cfg-quick-card">
-      <div class="cfg-quick-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+      <div class="cfg-quick-icon" style="background: linear-gradient(135deg, #6366f1, #9BA8AB);">
         <i class="ti ti-credit-card"></i>
       </div>
       <span>Pagos Pendientes</span>
@@ -616,7 +616,7 @@ body.xp-modal-active, html.xp-modal-active { overflow: hidden !important; height
     </a>
   <?php endif; ?>
   <button type="button" class="cfg-quick-card" onclick="xpAbrirConfigModal('modalImportadorIA')" aria-haspopup="dialog">
-    <div class="cfg-quick-icon" style="background: linear-gradient(135deg, #8a2be2, #c084fc);">
+    <div class="cfg-quick-icon" style="background: linear-gradient(135deg, #9BA8AB, #CCD0CF);">
       <i class="ti ti-sparkles"></i>
     </div>
     <span>Importador IA</span>
@@ -812,7 +812,7 @@ body.xp-modal-active, html.xp-modal-active { overflow: hidden !important; height
         </div>
       </div>
       <div class="xp-sum-item">
-        <i class="ti ti-barbell" style="color: #c084fc;"></i>
+        <i class="ti ti-barbell" style="color: #CCD0CF;"></i>
         <div>
           <span class="xp-sum-val" id="sumSeriesCount">0</span>
           <span class="xp-sum-lbl">Series</span>
@@ -844,7 +844,7 @@ body.xp-modal-active, html.xp-modal-active { overflow: hidden !important; height
 
     <div id="stagingSubBarControls" style="display:flex; justify-content:space-between; align-items:center; padding: 8px 18px; background: rgba(0,0,0,0.35); border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.75rem; flex-shrink: 0;">
       <span style="color:var(--muted); display:inline-flex; align-items:center; gap:6px;">
-        <i class="ti ti-calendar" style="color:#c4a3ff;"></i> <span>Sesiones cronológicas</span>
+        <i class="ti ti-calendar" style="color:#CCD0CF;"></i> <span>Sesiones cronológicas</span>
       </span>
       <div style="display:flex; gap:8px; align-items:center;">
         <button type="button" class="xp-mini-btn" onclick="expandirTodasLasSesiones(true)" title="Ver todas las series de todas las sesiones">
@@ -950,7 +950,7 @@ async function iniciarAnalisisCronologiaIA() {
       icon: 'warning',
       title: 'Selecciona un Atleta',
       text: 'Debes elegir a qué atleta pertenecen los entrenamientos a importar.',
-      confirmButtonColor: '#8a2be2'
+      confirmButtonColor: '#9BA8AB'
     });
     return;
   }
@@ -960,7 +960,7 @@ async function iniciarAnalisisCronologiaIA() {
       icon: 'warning',
       title: 'Selecciona un Archivo',
       text: 'Adjunta un archivo de Excel, Word o PDF para que la IA lo analice.',
-      confirmButtonColor: '#8a2be2'
+      confirmButtonColor: '#9BA8AB'
     });
     return;
   }
@@ -975,7 +975,7 @@ async function iniciarAnalisisCronologiaIA() {
     html: `
       <div style="font-size:0.88rem;color:#cbd5e1;line-height:1.5;">
         <p>Extrayendo texto y tablas del documento...</p>
-        <p style="color:#c4a3ff;margin-top:6px;">Reconstruyendo semanas, ejercicios, repeticiones y cargas cronológicas.</p>
+        <p style="color:#CCD0CF;margin-top:6px;">Reconstruyendo semanas, ejercicios, repeticiones y cargas cronológicas.</p>
       </div>
     `,
     allowOutsideClick: false,
@@ -1014,7 +1014,7 @@ async function iniciarAnalisisCronologiaIA() {
       icon: 'error',
       title: 'No se pudo analizar el archivo',
       text: err.message || 'Error de conexión con el servidor o la IA.',
-      confirmButtonColor: '#8a2be2'
+      confirmButtonColor: '#9BA8AB'
     });
   } finally {
     btn.disabled = false;
@@ -1074,7 +1074,7 @@ function renderStagingModal(data) {
         ejHtml += `
           <div class="xp-ej-item">
             <div class="xp-ej-head">
-              <span class="xp-ej-name"><i class="ti ti-barbell" style="color:#c4a3ff;"></i> ${escapeHtml(ej.nombre_detectado)}</span>
+              <span class="xp-ej-name"><i class="ti ti-barbell" style="color:#CCD0CF;"></i> ${escapeHtml(ej.nombre_detectado)}</span>
               <div style="display:flex;align-items:center;gap:6px;">
                 <span class="xp-ej-unit-tag" style="font-size:0.65rem;background:rgba(56,189,248,0.15);color:#38bdf8;padding:2px 6px;border-radius:4px;font-weight:700;text-transform:uppercase;">${escapeHtml(ej.unidad_carga || 'kg')}</span>
                 ${badge}
@@ -1096,7 +1096,7 @@ function renderStagingModal(data) {
           <div style="display:flex;align-items:center;gap:10px;">
             <span class="xp-session-title">${escapeHtml(s.rutina_nombre || 'Entrenamiento')}</span>
             <span style="font-size:0.7rem;background:rgba(255,255,255,0.07);padding:2px 8px;border-radius:6px;color:#94a3b8;font-weight:600;">${(s.ejercicios || []).length} ej.</span>
-            <i class="ti ti-chevron-down" id="sesChevron_${sIdx}" style="font-size:0.9rem;color:#c4a3ff;transition:transform .2s;transform:rotate(-90deg);"></i>
+            <i class="ti ti-chevron-down" id="sesChevron_${sIdx}" style="font-size:0.9rem;color:#CCD0CF;transition:transform .2s;transform:rotate(-90deg);"></i>
           </div>
         </div>
         <div class="xp-session-exercises" id="sesBody_${sIdx}" style="display:none;">
@@ -1243,7 +1243,7 @@ function cancelarYVolverACargar() {
   const dz = document.getElementById('xpImportDropzone');
   if (titleEl) titleEl.textContent = 'Arrastra tu archivo aquí o haz clic para seleccionarlo';
   if (subEl) subEl.textContent = 'Soporta tablas en Excel (.xlsx), rutinas en Word (.docx) o documentos en PDF';
-  if (dz) dz.style.borderColor = 'rgba(138, 43, 226, 0.4)';
+  if (dz) dz.style.borderColor = 'rgba(155, 168, 171, 0.4)';
 
   if (typeof Swal !== 'undefined') {
     Swal.fire({
@@ -1307,13 +1307,13 @@ async function confirmarGuardadoCronologia() {
       html: `
         <div style="font-size:0.9rem;color:#cbd5e1;line-height:1.5;">
           <p>${escapeHtml(data.msg)}</p>
-          <p style="margin-top:8px;color:#c4a3ff;">El calendario y las gráficas del atleta han sido actualizados con los nuevos datos históricos.</p>
+          <p style="margin-top:8px;color:#CCD0CF;">El calendario y las gráficas del atleta han sido actualizados con los nuevos datos históricos.</p>
         </div>
       `,
       showCancelButton: !window.XP_TOOLS_ES_ADMIN,
       confirmButtonText: window.XP_TOOLS_ES_ADMIN ? 'Aceptar' : '<i class="ti ti-user"></i> Ver Perfil del Atleta',
       cancelButtonText: 'Aceptar',
-      confirmButtonColor: '#8a2be2'
+      confirmButtonColor: '#9BA8AB'
     }).then(r => {
       if (r.isConfirmed && !window.XP_TOOLS_ES_ADMIN && clienteIdGuardado) {
         window.location.href = `${window.APP || ''}/entrenador/perfil-cliente?id=${encodeURIComponent(clienteIdGuardado)}`;
@@ -1323,7 +1323,7 @@ async function confirmarGuardadoCronologia() {
     document.getElementById('formImportadorHistorial').reset();
     document.getElementById('xpDropzoneTitle').textContent = 'Arrastra tu archivo aquí o haz clic para seleccionarlo';
     document.getElementById('xpDropzoneSubtitle').textContent = 'Soporta tablas en Excel (.xlsx), rutinas en Word (.docx) o documentos en PDF';
-    document.getElementById('xpImportDropzone').style.borderColor = 'rgba(138, 43, 226, 0.4)';
+    document.getElementById('xpImportDropzone').style.borderColor = 'rgba(155, 168, 171, 0.4)';
     currentImportStaging = null;
 
   } catch (err) {
@@ -1332,7 +1332,7 @@ async function confirmarGuardadoCronologia() {
       icon: 'error',
       title: 'Error al Guardar',
       text: err.message || 'No se pudo guardar la información en la base de datos.',
-      confirmButtonColor: '#8a2be2'
+      confirmButtonColor: '#9BA8AB'
     });
   } finally {
     btn.disabled = false;

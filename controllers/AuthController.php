@@ -203,12 +203,12 @@ function authApiEnviarCodigoEmail(): void {
     unset($_SESSION['reg_email_verified']);
 
     $body = '
-      <div style="font-family:Inter,Arial,sans-serif;background:#0b0b12;color:#f4f4f5;padding:28px;border-radius:16px;max-width:480px;margin:0 auto;border:1px solid #2b2142;">
-        <h2 style="margin:0 0 10px;color:#c084fc;font-size:20px;">Verifica tu correo en Atlas Fit</h2>
+      <div style="font-family:Inter,Arial,sans-serif;background:#0b0b12;color:#f4f4f5;padding:28px;border-radius:16px;max-width:480px;margin:0 auto;border:1px solid #253745;">
+        <h2 style="margin:0 0 10px;color:#CCD0CF;font-size:20px;">Verifica tu correo en Atlas Fit</h2>
         <p style="margin:0 0 16px;color:#cbd5e1;font-size:14px;line-height:1.5;">
           Ingresa este código de 6 dígitos en la pantalla de registro para confirmar que este correo es real y te pertenece:
         </p>
-        <div style="background:#171226;border:1px solid #7c3aed;border-radius:12px;padding:16px;text-align:center;font-size:30px;font-weight:800;letter-spacing:8px;color:#ffffff;margin-bottom:16px;">
+        <div style="background:#11212D;border:1px solid #9BA8AB;border-radius:12px;padding:16px;text-align:center;font-size:30px;font-weight:800;letter-spacing:8px;color:#06141B;margin-bottom:16px;">
           ' . e($otp) . '
         </div>
         <p style="margin:0;color:#94a3b8;font-size:12px;">
@@ -495,7 +495,7 @@ function authDoRegistro(): void {
                         'titulo'         => $mTitulo,
                         'categoria'      => sanitizeInput($decoded['categoria'] ?? 'general', 50),
                         'icono'          => sanitizeInput($decoded['icono'] ?? 'ti-target', 50),
-                        'color'          => sanitizeInput($decoded['color'] ?? '#8a2be2', 30),
+                        'color'          => sanitizeInput($decoded['color'] ?? '#9BA8AB', 30),
                         'subnivel'       => $subnivel,
                         'custom_texto'   => $customTexto,
                         'omitido'        => false,
@@ -510,7 +510,7 @@ function authDoRegistro(): void {
                             'titulo'         => $metas[0],
                             'categoria'      => 'general',
                             'icono'          => 'ti-target',
-                            'color'          => '#8a2be2',
+                            'color'          => '#9BA8AB',
                             'subnivel'       => null,
                             'custom_texto'   => null,
                             'omitido'        => false,
@@ -527,7 +527,7 @@ function authDoRegistro(): void {
                     'titulo'         => $metas[0],
                     'categoria'      => 'general',
                     'icono'          => 'ti-target',
-                    'color'          => '#8a2be2',
+                    'color'          => '#9BA8AB',
                     'subnivel'       => null,
                     'custom_texto'   => null,
                     'omitido'        => false,
@@ -799,7 +799,7 @@ function authDoRegistro(): void {
                         $cat = $stCat->fetch(\PDO::FETCH_ASSOC);
                         $objId = $cat['id'] ?? null;
                         $icono = $cat['icono'] ?? 'ti-target';
-                        $color = $cat['color'] ?? '#8a2be2';
+                        $color = $cat['color'] ?? '#9BA8AB';
 
                         if (!$objId) {
                             $insCat = $db->prepare("INSERT INTO objetivos_catalogo (nombre, icono, color) VALUES (?, ?, ?)");

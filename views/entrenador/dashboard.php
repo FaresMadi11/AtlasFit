@@ -106,10 +106,10 @@
   display: flex; align-items: center; gap: 8px;
   font-size: 1.05rem; font-weight: 700; color: #fff; letter-spacing: 0.5px;
 }
-.t-header-left i { font-size: 1.35rem; color: var(--text-purple, #b388ff); }
+.t-header-left i { font-size: 1.35rem; color: var(--text-purple, #B5C0C3); }
 .t-header-right { display: flex; align-items: center; gap: 8px; }
 .t-chevron {
-  font-size: 1.3rem; color: var(--text-purple, #b388ff);
+  font-size: 1.3rem; color: var(--text-purple, #B5C0C3);
   transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 #tiendaSection.open .t-chevron {
@@ -133,8 +133,8 @@
   gap: 8px;
   margin-bottom: 14px;
   padding: 10px 12px;
-  background: rgba(138, 43, 226, 0.12);
-  border: 1px solid rgba(168, 85, 247, 0.35);
+  background: rgba(155, 168, 171, 0.12);
+  border: 1px solid rgba(155, 168, 171, 0.35);
   border-radius: 14px;
 }
 .tienda-name-edit-bar.is-visible {
@@ -154,15 +154,15 @@
   outline: none;
 }
 .tienda-name-input:focus {
-  border-color: #a855f7;
+  border-color: #B5C0C3;
 }
 .tienda-name-save-btn {
   height: 36px;
   padding: 0 14px;
   border-radius: 10px;
   border: none;
-  background: linear-gradient(135deg, #8a2be2, #6d28d9);
-  color: #fff;
+  background: linear-gradient(135deg, #9BA8AB, #9BA8AB);
+  color: #06141B;
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
@@ -188,8 +188,8 @@
   border: none; background: transparent; letter-spacing: 0.5px;
 }
 .t-filter-btn.active {
-  background: var(--accent-primary, #8a2be2); color: var(--btn-text, #fff); font-weight: 700;
-  box-shadow: 0 2px 10px rgba(138,43,226,0.35);
+  background: var(--accent-primary, #9BA8AB); color: var(--btn-text, #fff); font-weight: 700;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
 }
 
 .t-grid {
@@ -235,7 +235,7 @@
 .t-card-glass::before {
   content: ""; position: absolute; inset: -60px; z-index: -1;
   background: radial-gradient(circle at 30% 20%, rgba(120, 170, 255, 0.3), transparent 45%),
-              radial-gradient(circle at 70% 80%, rgba(160, 90, 255, 0.25), transparent 50%);
+              radial-gradient(circle at 70% 80%, rgba(155, 168, 171, 0.25), transparent 50%);
   filter: blur(18px); opacity: 0; transition: opacity 250ms ease;
 }
 @media (hover: hover) {
@@ -263,7 +263,7 @@
 
 /* Botones modo edición */
 .t-grid.edit-mode .edit-overlay-btns { display: flex; }
-.t-grid.edit-mode .t-card { border-color: rgba(139, 92, 246, 0.4); }
+.t-grid.edit-mode .t-card { border-color: rgba(155, 168, 171, 0.4); }
 .edit-overlay-btns {
   position: absolute; top: 0; left: 0; width: 100%; height: 100%;
   background: rgba(0,0,0,0.7); display: none; z-index: 20;
@@ -439,7 +439,7 @@
   <div class="fab-options" id="fabOptions" aria-hidden="true">
     <a href="<?= APP_URL ?>/entrenador/registrar-cliente"
        class="fab-option" id="fabOpt1"
-       style="--opt-color:#8B5CF6" title="Nuevo Atleta">
+       style="--opt-color:#9BA8AB" title="Nuevo Atleta">
       <i class="ti ti-user-plus"></i>
       <span class="fab-label">Nuevo Atleta</span>
     </a>
@@ -486,8 +486,8 @@ a.dash-stat-card {
   cursor: pointer;
 }
 a.dash-stat-card:hover {
-  border-color: rgba(139,92,246,.35);
-  background: rgba(139,92,246,.05);
+  border-color: rgba(155, 168, 171, .35);
+  background: rgba(155, 168, 171, .05);
   transform: translateY(-2px);
 }
 @keyframes pulse-badge {
@@ -514,23 +514,23 @@ a.dash-stat-card:hover {
   width: 56px; height: 56px;
   border-radius: 16px; /* Forma cuadrada redondeada */
   border: none;
-  background: #8B5CF6; /* Moradito del nav bar */
-  color: #FFFFFF; /* Ícono + en blanco puro */
+  background: #9BA8AB; /* Moradito del nav bar */
+  color: #06141B; /* Ícono + en blanco puro */
   font-size: 1.5rem;
   display: grid; place-items: center;
   cursor: pointer;
-  box-shadow: 0 8px 16px rgba(139, 92, 246, 0.4) !important;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.32) !important;
   transition: transform .25s cubic-bezier(.4,0,.2,1),
               background .2s, box-shadow .2s, opacity .2s;
 }
 .fab-main:hover, .fab-main:active {
   transform: scale(1.05) translateY(-2px);
-  background: #7c3aed; /* Un tono ligeramente más oscuro */
-  box-shadow: 0 12px 24px rgba(139, 92, 246, 0.5) !important;
+  background: #9BA8AB; /* Un tono ligeramente más oscuro */
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.32) !important;
 }
 .fab-main.is-open {
   transform: rotate(45deg) scale(1.05);
-  background: #7c3aed;
+  background: #9BA8AB;
 }
 
 /* ── FAB ICON ────────────────────────────────────────────── */

@@ -77,12 +77,12 @@ require __DIR__ . "/../layout/header.php";
   font-size: .9rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(139,92,246,.4);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
   transition: filter var(--trans), transform var(--trans), box-shadow var(--trans);
   font-family: inherit;
   white-space: nowrap;
 }
-.cr-btn-save:hover  { filter: brightness(1.12); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(139,92,246,.5); }
+.cr-btn-save:hover  { filter: brightness(1.12); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32); }
 .cr-btn-save:active { filter: brightness(.95); transform: translateY(0); }
 .cr-btn-save:disabled { opacity: .6; cursor: not-allowed; }
 
@@ -118,13 +118,23 @@ require __DIR__ . "/../layout/header.php";
   border: 1px solid var(--input-border);
   color: var(--text);
   border-radius: 12px;
-  padding: 12px 14px;
-  font-size: .9rem;
-  resize: vertical;
-  min-height: 80px;
+  padding: 9px 14px;
+  font-size: .88rem;
+  line-height: 1.4;
+  resize: none;
+  min-height: 40px;
+  height: 40px;
+  overflow-y: hidden;
   outline: none;
   font-family: inherit;
   transition: border-color var(--trans);
+}
+.cr-desc-plantilla-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
 }
 .cr-textarea:focus { border-color: var(--accent); }
 /* Glassmorphism para el form container */
@@ -210,9 +220,9 @@ require __DIR__ . "/../layout/header.php";
   transition: background var(--trans);
 }
 .cr-select-option:last-child { border-bottom: none; }
-.cr-select-option:hover { background: rgba(139,92,246,0.15); }
+.cr-select-option:hover { background: rgba(155, 168, 171, 0.15); }
 .cr-select-option.selected {
-  background: rgba(139,92,246,0.25);
+  background: rgba(155, 168, 171, 0.25);
   color: #fff;
   font-weight: 700;
 }
@@ -277,16 +287,24 @@ require __DIR__ . "/../layout/header.php";
 }
 .cr-days-legend {
   display: flex;
-  gap: 12px;
+  align-items: center;
+  gap: 8px 14px;
   font-size: 0.73rem;
   color: #9ca3af;
-  margin-top: 8px;
+  margin-top: 10px;
   flex-wrap: wrap;
 }
+.cr-days-legend-avail {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: nowrap;
+}
 .cr-days-legend-item {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 5px;
+  white-space: nowrap;
 }
 .cr-days-legend-dot {
   width: 9px;
@@ -337,8 +355,8 @@ require __DIR__ . "/../layout/header.php";
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(139,92,246,.15);
-  border: 1.5px solid rgba(139,92,246,.35);
+  background: rgba(155, 168, 171, .15);
+  border: 1.5px solid rgba(155, 168, 171, .35);
   display: grid;
   place-items: center;
   font-size: 1.15rem;
@@ -448,14 +466,14 @@ require __DIR__ . "/../layout/header.php";
   color: var(--text);
 }
 .impl-chip.active {
-  background: rgba(139,92,246,0.18);
-  border-color: rgba(139,92,246,0.45);
+  background: rgba(155, 168, 171, 0.18);
+  border-color: rgba(155, 168, 171, 0.45);
   color: var(--accent-light);
 }
 .impl-chip.active[data-impl="mancuerna"] {
-  background: rgba(168,85,247,0.18);
-  border-color: rgba(168,85,247,0.5);
-  color: #c084fc;
+  background: rgba(155, 168, 171, 0.18);
+  border-color: rgba(155, 168, 171, 0.5);
+  color: #CCD0CF;
 }
 .impl-chip.active[data-impl="sin_peso"] {
   background: rgba(34,197,94,0.15);
@@ -517,7 +535,7 @@ require __DIR__ . "/../layout/header.php";
 /* Dumbbell hint */
 .dumbbell-hint {
   font-size: 0.62rem;
-  color: #c084fc;
+  color: #CCD0CF;
   font-weight: 700;
   display: block;
   text-align: center;
@@ -570,8 +588,8 @@ require __DIR__ . "/../layout/header.php";
   font-size: .58rem;
   padding: 1px 4px;
   border-radius: 4px;
-  background: rgba(139,92,246,.25);
-  color: #c4b5fd;
+  background: rgba(155, 168, 171, .25);
+  color: #CCD0CF;
   font-weight: 800;
 }
 .ex-block.rir-disabled .rir-status-pill {
@@ -614,7 +632,7 @@ require __DIR__ . "/../layout/header.php";
   justify-self: center;
 }
 .set-badge:active { transform: scale(.92); }
-.set-badge[data-type="normal"]        { background:rgba(139,92,246,.14); color:#a78bfa; border-color:rgba(139,92,246,.35); }
+.set-badge[data-type="normal"]        { background:rgba(155, 168, 171, .14); color:#B5C0C3; border-color:rgba(155, 168, 171, .35); }
 .set-badge[data-type="calentamiento"] { background:rgba(251,191,36,.14); color:#fbbf24; border-color:rgba(251,191,36,.35); }
 .set-badge[data-type="fallo"]         { background:rgba(248,113,113,.14); color:#f87171; border-color:rgba(248,113,113,.35); }
 .set-badge[data-type="drop"]          { background:rgba(96,165,250,.14); color:#60a5fa; border-color:rgba(96,165,250,.35); }
@@ -646,8 +664,8 @@ require __DIR__ . "/../layout/header.php";
   width: calc(100% - 28px);
   margin: 10px 14px 14px;
   min-height: 44px;
-  background: rgba(139,92,246,.06);
-  border: 1.5px dashed rgba(139,92,246,.35);
+  background: rgba(155, 168, 171, .06);
+  border: 1.5px dashed rgba(155, 168, 171, .35);
   border-radius: 12px;
   color: var(--accent-light);
   font-size: .85rem;
@@ -657,7 +675,7 @@ require __DIR__ . "/../layout/header.php";
   transition: background var(--trans), border var(--trans);
 }
 .btn-add-set:hover {
-  background: rgba(139,92,246,.14);
+  background: rgba(155, 168, 171, .14);
   border-style: solid;
   border-color: var(--accent);
 }
@@ -682,7 +700,7 @@ require __DIR__ . "/../layout/header.php";
   margin-top: 8px;
 }
 .btn-add-exercise-global:hover {
-  background: rgba(139,92,246,.1);
+  background: rgba(155, 168, 171, .1);
   border-style: solid;
   transform: translateY(-1px);
 }
@@ -828,7 +846,7 @@ require __DIR__ . "/../layout/header.php";
   white-space: nowrap;
   flex-shrink: 0;
 }
-.cats-btn-back-inner:hover { background: rgba(139,92,246,.14); color: var(--accent); }
+.cats-btn-back-inner:hover { background: rgba(155, 168, 171, .14); color: var(--accent); }
 .cats-header-title {
   flex: 1;
   font-size: .95rem;
@@ -905,7 +923,7 @@ require __DIR__ . "/../layout/header.php";
   min-height: 56px;
   position: relative;
 }
-.cat-card:hover  { background: rgba(139,92,246,.12); border-color: rgba(139,92,246,.4); }
+.cat-card:hover  { background: rgba(155, 168, 171, .12); border-color: rgba(155, 168, 171, .4); }
 .cat-card:active { transform: scale(.97); }
 /* Chevron indicator */
 .cat-card::after {
@@ -961,7 +979,7 @@ require __DIR__ . "/../layout/header.php";
 /* Estado: seleccionado */
 .ex-list-item.selected {
   border-color: var(--accent);
-  background: rgba(139,92,246,.1);
+  background: rgba(155, 168, 171, .1);
 }
 .ex-list-item.selected .ex-li-check {
   opacity: 1;
@@ -975,8 +993,8 @@ require __DIR__ . "/../layout/header.php";
   border-radius: 50%;
   flex-shrink: 0;
   overflow: hidden;
-  background: rgba(139,92,246,.15);
-  border: 1.5px solid rgba(139,92,246,.25);
+  background: rgba(155, 168, 171, .15);
+  border: 1.5px solid rgba(155, 168, 171, .25);
   display: grid;
   place-items: center;
   font-size: 1.15rem;
@@ -1061,7 +1079,7 @@ require __DIR__ . "/../layout/header.php";
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
-  box-shadow: 0 6px 24px rgba(139,92,246,.45);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
   transition: filter var(--trans), transform var(--trans);
 }
 .cats-btn-confirm:hover  { filter: brightness(1.1); transform: translateY(-1px); }
@@ -1076,7 +1094,7 @@ require __DIR__ . "/../layout/header.php";
 
 /* ── Drag-to-reorder ── */
 .ex-block.dragging    { opacity: .5; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
-.ex-block.drag-over   { border-color: var(--accent-light); background: rgba(139,92,246,.08); }
+.ex-block.drag-over   { border-color: var(--accent-light); background: rgba(155, 168, 171, .08); }
 
 /* ── Spinner ── */
 @keyframes cr-spin { to { transform: rotate(360deg); } }
@@ -1142,9 +1160,9 @@ require __DIR__ . "/../layout/header.php";
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(138, 43, 226, 0.12);
-  border: 1px solid rgba(138, 43, 226, 0.32);
-  color: #d8b4fe;
+  background: rgba(155, 168, 171, 0.12);
+  border: 1px solid rgba(155, 168, 171, 0.32);
+  color: #CCD0CF;
   padding: 5px 13px;
   border-radius: 20px;
   font-size: 0.82rem;
@@ -1155,16 +1173,16 @@ require __DIR__ . "/../layout/header.php";
   user-select: none;
 }
 .btn-plantilla-action:hover {
-  background: rgba(138, 43, 226, 0.2);
-  border-color: rgba(138, 43, 226, 0.5);
-  color: #f3e8ff;
+  background: rgba(155, 168, 171, 0.2);
+  border-color: rgba(155, 168, 171, 0.5);
+  color: #E2E8E9;
   transform: translateY(-1px);
 }
 .btn-plantilla-action.is-dirty {
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(139, 92, 246, 0.35));
-  border-color: rgba(168, 85, 247, 0.6);
+  background: linear-gradient(135deg, rgba(155, 168, 171, 0.25), rgba(155, 168, 171, 0.35));
+  border-color: rgba(155, 168, 171, 0.6);
   color: #ffffff;
-  box-shadow: 0 2px 10px rgba(138, 43, 226, 0.3);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
 }
 
 .canvas-header-bar {
@@ -1417,7 +1435,7 @@ require __DIR__ . "/../layout/header.php";
 }
 .plantilla-card-item:hover {
   background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(139, 92, 246, 0.3);
+  border-color: rgba(155, 168, 171, 0.3);
 }
 .plantilla-chip-tag {
   background: rgba(255, 255, 255, 0.05);
@@ -1454,7 +1472,7 @@ require __DIR__ . "/../layout/header.php";
 }
 .set-wheel-trigger:hover {
   border-color: var(--accent);
-  background: rgba(139, 92, 246, 0.08);
+  background: rgba(155, 168, 171, 0.08);
 }
 .set-wheel-trigger:active {
   transform: scale(0.96);
@@ -1497,13 +1515,13 @@ require __DIR__ . "/../layout/header.php";
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #a78bfa;
+  color: #B5C0C3;
 }
 .wheel-dual-container {
   position: relative !important;
   height: 140px !important;
   background: rgba(9, 6, 17, 0.94) !important;
-  border: 1px solid rgba(138, 43, 226, 0.35) !important;
+  border: 1px solid rgba(155, 168, 171, 0.35) !important;
   border-radius: 16px !important;
   overflow: hidden !important;
   margin: 0 16px 14px !important;
@@ -1522,9 +1540,9 @@ require __DIR__ . "/../layout/header.php";
   border-radius: 10px !important;
   pointer-events: none !important;
   z-index: 2 !important;
-  box-shadow: 0 0 18px rgba(138, 43, 226, 0.25) !important;
-  background: rgba(138, 43, 226, 0.16) !important;
-  border: 1.5px solid rgba(179, 136, 255, 0.45) !important;
+  box-shadow: none;
+  background: rgba(155, 168, 171, 0.16) !important;
+  border: 1.5px solid rgba(155, 168, 171, 0.45) !important;
 }
 .wheel-dual-container .wheel-column {
   height: 140px !important;
@@ -1554,7 +1572,7 @@ require __DIR__ . "/../layout/header.php";
   color: #ffffff !important;
   font-weight: 800 !important;
   font-size: 1.25rem !important;
-  text-shadow: 0 0 12px rgba(179, 136, 255, 0.75) !important;
+  text-shadow: none!important;
 }
 .wheel-picker-footer {
   display: flex;
@@ -1586,9 +1604,9 @@ require __DIR__ . "/../layout/header.php";
   flex: 1.2;
   padding: 12px 14px;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent, #8a2be2), #9d4edd);
+  background: linear-gradient(135deg, var(--accent, #9BA8AB), #B5C0C3);
   border: none;
-  color: #ffffff;
+  color: #06141B;
   font-weight: 800;
   font-size: 0.9rem;
   display: flex;
@@ -1596,13 +1614,13 @@ require __DIR__ . "/../layout/header.php";
   justify-content: center;
   gap: 6px;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(138, 43, 226, 0.4);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
   transition: all 0.18s ease;
   font-family: inherit;
 }
 .btn-wheel-done:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(138, 43, 226, 0.55);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
 }
 .btn-wheel-done:active {
   transform: scale(0.98);
@@ -1657,16 +1675,16 @@ require __DIR__ . "/../layout/header.php";
 
     <?php if (!empty($rutinaEditar)): ?>
     <!-- Forma de Edición (solo cuando se edita una rutina ya creada) -->
-    <div style="margin-bottom:18px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.25);border-radius:14px;padding:14px 16px;">
-      <label style="display:block;font-size:0.88rem;font-weight:700;color:#c4b5fd;margin-bottom:8px;">
+    <div style="margin-bottom:18px;background:rgba(155, 168, 171, 0.08);border:1px solid rgba(155, 168, 171, 0.25);border-radius:14px;padding:14px 16px;">
+      <label style="display:block;font-size:0.88rem;font-weight:700;color:#CCD0CF;margin-bottom:8px;">
         <i class="ti ti-adjustments-horizontal"></i> ¿Forma de edición?
       </label>
       <div style="display:flex;gap:18px;align-items:center;">
         <label style="display:flex;align-items:center;gap:6px;font-size:0.88rem;color:#e2e8f0;cursor:pointer;">
-          <input type="radio" name="forma_edicion" id="formaEdicionTemporal" value="temporal" checked style="accent-color:#8b5cf6;width:17px;height:17px;"> Solo por hoy
+          <input type="radio" name="forma_edicion" id="formaEdicionTemporal" value="temporal" checked style="accent-color:#9BA8AB;width:17px;height:17px;"> Solo por hoy
         </label>
         <label style="display:flex;align-items:center;gap:6px;font-size:0.88rem;color:#e2e8f0;cursor:pointer;">
-          <input type="radio" name="forma_edicion" id="formaEdicionPermanente" value="permanente" style="accent-color:#8b5cf6;width:17px;height:17px;"> Permanente
+          <input type="radio" name="forma_edicion" id="formaEdicionPermanente" value="permanente" style="accent-color:#9BA8AB;width:17px;height:17px;"> Permanente
         </label>
       </div>
     </div>
@@ -1713,20 +1731,32 @@ require __DIR__ . "/../layout/header.php";
           <?php endforeach; ?>
         </div>
         <div class="cr-days-legend">
+          <div class="cr-days-legend-avail">
+            <div class="cr-days-legend-item"><span class="cr-days-legend-dot" style="background:#f87171"></span> Falta Programar</div>
+            <div class="cr-days-legend-item"><span class="cr-days-legend-dot" style="background:#38bdf8"></span> Descanso</div>
+          </div>
           <div class="cr-days-legend-item"><span class="cr-days-legend-dot" style="background:#34d399"></span> Con Rutina (Ocupado)</div>
-          <div class="cr-days-legend-item"><span class="cr-days-legend-dot" style="background:#f87171"></span> Falta Programar</div>
-          <div class="cr-days-legend-item"><span class="cr-days-legend-dot" style="background:#38bdf8"></span> Descanso</div>
         </div>
       </div>
       
       <div>
         <label class="cr-label-text">Descripción (opcional)</label>
-        <textarea id="rutinaDesc" class="cr-textarea" placeholder="Notas generales sobre la rutina..."></textarea>
+        <textarea id="rutinaDesc" class="cr-textarea" rows="1" oninput="autoGrowDescTextarea(this)" placeholder="Notas generales sobre la rutina..."></textarea>
+        <div class="cr-desc-plantilla-row">
+          <button type="button" id="btnCargarPlantilla" class="btn-plantilla-action" onclick="abrirSheetPlantillas()" title="Cargar una plantilla guardada">
+            <i class="ti ti-folder-open"></i>
+            <span>Cargar plantilla</span>
+          </button>
+          <button type="button" id="btnGuardarPlantilla" class="btn-plantilla-action is-dirty" style="display:none;" onclick="guardarComoPlantilla()" title="Guardar rutina actual como plantilla en tu catálogo">
+            <i class="ti ti-device-floppy"></i>
+            <span>Guardar plantilla</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Barra superior de ejercicios con contador, suiche Cardio y Cargar / Guardar Plantilla -->
+  <!-- Barra superior de ejercicios con contador y suiche Cardio -->
   <div class="canvas-header-bar" id="canvasHeaderBar">
     <span class="canvas-ex-count-badge" id="canvasExCount">Ejercicios</span>
     <div class="canvas-header-actions">
@@ -1734,14 +1764,6 @@ require __DIR__ . "/../layout/header.php";
         <i class="ti ti-run"></i>
         <span>Cardio</span>
         <span class="cr-cardio-switch"><span class="cr-cardio-knob"></span></span>
-      </button>
-      <button type="button" id="btnCargarPlantilla" class="btn-plantilla-action" onclick="abrirSheetPlantillas()" title="Cargar una plantilla guardada">
-        <i class="ti ti-folder-open"></i>
-        <span>Cargar plantilla</span>
-      </button>
-      <button type="button" id="btnGuardarPlantilla" class="btn-plantilla-action is-dirty" onclick="guardarComoPlantilla()" title="Guardar rutina actual como plantilla en tu catálogo">
-        <i class="ti ti-device-floppy"></i>
-        <span>Guardar plantilla</span>
       </button>
     </div>
   </div>
@@ -1895,7 +1917,7 @@ require __DIR__ . "/../layout/header.php";
     </div>
   </div>
   <div class="bs-item" onclick="setSerieType('normal')" role="button" tabindex="0">
-    <span class="bs-badge-pill" style="background:rgba(139,92,246,.18);color:#a78bfa" aria-hidden="true">1</span>
+    <span class="bs-badge-pill" style="background:rgba(155, 168, 171, .18);color:#B5C0C3" aria-hidden="true">1</span>
     <div>
       <div style="font-weight:700">Normal</div>
       <div style="font-size:.75rem;color:var(--muted);margin-top:2px">Serie estándar con reps y peso</div>
@@ -3403,15 +3425,21 @@ function initDragHandlers(block) {
 let sortableCompacto = null;
 let eliminadosEnReordenar = [];
 
+function autoGrowDescTextarea(el) {
+  if (!el) return;
+  el.style.height = 'auto';
+  el.style.height = Math.max(40, el.scrollHeight) + 'px';
+}
+
 function updateCanvasHeader() {
   const bar = document.getElementById('canvasHeaderBar');
   const countEl = document.getElementById('canvasExCount');
   const blocks = document.querySelectorAll('#exerciseCanvas .ex-block');
-  if (!bar) return;
-  bar.style.display = 'flex';
+  if (bar) bar.style.display = 'flex';
   if (countEl) {
     countEl.textContent = blocks.length > 0 ? `Ejercicios (${blocks.length})` : 'Ejercicios';
   }
+  actualizarBotonPlantilla();
 }
 
 function startReorder() {
@@ -3783,12 +3811,11 @@ let plantillaEstado = 'plantillas'; // 'plantillas' | 'guardar'
 window._catalogoPlantillasCache = [];
 
 function actualizarBotonPlantilla(nuevoEstado) {
-  // Tenemos dos botones dedicados: #btnCargarPlantilla y #btnGuardarPlantilla.
-  // Mantenemos esta función para compatibilidad con eventos del canvas.
   const btnGuardar = document.getElementById('btnGuardarPlantilla');
   if (btnGuardar) {
     const hasExercises = document.querySelectorAll('#exerciseCanvas .ex-block').length > 0;
     btnGuardar.classList.toggle('is-dirty', hasExercises);
+    btnGuardar.style.display = hasExercises ? 'inline-flex' : 'none';
   }
 }
 
@@ -3802,7 +3829,7 @@ async function abrirSheetPlantillas() {
   if (!container) return;
 
   container.innerHTML = `
-    <div style="text-align:center; padding:32px 10px; color:#a78bfa;">
+    <div style="text-align:center; padding:32px 10px; color:#B5C0C3;">
       <i class="ti ti-loader-2 cr-spin" style="font-size:1.8rem;"></i>
       <div style="margin-top:8px; font-size:0.85rem; color:#94a3b8;">Cargando tus plantillas...</div>
     </div>
@@ -3882,7 +3909,7 @@ function renderPlantillasList(plantillas) {
         </div>
 
         <button type="button" onclick="cargarPlantillaEnRutina(${p.id})"
-                style="width:100%; display:inline-flex; align-items:center; justify-content:center; gap:6px; background:linear-gradient(135deg,#8b5cf6,#7c3aed); border:none; color:#fff; padding:7px 14px; border-radius:10px; font-size:0.82rem; font-weight:700; cursor:pointer;">
+                style="width:100%; display:inline-flex; align-items:center; justify-content:center; gap:6px; background:linear-gradient(135deg,#9BA8AB,#9BA8AB); border:none; color:#06141B; padding:7px 14px; border-radius:10px; font-size:0.82rem; font-weight:700; cursor:pointer;">
           <i class="ti ti-download"></i> Cargar en la rutina
         </button>
       </div>
@@ -3945,7 +3972,7 @@ function cargarPlantillaEnRutina(id) {
       showCancelButton: true,
       confirmButtonText: 'Sí, cargar',
       cancelButtonText: 'Cancelar',
-      confirmButtonColor: '#8b5cf6',
+      confirmButtonColor: '#9BA8AB',
       cancelButtonColor: '#475569',
       background: '#12121a',
       color: '#ffffff',
@@ -4000,7 +4027,7 @@ async function guardarComoPlantilla() {
         icon: 'warning',
         title: 'Lienzo sin ejercicios',
         text: serializado.msg || 'Agrega al menos un ejercicio a la rutina para guardarla como plantilla.',
-        confirmButtonColor: '#8b5cf6',
+        confirmButtonColor: '#9BA8AB',
         background: '#12121a',
         color: '#ffffff'
       });
@@ -4020,7 +4047,7 @@ async function guardarComoPlantilla() {
     showCancelButton: true,
     confirmButtonText: 'Guardar plantilla',
     cancelButtonText: 'Cancelar',
-    confirmButtonColor: '#8b5cf6',
+    confirmButtonColor: '#9BA8AB',
     cancelButtonColor: '#475569',
     background: '#12121a',
     color: '#ffffff',
@@ -4084,7 +4111,7 @@ async function guardarComoPlantilla() {
             icon: 'info',
             title: 'Plantilla existente',
             text: data.msg || 'Ya existe una plantilla con estas características.',
-            confirmButtonColor: '#8b5cf6',
+            confirmButtonColor: '#9BA8AB',
             background: '#12121a',
             color: '#ffffff'
           });
@@ -4370,6 +4397,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const descInp = document.getElementById('rutinaDesc');
     if (descInp && RUTINA_EDITAR.descripcion) {
       descInp.value = RUTINA_EDITAR.descripcion;
+      autoGrowDescTextarea(descInp);
     }
     if (RUTINA_EDITAR.dias_semana) {
       const diasArr = String(RUTINA_EDITAR.dias_semana).split(',').map(s => parseInt(s.trim(), 10)).filter(n => n >= 1 && n <= 7);

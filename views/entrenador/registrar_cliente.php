@@ -37,8 +37,8 @@ require __DIR__ . '/../layout/header.php';
   text-decoration: none !important;
 }
 .reg-back-btn:hover {
-  background: rgba(138, 43, 226, 0.22) !important;
-  border-color: #8a2be2 !important;
+  background: rgba(155, 168, 171, 0.22) !important;
+  border-color: #9BA8AB !important;
   color: #ffffff !important;
   transform: translateX(-2px) !important;
 }
@@ -61,10 +61,10 @@ require __DIR__ . '/../layout/header.php';
   background: rgba(14, 13, 24, 0.82) !important;
   backdrop-filter: blur(20px) !important;
   -webkit-backdrop-filter: blur(20px) !important;
-  border: 1px solid rgba(138, 43, 226, 0.28) !important;
+  border: 1px solid rgba(155, 168, 171, 0.28) !important;
   border-radius: 24px !important;
   padding: 30px 26px !important;
-  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.65), 0 0 25px rgba(138, 43, 226, 0.12) !important;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.65) !important;
   position: relative !important;
   overflow: hidden !important;
 }
@@ -110,16 +110,16 @@ require __DIR__ . '/../layout/header.php';
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 .wizard-step-node.active .wizard-step-bubble {
-  border-color: #8a2be2 !important;
-  background: #8a2be2 !important;
-  color: #ffffff !important;
-  box-shadow: 0 0 16px rgba(138, 43, 226, 0.7) !important;
+  border-color: #9BA8AB !important;
+  background: #9BA8AB !important;
+  color: #06141B !important;
+  box-shadow: none;
   transform: scale(1.08) !important;
 }
 .wizard-step-node.completed .wizard-step-bubble {
-  border-color: #b388ff !important;
-  background: rgba(138, 43, 226, 0.25) !important;
-  color: #b388ff !important;
+  border-color: #B5C0C3 !important;
+  background: rgba(155, 168, 171, 0.25) !important;
+  color: #B5C0C3 !important;
 }
 .wizard-step-label {
   font-size: 0.7rem !important;
@@ -145,8 +145,8 @@ require __DIR__ . '/../layout/header.php';
 .wizard-bar-fill {
   height: 100% !important;
   width: 33.33% !important;
-  background: linear-gradient(90deg, #8a2be2, #b388ff) !important;
-  box-shadow: 0 0 12px rgba(138, 43, 226, 0.7) !important;
+  background: linear-gradient(90deg, #9BA8AB, #B5C0C3) !important;
+  box-shadow: none;
   border-radius: 999px !important;
   transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
@@ -189,8 +189,8 @@ require __DIR__ . '/../layout/header.php';
   position: relative !important;
 }
 .input-box-group:focus-within {
-  border-color: #8a2be2 !important;
-  box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.22) !important;
+  border-color: #9BA8AB !important;
+  box-shadow: 0 0 0 3px rgba(155, 168, 171, 0.22) !important;
 }
 .input-box-group label {
   font-size: 0.74rem !important;
@@ -308,7 +308,7 @@ require __DIR__ . '/../layout/header.php';
   position: relative !important;
   height: 120px !important;
   background: rgba(9, 6, 17, 0.88) !important;
-  border: 1px solid rgba(138, 43, 226, 0.3) !important;
+  border: 1px solid rgba(155, 168, 171, 0.3) !important;
   border-radius: 14px !important;
   display: grid !important;
   grid-template-columns: 1fr 1.15fr 1.25fr !important;
@@ -323,13 +323,13 @@ require __DIR__ . '/../layout/header.php';
   left: 6px !important;
   right: 6px !important;
   height: 40px !important;
-  border-top: 1px solid rgba(138, 43, 226, 0.45) !important;
-  border-bottom: 1px solid rgba(138, 43, 226, 0.45) !important;
-  background: rgba(138, 43, 226, 0.12) !important;
+  border-top: 1px solid rgba(155, 168, 171, 0.45) !important;
+  border-bottom: 1px solid rgba(155, 168, 171, 0.45) !important;
+  background: rgba(155, 168, 171, 0.12) !important;
   border-radius: 8px !important;
   pointer-events: none !important;
   z-index: 2 !important;
-  box-shadow: 0 0 16px rgba(138, 43, 226, 0.15) !important;
+  box-shadow: none;
 }
 .wheel-column {
   height: 120px !important;
@@ -361,13 +361,13 @@ require __DIR__ . '/../layout/header.php';
   color: #ffffff !important;
   font-weight: 700 !important;
   font-size: 1.05rem !important;
-  text-shadow: 0 0 10px rgba(179, 136, 255, 0.6) !important;
+  text-shadow: none!important;
 }
 
 /* ── Peso & Altura Cards (Paso 2) ── */
 .weight-card-wrap, .ruler-card-wrap {
   background: rgba(9, 6, 17, 0.88) !important;
-  border: 1px solid rgba(138, 43, 226, 0.28) !important;
+  border: 1px solid rgba(155, 168, 171, 0.28) !important;
   border-radius: 16px !important;
   padding: 16px 18px !important;
   box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.7) !important;
@@ -395,15 +395,15 @@ require __DIR__ . '/../layout/header.php';
 .weight-num, .ruler-num {
   font-size: 1.95rem !important;
   font-weight: 900 !important;
-  color: #b388ff !important;
+  color: #B5C0C3 !important;
   line-height: 1 !important;
   font-variant-numeric: tabular-nums !important;
-  text-shadow: 0 0 18px rgba(179, 136, 255, 0.55) !important;
+  text-shadow: none!important;
 }
 .weight-unit, .ruler-unit {
   font-size: 0.82rem !important;
   font-weight: 700 !important;
-  color: rgba(179, 136, 255, 0.85) !important;
+  color: rgba(155, 168, 171, 0.85) !important;
   text-transform: uppercase !important;
 }
 .weight-ctrls-row, .ruler-controls-row {
@@ -416,9 +416,9 @@ require __DIR__ . '/../layout/header.php';
   width: 38px !important;
   height: 38px !important;
   border-radius: 10px !important;
-  background: rgba(138, 43, 226, 0.15) !important;
-  border: 1px solid rgba(138, 43, 226, 0.35) !important;
-  color: #b388ff !important;
+  background: rgba(155, 168, 171, 0.15) !important;
+  border: 1px solid rgba(155, 168, 171, 0.35) !important;
+  color: #B5C0C3 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -428,7 +428,7 @@ require __DIR__ . '/../layout/header.php';
   transition: all 0.18s ease !important;
 }
 .weight-btn:hover, .ruler-step-btn:hover {
-  background: rgba(138, 43, 226, 0.3) !important;
+  background: rgba(155, 168, 171, 0.3) !important;
   color: #ffffff !important;
   transform: scale(1.06) !important;
 }
@@ -458,9 +458,9 @@ require __DIR__ . '/../layout/header.php';
   width: 22px !important;
   height: 22px !important;
   border-radius: 50% !important;
-  background: #b388ff !important;
+  background: #B5C0C3 !important;
   border: 2px solid #ffffff !important;
-  box-shadow: 0 0 12px rgba(179, 136, 255, 0.8) !important;
+  box-shadow: none;
   cursor: grab !important;
 }
 .ruler-scale {
@@ -471,8 +471,8 @@ require __DIR__ . '/../layout/header.php';
   box-sizing: border-box !important;
 }
 .ruler-tick { width: 1px !important; height: 6px !important; background: rgba(255,255,255,0.18) !important; }
-.ruler-tick.mid { height: 10px !important; background: rgba(179,136,255,0.5) !important; }
-.ruler-tick.major { height: 14px !important; background: #b388ff !important; width: 1.5px !important; }
+.ruler-tick.mid { height: 10px !important; background: rgba(155, 168, 171, 0.5) !important; }
+.ruler-tick.major { height: 14px !important; background: #B5C0C3 !important; width: 1.5px !important; }
 .ruler-legend {
   display: flex !important;
   justify-content: space-between !important;
@@ -508,14 +508,14 @@ require __DIR__ . '/../layout/header.php';
   min-height: 86px !important;
 }
 .goal-chip:hover {
-  border-color: rgba(138, 43, 226, 0.45) !important;
-  background: rgba(138, 43, 226, 0.08) !important;
+  border-color: rgba(155, 168, 171, 0.45) !important;
+  background: rgba(155, 168, 171, 0.08) !important;
   transform: translateY(-2px) !important;
 }
 .goal-chip.selected {
-  border-color: #8a2be2 !important;
-  background: rgba(138, 43, 226, 0.16) !important;
-  box-shadow: 0 0 20px rgba(138, 43, 226, 0.35) !important;
+  border-color: #9BA8AB !important;
+  background: rgba(155, 168, 171, 0.16) !important;
+  box-shadow: none;
 }
 .goal-chip-top {
   display: flex !important;
@@ -537,10 +537,10 @@ require __DIR__ . '/../layout/header.php';
   transition: all 0.2s ease !important;
 }
 .goal-chip.selected .goal-chip-check {
-  background: #8a2be2 !important;
-  border-color: #8a2be2 !important;
-  color: #ffffff !important;
-  box-shadow: 0 0 10px rgba(138, 43, 226, 0.6) !important;
+  background: #9BA8AB !important;
+  border-color: #9BA8AB !important;
+  color: #06141B !important;
+  box-shadow: none;
 }
 .goal-chip-title {
   font-size: 0.82rem !important;
@@ -563,13 +563,13 @@ require __DIR__ . '/../layout/header.php';
   gap: 4px !important;
 }
 .sublevel-card:hover {
-  border-color: rgba(138, 43, 226, 0.45) !important;
-  background: rgba(138, 43, 226, 0.08) !important;
+  border-color: rgba(155, 168, 171, 0.45) !important;
+  background: rgba(155, 168, 171, 0.08) !important;
 }
 .sublevel-card.active {
-  border-color: #8a2be2 !important;
-  background: rgba(138, 43, 226, 0.18) !important;
-  box-shadow: 0 0 16px rgba(138, 43, 226, 0.3) !important;
+  border-color: #9BA8AB !important;
+  background: rgba(155, 168, 171, 0.18) !important;
+  box-shadow: none;
 }
 .sublevel-card strong { font-size: 0.88rem !important; color: #ffffff !important; }
 .sublevel-card span { font-size: 0.72rem !important; color: #94a3b8 !important; line-height: 1.2 !important; }
@@ -582,21 +582,21 @@ require __DIR__ . '/../layout/header.php';
   gap: 8px !important;
   width: 100% !important;
   height: 50px !important;
-  background: linear-gradient(135deg, #8a2be2 0%, #7c3aed 100%) !important;
-  color: #ffffff !important;
+  background: linear-gradient(135deg, #9BA8AB 0%, #9BA8AB 100%) !important;
+  color: #06141B !important;
   border: none !important;
   border-radius: 14px !important;
   font-weight: 700 !important;
   font-size: 0.95rem !important;
   letter-spacing: 0.5px !important;
   cursor: pointer !important;
-  box-shadow: 0 0 20px rgba(138, 43, 226, 0.4) !important;
+  box-shadow: none;
   margin-top: 16px !important;
   transition: all 0.2s ease !important;
 }
 .btn-submit-wizard:hover {
   transform: translateY(-2px) !important;
-  box-shadow: 0 0 28px rgba(138, 43, 226, 0.6) !important;
+  box-shadow: none;
 }
 .btn-submit-wizard:disabled {
   opacity: 0.65 !important;
@@ -732,8 +732,8 @@ require __DIR__ . '/../layout/header.php';
         <!-- Drum Wheel Picker nativo para Fecha de Nacimiento -->
         <div class="input-box-group" style="padding-bottom:14px;" id="grp_fecha_nac">
           <div class="reg-date-top">
-            <label style="margin:0;"><i class="ti ti-calendar" style="color:#b388ff"></i> Fecha de Nacimiento</label>
-            <span style="font-size:0.75rem;color:#b388ff;font-weight:700;" id="lblFechaSeleccionada">15/06/2005</span>
+            <label style="margin:0;"><i class="ti ti-calendar" style="color:#B5C0C3"></i> Fecha de Nacimiento</label>
+            <span style="font-size:0.75rem;color:#B5C0C3;font-weight:700;" id="lblFechaSeleccionada">15/06/2005</span>
           </div>
           <div class="date-wheel-container" id="regDateWheelContainer">
             <div class="date-wheel-highlight" aria-hidden="true"></div>
@@ -775,7 +775,7 @@ require __DIR__ . '/../layout/header.php';
         <!-- Selector de Peso (kg) -->
         <div class="weight-card-wrap">
           <div class="weight-top-row">
-            <span class="weight-label"><i class="ti ti-scale" style="color:#b388ff"></i> Peso actual</span>
+            <span class="weight-label"><i class="ti ti-scale" style="color:#B5C0C3"></i> Peso actual</span>
             <div class="weight-display">
               <span class="weight-num" id="pesoDisplay">70.0</span>
               <span class="weight-unit">kg</span>
@@ -804,7 +804,7 @@ require __DIR__ . '/../layout/header.php';
         <!-- Selector de Estatura (cm) -->
         <div class="ruler-card-wrap">
           <div class="ruler-top-row">
-            <span class="ruler-label"><i class="ti ti-ruler-measure" style="color:#b388ff"></i> Estatura</span>
+            <span class="ruler-label"><i class="ti ti-ruler-measure" style="color:#B5C0C3"></i> Estatura</span>
             <div class="ruler-display">
               <span class="ruler-num" id="alturaDisplay">170</span>
               <span class="ruler-unit">cm</span>
@@ -913,7 +913,7 @@ require __DIR__ . '/../layout/header.php';
           <label style="font-size:0.75rem;font-weight:700;color:#94a3b8;display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px;">Enfoque de hipertrofia:</label>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
             <div class="sublevel-card active" id="subEstetico" onclick="selectSublevel('estetico')">
-              <i class="ti ti-sparkles" style="color:#a855f7;font-size:1.2rem;"></i>
+              <i class="ti ti-sparkles" style="color:#B5C0C3;font-size:1.2rem;"></i>
               <strong>Físico Estético</strong>
               <span>Definición atlética y simetría V-Taper</span>
             </div>
@@ -1173,7 +1173,7 @@ async function submitAtletaForm() {
       titulo: selectedGoalKey,
       categoria: chip?.dataset.id || 'general',
       icono: chip?.dataset.icon || 'ti-target',
-      color: chip?.dataset.color || '#8a2be2',
+      color: chip?.dataset.color || '#9BA8AB',
       subnivel: null,
       custom_texto: null,
       omitido: false
@@ -1217,7 +1217,7 @@ async function submitAtletaForm() {
         background: '#111827',
         color: '#fff',
         confirmButtonText: 'Ver Atletas',
-        confirmButtonColor: '#8a2be2'
+        confirmButtonColor: '#9BA8AB'
       }).then(() => {
         window.location.href = '<?= APP_URL ?>/entrenador/clientes';
       });
@@ -1230,7 +1230,7 @@ async function submitAtletaForm() {
         text: data.msg || 'Ocurrió un error inesperado.',
         background: '#111827',
         color: '#fff',
-        confirmButtonColor: '#8a2be2'
+        confirmButtonColor: '#9BA8AB'
       });
     }
   } catch (err) {
@@ -1243,7 +1243,7 @@ async function submitAtletaForm() {
       text: 'No se pudo comunicar con el servidor.',
       background: '#111827',
       color: '#fff',
-      confirmButtonColor: '#8a2be2'
+      confirmButtonColor: '#9BA8AB'
     });
   }
 }

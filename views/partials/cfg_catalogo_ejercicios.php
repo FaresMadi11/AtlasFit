@@ -128,8 +128,8 @@ $csrf              = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
   pointer-events: none;
 }
 .btn-categoria:hover {
-  background: rgba(139,92,246,0.12);
-  border-color: rgba(139,92,246,0.35);
+  background: rgba(155, 168, 171, 0.12);
+  border-color: rgba(155, 168, 171, 0.35);
   transform: translateY(-2px);
 }
 .btn-categoria:active { transform: scale(0.98); }
@@ -181,7 +181,7 @@ $csrf              = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
   align-content: start;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: rgba(138, 43, 226, 0.5) rgba(255, 255, 255, 0.03);
+  scrollbar-color: rgba(155, 168, 171, 0.5) rgba(255, 255, 255, 0.03);
 }
 #nivel2List.ej-list::-webkit-scrollbar,
 #drillSearchResults.ej-list::-webkit-scrollbar {
@@ -194,12 +194,12 @@ $csrf              = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
 }
 #nivel2List.ej-list::-webkit-scrollbar-thumb,
 #drillSearchResults.ej-list::-webkit-scrollbar-thumb {
-  background: rgba(138, 43, 226, 0.45);
+  background: rgba(155, 168, 171, 0.45);
   border-radius: 999px;
 }
 #nivel2List.ej-list::-webkit-scrollbar-thumb:hover,
 #drillSearchResults.ej-list::-webkit-scrollbar-thumb:hover {
-  background: rgba(168, 85, 247, 0.72);
+  background: rgba(155, 168, 171, 0.72);
 }
 
 .ej-card {
@@ -219,7 +219,7 @@ $csrf              = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
 }
 .ej-card:hover {
   background: rgba(255,255,255,0.06);
-  border-color: rgba(139,92,246,0.4);
+  border-color: rgba(155, 168, 171, 0.4);
   transform: translateY(-2px);
   box-shadow: 0 4px 16px rgba(0,0,0,0.3);
 }
@@ -252,9 +252,9 @@ $csrf              = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
   font-weight: 600;
   padding: 4px 8px;
   border-radius: 8px;
-  background: rgba(139,92,246,0.12);
-  color: var(--accent-light, #a78bfa);
-  border: 1px solid rgba(139,92,246,0.25);
+  background: rgba(155, 168, 171, 0.12);
+  color: var(--accent-light, #B5C0C3);
+  border: 1px solid rgba(155, 168, 171, 0.25);
   transition: all 0.2s;
   flex-shrink: 0;
 }
@@ -300,7 +300,7 @@ $csrf              = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
 }
 
 .btn-drill {
-  background: var(--accent-primary, #8a2be2);
+  background: var(--accent-primary, #9BA8AB);
   color: var(--btn-text, #fff);
   border: none;
   padding: 14px 24px;
@@ -313,14 +313,14 @@ $csrf              = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
   width: 100%;
 }
 .btn-drill i { color: inherit; }
-.btn-drill:hover { background: var(--accent-hover, #9d4edd); color: var(--btn-text, #fff); transform: translateY(-1px); }
+.btn-drill:hover { background: var(--accent-hover, #B5C0C3); color: var(--btn-text, #fff); transform: translateY(-1px); }
 
 .drill-dropzone {
   border: 2px dashed rgba(255,255,255,0.15); border-radius: 16px; padding: 32px 24px;
   text-align: center; background: rgba(255,255,255,0.02); cursor: pointer;
   transition: all 0.2s ease;
 }
-.drill-dropzone:hover { background: rgba(139,92,246,0.05); border-color: var(--accent); }
+.drill-dropzone:hover { background: rgba(155, 168, 171, 0.05); border-color: var(--accent); }
 
 .drill-media-grid {
   display: grid;
@@ -330,7 +330,7 @@ $csrf              = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
 }
 .drill-media-card {
   background: rgba(255, 255, 255, 0.03);
-  border: 1px dashed rgba(139, 92, 246, 0.35);
+  border: 1px dashed rgba(155, 168, 171, 0.35);
   border-radius: 14px;
   padding: 14px 10px;
   text-align: center;
@@ -345,7 +345,7 @@ $csrf              = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
 }
 .drill-media-card:hover {
   border-color: var(--accent);
-  background: rgba(139, 92, 246, 0.06);
+  background: rgba(155, 168, 171, 0.06);
 }
 .drill-media-card .dm-title {
   font-size: 0.84rem;
@@ -428,10 +428,10 @@ $csrf              = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
   background: rgba(255, 255, 255, 0.06);
 }
 .drill-tab-btn.active {
-  background: linear-gradient(135deg, #8a2be2, #9d4edd);
-  color: #ffffff !important;
+  background: linear-gradient(135deg, #9BA8AB, #B5C0C3);
+  color: #06141B !important;
   font-weight: 800;
-  box-shadow: 0 4px 14px rgba(138, 43, 226, 0.45);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
 }
 .paso-cfg-item {
   background: rgba(255,255,255,0.03);

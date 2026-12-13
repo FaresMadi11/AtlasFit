@@ -39,7 +39,7 @@ $cntTotal = count($pagos ?? []) + (isset($cntRevisadosDb) ? $cntRevisados : 0);
 }
 .pr-kpi-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(168, 85, 247, 0.35);
+  border-color: rgba(155, 168, 171, 0.35);
 }
 .pr-kpi-icon {
   width: 38px;
@@ -91,7 +91,7 @@ $cntTotal = count($pagos ?? []) + (isset($cntRevisadosDb) ? $cntRevisados : 0);
   gap: 10px;
 }
 .pr-main-title i {
-  color: var(--accent-light, #b388ff);
+  color: var(--accent-light, #B5C0C3);
 }
 
 /* ── Tabla de Escritorio ── */
@@ -154,9 +154,9 @@ $cntTotal = count($pagos ?? []) + (isset($cntRevisadosDb) ? $cntRevisados : 0);
 
 /* ── Botón Ver Comprobante ── */
 .btn-pr-comprobante {
-  background: rgba(138, 43, 226, 0.15);
-  border: 1px solid rgba(138, 43, 226, 0.35);
-  color: #d8b4fe;
+  background: rgba(155, 168, 171, 0.15);
+  border: 1px solid rgba(155, 168, 171, 0.35);
+  color: #CCD0CF;
   padding: 7px 14px;
   border-radius: 10px;
   font-size: 0.8rem;
@@ -169,7 +169,7 @@ $cntTotal = count($pagos ?? []) + (isset($cntRevisadosDb) ? $cntRevisados : 0);
   transition: all 0.2s ease;
 }
 .btn-pr-comprobante:hover {
-  background: rgba(138, 43, 226, 0.3);
+  background: rgba(155, 168, 171, 0.3);
   color: #fff;
   transform: translateY(-1px);
 }
@@ -191,7 +191,7 @@ $cntTotal = count($pagos ?? []) + (isset($cntRevisadosDb) ? $cntRevisados : 0);
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 .pr-card-item:hover {
-  border-color: rgba(168, 85, 247, 0.35);
+  border-color: rgba(155, 168, 171, 0.35);
 }
 .pr-card-header {
   display: flex;
@@ -208,7 +208,7 @@ $cntTotal = count($pagos ?? []) + (isset($cntRevisadosDb) ? $cntRevisados : 0);
   gap: 8px;
 }
 .pr-card-atleta i {
-  color: var(--accent-light, #b388ff);
+  color: var(--accent-light, #B5C0C3);
   font-size: 1.1rem;
 }
 .pr-card-body {
@@ -263,14 +263,14 @@ $cntTotal = count($pagos ?? []) + (isset($cntRevisadosDb) ? $cntRevisados : 0);
 }
 .pr-modal-content {
   background: #121217;
-  border: 1px solid rgba(138, 43, 226, 0.4);
+  border: 1px solid rgba(155, 168, 171, 0.4);
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
 }
 .pr-modal-header {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(138, 43, 226, 0.08);
+  background: rgba(155, 168, 171, 0.08);
   padding: 16px 20px;
   display: flex;
   align-items: center;
@@ -342,7 +342,7 @@ $cntTotal = count($pagos ?? []) + (isset($cntRevisadosDb) ? $cntRevisados : 0);
 <!-- ── HEADER DE PAGOS RECIBIDOS (PREMIUM BENTO UI) ── -->
 <div class="sys-top-header premium-header">
   <div class="user-info-group">
-    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd)); display: grid; place-items: center; color: #fff; flex-shrink: 0; box-shadow: 0 4px 14px rgba(138, 43, 226, 0.35); font-size: 1.25rem;">
+    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3)); display: grid; place-items: center; color: #06141B; flex-shrink: 0; font-size: 1.25rem;">
       <i class="ti ti-credit-card"></i>
     </div>
     <div class="user-text-wrap">
@@ -382,7 +382,7 @@ $cntTotal = count($pagos ?? []) + (isset($cntRevisadosDb) ? $cntRevisados : 0);
 <!-- ── TARJETAS KPI DE RESUMEN ── -->
 <div class="pr-kpi-grid">
   <div class="pr-kpi-card">
-    <div class="pr-kpi-icon" style="background:rgba(138,43,226,0.18); color:#d8b4fe;">
+    <div class="pr-kpi-icon" style="background:rgba(155, 168, 171, 0.18); color:#CCD0CF;">
       <i class="ti ti-file-analytics"></i>
     </div>
     <div class="pr-kpi-info">
@@ -421,7 +421,7 @@ $cntTotal = count($pagos ?? []) + (isset($cntRevisadosDb) ? $cntRevisados : 0);
 
   <?php if(empty($pagos)): ?>
     <div style="text-align:center; padding:48px 20px; color:#94a3af;">
-      <i class="ti ti-receipt-off" style="font-size:2.8rem; opacity:0.35; color:#a855f7; display:block; margin-bottom:12px;"></i>
+      <i class="ti ti-receipt-off" style="font-size:2.8rem; opacity:0.35; color:#B5C0C3; display:block; margin-bottom:12px;"></i>
       <p style="margin:0; font-size:0.95rem;">No hay pagos registrados en el historial.</p>
     </div>
   <?php else: ?>
@@ -452,7 +452,7 @@ $cntTotal = count($pagos ?? []) + (isset($cntRevisadosDb) ? $cntRevisados : 0);
           ?>
           <tr id="row-pago-<?= $p['id'] ?>">
             <td style="font-weight:700; color:#fff;">
-              <i class="ti ti-user" style="color:#a855f7; margin-right:4px;"></i>
+              <i class="ti ti-user" style="color:#B5C0C3; margin-right:4px;"></i>
               <?= e($p['cliente_nombre'] ?? 'Atleta') ?>
             </td>
             <td><?= e($p['concepto'] ?? 'Mensualidad') ?></td>
@@ -514,7 +514,7 @@ $cntTotal = count($pagos ?? []) + (isset($cntRevisadosDb) ? $cntRevisados : 0);
           <div style="grid-column: span 2;">
             <div class="pr-card-stat-lbl">Fecha de Vencimiento</div>
             <div class="pr-card-stat-val" style="color:#94a3af;">
-              <i class="ti ti-calendar" style="color:#a855f7; margin-right:4px;"></i>
+              <i class="ti ti-calendar" style="color:#B5C0C3; margin-right:4px;"></i>
               <?= !empty($p['fecha_vence']) ? date('d/m/Y', strtotime($p['fecha_vence'])) : 'No registrada' ?>
             </div>
           </div>
@@ -545,7 +545,7 @@ $cntTotal = count($pagos ?? []) + (isset($cntRevisadosDb) ? $cntRevisados : 0);
     <div class="modal-content pr-modal-content">
       <div class="pr-modal-header">
         <h5 class="pr-modal-title">
-          <i class="ti ti-file-receipt" style="color:#a855f7;"></i>
+          <i class="ti ti-file-receipt" style="color:#B5C0C3;"></i>
           <span>Comprobante de Pago</span>
         </h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="filter:invert(1) opacity(0.6);"></button>
@@ -556,7 +556,7 @@ $cntTotal = count($pagos ?? []) + (isset($cntRevisadosDb) ? $cntRevisados : 0);
           <i class="ti ti-file-type-pdf" style="font-size:3rem;color:#f87171;display:block;margin-bottom:10px;"></i>
           <p style="color:#e2e8f0;font-weight:700;margin-bottom:14px;">Comprobante en formato PDF</p>
           <a id="pdfComprobanteLink" href="#" target="_blank" rel="noopener noreferrer"
-             style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;background:var(--accent,#8b5cf6);color:#fff;font-weight:700;text-decoration:none;">
+             style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;background:var(--accent,#9BA8AB);color:#06141B;font-weight:700;text-decoration:none;">
             <i class="ti ti-external-link"></i> Abrir comprobante PDF
           </a>
         </div>

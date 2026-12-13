@@ -50,10 +50,10 @@ foreach ($dias as $d) {
   border-color: rgba(255, 255, 255, 0.2);
 }
 .dia-tab-btn.active {
-  background: #8B5CF6; /* Lilac accent */
-  border-color: #8B5CF6;
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+  background: #9BA8AB; /* Lilac accent */
+  border-color: #9BA8AB;
+  color: #06141B;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
   transform: translateY(-1px);
 }
 .dia-tab-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.5); outline-offset: 2px; }
@@ -176,9 +176,9 @@ foreach ($dias as $d) {
 
 .ex-num {
   width: 32px; height: 32px;
-  background: #6d28d9;
+  background: #9BA8AB;
   border-radius: 10px;
-  color: #fff;
+  color: #06141B;
   font-weight: 800;
   display: grid;
   place-items: center;
@@ -322,7 +322,7 @@ foreach ($dias as $d) {
       <!-- ════ SELECTOR DE VISTA: NUEVA VS ORIGINAL ════ -->
       <?php $keyVer = (int)$i . '_' . (int)$bi; ?>
       <div style="display:flex;gap:8px;margin:18px 0 20px;background:rgba(255,255,255,0.04);padding:4px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);">
-        <button type="button" class="btn-version-toggle active" id="btnVerNueva_<?= $keyVer ?>" onclick="mostrarVersion('<?= $keyVer ?>', 'nueva')" style="flex:1;padding:8px 12px;border:none;border-radius:8px;font-size:0.85rem;font-weight:700;cursor:pointer;background:rgba(139,92,246,0.3);color:#fff;border:1px solid rgba(139,92,246,0.5);">
+        <button type="button" class="btn-version-toggle active" id="btnVerNueva_<?= $keyVer ?>" onclick="mostrarVersion('<?= $keyVer ?>', 'nueva')" style="flex:1;padding:8px 12px;border:none;border-radius:8px;font-size:0.85rem;font-weight:700;cursor:pointer;background:rgba(155, 168, 171, 0.3);color:#fff;border:1px solid rgba(155, 168, 171, 0.5);">
           <i class="ti ti-sparkles"></i> Nueva Versión (Atleta)
         </button>
         <button type="button" class="btn-version-toggle" id="btnVerVieja_<?= $keyVer ?>" onclick="mostrarVersion('<?= $keyVer ?>', 'vieja')" style="flex:1;padding:8px 12px;border:none;border-radius:8px;font-size:0.85rem;font-weight:700;cursor:pointer;background:transparent;color:#94a3b8;border:1px solid transparent;">
@@ -348,14 +348,14 @@ foreach ($dias as $d) {
                 <?= e($ej['nombre']) ?>
                 <?php if ($changed): ?><span class="ex-tag-new">Nuevo</span><?php endif; ?>
               </div>
-              <div class="ex-meta" style="color:#b388ff;font-size:0.85rem;margin-top:2px;">
+              <div class="ex-meta" style="color:#B5C0C3;font-size:0.85rem;margin-top:2px;">
                 <?= (int)$ej['series'] ?> series × <?= e($ej['repeticiones']) ?> reps <?= !empty($ej['rir']) ? '· RIR ' . e($ej['rir']) : '' ?>
               </div>
             </div>
           </div>
           <?php if (!empty($ej['nota_biomecanica'])): ?>
-          <div style="background:rgba(255,255,255,0.03);padding:10px 14px;border-radius:12px;margin-top:12px;border-left:3px solid #8b5cf6;font-size:.85rem;color:#cbd5e1">
-            <strong style="color:#fff;"><i class="ti ti-microscope" aria-hidden="true" style="color:#a78bfa;"></i> Biomecánica / Fisiología:</strong> <?= nl2br(e($ej['nota_biomecanica'])) ?>
+          <div style="background:rgba(255,255,255,0.03);padding:10px 14px;border-radius:12px;margin-top:12px;border-left:3px solid #9BA8AB;font-size:.85rem;color:#cbd5e1">
+            <strong style="color:#fff;"><i class="ti ti-microscope" aria-hidden="true" style="color:#B5C0C3;"></i> Biomecánica / Fisiología:</strong> <?= nl2br(e($ej['nota_biomecanica'])) ?>
           </div>
           <?php endif; ?>
         </div>
@@ -543,9 +543,9 @@ function mostrarVersion(bi, tipo) {
     if (wrapVieja) wrapVieja.style.display = 'none';
     if (btnNueva) {
       btnNueva.classList.add('active');
-      btnNueva.style.background = 'rgba(139,92,246,0.3)';
+      btnNueva.style.background = 'rgba(155, 168, 171, 0.3)';
       btnNueva.style.color = '#fff';
-      btnNueva.style.borderColor = 'rgba(139,92,246,0.5)';
+      btnNueva.style.borderColor = 'rgba(155, 168, 171, 0.5)';
     }
     if (btnVieja) {
       btnVieja.classList.remove('active');
@@ -558,9 +558,9 @@ function mostrarVersion(bi, tipo) {
     if (wrapVieja) wrapVieja.style.display = 'block';
     if (btnVieja) {
       btnVieja.classList.add('active');
-      btnVieja.style.background = 'rgba(139,92,246,0.3)';
+      btnVieja.style.background = 'rgba(155, 168, 171, 0.3)';
       btnVieja.style.color = '#fff';
-      btnVieja.style.borderColor = 'rgba(139,92,246,0.5)';
+      btnVieja.style.borderColor = 'rgba(155, 168, 171, 0.5)';
     }
     if (btnNueva) {
       btnNueva.classList.remove('active');

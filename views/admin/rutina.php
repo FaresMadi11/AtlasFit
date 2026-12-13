@@ -17,7 +17,7 @@ $diasMeta = [
 <!-- ── HEADER DE RUTINA (SOLO BOTÓN DE DESLOGUEO, SIN NOTIFICACIONES) ── -->
 <div class="sys-top-header premium-header">
   <div class="user-info-group">
-    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd)); display: grid; place-items: center; color: #fff; flex-shrink: 0; box-shadow: 0 4px 14px rgba(138, 43, 226, 0.35); font-size: 1.25rem;">
+    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3)); display: grid; place-items: center; color: #06141B; flex-shrink: 0; font-size: 1.25rem;">
       <i class="ti ti-barbell"></i>
     </div>
     <div class="user-text-wrap">
@@ -83,7 +83,7 @@ $diasMeta = [
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.9px;
-    color: #a855f7;
+    color: #B5C0C3;
     margin-bottom: 4px;
   }
 
@@ -113,9 +113,9 @@ $diasMeta = [
     border: 1px solid transparent;
   }
   .cri-pill.is-programado {
-    background: rgba(138, 43, 226, 0.16);
-    color: #d8b4fe;
-    border-color: rgba(138, 43, 226, 0.42);
+    background: rgba(155, 168, 171, 0.16);
+    color: #CCD0CF;
+    border-color: rgba(155, 168, 171, 0.42);
   }
   .cri-pill.is-ok {
     background: rgba(34, 197, 94, 0.16);
@@ -184,19 +184,19 @@ $diasMeta = [
     transition: all 0.18s ease;
   }
   .cri-day-chip:hover {
-    background: rgba(138, 43, 226, 0.12);
+    background: rgba(155, 168, 171, 0.12);
     color: #e2e8f0;
-    border-color: rgba(138, 43, 226, 0.35);
+    border-color: rgba(155, 168, 171, 0.35);
   }
   .cri-day-chip.has-routine {
     color: #e2e8f0;
-    border-color: rgba(168, 85, 247, 0.3);
+    border-color: rgba(155, 168, 171, 0.3);
   }
   .cri-day-chip.active {
-    background: linear-gradient(135deg, #9333ea, #7e22ce);
-    color: #ffffff;
-    border-color: rgba(192, 132, 252, 0.65);
-    box-shadow: 0 6px 18px rgba(138, 43, 226, 0.4);
+    background: linear-gradient(135deg, #9BA8AB, #9BA8AB);
+    color: #06141B;
+    border-color: rgba(155, 168, 171, 0.65);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
   }
 
   /* Subheader de botones Guardar rutina / Actualizar / Asignar */
@@ -231,36 +231,36 @@ $diasMeta = [
   }
 
   .cri-btn-save-tpl {
-    background: rgba(138, 43, 226, 0.12);
-    color: #d8b4fe;
-    border: 1px solid rgba(138, 43, 226, 0.38);
+    background: rgba(155, 168, 171, 0.12);
+    color: #CCD0CF;
+    border: 1px solid rgba(155, 168, 171, 0.38);
   }
   .cri-btn-save-tpl:hover {
-    background: rgba(138, 43, 226, 0.24);
+    background: rgba(155, 168, 171, 0.24);
     color: #ffffff;
   }
 
   .cri-btn-update-routine {
-    background: rgba(138, 43, 226, 0.22);
-    color: #f3e8ff;
-    border: 1px solid rgba(168, 85, 247, 0.55);
+    background: rgba(155, 168, 171, 0.22);
+    color: #E2E8E9;
+    border: 1px solid rgba(155, 168, 171, 0.55);
   }
   .cri-btn-update-routine:hover,
   .cri-btn-update-routine.is-editing {
-    background: linear-gradient(135deg, #8a2be2, #6d28d9);
-    color: #ffffff;
-    border-color: #a855f7;
+    background: linear-gradient(135deg, #9BA8AB, #9BA8AB);
+    color: #06141B;
+    border-color: #B5C0C3;
   }
 
   .cri-btn-assign-new {
-    background: linear-gradient(135deg, #8a2be2, #6d28d9);
-    color: #ffffff;
-    border: 1px solid rgba(192, 132, 252, 0.45);
-    box-shadow: 0 6px 18px rgba(138, 43, 226, 0.3);
+    background: linear-gradient(135deg, #9BA8AB, #9BA8AB);
+    color: #06141B;
+    border: 1px solid rgba(155, 168, 171, 0.45);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
   }
   .cri-btn-assign-new:hover {
     transform: translateY(-1px);
-    box-shadow: 0 8px 22px rgba(138, 43, 226, 0.42);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
   }
 
   /* Bloque Cardio idéntico a la Imagen 1 */
@@ -302,7 +302,7 @@ $diasMeta = [
     transition: border-color 0.2s ease, background 0.2s ease;
   }
   .cri-ej-accordion.is-open {
-    border-color: rgba(168, 85, 247, 0.4);
+    border-color: rgba(155, 168, 171, 0.4);
     background: rgba(22, 20, 38, 0.85);
   }
   .cri-ej-accordion.all-done {
@@ -389,7 +389,7 @@ $diasMeta = [
   }
   .cri-ej-accordion.is-open .cri-ej-chevron {
     transform: rotate(180deg);
-    color: #c084fc;
+    color: #CCD0CF;
   }
 
   .cri-ej-details {
@@ -427,8 +427,8 @@ $diasMeta = [
     width: 32px;
     height: 32px;
     border-radius: 9px;
-    background: rgba(138, 43, 226, 0.16);
-    color: #d8b4fe;
+    background: rgba(155, 168, 171, 0.16);
+    color: #CCD0CF;
     font-size: 0.78rem;
     font-weight: 800;
     display: flex;
@@ -481,8 +481,8 @@ $diasMeta = [
     transition: all 0.18s ease;
   }
   .sa-btn-check-serie:hover {
-    border-color: #a855f7;
-    color: #d8b4fe;
+    border-color: #B5C0C3;
+    color: #CCD0CF;
   }
   .sa-serie-row.is-completed .sa-btn-check-serie {
     background: #22c55e;
@@ -494,7 +494,7 @@ $diasMeta = [
   /* Editor de Rutina (Modo Entrenador) */
   .sa-editor-card {
     background: rgba(15, 14, 26, 0.85);
-    border: 1px solid rgba(168, 85, 247, 0.28);
+    border: 1px solid rgba(155, 168, 171, 0.28);
     border-radius: 16px;
     padding: 16px;
     margin-bottom: 12px;
@@ -516,9 +516,9 @@ $diasMeta = [
     cursor: pointer;
   }
   .sa-imp-chip.active {
-    background: rgba(138, 43, 226, 0.22);
-    color: #e9d5ff;
-    border-color: #a855f7;
+    background: rgba(155, 168, 171, 0.22);
+    color: #E2E8E9;
+    border-color: #B5C0C3;
   }
 </style>
 

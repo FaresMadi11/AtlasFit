@@ -27,10 +27,10 @@
 .mp-form-title i {
   width: 36px; height: 36px;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd));
+  background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3));
   display: grid; place-items: center;
-  font-size: 1.1rem; color: #fff;
-  box-shadow: 0 4px 14px rgba(138, 43, 226, 0.35);
+  font-size: 1.1rem; color: #06141B;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
 }
 
 /* ── Floating Label Inputs ── */
@@ -61,7 +61,7 @@
 .mp-field select {
   cursor: pointer;
   padding-right: 36px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a78bfa' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239BA8AB' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
 }
@@ -85,14 +85,14 @@
 .mp-field input:focus,
 .mp-field select:focus,
 .mp-field textarea:focus {
-  border-color: rgba(168, 85, 247, 0.6);
-  background: rgba(138, 43, 226, 0.08);
-  box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.22);
+  border-color: rgba(155, 168, 171, 0.6);
+  background: rgba(155, 168, 171, 0.08);
+  box-shadow: 0 0 0 3px rgba(155, 168, 171, 0.22);
 }
 .mp-field input:focus + label,
 .mp-field select:focus + label,
 .mp-field textarea:focus + label {
-  color: var(--accent-light, #b388ff);
+  color: var(--accent-light, #B5C0C3);
 }
 
 /* ── Two-column row ── */
@@ -115,8 +115,8 @@
   padding: 13px;
   border-radius: 12px;
   border: none;
-  background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd));
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3));
+  color: #06141B;
   font-family: inherit;
   font-size: .92rem;
   font-weight: 700;
@@ -127,12 +127,12 @@
   justify-content: center;
   gap: 8px;
   margin-top: 8px;
-  box-shadow: 0 4px 18px rgba(138, 43, 226, 0.38);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.32);
 }
 .mp-submit:hover {
   filter: brightness(1.1);
   transform: translateY(-1px);
-  box-shadow: 0 6px 24px rgba(138, 43, 226, 0.55);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
 }
 .mp-submit:active { transform: translateY(0); }
 .mp-submit:disabled { opacity: .5; cursor: not-allowed; transform: none; }
@@ -150,10 +150,10 @@
 .mp-list-title i {
   width: 36px; height: 36px;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd));
+  background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3));
   display: grid; place-items: center;
-  font-size: 1.1rem; color: #fff;
-  box-shadow: 0 4px 14px rgba(138, 43, 226, 0.35);
+  font-size: 1.1rem; color: #06141B;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
 }
 .mp-method-card {
   background: rgba(18, 18, 23, 0.88);
@@ -175,13 +175,13 @@
   position: absolute;
   top: 0; left: 0;
   width: 4px; height: 100%;
-  background: linear-gradient(180deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd));
+  background: linear-gradient(180deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3));
   border-radius: 0 4px 4px 0;
   opacity: 0;
   transition: opacity .2s;
 }
 .mp-method-card:hover {
-  border-color: rgba(168, 85, 247, 0.45);
+  border-color: rgba(155, 168, 171, 0.45);
   transform: translateY(-2px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
 }
@@ -203,7 +203,7 @@
 }
 .mp-method-type i {
   font-size: 1.15rem;
-  color: var(--accent-light, #b388ff);
+  color: var(--accent-light, #B5C0C3);
 }
 .badge-xp-price {
   background: rgba(16, 185, 129, 0.15);
@@ -238,12 +238,12 @@
   transition: all .2s ease;
 }
 .mp-btn-edit {
-  background: rgba(138, 43, 226, 0.15);
-  border: 1px solid rgba(138, 43, 226, 0.35);
-  color: #d8b4fe;
+  background: rgba(155, 168, 171, 0.15);
+  border: 1px solid rgba(155, 168, 171, 0.35);
+  color: #CCD0CF;
 }
 .mp-btn-edit:hover {
-  background: rgba(138, 43, 226, 0.3);
+  background: rgba(155, 168, 171, 0.3);
   color: #fff;
 }
 .mp-btn-del {
@@ -266,7 +266,7 @@
 }
 .mp-method-detail i {
   font-size: .95rem;
-  color: var(--accent-light, #b388ff);
+  color: var(--accent-light, #B5C0C3);
   width: 18px;
   text-align: center;
   flex-shrink: 0;
@@ -293,7 +293,7 @@
   display: block;
   margin-bottom: 12px;
   opacity: .35;
-  color: var(--accent-light, #b388ff);
+  color: var(--accent-light, #B5C0C3);
 }
 .mp-empty p {
   font-size: .9rem;
@@ -316,7 +316,7 @@
 <!-- ── HEADER DE MÉTODOS DE PAGO (PREMIUM BENTO UI) ── -->
 <div class="sys-top-header premium-header">
   <div class="user-info-group">
-    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #8a2be2), var(--accent-hover, #9d4edd)); display: grid; place-items: center; color: #fff; flex-shrink: 0; box-shadow: 0 4px 14px rgba(138, 43, 226, 0.35); font-size: 1.25rem;">
+    <div class="rl-header-icon" style="width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-primary, #9BA8AB), var(--accent-hover, #B5C0C3)); display: grid; place-items: center; color: #06141B; flex-shrink: 0; font-size: 1.25rem;">
       <i class="ti ti-wallet"></i>
     </div>
     <div class="user-text-wrap">

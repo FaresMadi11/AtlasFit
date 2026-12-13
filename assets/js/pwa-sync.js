@@ -957,7 +957,7 @@
             </p>
           `,
           confirmButtonText: 'Entendido',
-          confirmButtonColor: '#8a2be2',
+          confirmButtonColor: '#9BA8AB',
           background: '#121217',
           color: '#fff'
         });
@@ -1010,19 +1010,19 @@
     if (isIOS) {
       if (typeof Swal !== 'undefined') {
         Swal.fire({
-          title: '<span style="color:#fff; font-size:1.15rem; font-weight:800;"><i class="ti ti-brand-apple" style="color:#a855f7;"></i> Instalar en iPhone / iPad</span>',
+          title: '<span style="color:#fff; font-size:1.15rem; font-weight:800;"><i class="ti ti-brand-apple" style="color:#B5C0C3;"></i> Instalar en iPhone / iPad</span>',
           html: `
             <div style="text-align:left; font-size:0.88rem; color:#cbd5e1; display:flex; flex-direction:column; gap:10px; margin-top:8px;">
               <div style="display:flex; align-items:flex-start; gap:12px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); padding:10px 12px; border-radius:12px;">
-                <span style="background:linear-gradient(135deg, #8a2be2, #9d4edd); color:#fff; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:0.8rem; flex-shrink:0;">1</span>
+                <span style="background:linear-gradient(135deg, #9BA8AB, #B5C0C3); color:#fff; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:0.8rem; flex-shrink:0;">1</span>
                 <div>Toca el botón <b>Compartir</b> <i class="ti ti-share" style="color:#38bdf8; font-size:1.05rem; vertical-align:middle;"></i> en la barra inferior de Safari.</div>
               </div>
               <div style="display:flex; align-items:flex-start; gap:12px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); padding:10px 12px; border-radius:12px;">
-                <span style="background:linear-gradient(135deg, #8a2be2, #9d4edd); color:#fff; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:0.8rem; flex-shrink:0;">2</span>
-                <div>Desliza hacia abajo y pulsa <b>"Agregar a pantalla de inicio"</b> <i class="ti ti-square-plus" style="color:#c084fc; font-size:1.05rem; vertical-align:middle;"></i>.</div>
+                <span style="background:linear-gradient(135deg, #9BA8AB, #B5C0C3); color:#fff; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:0.8rem; flex-shrink:0;">2</span>
+                <div>Desliza hacia abajo y pulsa <b>"Agregar a pantalla de inicio"</b> <i class="ti ti-square-plus" style="color:#CCD0CF; font-size:1.05rem; vertical-align:middle;"></i>.</div>
               </div>
               <div style="display:flex; align-items:flex-start; gap:12px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); padding:10px 12px; border-radius:12px;">
-                <span style="background:linear-gradient(135deg, #8a2be2, #9d4edd); color:#fff; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:0.8rem; flex-shrink:0;">3</span>
+                <span style="background:linear-gradient(135deg, #9BA8AB, #B5C0C3); color:#fff; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:0.8rem; flex-shrink:0;">3</span>
                 <div>Toca <b>"Agregar"</b> arriba a la derecha.</div>
               </div>
             </div>
@@ -1031,7 +1031,7 @@
             </p>
           `,
           confirmButtonText: '¡Entendido!',
-          confirmButtonColor: '#8a2be2',
+          confirmButtonColor: '#9BA8AB',
           background: '#121217',
           color: '#fff'
         });
@@ -1046,21 +1046,21 @@
     if (isDesktop) {
       if (typeof Swal !== 'undefined') {
         Swal.fire({
-          title: '<span style="color:#fff; font-size:1.15rem; font-weight:800;"><i class="ti ti-device-laptop" style="color:#8a2be2;"></i> Instalar en Computadora</span>',
+          title: '<span style="color:#fff; font-size:1.15rem; font-weight:800;"><i class="ti ti-device-laptop" style="color:#9BA8AB;"></i> Instalar en Computadora</span>',
           html: `
             <div style="text-align:left; font-size:0.88rem; color:#cbd5e1; display:flex; flex-direction:column; gap:10px; margin-top:8px;">
               <div style="display:flex; align-items:flex-start; gap:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); padding:10px 12px; border-radius:12px;">
                 <i class="ti ti-layout-navbar" style="font-size:1.3rem; color:#38bdf8; flex-shrink:0;"></i>
-                <div>En la barra de direcciones de tu navegador (arriba a la derecha), haz clic en el icono <b>Instalar</b> <i class="ti ti-download" style="color:#a855f7;"></i> o <b>(⊕)</b>.</div>
+                <div>En la barra de direcciones de tu navegador (arriba a la derecha), haz clic en el icono <b>Instalar</b> <i class="ti ti-download" style="color:#B5C0C3;"></i> o <b>(⊕)</b>.</div>
               </div>
               <div style="display:flex; align-items:flex-start; gap:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); padding:10px 12px; border-radius:12px;">
-                <i class="ti ti-dots-vertical" style="font-size:1.3rem; color:#c084fc; flex-shrink:0;"></i>
+                <i class="ti ti-dots-vertical" style="font-size:1.3rem; color:#CCD0CF; flex-shrink:0;"></i>
                 <div>O haz clic en los <b>tres puntos (⋮)</b> del navegador y selecciona <b>"Instalar Atlas Fit"</b>.</div>
               </div>
             </div>
           `,
           confirmButtonText: 'Entendido',
-          confirmButtonColor: '#8a2be2',
+          confirmButtonColor: '#9BA8AB',
           background: '#121217',
           color: '#fff'
         });
@@ -1073,11 +1073,11 @@
     // 4. Android u otros navegadores móviles cuando el prompt nativo no saltó automáticamente
     if (typeof Swal !== 'undefined') {
       Swal.fire({
-        title: '<span style="color:#fff; font-size:1.15rem; font-weight:800;"><i class="ti ti-device-mobile" style="color:#8a2be2;"></i> Instalar en tu Móvil</span>',
+        title: '<span style="color:#fff; font-size:1.15rem; font-weight:800;"><i class="ti ti-device-mobile" style="color:#9BA8AB;"></i> Instalar en tu Móvil</span>',
         html: `
           <div style="text-align:left; font-size:0.88rem; color:#cbd5e1; display:flex; flex-direction:column; gap:10px; margin-top:8px;">
             <div style="display:flex; align-items:flex-start; gap:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); padding:10px 12px; border-radius:12px;">
-              <i class="ti ti-dots-vertical" style="font-size:1.3rem; color:#a855f7; flex-shrink:0;"></i>
+              <i class="ti ti-dots-vertical" style="font-size:1.3rem; color:#B5C0C3; flex-shrink:0;"></i>
               <div>Toca los <b>tres puntos (⋮)</b> en la esquina superior derecha de tu navegador.</div>
             </div>
             <div style="display:flex; align-items:flex-start; gap:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); padding:10px 12px; border-radius:12px;">
@@ -1087,7 +1087,7 @@
           </div>
         `,
         confirmButtonText: 'Entendido',
-        confirmButtonColor: '#8a2be2',
+        confirmButtonColor: '#9BA8AB',
         background: '#121217',
         color: '#fff'
       });
