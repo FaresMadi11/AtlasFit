@@ -2559,115 +2559,15 @@ function cliJson(array $payload, int $status = 200): never {
 function cliApiDiaDetalle(): void {
     try {
         $db        = getDB();
-        $clienteId = (int)$_SESSION['cliente_id'];
+        $clienteId = (int)($_SESSION['cliente_id'] ?? 0);
         session_write_close();
-        $fecha     = (string)($_GET['fecha'] ?? '');
+        $fecha     = trim((string)($_GET['fecha'] ?? ''));
 
-        // 1. ValidaciÃ³n estricta: formato Y fecha real (rechaza 2026-02-31) dentro de un rango sensato
-        $dt   = DateTimeImmutable::createFromFormat('!Y-m-d', $fecha);
-        $errs = DateTimeImmutable::getLastErrors();
-        if (!$dt || ($errs && ($errs['warning_count'] > 0 || $errs['error_count'] > 0)) || $dt->format('Y-m-d') !== $fecha) {
-            cliJson(['ok' => false, 'msg' => 'Fecha invÃ¡lida.'], 400);
-        }
-        $hoy = date('Y-m-d');
-        if ($fecha < '2020-01-01' || $fecha > date('Y-m-d', strtotime($hoy . ' +62 days'))) {
-            cliJson(['ok' => false, 'msg' => 'Fecha fuera de rango.'], 422);
-        }
-
-        // 2. Modo temporal frente a la fecha actual del sistema
-        $modo = $fecha < $hoy ? 'historial' : ($fecha === $hoy ? 'hoy' : 'planificacion');
-        $dow  = (int)$dt->format('N');
-
-        $base = ['ok' => true, 'fecha' => $fecha, 'fecha_hoy' => $hoy, 'modo' => $modo, 'accion' => null];
-
-        // 3. HISTORIAL y HOY: datos reales guardados desde el mÃ³dulo de Rutina
-        if ($modo !== 'planificacion') {
-            $hist = cliHistorialDia($db, $clienteId, $fecha);
-
-            if ($hist['series'] > 0) {
-                $estado       = 'completado';
-                $accion       = null;
-                $planificadas = 0;
-
-                // Calcular total de series planificadas para las rutinas entrenadas en este día
-                $rutinasIds = array_filter(array_column($hist['rutinas'], 'id'));
-                if (!empty($rutinasIds)) {
-                    $inIds = implode(',', array_map('intval', $rutinasIds));
-                    $stPlan = $db->query("SELECT COALESCE(SUM(series), 0) FROM ejercicios WHERE rutina_id IN ($inIds)");
-                    $planificadas = (int)$stPlan->fetchColumn();
-                }
-
-                // Consultar estado de sesión en sesiones_asistencia
-                $stAsis = $db->prepare("
-                    SELECT estado FROM sesiones_asistencia 
-                    WHERE cliente_id = ? AND DATE(inicio_en) = ? 
-                    ORDER BY id DESC LIMIT 1
-                ");
-                $stAsis->execute([$clienteId, $fecha]);
-                $estadoAsis = (string)($stAsis->fetchColumn() ?: '');
-
-                if ($modo === 'hoy') {
-                    $prog = cliRutinasProgramadasPorDia($db, $clienteId)[$dow] ?? null;
-                    if ($prog) {
-                        if ($planificadas === 0) {
-                            $stPlan = $db->prepare('SELECT COALESCE(SUM(series), 0) FROM ejercicios WHERE rutina_id = ?');
-                            $stPlan->execute([$prog['id']]);
-                            $planificadas = (int)$stPlan->fetchColumn();
-                        }
-                        if ($planificadas > $hist['series'] && $estadoAsis !== 'completada') {
-                            $estado = 'parcial';
-                            $accion = [
-                                'label' => 'Continuar entrenando',
-                                'url'   => APP_URL . '/cliente/rutina-dia?rutina=' . $prog['id'],
-                            ];
-                        }
-                    }
-                } else {
-                    // Modo HISTORIAL: Si quedaron series pendientes o la sesión no se completó
-                    if (($planificadas > 0 && $hist['series'] < $planificadas) || $estadoAsis === 'incompleta' || ($estadoAsis !== 'completada' && $hist['series'] > 0)) {
-                        $estado = 'incompleta';
-                    }
-                }
-
-                cliJson(array_merge($base, [
-                    'accion'  => $accion,
-                    'estado'  => $estado,
-                    'rutina'  => ['nombre' => implode(' · ', array_column($hist['rutinas'], 'nombre'))],
-                    'resumen' => [
-                        'ejercicios'          => count($hist['ejercicios']),
-                        'series'              => $hist['series'],
-                        'series_planificadas' => $planificadas,
-                        'volumen_kg'          => $hist['volumen'],
-                    ],
-                    'ejercicios' => $hist['ejercicios'],
-                ]));
-            }
-
-            if ($modo === 'historial') {
-                cliJson(array_merge($base, ['estado' => 'sin_actividad', 'rutina' => null, 'resumen' => null, 'ejercicios' => []]));
-            }
-            // hoy sin actividad â cae a la rutina programada de hoy (abajo)
-        }
-
-        // 4. HOY pendiente y PLANIFICACIÃN: rutina programada para ese dÃ­a de la semana
-        $prog = cliRutinasProgramadasPorDia($db, $clienteId)[$dow] ?? null;
-        if (!$prog) {
-            cliJson(array_merge($base, ['estado' => 'sin_rutina', 'rutina' => null, 'resumen' => null, 'ejercicios' => []]));
-        }
-
-        $ejs = cliEjerciciosProgramados($db, $prog['id']);
-        cliJson(array_merge($base, [
-            'estado'  => $modo === 'hoy' ? 'pendiente' : 'programado',
-            'rutina'  => ['id' => $prog['id'], 'nombre' => $prog['nombre']],
-            'resumen' => ['ejercicios' => count($ejs), 'series' => array_sum(array_column($ejs, 'series_total'))],
-            'ejercicios' => $ejs,
-            'accion'  => $modo === 'hoy'
-                ? ['label' => 'Ir a entrenar hoy', 'url' => APP_URL . '/cliente/rutina-dia?rutina=' . $prog['id']]
-                : null,
-        ]));
+        $resultado = obtenerDetalleDia($db, $clienteId, $fecha, 'cliente');
+        cliJson($resultado, (int)($resultado['status'] ?? ($resultado['ok'] ? 200 : 400)));
     } catch (\Throwable $e) {
         error_log('[cliApiDiaDetalle] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
-        cliJson(['ok' => false, 'msg' => 'No se pudo cargar el detalle del dÃ­a.'], 500);
+        cliJson(['ok' => false, 'msg' => 'No se pudo cargar el detalle del día.'], 500);
     }
 }
 

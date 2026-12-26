@@ -1907,7 +1907,7 @@ function adminApiGuardarConfiguracion(): void {
 
     $tipo        = trim((string)($in['tipo'] ?? 'mensaje_pausa'));
     $adminUserId = (int)($_SESSION['user_id'] ?? 0);
-    $temasOk     = ['classic', 'obsidian', 'deep-ocean', 'dark'];
+    $temasOk     = ['deep-ocean', 'obsidian'];
 
     try {
         $upsertAj = $db->prepare("
@@ -1947,7 +1947,7 @@ function adminApiGuardarConfiguracion(): void {
         }
 
         if ($tipo === 'tema_sistema') {
-            $tema = trim((string)($in['tema'] ?? 'classic'));
+            $tema = trim((string)($in['tema'] ?? 'deep-ocean'));
             if (!in_array($tema, $temasOk, true)) {
                 jsonOut(false, 'Tema inválido.');
             }

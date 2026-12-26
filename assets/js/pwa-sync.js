@@ -19,7 +19,7 @@
             scope: (window.APP || '') + '/',
             updateViaCache: 'none'
           }).then(reg => {
-            reg.update().catch(() => {});
+            reg.update().catch(() => { });
           }).catch(err => {
             console.warn('[PWA] Error registrando Service Worker:', err);
           });
@@ -39,10 +39,10 @@
           .then(res => {
             if (res && res.ok && 'caches' in window) {
               const cName = window.XP_USER_CACHE || ('atlas-fit-user-' + (window.XP_SW_VER || '5.3'));
-              caches.open(cName).then(c => c.put(href, res.clone()).catch(() => {})).catch(() => {});
+              caches.open(cName).then(c => c.put(href, res.clone()).catch(() => { })).catch(() => { });
             }
           })
-          .catch(() => {});
+          .catch(() => { });
       };
       document.addEventListener('pointerdown', triggerTabPrefetch, { passive: true });
       document.addEventListener('touchstart', triggerTabPrefetch, { passive: true });
@@ -64,16 +64,16 @@
             sessionStorage.removeItem('xp_prewarm_ts');
           } catch (_) { }
           if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
-            try { navigator.serviceWorker.controller.postMessage({ type: 'CLEAR_USER_CACHE' }); } catch (_) {}
+            try { navigator.serviceWorker.controller.postMessage({ type: 'CLEAR_USER_CACHE' }); } catch (_) { }
           }
           if ('caches' in window) {
             caches.keys().then(ks => {
               ks.forEach(k => {
                 if (k.startsWith('atlas-fit-user-') || (k.startsWith('atlas-fit-') && !k.startsWith('atlas-fit-static-'))) {
-                  caches.delete(k).catch(() => {});
+                  caches.delete(k).catch(() => { });
                 }
               });
-            }).catch(() => {});
+            }).catch(() => { });
           }
         }
       }, true);
@@ -114,15 +114,15 @@
       if (curPath.includes('/auth/')) return;
 
       const role = (window.XP_AUTH_ROLE || localStorage.getItem('xp_auth_role') || '').toLowerCase();
-      const isAdmin      = curPath.includes('/admin') || role === 'admin';
+      const isAdmin = curPath.includes('/admin') || role === 'admin';
       const isEntrenador = !isAdmin && (curPath.includes('/entrenador') || role === 'entrenador');
-      const isAtleta     = !isAdmin && !isEntrenador && (curPath.includes('/cliente') || role === 'cliente');
+      const isAtleta = !isAdmin && !isEntrenador && (curPath.includes('/cliente') || role === 'cliente');
       if (!isAtleta && !isEntrenador && !isAdmin) return;
 
       const effectiveRole = isAdmin ? 'admin' : (isEntrenador ? 'entrenador' : 'cliente');
       const homePath = isAdmin ? '/admin/rutina' : (isEntrenador ? '/entrenador/dashboard' : '/cliente/dashboard');
       const curBuild = String(window.XP_SW_VER || '5.3');
-      const uid      = String(window.XP_AUTH_UID || localStorage.getItem('xp_auth_uid') || '0');
+      const uid = String(window.XP_AUTH_UID || localStorage.getItem('xp_auth_uid') || '0');
       const readySig = `${curBuild}|${effectiveRole}|${uid}`;
       const userCacheName = window.XP_USER_CACHE || ('atlas-fit-user-' + curBuild);
       const base = (window.APP || window.location.origin).replace(/\/+$/, '');
@@ -133,46 +133,46 @@
       // Paquete completo por vista (TODOS los módulos, subpáginas y APIs de lectura de cada rol)
       const bundle = isAtleta
         ? [
-            { path: '/cliente/dashboard', type: 'html' },
-            { path: '/cliente/rutina-dia', type: 'html', extractWeekDays: true },
-            { path: '/cliente/estadisticas', type: 'html', extractStats: true },
-            { path: '/cliente/perfil', type: 'html' },
-            { path: '/cliente/pago', type: 'html' },
-            { path: '/cliente/notificaciones', type: 'html' },
-            { path: '/cliente/api-peso-historial', type: 'api' },
-            { path: '/cliente/api-tasa-bcv', type: 'api' },
-            { path: '/cliente/api-tienda-get', type: 'api' },
-            { path: '/cliente/api-notificaciones', type: 'api' }
-          ]
+          { path: '/cliente/dashboard', type: 'html' },
+          { path: '/cliente/rutina-dia', type: 'html', extractWeekDays: true },
+          { path: '/cliente/estadisticas', type: 'html', extractStats: true },
+          { path: '/cliente/perfil', type: 'html' },
+          { path: '/cliente/pago', type: 'html' },
+          { path: '/cliente/notificaciones', type: 'html' },
+          { path: '/cliente/api-peso-historial', type: 'api' },
+          { path: '/cliente/api-tasa-bcv', type: 'api' },
+          { path: '/cliente/api-tienda-get', type: 'api' },
+          { path: '/cliente/api-notificaciones', type: 'api' }
+        ]
         : isEntrenador
           ? [
-              { path: '/entrenador/dashboard', type: 'html' },
-              { path: '/entrenador/clientes', type: 'html', extractAthleteProfiles: true },
-              { path: '/entrenador/asistencias', type: 'html' },
-              { path: '/entrenador/configuracion', type: 'html' },
-              { path: '/entrenador/pagos-recibidos', type: 'html' },
-              { path: '/entrenador/metodos-pago', type: 'html' },
-              { path: '/entrenador/crear-rutina', type: 'html' },
-              { path: '/entrenador/registrar-cliente', type: 'html' },
-              { path: '/entrenador/notificaciones', type: 'html' },
-              { path: '/entrenador/api-catalogo-list', type: 'api' },
-              { path: '/entrenador/api-listar-plantillas-catalogo', type: 'api' },
-              { path: '/entrenador/api-tienda-get', type: 'api' },
-              { path: '/entrenador/api-notificaciones', type: 'api' },
-              { path: '/entrenador/asistencias-data?date=' + encodeURIComponent(todayIso), type: 'api', extractAsistenciasAthletes: true }
-            ]
+            { path: '/entrenador/dashboard', type: 'html' },
+            { path: '/entrenador/clientes', type: 'html', extractAthleteProfiles: true },
+            { path: '/entrenador/asistencias', type: 'html' },
+            { path: '/entrenador/configuracion', type: 'html' },
+            { path: '/entrenador/pagos-recibidos', type: 'html' },
+            { path: '/entrenador/metodos-pago', type: 'html' },
+            { path: '/entrenador/crear-rutina', type: 'html' },
+            { path: '/entrenador/registrar-cliente', type: 'html' },
+            { path: '/entrenador/notificaciones', type: 'html' },
+            { path: '/entrenador/api-catalogo-list', type: 'api' },
+            { path: '/entrenador/api-listar-plantillas-catalogo', type: 'api' },
+            { path: '/entrenador/api-tienda-get', type: 'api' },
+            { path: '/entrenador/api-notificaciones', type: 'api' },
+            { path: '/entrenador/asistencias-data?date=' + encodeURIComponent(todayIso), type: 'api', extractAsistenciasAthletes: true }
+          ]
           : [
-              { path: '/admin/rutina', type: 'html' },
-              { path: '/admin/crear-rutina', type: 'html' },
-              { path: '/admin/gestion', type: 'html' },
-              { path: '/admin/configuracion', type: 'html' },
-              { path: '/admin/notificaciones', type: 'html' },
-              { path: '/admin/api-catalogo-list', type: 'api' },
-              { path: '/admin/api-listar-plantillas-catalogo', type: 'api' },
-              { path: '/admin/api-dias-atleta', type: 'api' },
-              { path: '/admin/api-notificaciones', type: 'api' },
-              { path: '/admin/api-dia-detalle?fecha=' + encodeURIComponent(todayIso), type: 'api' }
-            ];
+            { path: '/admin/rutina', type: 'html' },
+            { path: '/admin/crear-rutina', type: 'html' },
+            { path: '/admin/gestion', type: 'html' },
+            { path: '/admin/configuracion', type: 'html' },
+            { path: '/admin/notificaciones', type: 'html' },
+            { path: '/admin/api-catalogo-list', type: 'api' },
+            { path: '/admin/api-listar-plantillas-catalogo', type: 'api' },
+            { path: '/admin/api-dias-atleta', type: 'api' },
+            { path: '/admin/api-notificaciones', type: 'api' },
+            { path: '/admin/api-dia-detalle?fecha=' + encodeURIComponent(todayIso), type: 'api' }
+          ];
 
       this._isPrewarming = true;
       try {
@@ -185,7 +185,7 @@
           new Response(JSON.stringify({ role: effectiveRole, homePath, uid, updatedAt: Date.now() }), {
             headers: { 'Content-Type': 'application/json; charset=utf-8' }
           })
-        ).catch(() => {});
+        ).catch(() => { });
 
         // Rutas dinámicas descubiertas (rutinas de atletas de hoy en Asistencias, perfiles hasta 8 atletas, pagos, días de la semana)
         const dynamicPrimaryQueue = [];
@@ -323,11 +323,11 @@
             if (!ct.includes('application/json')) return false;
           }
 
-          await cache.put(fullUrl, res.clone()).catch(() => {});
+          await cache.put(fullUrl, res.clone()).catch(() => { });
 
           // Guardar el home del rol también como '/' (start_url de la PWA)
           if (item.path === homePath) {
-            await cache.put(base + '/', res.clone()).catch(() => {});
+            await cache.put(base + '/', res.clone()).catch(() => { });
           }
 
           // Extraer atletas del día desde asistencias-data para precargar sus rutinas (api-dia-detalle) y perfiles (<=8)
@@ -335,7 +335,7 @@
             try {
               const json = await res.clone().json().catch(() => null);
               extractAsistenciasFromJson(json);
-            } catch (_) {}
+            } catch (_) { }
           }
 
           // Extraer enlaces de perfiles de atletas visibles en /entrenador/clientes (hasta 8) dentro del paquete real 0->100%
@@ -343,7 +343,7 @@
             try {
               const html = await res.clone().text().catch(() => '');
               extractProfilesFromHtml(html);
-            } catch (_) {}
+            } catch (_) { }
           }
 
           // Extraer los otros días de la semana en /cliente/rutina-dia para consultar toda la semana offline
@@ -358,7 +358,7 @@
                 pushDyn(dynamicBgQueue, { path: cleanPath, type: 'html' });
                 count++;
               }
-            } catch (_) {}
+            } catch (_) { }
           }
 
           // Extraer snapshot JSON de estadísticas para que el calendario y gráficas funcionen 100% offline
@@ -369,10 +369,10 @@
               try {
                 const parsed = JSON.parse(m[1]);
                 if (parsed && parsed.cliente_id) {
-                  localStorage.setItem('xprod_stats_snapshot_v1', JSON.stringify(parsed));
+                  localStorage.setItem('atlas_stats_snapshot_v2', JSON.stringify(parsed));
                   if (parsed.dias_historial) {
                     Object.entries(parsed.dias_historial).forEach(([f, det]) => {
-                      localStorage.setItem('xprod_cal_dia_' + f, JSON.stringify(det));
+                      localStorage.setItem('atlas_cal_dia_v2_' + f, JSON.stringify(det));
                     });
                   }
                   if (parsed.grupos_ejercicios) {
@@ -386,7 +386,7 @@
                     });
                   }
                 }
-              } catch (_) {}
+              } catch (_) { }
             }
           }
           return true;
@@ -441,7 +441,7 @@
         // Asegurar que '/' quede siempre respaldado con el home del rol
         const homeResAfter = await cache.match(base + homePath, { ignoreSearch: true });
         if (homeResAfter) {
-          await cache.put(base + '/', homeResAfter.clone()).catch(() => {});
+          await cache.put(base + '/', homeResAfter.clone()).catch(() => { });
         }
 
         if (navigator.onLine && (okCount > 0 || !showProgressUI)) {
@@ -449,7 +449,7 @@
             localStorage.setItem('xp_offline_ready_sig', readySig);
             localStorage.setItem('xp_prewarm_build', curBuild);
             sessionStorage.setItem('xp_prewarm_ts', String(Date.now()));
-          } catch (_) {}
+          } catch (_) { }
         }
 
         if (showProgressUI && navigator.onLine) {

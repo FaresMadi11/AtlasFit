@@ -18,8 +18,8 @@
   $mesNombre    = $meses[$mesSel - 1];
   $diasSemana   = ['Mon'=>'Lun','Tue'=>'Mar','Wed'=>'Mié','Thu'=>'Jue','Fri'=>'Vie','Sat'=>'Sáb','Sun'=>'Dom'];
 
-  // Colores de avatar por letra (paleta armoniosa)
-  $avatarPalette = ['#6366f1','#9BA8AB','#ec4899','#f43f5e','#f97316','#eab308','#22c55e','#14b8a6','#0ea5e9','#3b82f6'];
+  // Colores de avatar por letra (color uniforme #9BA8AB con texto negro)
+  $avatarPalette = ['#9BA8AB'];
   function avatarColor(string $name, array $palette): string {
     return $palette[ord(mb_strtoupper(mb_substr($name,0,1))) % count($palette)];
   }
@@ -242,7 +242,8 @@
 .cd-avatar {
   width: 50px; height: 50px; border-radius: 50%;
   display: grid; place-items: center; flex-shrink: 0;
-  font-size: 1.2rem; font-weight: 800; color: #fff;
+  font-size: 1.2rem; font-weight: 800;
+  background: #9BA8AB; color: #000000 !important;
   /* ring color set inline per state */
 }
 /* Status ring variants */
@@ -1966,7 +1967,7 @@
                  aria-expanded="false" aria-controls="drawer-pen-<?= $cid ?>"
                  aria-label="Ver rutina de <?= e($r['atleta_nombre']) ?>">
               <div class="cd-avatar ring-blue"
-                   style="background: <?= $bg ?>20; color: <?= $bg ?>;"
+                   style="background: <?= $bg ?>; color: #000000;"
                    aria-hidden="true">
                 <?= mb_strtoupper(mb_substr($r['atleta_nombre'],0,1)) ?>
               </div>
@@ -1999,7 +2000,7 @@
                  aria-expanded="false" aria-controls="drawer-pen-<?= $cid ?>"
                  aria-label="Ver rutina de <?= e($r['atleta_nombre']) ?>">
               <div class="cd-avatar"
-                   style="background: <?= $bg ?>20; color: <?= $bg ?>;"
+                   style="background: <?= $bg ?>; color: #000000;"
                    aria-hidden="true">
                 <?= mb_strtoupper(mb_substr($r['atleta_nombre'],0,1)) ?>
               </div>
@@ -2049,7 +2050,7 @@
                aria-expanded="false" aria-controls="drawer-comp-<?= $cid ?>"
                aria-label="Ver rutina completada de <?= e($a['atleta_nombre']) ?>" data-card-tipo="verificar">
             <div class="cd-avatar ring-green"
-                 style="background: <?= $bg ?>20; color: <?= $bg ?>;"
+                 style="background: <?= $bg ?>; color: #000000;"
                  aria-hidden="true">
               <?= mb_strtoupper(mb_substr($a['atleta_nombre'],0,1)) ?>
             </div>
@@ -2571,7 +2572,7 @@ function iniciarPolling() {
 }
 
 /* Paleta de colores para avatares */
-const PALETTE = ['#6366f1','#9BA8AB','#ec4899','#f43f5e','#f97316','#eab308','#22c55e','#14b8a6','#0ea5e9','#3b82f6'];
+const PALETTE = ['#9BA8AB'];
 function renderDiasMiniBar(diasEstado) {
   if (!diasEstado || !Array.isArray(diasEstado) || diasEstado.length === 0) return '';
   const badges = diasEstado.map(d => {
@@ -3837,7 +3838,7 @@ function renderPanelPendientes(items, appUrl) {
                onkeydown="if(event.key==='Enter'||event.key===' ')toggleRutinaAtleta(this, ${cid}, 'pendiente')"
                aria-expanded="false" aria-controls="drawer-pen-${cid}"
                aria-label="Ver rutina de ${esc(r.atleta_nombre)}">
-            <div class="cd-avatar ring-blue" style="background:${bg}20;color:${bg}" aria-hidden="true">
+            <div class="cd-avatar ring-blue" style="background:${bg};color:#000000" aria-hidden="true">
               ${(r.atleta_nombre || 'A').charAt(0).toUpperCase()}
             </div>
             <div class="cd-card-info">
@@ -3869,7 +3870,7 @@ function renderPanelPendientes(items, appUrl) {
                onkeydown="if(event.key==='Enter'||event.key===' ')toggleRutinaAtleta(this, ${cid}, 'pendiente')"
                aria-expanded="false" aria-controls="drawer-pen-${cid}"
                aria-label="Ver rutina de ${esc(r.atleta_nombre)}">
-            <div class="cd-avatar" style="background:${bg}20;color:${bg}" aria-hidden="true">
+            <div class="cd-avatar" style="background:${bg};color:#000000" aria-hidden="true">
               ${(r.atleta_nombre || 'A').charAt(0).toUpperCase()}
             </div>
             <div class="cd-card-info">
@@ -3936,7 +3937,7 @@ function renderPanelCompletadas(items, appUrl) {
              onkeydown="if(event.key==='Enter'||event.key===' ')toggleRutinaAtleta(this, ${cid}, 'completada')"
              aria-expanded="false" aria-controls="drawer-comp-${cid}"
              aria-label="Ver rutina completada de ${esc(a.atleta_nombre)}" data-card-tipo="verificar">
-          <div class="cd-avatar ring-green" style="background:${bg}20;color:${bg}" aria-hidden="true">
+          <div class="cd-avatar ring-green" style="background:${bg};color:#000000" aria-hidden="true">
             ${(a.atleta_nombre || 'A').charAt(0).toUpperCase()}
           </div>
           <div class="cd-card-info">
@@ -4770,13 +4771,7 @@ function renderEditorInlineAsistencias(drawerId) {
           </button>
         </div>
 
-        <div class="ex-impl-toolbar">
-          <div class="ex-impl-chips">
-            <button type="button" class="impl-chip ${impl === 'mancuerna' ? 'active' : ''}" data-impl="mancuerna" onclick="asistCambiarImpl('${dEsc}', ${idx}, 'mancuerna')"><i class="ti ti-barbell"></i> Mancuernas (×2)</button>
-            <button type="button" class="impl-chip ${impl === 'barra' ? 'active' : ''}" data-impl="barra" onclick="asistCambiarImpl('${dEsc}', ${idx}, 'barra')"><i class="ti ti-barbell-off"></i> Barra / Libre</button>
-            <button type="button" class="impl-chip ${impl === 'polea_maquina' ? 'active' : ''}" data-impl="polea_maquina" onclick="asistCambiarImpl('${dEsc}', ${idx}, 'polea_maquina')"><i class="ti ti-circuit-switch-open"></i> Polea / Máq</button>
-            <button type="button" class="impl-chip ${impl === 'sin_peso' ? 'active' : ''}" data-impl="sin_peso" onclick="asistCambiarImpl('${dEsc}', ${idx}, 'sin_peso')"><i class="ti ti-user-check"></i> Sin peso</button>
-          </div>
+        <div class="ex-impl-toolbar" style="${impl === 'sin_peso' ? 'display:none;' : ''}">
           <div class="ex-unit-toggle" style="${impl !== 'sin_peso' ? 'display:flex;' : 'display:none;'}">
             <span class="unit-toggle-text">Unidad</span>
             <div class="unit-pills-group">

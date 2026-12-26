@@ -171,7 +171,7 @@ $csrf                 = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
       <?php endif; ?>
 
       <span class="xp-paleta-toggle-btn">
-        <span id="xpPaletaCurrentNameBadge">Estilo Clásico</span>
+        <span id="xpPaletaCurrentNameBadge">Deep Ocean</span>
         <i class="ti ti-chevron-down xp-paleta-chevron"></i>
       </span>
     </div>
@@ -179,49 +179,12 @@ $csrf                 = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
 
   <div class="xp-paleta-collapse-body" id="xpPaletaCollapseBody">
     <div class="xp-theme-grid">
-      <!-- Tema 1: Atlas Clásico -->
-      <div class="xp-theme-card" id="themeCardClassic" onclick="solicitarCambioTema('classic', 'Estilo Clásico Atlas Fit')">
-        <div class="xp-theme-card-head">
-          <div class="xp-theme-info">
-            <div class="xp-theme-name">Estilo Clásico Atlas Fit</div>
-            <div class="xp-theme-desc">Acero mineral #9BA8AB, estética nocturna limpia y alto contraste</div>
-          </div>
-          <span class="xp-theme-badge" id="badgeThemeClassic"><i class="ti ti-check"></i> Activo</span>
-        </div>
-        <div class="xp-theme-swatches">
-          <span class="xp-swatch" style="background:#09090B;" title="Fondo #09090B"></span>
-          <span class="xp-swatch" style="background:#121217;" title="Tarjetas #121217"></span>
-          <span class="xp-swatch" style="background:#9BA8AB;" title="Acento #9BA8AB"></span>
-          <span class="xp-swatch" style="background:#B5C0C3;" title="Luz #B5C0C3"></span>
-          <span class="xp-swatch" style="background:#F4F4F5;" title="Texto #F4F4F5"></span>
-        </div>
-      </div>
-
-      <!-- Tema 2: Atlas Obsidian -->
-      <div class="xp-theme-card" id="themeCardObsidian" onclick="solicitarCambioTema('obsidian', 'Estilo Atlas Obsidian')">
-        <div class="xp-theme-card-head">
-          <div class="xp-theme-info">
-            <div class="xp-theme-name">Estilo Atlas Obsidian</div>
-            <div class="xp-theme-desc">Minimalismo puro, morado lavanda y fondo limpio</div>
-          </div>
-          <span class="xp-theme-badge" id="badgeThemeObsidian"><i class="ti ti-check"></i> Activo</span>
-        </div>
-        <div class="xp-theme-swatches">
-          <span class="xp-swatch" style="background:#17151C;" title="#17151C"></span>
-          <span class="xp-swatch" style="background:#292531;" title="#292531"></span>
-          <span class="xp-swatch" style="background:#45404F;" title="#45404F"></span>
-          <span class="xp-swatch" style="background:#716879;" title="#716879"></span>
-          <span class="xp-swatch" style="background:#AAA2B3;" title="#AAA2B3"></span>
-          <span class="xp-swatch" style="background:#E2DDE7;" title="#E2DDE7"></span>
-        </div>
-      </div>
-
-      <!-- Tema 3: Deep Ocean -->
+      <!-- Tema 1: Deep Ocean -->
       <div class="xp-theme-card" id="themeCardOcean" onclick="solicitarCambioTema('deep-ocean', 'Estilo Deep Ocean')">
         <div class="xp-theme-card-head">
           <div class="xp-theme-info">
             <div class="xp-theme-name">Estilo Deep Ocean</div>
-            <div class="xp-theme-desc">Abismo marino, acero y escarcha ártica</div>
+            <div class="xp-theme-desc">Abismo marino, acero mineral #9BA8AB y alto contraste</div>
           </div>
           <span class="xp-theme-badge" id="badgeThemeOcean"><i class="ti ti-check"></i> Activo</span>
         </div>
@@ -232,6 +195,25 @@ $csrf                 = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
           <span class="xp-swatch" style="background:#4A5C6A;" title="#4A5C6A"></span>
           <span class="xp-swatch" style="background:#9BA8AB;" title="#9BA8AB"></span>
           <span class="xp-swatch" style="background:#CCD0CF;" title="#CCD0CF"></span>
+        </div>
+      </div>
+
+      <!-- Tema 2: Atlas Obsidian -->
+      <div class="xp-theme-card" id="themeCardObsidian" onclick="solicitarCambioTema('obsidian', 'Estilo Atlas Obsidian')">
+        <div class="xp-theme-card-head">
+          <div class="xp-theme-info">
+            <div class="xp-theme-name">Estilo Atlas Obsidian</div>
+            <div class="xp-theme-desc">Minimalismo puro, acento lavanda y fondo limpio</div>
+          </div>
+          <span class="xp-theme-badge" id="badgeThemeObsidian"><i class="ti ti-check"></i> Activo</span>
+        </div>
+        <div class="xp-theme-swatches">
+          <span class="xp-swatch" style="background:#17151C;" title="#17151C"></span>
+          <span class="xp-swatch" style="background:#292531;" title="#292531"></span>
+          <span class="xp-swatch" style="background:#45404F;" title="#45404F"></span>
+          <span class="xp-swatch" style="background:#716879;" title="#716879"></span>
+          <span class="xp-swatch" style="background:#AAA2B3;" title="#AAA2B3"></span>
+          <span class="xp-swatch" style="background:#E2DDE7;" title="#E2DDE7"></span>
         </div>
       </div>
     </div>
@@ -260,8 +242,8 @@ function actualizarUiAlcancePaletaAdmin(isGlobal) {
 async function toggleAlcancePaletaAdmin(chk) {
   if (!chk || !window.XP_PALETA_ES_ADMIN) return;
   const isGlobal = !!chk.checked;
-  const currentTema = document.getElementById('htmlRoot')?.getAttribute('data-theme') || localStorage.getItem('xp_theme') || 'classic';
-  const normalTema = (currentTema === 'dark') ? 'classic' : currentTema;
+  const currentTema = document.getElementById('htmlRoot')?.getAttribute('data-theme') || localStorage.getItem('xp_theme') || 'deep-ocean';
+  const normalTema = (currentTema === 'dark' || currentTema === 'classic') ? 'deep-ocean' : currentTema;
 
   chk.disabled = true;
   try {
@@ -308,8 +290,8 @@ async function toggleAlcancePaletaAdmin(chk) {
 }
 
 async function solicitarCambioTema(nuevoTema, nombre) {
-  const currentTema = document.getElementById('htmlRoot')?.getAttribute('data-theme') || localStorage.getItem('xp_theme') || 'classic';
-  const normalCurrent = (currentTema === 'dark') ? 'classic' : currentTema;
+  const currentTema = document.getElementById('htmlRoot')?.getAttribute('data-theme') || localStorage.getItem('xp_theme') || 'deep-ocean';
+  const normalCurrent = (currentTema === 'dark' || currentTema === 'classic') ? 'deep-ocean' : currentTema;
   const swGlobal = document.getElementById('switchTemaGlobalAdmin');
   const esGlobalAdmin = window.XP_PALETA_ES_ADMIN && swGlobal ? !!swGlobal.checked : false;
 
@@ -409,29 +391,27 @@ function purgarHtmlCachePorCambioTema() {
 }
 
 function actualizarUISelectorTema(tema) {
-  const validos = ['classic', 'obsidian', 'deep-ocean'];
-  let normTema = (tema === 'dark') ? 'classic' : String(tema || 'classic').toLowerCase();
-  if (validos.indexOf(normTema) === -1) normTema = 'classic';
+  const validos = ['deep-ocean', 'obsidian'];
+  let normTema = String(tema || 'deep-ocean').toLowerCase();
+  if (validos.indexOf(normTema) === -1) normTema = 'deep-ocean';
   const mapa = {
-    'classic': 'themeCardClassic',
-    'obsidian': 'themeCardObsidian',
-    'deep-ocean': 'themeCardOcean'
+    'deep-ocean': 'themeCardOcean',
+    'obsidian': 'themeCardObsidian'
   };
   const nombres = {
-    'classic': 'Estilo Clásico',
-    'obsidian': 'Atlas Obsidian',
-    'deep-ocean': 'Deep Ocean'
+    'deep-ocean': 'Deep Ocean',
+    'obsidian': 'Atlas Obsidian'
   };
   Object.entries(mapa).forEach(([slug, elId]) => {
     const card = document.getElementById(elId);
     if (card) card.classList.toggle('is-active', (normTema === slug));
   });
   const badgeName = document.getElementById('xpPaletaCurrentNameBadge');
-  if (badgeName) badgeName.textContent = nombres[normTema] || 'Estilo Clásico';
+  if (badgeName) badgeName.textContent = nombres[normTema] || 'Deep Ocean';
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  const currentTema = document.getElementById('htmlRoot')?.getAttribute('data-theme') || localStorage.getItem('xp_theme') || 'classic';
+  const currentTema = document.getElementById('htmlRoot')?.getAttribute('data-theme') || localStorage.getItem('xp_theme') || 'deep-ocean';
   actualizarUISelectorTema(currentTema);
 });
 </script>

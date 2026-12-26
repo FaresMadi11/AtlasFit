@@ -51,11 +51,11 @@
 <script src="<?= APP_URL ?>/assets/js/cookies.js" defer></script>
 
 <script>
-/* ─── Global Theme Toggle (alineado con las 3 paletas oficiales) ─── */
+/* ─── Global Theme Toggle ─── */
 function toggleTheme() {
   const html = document.getElementById('htmlRoot');
-  const order = ['classic', 'obsidian', 'deep-ocean'];
-  const current = html.getAttribute('data-theme') || 'classic';
+  const order = ['deep-ocean', 'obsidian'];
+  const current = html.getAttribute('data-theme') || 'deep-ocean';
   const next = order[(order.indexOf(current) + 1) % order.length];
   html.setAttribute('data-theme', next);
   try { localStorage.setItem('xp_theme', next); } catch (_) {}

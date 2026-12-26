@@ -101,7 +101,7 @@
   <!-- ── GRID DE ATLETAS (desktop) / LISTA INSTAGRAM (mobile) ── -->
   <div class="atletas-grid" id="atletasGrid">
     <?php
-    $colors = ['#9BA8AB','#ec4899','#f97316','#10b981','#3b82f6','#ef4444','#9BA8AB','#06b6d4','#f59e0b','#6366f1'];
+    $color = '#9BA8AB';
     foreach($clientes as $i => $c):
       $parts     = explode(' ', trim($c['nombre']));
       $firstName = $parts[0] ?? '';
@@ -109,7 +109,6 @@
       $shortName = trim($firstName . ' ' . $lastName);
       $hasMod    = isset($modificacionesPendientes[$c['cliente_id']]);
       $initial   = strtoupper(substr($firstName, 0, 1));
-      $color     = $colors[$i % count($colors)];
     ?>
     <a class="ig-card glass-surface<?= $hasMod ? ' has-mod' : '' ?>"
        href="<?= APP_URL ?>/entrenador/perfil-cliente?id=<?= $c['cliente_id'] ?>"
@@ -119,14 +118,11 @@
       <?php if($hasMod): ?>
         <div class="at-mod-badge" title="Solicitud de modificacion pendiente"><i class="ti ti-exchange"></i></div>
       <?php endif; ?>
-      <div class="ig-avatar" style="background:<?= $color ?>"><?= $initial ?></div>
+      <div class="ig-avatar" style="background:<?= $color ?>;color:#000000;"><?= $initial ?></div>
       <div class="ig-info">
         <div class="ig-name">
           <?= e($shortName) ?>
           <?php if($hasMod): ?><i class="ti ti-exchange ig-mod-icon" title="Modificacion pendiente"></i><?php endif; ?>
-        </div>
-        <div class="ig-micro">
-          <?= $c['peso_kg'] ? (float)$c['peso_kg'] . ' kg &bull; ' : '' ?><?= e($c['email'] ?? 'Sin correo') ?>
         </div>
       </div>
       <div class="ig-dot<?= $hasMod ? ' ig-dot-warn' : '' ?>"></div>
@@ -220,7 +216,8 @@
   width: 58px; height: 58px;
   border-radius: 8px; /* Square */
   display: grid; place-items: center;
-  font-size: 1.35rem; font-weight: 800; color: #fff;
+  font-size: 1.35rem; font-weight: 800; color: #000000 !important;
+  background: #9BA8AB !important;
   flex-shrink: 0;
   box-shadow: none !important;
 }

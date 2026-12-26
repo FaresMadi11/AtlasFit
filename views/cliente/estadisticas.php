@@ -113,6 +113,7 @@ $grupoIconos = [
   padding: 14px 12px 16px;
   box-sizing: border-box;
   width: 100%;
+  overflow: hidden;
 }
 @media (min-width: 768px) {
   .st-section-box {
@@ -309,55 +310,57 @@ $grupoIconos = [
 .cal-head-row {
   display: flex !important;
   align-items: center !important;
-  gap: 4px !important;
+  gap: 3px !important;
   margin-bottom: 6px !important;
   padding: 0 !important;
   width: 100% !important;
   box-sizing: border-box !important;
 }
 .cal-head-spacer {
-  width: 28px !important;
+  width: 20px !important;
   flex-shrink: 0 !important;
 }
 .cal-head-cells {
   display: grid !important;
-  grid-template-columns: repeat(7, 1fr) !important;
-  gap: 4px !important;
-  flex: 1 1 auto !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  gap: 3px !important;
+  flex: 1 1 0% !important;
   min-width: 0 !important;
+  box-sizing: border-box !important;
 }
 .cal-head-cell {
-  text-align: center; font-size: .72rem; font-weight: 800;
-  color: #64748b; letter-spacing: .5px; text-transform: uppercase;
+  text-align: center; font-size: .68rem; font-weight: 800;
+  color: #64748b; letter-spacing: .2px; text-transform: uppercase;
+  overflow: hidden;
 }
 
 /* Fila de semana */
 .cal-week {
-  display: flex !important; align-items: stretch !important; gap: 4px !important; margin-bottom: 4px !important;
+  display: flex !important; align-items: center !important; gap: 3px !important; margin-bottom: 3px !important;
   width: 100% !important; box-sizing: border-box !important;
 }
 .cal-week-label {
-  width: 22px !important; flex-shrink: 0 !important; font-size: .68rem !important; font-weight: 700;
+  width: 20px !important; flex-shrink: 0 !important; font-size: .66rem !important; font-weight: 700;
   color: #64748b; letter-spacing: 0;
   display: flex; align-items: center; justify-content: center;
   writing-mode: horizontal-tb !important; transform: none !important;
 }
 .cal-week-cells {
-  display: grid !important; grid-template-columns: repeat(7, 1fr) !important; gap: 4px !important; flex: 1 1 auto !important;
-  min-width: 0 !important;
+  display: grid !important; grid-template-columns: repeat(7, minmax(0, 1fr)) !important; gap: 3px !important; flex: 1 1 0% !important;
+  min-width: 0 !important; box-sizing: border-box !important;
 }
 
 /* Celda de día */
 .cal-cell {
-  aspect-ratio: 1; border-radius: 12px;
+  aspect-ratio: 1 / 1; width: 100%; min-width: 0; min-height: 0; border-radius: 10px;
   background: var(--card-glass); border: 1px solid rgba(255,255,255,.05);
   display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 4px;
+  align-items: center; justify-content: center; gap: 2px;
   position: relative; transition: all .2s;
-  min-height: 48px;
+  box-sizing: border-box; padding: 2px 0;
 }
 .cal-day-num {
-  font-size: .82rem; font-weight: 700; color: #d1d5db;
+  font-size: .78rem; font-weight: 700; color: #d1d5db;
   line-height: 1;
 }
 .cal-cell.fuera-mes { opacity: .3; }
@@ -368,13 +371,13 @@ $grupoIconos = [
 .cal-cell.hoy .cal-day-num { color: #fff; font-weight: 800; }
 .cal-cell.entrenado {
   cursor: pointer;
-  border-color: rgba(155, 168, 171, .3);
-  background: rgba(155, 168, 171, .08);
+  border-color: rgba(34, 197, 94, .42);
+  background: rgba(34, 197, 94, .10);
 }
 .cal-cell.entrenado .cal-day-num { color: #e2e8f0; }
 .cal-cell.entrenado:hover {
-  border-color: rgba(155, 168, 171, .6);
-  background: rgba(155, 168, 171, .15);
+  border-color: rgba(34, 197, 94, .65);
+  background: rgba(34, 197, 94, .16);
   transform: scale(1.05);
 }
 .cal-cell.selected {
@@ -383,8 +386,8 @@ $grupoIconos = [
   box-shadow: 0 0 0 2px rgba(155, 168, 171, .35);
 }
 .cal-cell.hoy.entrenado {
-  border-color: #9BA8AB !important;
-  background: rgba(155, 168, 171, 0.25) !important;
+  border-color: #22c55e !important;
+  background: rgba(34, 197, 94, 0.22) !important;
 }
 
 /* Celda con rutina planificada (día futuro) */
@@ -411,17 +414,20 @@ $grupoIconos = [
   outline-offset: 2px;
 }
 
-/* Punto de actividad: punto morado brillante solo si existe rutina completada real en BD */
+/* Punto de actividad: punto verde solo si existe rutina completada real en BD */
 .cal-dot {
-  width: 5px; height: 5px; border-radius: 50%;
-  background: #B5C0C3;
+  display: block;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #22c55e;
   box-shadow: none;
   flex-shrink: 0;
 }
-.cal-cell.hoy .cal-dot { background: #fff; box-shadow: 0 0 6px rgba(255, 255, 255, 0.9); }
+.cal-cell.hoy .cal-dot { background: #4ade80; box-shadow: none; }
 .cal-dot.incompleto {
+  display: block;
+  width: 6px; height: 6px;
   background: #ef4444;
-  box-shadow: 0 0 6px rgba(239, 68, 68, 0.9);
+  box-shadow: none;
 }
 .cal-cell.incompleto {
   background: rgba(239, 68, 68, 0.12);
@@ -433,12 +439,13 @@ $grupoIconos = [
 }
 .cal-cell.hoy .cal-dot.incompleto {
   background: #f87171;
-  box-shadow: 0 0 6px rgba(248, 113, 113, 0.95);
+  box-shadow: none;
 }
-/* Punto tenue para rutinas programadas hoy / futuro */
+/* Punto visible para rutinas programadas hoy / futuro */
 .cal-dot-plan {
-  width: 5px; height: 5px; border-radius: 50%;
-  background: rgba(155, 168, 171, 0.45);
+  display: block;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(204, 208, 207, 0.72);
   flex-shrink: 0;
 }
 .cal-legend {
@@ -731,6 +738,177 @@ $grupoIconos = [
   animation: fadeIn 0.25s ease;
 }
 
+/* ── Acordeón compacto estilo entrenador dentro del calendario del atleta ── */
+.crdi-cardio-card {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.crdi-cardio-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.crdi-cardio-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.15);
+  display: grid;
+  place-items: center;
+  color: #ef4444;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+.crdi-cardio-title { font-size: 0.9rem; font-weight: 800; color: #fff; }
+.crdi-cardio-title span { color: #fca5a5; }
+.crdi-cardio-ind { font-size: 0.76rem; color: #cbd5e1; margin-top: 2px; line-height: 1.35; }
+
+.crdi-ejercicios-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.crdi-ej-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+.crdi-ej-card:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.045);
+}
+.crdi-ej-card:not(.is-collapsed) {
+  border-color: rgba(155, 168, 171, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+.crdi-ej-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  cursor: pointer;
+  user-select: none;
+  gap: 8px;
+}
+.crdi-ej-head-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+.crdi-ej-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #9ca3af;
+  flex-shrink: 0;
+}
+.crdi-ej-titles {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.crdi-ej-nombre {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.25;
+  word-break: break-word;
+}
+.crdi-ej-head-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.crdi-ej-chevron {
+  font-size: 0.98rem;
+  color: #64748b;
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+.crdi-ej-card:not(.is-collapsed) .crdi-ej-chevron {
+  transform: rotate(180deg);
+  color: #9BA8AB;
+}
+.crdi-ej-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.26s cubic-bezier(0.4, 0, 0.2, 1), padding 0.22s ease;
+  padding: 0 12px;
+}
+.crdi-ej-card:not(.is-collapsed) .crdi-ej-body {
+  max-height: 520px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 12px 12px;
+}
+.crdi-series-table {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-top: 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 6px;
+}
+.crdi-st-head {
+  display: grid;
+  grid-template-columns: 42px 1fr 1fr 54px;
+  gap: 6px;
+  padding: 2px 4px 4px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.crdi-st-head.no-rir { grid-template-columns: 42px 1fr 1fr; }
+.crdi-st-row {
+  display: grid;
+  grid-template-columns: 42px 1fr 1fr 54px;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 4px;
+  border-radius: 6px;
+  font-size: 0.79rem;
+  color: #cbd5e1;
+}
+.crdi-st-row.no-rir { grid-template-columns: 42px 1fr 1fr; }
+.crdi-st-row:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+.crdi-st-badge-serie {
+  font-weight: 800;
+  color: #B5C0C3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(155, 168, 171, 0.14);
+  border: 1px solid rgba(155, 168, 171, 0.3);
+  font-size: 0.72rem;
+}
+.crdi-st-badge-serie[data-type="calentamiento"] { background: rgba(251,191,36,.16); color: #fbbf24; border-color: rgba(251,191,36,.35); }
+.crdi-st-badge-serie[data-type="fallo"]         { background: rgba(248,113,113,.16); color: #f87171; border-color: rgba(248,113,113,.35); }
+.crdi-st-badge-serie[data-type="drop"]          { background: rgba(96,165,250,.16); color: #60a5fa; border-color: rgba(96,165,250,.35); }
+.crdi-st-val { font-weight: 700; color: #fff; text-align: center; }
+.crdi-st-val.rir { color: #38bdf8; }
+
 </style>
 
 <!-- ── CONTENEDOR PRINCIPAL CLIENTE (RESPONSIVE BENTO UI) ── -->
@@ -977,8 +1155,14 @@ $grupoIconos = [
 (function() {
   'use strict';
 
-  // Fecha de referencia del sistema (inyectada de PHP, idéntica a la que evalúa el backend)
+  // Fecha de referencia del sistema y respaldos PHP para evitar calendarios vacíos si falla el snapshot local
   const FECHA_HOY = <?= json_encode($fechaHoy, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+  const PHP_CLIENTE_ID = <?= (int)($offlineStatsSnapshot['cliente_id'] ?? ($_SESSION['cliente_id'] ?? 0)) ?>;
+  const PHP_CAL_MES = <?= (int)$calMes ?>;
+  const PHP_CAL_ANO = <?= (int)$calAno ?>;
+  const PHP_FECHAS_ENTRENADAS = <?= json_encode(array_values($fechasEntrenadas ?? []), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+  const PHP_FECHAS_INCOMPLETAS = <?= json_encode(array_values($fechasIncompletas ?? []), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+  const PHP_DIAS_PROGRAMADOS = <?= json_encode(array_values(array_map('intval', $diasProgramados ?? [])), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
   const APP_BASE  = (typeof APP !== 'undefined' ? APP : '');
 
   const DIAS_LARGOS  = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
@@ -988,7 +1172,8 @@ $grupoIconos = [
                         'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
   // Inicializar y persistir Snapshot Offline en localStorage para funcionamiento 100% sin internet
-  const SNAPSHOT_KEY = 'xprod_stats_snapshot_v1';
+  const SNAPSHOT_KEY = 'atlas_stats_snapshot_v2';
+  const DIA_CACHE_PREFIX = 'atlas_cal_dia_v2_';
   let statsSnapshot = null;
   try {
     const snapEl = document.getElementById('xpStatsOfflineSnapshot');
@@ -1000,7 +1185,7 @@ $grupoIconos = [
           localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(parsed));
           if (parsed.dias_historial) {
             Object.entries(parsed.dias_historial).forEach(([f, det]) => {
-              localStorage.setItem('xprod_cal_dia_' + f, JSON.stringify(det));
+              localStorage.setItem(DIA_CACHE_PREFIX + f, JSON.stringify(det));
             });
           }
           if (parsed.grupos_ejercicios) {
@@ -1018,7 +1203,12 @@ $grupoIconos = [
     }
     if (!statsSnapshot) {
       const raw = localStorage.getItem(SNAPSHOT_KEY);
-      if (raw) statsSnapshot = JSON.parse(raw);
+      if (raw) {
+        const cachedSnap = JSON.parse(raw);
+        if (cachedSnap && (!PHP_CLIENTE_ID || Number(cachedSnap.cliente_id) === PHP_CLIENTE_ID)) {
+          statsSnapshot = cachedSnap;
+        }
+      }
     }
   } catch (e) {
     console.warn('[Stats Offline] Error procesando snapshot:', e);
@@ -1031,7 +1221,7 @@ $grupoIconos = [
 
     // 1. Buscar primero en caché puntual de día o en dias_historial del snapshot
     try {
-      const cachedDia = localStorage.getItem('xprod_cal_dia_' + fecha);
+      const cachedDia = localStorage.getItem(DIA_CACHE_PREFIX + fecha);
       if (cachedDia) {
         const parsed = JSON.parse(cachedDia);
         if (parsed && parsed.ok) return parsed;
@@ -1087,7 +1277,13 @@ $grupoIconos = [
         fecha_hoy: FECHA_HOY,
         modo: modo,
         estado: modo === 'hoy' ? 'pendiente' : 'programado',
-        rutina: { id: plan.id, nombre: plan.nombre },
+        rutina: {
+          id: plan.id,
+          nombre: plan.nombre,
+          cardio_activo: plan.cardio_activo || 0,
+          cardio_tiempo: plan.cardio_tiempo || null,
+          cardio_indicaciones: plan.cardio_indicaciones || null
+        },
         resumen: plan.resumen,
         ejercicios: plan.ejercicios || [],
         accion: modo === 'hoy' ? {
@@ -1114,9 +1310,9 @@ $grupoIconos = [
     if (!container) return false;
 
     const snap = window.XP_STATS_SNAPSHOT || {};
-    const fechasEntrenadas  = Array.isArray(snap.fechas_entrenadas)  ? snap.fechas_entrenadas  : [];
-    const fechasIncompletas = Array.isArray(snap.fechas_incompletas) ? snap.fechas_incompletas : [];
-    const diasProgramados   = Array.isArray(snap.dias_programados)   ? snap.dias_programados.map(Number) : [];
+    const fechasEntrenadas  = Array.isArray(snap.fechas_entrenadas)  ? snap.fechas_entrenadas  : PHP_FECHAS_ENTRENADAS;
+    const fechasIncompletas = Array.isArray(snap.fechas_incompletas) ? snap.fechas_incompletas : PHP_FECHAS_INCOMPLETAS;
+    const diasProgramados   = Array.isArray(snap.dias_programados)   ? snap.dias_programados.map(Number) : PHP_DIAS_PROGRAMADOS;
 
     // Primer día del mes y retroceso hasta el Lunes de esa semana
     const primerDia = new Date(ano, mes - 1, 1);
@@ -1364,7 +1560,7 @@ $grupoIconos = [
       const data = await res.json();
       if (data && data.ok) {
         try {
-          localStorage.setItem('xprod_cal_dia_' + fecha, JSON.stringify(data));
+          localStorage.setItem(DIA_CACHE_PREFIX + fecha, JSON.stringify(data));
           if (window.XP_STATS_SNAPSHOT && window.XP_STATS_SNAPSHOT.dias_historial) {
             window.XP_STATS_SNAPSHOT.dias_historial[fecha] = data;
             localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(window.XP_STATS_SNAPSHOT));
@@ -1395,7 +1591,13 @@ $grupoIconos = [
     }
   }
 
-  // Renderizar contenido según Caso A, Caso B o Caso C
+  function toggleCliDiaEjercicio(cardEl) {
+    if (!cardEl) return;
+    cardEl.classList.toggle('is-collapsed');
+  }
+  window.toggleCliDiaEjercicio = toggleCliDiaEjercicio;
+
+  // Renderizar contenido del modal estilo entrenador (lista desplegable de ejercicios para rutinas hechas o programadas)
   function renderModalDia(fecha, data) {
     const badgeEl = document.getElementById('diaModalBadge');
     const subEl   = document.getElementById('diaModalSub');
@@ -1430,7 +1632,7 @@ $grupoIconos = [
       badgeEl.textContent = 'Planificación';
     }
 
-    // CASO A: Día Pasado sin actividad registrada
+    // Día pasado sin actividad registrada
     if (data.estado === 'sin_actividad') {
       subEl.textContent = 'Sin entrenamiento registrado';
       bodyEl.innerHTML = `
@@ -1442,7 +1644,7 @@ $grupoIconos = [
       return;
     }
 
-    // Sin rutina programada (aplica para Hoy o Futuro)
+    // Sin rutina programada (Hoy o Futuro)
     if (data.estado === 'sin_rutina') {
       subEl.textContent = 'Día libre / Sin rutina';
       bodyEl.innerHTML = `
@@ -1454,239 +1656,209 @@ $grupoIconos = [
       return;
     }
 
-    // CASO A & B: Entrenamiento registrado (completado, parcial o incompleto)
-    if (data.estado === 'completado' || data.estado === 'parcial' || data.estado === 'incompleta') {
-      const resumen = data.resumen || {};
-      const numEjs  = resumen.ejercicios || (data.ejercicios ? data.ejercicios.length : 0);
-      const numSets = resumen.series || 0;
+    const lista = Array.isArray(data.ejercicios) ? data.ejercicios : [];
+    const resumen = data.resumen || {};
+    const numEjs  = resumen.ejercicios || lista.length;
+    const numSets = resumen.series || 0;
+    const isCompletedSession = (data.estado === 'completado' || data.estado === 'parcial' || data.estado === 'incompleta');
 
+    if (isCompletedSession) {
       subEl.textContent = `${numEjs} ejercicio${numEjs !== 1 ? 's' : ''} · ${numSets} serie${numSets !== 1 ? 's' : ''}`;
+    } else if (data.modo === 'hoy') {
+      subEl.textContent = 'Rutina de hoy · Pendiente de realizar';
+    } else {
+      subEl.textContent = `${numEjs} ejercicio${numEjs !== 1 ? 's' : ''} programados`;
+    }
 
-      let html = '';
+    // Destruir instancias previas de gráficas de sesión si existieran
+    if (window.chartsSesion) {
+      Object.values(window.chartsSesion).forEach(c => { if (c) c.destroy(); });
+    }
+    window.chartsSesion = {};
+    window.ejerciciosDiaActual = lista.map(ej => {
+      const setsOrig = (Array.isArray(ej.series) && ej.series.length > 0)
+        ? ej.series
+        : (Array.isArray(ej.series_detalle) ? ej.series_detalle : []);
+      return Object.assign({}, ej, { series: setsOrig });
+    });
 
-      // Cabecera de la Rutina Realizada
-      const rutinaNombre = (data.rutina && data.rutina.nombre) ? data.rutina.nombre : 'Entrenamiento Realizado';
+    const rutinaNombre = (data.rutina && data.rutina.nombre)
+      ? data.rutina.nombre
+      : (isCompletedSession ? 'Entrenamiento Realizado' : (data.modo === 'hoy' ? 'Rutina de Hoy' : 'Rutina Programada'));
+    const rutinaFechaLbl = isCompletedSession
+      ? formatoFechaLarga(fecha)
+      : (data.modo === 'hoy' ? 'Programada para hoy' : formatoFechaLarga(fecha));
+
+    let html = `
+      <div class="dm-rutina"${data.modo === 'planificacion' ? ' style="background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.25)"' : ''}>
+        <i class="ti ${data.modo === 'planificacion' ? 'ti-calendar-event' : (isCompletedSession ? 'ti-flame' : 'ti-clock-play')}" aria-hidden="true"${data.modo === 'planificacion' || !isCompletedSession ? ' style="color:#fbbf24"' : ''}></i>
+        <div style="flex:1;min-width:0;">
+          <div class="dm-rutina-nombre">${esc(rutinaNombre)}</div>
+          <div class="dm-rutina-fecha">${esc(rutinaFechaLbl)}</div>
+        </div>
+      </div>
+    `;
+
+    if (data.estado === 'incompleta') {
+      const plan = resumen.series_planificadas ? resumen.series_planificadas : 0;
       html += `
-        <div class="dm-rutina">
-          <i class="ti ti-flame" aria-hidden="true"></i>
-          <div style="flex:1;min-width:0;">
-            <div class="dm-rutina-nombre">${esc(rutinaNombre)}</div>
-            <div class="dm-rutina-fecha">${esc(formatoFechaLarga(fecha))}</div>
+        <div class="dm-incompleta-banner">
+          <i class="ti ti-clock-pause"></i>
+          <div>
+            <strong>Rutina incompleta</strong>
+            <p>Esta sesión se dejó a medias: se completaron <b>${numSets}</b> ${plan ? `de <b>${plan}</b>` : ''} series planificadas.</p>
           </div>
         </div>
       `;
+    }
 
-      if (data.estado === 'incompleta') {
-        const plan = (data.resumen && data.resumen.series_planificadas) ? data.resumen.series_planificadas : 0;
-        html += `
-          <div class="dm-incompleta-banner">
-            <i class="ti ti-clock-pause"></i>
+    if (data.rutina && Number(data.rutina.cardio_activo) === 1) {
+      const cTime = parseInt(data.rutina.cardio_tiempo || 15, 10) || 15;
+      const cInd  = data.rutina.cardio_indicaciones ? `<div class="crdi-cardio-ind" style="white-space:pre-line;">${esc(data.rutina.cardio_indicaciones)}</div>` : '';
+      html += `
+        <div class="crdi-cardio-card">
+          <div class="crdi-cardio-left">
+            <div class="crdi-cardio-icon"><i class="ti ti-flame"></i></div>
             <div>
-              <strong>Rutina incompleta</strong>
-              <p>Esta sesión se dejó a medias: se completaron <b>${numSets}</b> ${plan ? `de <b>${plan}</b>` : ''} series planificadas.</p>
+              <div class="crdi-cardio-title">Trote / Cardio &middot; <span>${cTime} min</span></div>
+              ${cInd}
             </div>
-          </div>
-        `;
-      }
-
-      // Tarjetas Bento de resumen rápido
-      html += `
-        <div class="dm-stats">
-          <div class="dm-stat">
-            <b>${numEjs}</b>
-            <span>Ejercicios</span>
-          </div>
-          <div class="dm-stat">
-            <b>${numSets}</b>
-            <span>Series</span>
           </div>
         </div>
       `;
+    }
 
-      // Desglose de ejercicios y series completadas
-      const lista = data.ejercicios || [];
-      window.ejerciciosDiaActual = lista;
-
-      // Destruir instancias previas de gráficas de sesión si existieran
-      if (window.chartsSesion) {
-        Object.values(window.chartsSesion).forEach(c => { if (c) c.destroy(); });
+    html += '<div class="crdi-ejercicios-list">';
+    lista.forEach((ej, idx) => {
+      const uEj = String(ej.unidad_carga || 'kg').toLowerCase();
+      let setsList = [];
+      if (Array.isArray(ej.series) && ej.series.length > 0) {
+        setsList = ej.series;
+      } else if (Array.isArray(ej.series_detalle) && ej.series_detalle.length > 0) {
+        setsList = ej.series_detalle;
+      } else {
+        const nFallback = Math.max(1, parseInt(ej.series_total || ej.series || 3, 10));
+        for (let n = 1; n <= nFallback; n++) {
+          setsList.push({
+            numero: n,
+            tipo: 'normal',
+            peso: ej.peso !== undefined ? ej.peso : null,
+            reps: ej.repeticiones || '10',
+            rir: ej.rir,
+            unidad: uEj
+          });
+        }
       }
-      window.chartsSesion = {};
 
-      lista.forEach((ej, index) => {
-        const equip = ej.equipamiento ? esc(ej.equipamiento) : null;
-        const grupo = ej.grupo_muscular ? esc(ej.grupo_muscular) : null;
-        const tieneSeries = ej.series && ej.series.length > 0;
+      const hasRir = !ej.rir_desmarcado && Boolean(
+        (ej.rir !== null && ej.rir !== undefined && ej.rir !== '' && !isNaN(parseInt(ej.rir, 10))) ||
+        setsList.some(s => s && s.rir !== null && s.rir !== undefined && s.rir !== '' && !isNaN(parseInt(s.rir, 10)))
+      );
 
-        html += `
-          <div class="dm-ejercicio">
-            <div class="dm-ex-name">
-              <i class="ti ti-barbell" style="color:var(--text-purple,#B5C0C3);font-size:.95rem" aria-hidden="true"></i>
-              <span style="flex:1;min-width:0">${esc(ej.nombre)}</span>
-              ${equip ? `<span class="dm-equip"><i class="ti ti-tools" aria-hidden="true"></i>${equip}</span>` : ''}
-              ${grupo ? `<span class="dm-grupo-chip">${grupo}</span>` : ''}
-              ${tieneSeries ? `<button type="button" class="dm-grafica-toggle-btn" onclick="toggleGraficaSesion(${index})" title="Ver gráfica de la sesión"><i class="ti ti-chart-bar"></i> Gráfica</button>` : ''}
-            </div>
-            <table class="dm-table">
-              <thead>
-                <tr>
-                  <th scope="col">Tipo</th>
-                  <th scope="col">Peso</th>
-                  <th scope="col">Reps</th>
-                </tr>
-              </thead>
-              <tbody>
+      let workingNum = 0;
+      let seriesRows = '';
+      setsList.forEach((s, sIdx) => {
+        const u = String(s.unidad || uEj).toLowerCase();
+        const tipoSerie = String(s.tipo_serie || s.tipo || 'normal').toLowerCase();
+        if (tipoSerie !== 'calentamiento') workingNum++;
+        const badgeReadTxt = tipoSerie === 'calentamiento' ? 'W' : (tipoSerie === 'fallo' ? 'F' : (tipoSerie === 'drop' ? 'D' : `S${workingNum || s.numero || (sIdx + 1)}`));
+
+        let pVal = '—';
+        const pRaw = (s.peso !== null && s.peso !== undefined && s.peso !== '') ? s.peso : s.peso_objetivo;
+        const pNum = (pRaw !== null && pRaw !== undefined && pRaw !== '' && !isNaN(parseFloat(pRaw))) ? parseFloat(pRaw) : null;
+        if (u === 'ninguna' || ej.tipo_implemento === 'sin_peso') {
+          pVal = 'Sin peso';
+        } else if (pNum !== null && pNum > 0) {
+          const pStr = Number.isInteger(pNum) ? String(pNum) : pNum.toFixed(1).replace(/\.0$/, '');
+          if (u === 'placas') {
+            pVal = `${pStr} ${pNum === 1 ? 'placa' : 'placas'}`;
+          } else if (u === 'lbs' || u === 'lb') {
+            pVal = `${pStr} lbs`;
+          } else {
+            pVal = `${pStr} kg`;
+          }
+        }
+
+        const rRaw = (s.reps !== null && s.reps !== undefined && s.reps !== '') ? s.reps : (s.reps_objetivo || ej.repeticiones || '10');
+        const rVal = `${esc(rRaw)} reps`;
+
+        let sRirParsed = null;
+        const rirCandidate = (s && s.rir !== null && s.rir !== undefined && s.rir !== '') ? s.rir : ej.rir;
+        if (rirCandidate !== null && rirCandidate !== undefined && rirCandidate !== '' && !isNaN(parseInt(rirCandidate, 10))) {
+          sRirParsed = Math.max(0, Math.min(5, parseInt(rirCandidate, 10)));
+        }
+        const rirCol = (hasRir && sRirParsed !== null)
+          ? `<span class="crdi-st-val rir">RIR ${sRirParsed}</span>`
+          : (hasRir ? '<span class="crdi-st-val rir" style="opacity:0.35;">—</span>' : '');
+
+        seriesRows += `
+          <div class="crdi-st-row ${!hasRir ? 'no-rir' : ''}">
+            <span class="crdi-st-badge-serie" data-type="${esc(tipoSerie)}">${esc(badgeReadTxt)}</span>
+            <span class="crdi-st-val">${esc(pVal)}</span>
+            <span class="crdi-st-val">${rVal}</span>
+            ${rirCol}
+          </div>
         `;
 
-        (ej.series || []).forEach(s => {
-          const badgeTxt = badgeSerieTexto(s.tipo, s.numero);
-          const badgeTit = badgeSerieTitulo(s.tipo, s.numero);
-          const repsVal  = (s.reps !== null && s.reps !== undefined) ? `${s.reps} reps` : '—';
-          const uRaw     = String(s.unidad || ej.unidad_carga || 'kg').toLowerCase();
-          let pesoVal    = '—';
-          if (uRaw === 'ninguna' || ej.tipo_implemento === 'sin_peso') {
-            pesoVal = 'Corporal';
-          } else if (s.peso !== null && s.peso !== undefined) {
-            const pNum = parseFloat(s.peso);
-            const pStr = Number.isInteger(pNum) ? String(pNum) : pNum.toFixed(1);
-            const uSuf = (uRaw === 'lbs' || uRaw === 'lb') ? 'lbs' : (uRaw === 'placas' ? (pNum === 1 ? 'placa' : 'placas') : 'kg');
-            pesoVal = `${pStr} ${uSuf}`;
-          }
+        const slotKey = String(s.numero || (sIdx + 1));
+        const restSec = (ej.descansos && ej.descansos[slotKey]) ? parseInt(ej.descansos[slotKey], 10) : 0;
+        if (restSec > 0 && typeof window.xpBuildRestTimerHtml === 'function') {
+          seriesRows += window.xpBuildRestTimerHtml(`cli_cal_${idx}_${slotKey}`, restSec, true);
+        }
+      });
 
-          html += `
-            <tr>
-              <td>
-                <span class="dm-set-badge" data-t="${esc(s.tipo)}" title="${esc(badgeTit)}">
-                  ${esc(badgeTxt)}
-                </span>
-              </td>
-              <td class="kg">${esc(pesoVal)}</td>
-              <td class="reps">${esc(repsVal)}</td>
-            </tr>
-          `;
-        });
+      const tieneSeriesParaGrafica = isCompletedSession && setsList.length > 0;
+      const pesoColLabel = uEj === 'placas' ? 'PLACAS' : (uEj === 'lbs' ? 'PESO (LBS)' : 'PESO');
+      const equipSub = ej.equipamiento ? ` <span style="font-size:0.75rem;opacity:0.75;font-weight:400;color:#CCD0CF;">(${esc(ej.equipamiento)})</span>` : '';
 
-        html += `
-              </tbody>
-            </table>
-
-            ${tieneSeries ? `
-            <div class="dm-grafica-sesion-wrap" id="graficaWrap_${index}" style="display:none;margin-top:10px;padding:12px;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.06);border-radius:12px;">
+      html += `
+        <div class="crdi-ej-card is-collapsed" id="cliDiaEj_${idx}">
+          <div class="crdi-ej-header" onclick="window.toggleCliDiaEjercicio(this.closest('.crdi-ej-card'))" role="button" tabindex="0">
+            <div class="crdi-ej-head-left">
+              <span class="crdi-ej-num">${idx + 1}</span>
+              <div class="crdi-ej-titles">
+                <span class="crdi-ej-nombre">${esc(ej.nombre)}${equipSub}</span>
+              </div>
+            </div>
+            <div class="crdi-ej-head-right">
+              <i class="ti ti-chevron-down crdi-ej-chevron"></i>
+            </div>
+          </div>
+          <div class="crdi-ej-body">
+            <div class="crdi-series-table">
+              <div class="crdi-st-head ${!hasRir ? 'no-rir' : ''}">
+                <span>SERIE</span>
+                <span style="text-align:center;">${pesoColLabel}</span>
+                <span style="text-align:center;">REPS</span>
+                ${hasRir ? '<span style="text-align:center;">RIR</span>' : ''}
+              </div>
+              ${seriesRows || '<div style="padding:12px;text-align:center;color:var(--muted);font-size:0.78rem;">Sin series configuradas</div>'}
+            </div>
+            ${tieneSeriesParaGrafica ? `
+            <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+              <button type="button" class="dm-grafica-toggle-btn" onclick="toggleGraficaSesion(${idx})" title="Ver gráfica de la sesión"><i class="ti ti-chart-bar"></i> Gráfica</button>
+            </div>
+            <div class="dm-grafica-sesion-wrap" id="graficaWrap_${idx}" style="display:none;margin-top:10px;padding:12px;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.06);border-radius:12px;">
               <div style="font-size:0.75rem;font-weight:700;color:#CCD0CF;margin-bottom:6px;display:flex;align-items:center;gap:6px;">
                 <i class="ti ti-chart-bar"></i> Rendimiento por serie en este día (Repeticiones)
               </div>
-              <canvas id="canvasSesion_${index}" height="130"></canvas>
-            </div>
-            ` : ''}
-
-          </div>
-        `;
-      });
-
-      // Acción si es Hoy y está parcial
-      if (data.accion && data.accion.url) {
-        html += `
-          <a href="${esc(data.accion.url)}" class="dm-btn-rutina">
-            <i class="ti ti-player-play-filled" aria-hidden="true"></i> ${esc(data.accion.label || 'Continuar entrenando')}
-          </a>
-        `;
-      }
-
-      bodyEl.innerHTML = html;
-      return;
-    }
-
-    // CASO B: Hoy pendiente (rutina programada pero aún no entrenada)
-    if (data.modo === 'hoy' && data.estado === 'pendiente') {
-      const rutinaNombre = (data.rutina && data.rutina.nombre) ? data.rutina.nombre : 'Rutina de Hoy';
-      subEl.textContent = 'Rutina de hoy · Pendiente de realizar';
-
-      let html = `
-        <div class="dm-rutina">
-          <i class="ti ti-clock-play" aria-hidden="true" style="color:#fbbf24"></i>
-          <div style="flex:1;min-width:0;">
-            <div class="dm-rutina-nombre">${esc(rutinaNombre)}</div>
-            <div class="dm-rutina-fecha">Programada para hoy</div>
+              <canvas id="canvasSesion_${idx}" height="130"></canvas>
+            </div>` : ''}
           </div>
         </div>
-        <p class="dm-section-label">Ejercicios a realizar hoy:</p>
       `;
+    });
+    html += '</div>';
 
-      const lista = data.ejercicios || [];
-      lista.forEach(ej => {
-        const equip = ej.equipamiento ? esc(ej.equipamiento) : null;
-        const grupo = ej.grupo_muscular ? esc(ej.grupo_muscular) : null;
-
-        html += `
-          <div class="dm-ejercicio">
-            <div class="dm-ex-name">
-              <i class="ti ti-circle-dot" style="color:#B5C0C3;font-size:.85rem" aria-hidden="true"></i>
-              <span style="flex:1;min-width:0">${esc(ej.nombre)}</span>
-              ${equip ? `<span class="dm-equip"><i class="ti ti-tools" aria-hidden="true"></i>${equip}</span>` : ''}
-              ${grupo ? `<span class="dm-grupo-chip">${grupo}</span>` : ''}
-            </div>
-            <div class="dm-plan-grid">
-              <div class="dm-plan-chip">Series: <span>${esc(ej.series_total || 0)}</span></div>
-              <div class="dm-plan-chip">Reps: <span>${esc(ej.repeticiones || '—')}</span></div>
-              ${ej.rir ? `<div class="dm-plan-chip">RIR: <span>${esc(ej.rir)}</span></div>` : ''}
-            </div>
-          </div>
-        `;
-      });
-
-      if (data.accion && data.accion.url) {
-        html += `
-          <a href="${esc(data.accion.url)}" class="dm-btn-rutina">
-            <i class="ti ti-flame" aria-hidden="true"></i> ${esc(data.accion.label || 'Ir a entrenar hoy')}
-          </a>
-        `;
-      }
-
-      bodyEl.innerHTML = html;
-      return;
+    if (data.accion && data.accion.url) {
+      html += `
+        <a href="${esc(data.accion.url)}" class="dm-btn-rutina">
+          <i class="ti ${data.estado === 'parcial' ? 'ti-player-play-filled' : 'ti-flame'}" aria-hidden="true"></i> ${esc(data.accion.label || 'Ir a entrenar hoy')}
+        </a>
+      `;
     }
 
-    // CASO C: Día Futuro (Modo Planificación - sólo lectura, sin pesos ni repeticiones reales)
-    if (data.modo === 'planificacion') {
-      const rutinaNombre = (data.rutina && data.rutina.nombre) ? data.rutina.nombre : 'Rutina Programada';
-      subEl.textContent = 'Rutina programada para este día';
-
-      let html = `
-        <div class="dm-rutina" style="background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.25)">
-          <i class="ti ti-calendar-event" aria-hidden="true" style="color:#fbbf24"></i>
-          <div style="flex:1;min-width:0;">
-            <div class="dm-rutina-nombre">${esc(rutinaNombre)}</div>
-            <div class="dm-rutina-fecha">${esc(formatoFechaLarga(fecha))}</div>
-          </div>
-        </div>
-        <p class="dm-section-label">Planificación asignada por tu entrenador:</p>
-      `;
-
-      const lista = data.ejercicios || [];
-      lista.forEach(ej => {
-        const equip = ej.equipamiento ? esc(ej.equipamiento) : null;
-        const grupo = ej.grupo_muscular ? esc(ej.grupo_muscular) : null;
-
-        html += `
-          <div class="dm-ejercicio">
-            <div class="dm-ex-name">
-              <i class="ti ti-notes" style="color:#fbbf24;font-size:.85rem" aria-hidden="true"></i>
-              <span style="flex:1;min-width:0">${esc(ej.nombre)}</span>
-              ${equip ? `<span class="dm-equip"><i class="ti ti-tools" aria-hidden="true"></i>${equip}</span>` : ''}
-              ${grupo ? `<span class="dm-grupo-chip">${grupo}</span>` : ''}
-            </div>
-            <div class="dm-plan-grid">
-              <div class="dm-plan-chip">Objetivo: <span>${esc(ej.series_total || 0)} series</span></div>
-              <div class="dm-plan-chip">Reps: <span>${esc(ej.repeticiones || '—')}</span></div>
-              ${ej.rir ? `<div class="dm-plan-chip">RIR: <span>${esc(ej.rir)}</span></div>` : ''}
-            </div>
-          </div>
-        `;
-      });
-
-      bodyEl.innerHTML = html;
-      return;
-    }
+    bodyEl.innerHTML = html;
   }
 
   // Cerrar bottom-sheet
@@ -1742,16 +1914,13 @@ $grupoIconos = [
     }
   });
 
-  // Si la página provino del Service Worker en modo offline con ?mes=&ano= distintos, sincronizar vista
+  // Si la página provino del Service Worker en modo offline con ?mes=&ano= distintos al renderizado por PHP, sincronizar vista
   try {
     const params = new URLSearchParams(window.location.search);
     const qMes = parseInt(params.get('mes') || '0', 10);
     const qAno = parseInt(params.get('ano') || '0', 10);
-    if (qMes >= 1 && qMes <= 12 && qAno >= 2020) {
+    if (qMes >= 1 && qMes <= 12 && qAno >= 2020 && (qMes !== PHP_CAL_MES || qAno !== PHP_CAL_ANO)) {
       renderCalendarioMes(qMes, qAno, false);
-    } else if (window.XP_STATS_SNAPSHOT) {
-      const hoyP = FECHA_HOY.split('-').map(Number);
-      renderCalendarioMes(hoyP[1], hoyP[0], false);
     }
   } catch (_) {}
 
@@ -2249,23 +2418,198 @@ function cerrarHistorialPeso(event, force) {
   background: var(--accent-bg, rgba(155, 168, 171, .15)); border-color: var(--accent-primary, #9BA8AB); color: var(--text-purple, #B5C0C3);
 }
 
-/* ── Selector de ejercicios ── */
-.pm-ex-list {
-  display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; min-height: 36px;
+/* ── Selector Bento de ejercicios con Buscador (igual que perfil entrenador) ── */
+.pm-ex-select-wrap {
+  margin-bottom: 12px;
 }
-.pm-ex-btn {
-  padding: 6px 13px; border-radius: 20px; border: 1.5px solid rgba(255,255,255,.09);
-  background: rgba(255,255,255,.04); color: #9ca3af;
-  font-size: .74rem; font-weight: 700; cursor: pointer;
-  transition: all .2s; font-family: inherit; white-space: nowrap;
+.pm-ex-select-label {
+  font-size: .65rem;
+  color: #94a3b8;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  margin-bottom: 6px;
 }
-.pm-ex-btn:hover { border-color: rgba(255,255,255,.2); color: #e2e8f0; }
-.pm-ex-btn.active {
-  background: var(--accent-bg, rgba(155, 168, 171, .15)); border-color: var(--accent-primary, #9BA8AB); color: var(--text-purple, #B5C0C3);
+.pm-ex-select-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  padding: 10px 14px;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: left;
+  font-family: inherit;
 }
-.pm-ex-empty {
-  font-size: .78rem; color: #374151; padding: 6px 0; display: flex; align-items: center; gap: 6px;
+.pm-ex-select-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
 }
+.pm-ex-select-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.pm-ex-select-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(155, 168, 171, 0.18);
+  border: 1px solid rgba(155, 168, 171, 0.35);
+  color: #CCD0CF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.pm-ex-select-texts {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pm-ex-select-name {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+.pm-ex-select-meta {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pm-ex-select-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.pm-ex-select-arrow {
+  color: #64748b;
+  font-size: 1rem;
+  transition: transform 0.2s ease;
+}
+
+/* Modal Picker de Ejercicios (Portal sobre document.body) */
+.pm-picker-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 10050;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.pm-picker-overlay.open {
+  display: flex;
+  opacity: 1;
+}
+.pm-picker-sheet {
+  background: var(--card, #111827);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  border-radius: 22px;
+  width: 100%;
+  max-width: 520px;
+  max-height: min(82vh, 620px);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+  transform: translateY(16px) scale(0.98);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pm-picker-overlay.open .pm-picker-sheet {
+  transform: translateY(0) scale(1);
+}
+.pm-picker-handle { display: none !important; }
+@media (max-width: 767px) {
+  .pm-picker-overlay { align-items: center; justify-content: center; padding: 16px; }
+  .pm-picker-sheet {
+    border-radius: 22px; max-width: 480px; max-height: 82dvh;
+    padding: 18px 18px 20px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    transform: translateY(12px) scale(0.97);
+  }
+  .pm-picker-overlay.open .pm-picker-sheet { transform: translateY(0) scale(1); }
+}
+.pm-picker-head {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
+}
+.pm-picker-title {
+  font-size: 1rem; font-weight: 800; color: var(--text, #fff); display: flex; align-items: center;
+}
+.pm-picker-subtitle { font-size: 0.75rem; color: var(--text2, #94a3b8); margin-top: 2px; }
+.pm-picker-close {
+  background: rgba(255, 255, 255, 0.06); border: none; color: #94a3b8;
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.2s;
+}
+.pm-picker-close:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.pm-picker-search { position: relative; margin-bottom: 12px; }
+.pm-picker-search-icon {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  color: #64748b; font-size: 1rem; pointer-events: none;
+}
+.pm-picker-search input {
+  width: 100%; background: var(--surface, rgba(255, 255, 255, 0.05));
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  border-radius: 12px; padding: 10px 36px 10px 38px;
+  color: var(--text, #fff); font-size: 0.85rem; outline: none; transition: all 0.2s;
+  box-sizing: border-box;
+}
+.pm-picker-search input:focus {
+  background: rgba(255, 255, 255, 0.08); border-color: rgba(155, 168, 171, 0.6); box-shadow: none;
+}
+.pm-picker-search-clear {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; color: #94a3b8; cursor: pointer; padding: 4px;
+}
+.pm-picker-list {
+  flex: 1; min-height: 0; overflow-y: auto; padding-right: 4px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.pm-picker-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px; border-radius: 12px;
+  background: var(--surface, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.05));
+  cursor: pointer; transition: all 0.15s ease; text-align: left;
+}
+.pm-picker-item:hover {
+  background: rgba(155, 168, 171, 0.08);
+  border-color: var(--border, rgba(255, 255, 255, 0.12));
+  transform: translateX(2px);
+}
+.pm-picker-item.active {
+  background: rgba(155, 168, 171, 0.16);
+  border-color: rgba(155, 168, 171, 0.5);
+}
+.pm-picker-item-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pm-picker-item-name { font-size: 0.85rem; font-weight: 700; color: var(--text, #f1f5f9); line-height: 1.25; }
+.pm-picker-item.active .pm-picker-item-name { color: #CCD0CF; }
+.pm-picker-item-sub { font-size: 0.7rem; color: #64748b; }
+.pm-picker-item-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.pm-picker-empty { padding: 24px 12px; text-align: center; color: #64748b; font-size: 0.82rem; }
 
 /* ── Tarjeta de resumen del ejercicio (2 columnas de récord) ── */
 .pm-summary-card {
@@ -2457,10 +2801,9 @@ function cerrarHistorialPeso(event, force) {
 
 <div class="st-section">
   <div class="st-section-box">
-  <div class="st-section-title">
+  <div class="st-section-title" style="margin-bottom:14px;">
     <i class="ti ti-chart-area-line" style="color:var(--text-purple, #B5C0C3)"></i> Progreso por grupo muscular
   </div>
-  <div class="st-section-sub">Selecciona un grupo y un ejercicio para ver tu evolución</div>
 
   <!-- Tabs tren -->
   <div class="st-tren-tabs">
@@ -2496,11 +2839,48 @@ function cerrarHistorialPeso(event, force) {
     <?php endforeach; ?>
   </div>
 
-  <!-- Selector de ejercicio individual -->
-  <div style="margin-bottom:4px;">
-    <div style="font-size:.65rem;color:#4b5563;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;">Ejercicio</div>
-    <div class="pm-ex-list" id="pmExList">
-      <span class="pm-ex-empty"><i class="ti ti-dots"></i> Selecciona un grupo muscular</span>
+  <!-- Selector Bento de ejercicio individual con Modal y Buscador -->
+  <div class="pm-ex-select-wrap">
+    <div class="pm-ex-select-label">Ejercicio Seleccionado</div>
+    <button type="button" class="pm-ex-select-btn" id="pmExSelectBtn" onclick="abrirModalSelectorEjercicio()">
+      <div class="pm-ex-select-left">
+        <span class="pm-ex-select-icon"><i class="ti ti-barbell"></i></span>
+        <div class="pm-ex-select-texts">
+          <span class="pm-ex-select-name" id="pmExSelectName">Cargando ejercicios...</span>
+          <span class="pm-ex-select-meta" id="pmExSelectMeta">Toca para explorar o buscar</span>
+        </div>
+      </div>
+      <div class="pm-ex-select-right">
+        <i class="ti ti-chevron-down pm-ex-select-arrow"></i>
+      </div>
+    </button>
+  </div>
+
+  <!-- Modal Bottom-Sheet Picker de Ejercicios -->
+  <div class="pm-picker-overlay" id="pmPickerOverlay" onclick="cerrarModalSelectorEjercicio(event)">
+    <div class="pm-picker-sheet" id="pmPickerSheet">
+      <div class="pm-picker-handle"></div>
+      <div class="pm-picker-head">
+        <div>
+          <div class="pm-picker-title"><i class="ti ti-barbell" style="color:var(--text-purple, #B5C0C3);margin-right:6px;"></i> Seleccionar Ejercicio</div>
+          <div class="pm-picker-subtitle" id="pmPickerSubtitle">Grupo: Pecho</div>
+        </div>
+        <button type="button" class="pm-picker-close" onclick="cerrarModalSelectorEjercicio(null, true)" aria-label="Cerrar selector">
+          <i class="ti ti-x"></i>
+        </button>
+      </div>
+
+      <div class="pm-picker-search">
+        <i class="ti ti-search pm-picker-search-icon"></i>
+        <input type="text" id="pmPickerSearchInput" placeholder="Buscar ejercicio..." oninput="filtrarEjerciciosPicker(this.value)" autocomplete="off">
+        <button type="button" class="pm-picker-search-clear" id="pmPickerClearBtn" onclick="limpiarBusquedaPicker()" style="display:none;" aria-label="Limpiar búsqueda">
+          <i class="ti ti-x"></i>
+        </button>
+      </div>
+
+      <div class="pm-picker-list" id="pmPickerList">
+        <div class="pm-picker-empty"><i class="ti ti-loader ti-spin"></i> Cargando ejercicios...</div>
+      </div>
     </div>
   </div>
 
@@ -2509,12 +2889,10 @@ function cerrarHistorialPeso(event, force) {
     <div class="pm-summary-stat">
       <div class="pm-summary-lbl"><i class="ti ti-trophy" style="color:#fbbf24"></i> Peso Máximo</div>
       <div class="pm-summary-val" id="pmStatMax" style="color:var(--text-purple, #B5C0C3)">—</div>
-      <div class="pm-summary-sub" id="pmStatMaxSub"></div>
     </div>
     <div class="pm-summary-stat">
-      <div class="pm-summary-lbl"><i class="ti ti-flame" style="color:#f43f5e"></i> Mayor Reps</div>
+      <div class="pm-summary-lbl"><i class="ti ti-flame" style="color:#f43f5e"></i> Reps</div>
       <div class="pm-summary-val" id="pmStatReps" style="color:#f43f5e">—</div>
-      <div class="pm-summary-sub" id="pmStatRepsSub"></div>
     </div>
   </div>
 
@@ -2530,11 +2908,10 @@ function cerrarHistorialPeso(event, force) {
     </div>
   </div>
 
-  <!-- Salón de Récords · 3 Series en Fila Horizontal -->
+  <!-- Mejores series · 3 Series en Fila Horizontal -->
   <div class="pm-versiones-wrap pm-series-wrap" id="pmHistorialMarcasWrap" style="display:none;">
     <div class="pm-versiones-header pm-series-header">
-      <span><i class="ti ti-medal" style="color:#fbbf24"></i> Salón de Récords · 3 Mejores Series</span>
-      <span id="pmMarcasCount" style="font-size:.65rem; color:#6b7280; font-weight:700;">Toca una serie para compararla</span>
+      <span><i class="ti ti-medal" style="color:#fbbf24"></i> Mejores series</span>
     </div>
     <div class="pm-versiones-grid pm-series-grid" id="pmHistorialMarcasList"></div>
   </div>
@@ -2575,34 +2952,136 @@ function cambiarTren(tren) {
   currentTren = tren;
   document.getElementById('tabSuperior').classList.toggle('active', tren === 'superior');
   document.getElementById('tabInferior').classList.toggle('active', tren === 'inferior');
-  document.getElementById('chipsSuperior').style.display = tren === 'superior' ? 'flex' : 'none';
-  document.getElementById('chipsInferior').style.display = tren === 'inferior' ? 'flex' : 'none';
+  document.getElementById('chipsSuperior').style.display = tren === 'superior' ? 'grid' : 'none';
+  document.getElementById('chipsInferior').style.display = tren === 'inferior' ? 'grid' : 'none';
   const grupos = tren === 'superior' ? TREN_SUPERIOR : TREN_INFERIOR;
   if (grupos.length) seleccionarGrupo(grupos[0], tren);
 }
 
-// ── Seleccionar grupo muscular (Instantáneo 0ms desde Snapshot + Sync en Segundo Plano) ──
-function renderBotonesGrupo(grupo, data, list, autoSelect = true) {
-  if (!data || !data.ok || !data.ejercicios || data.ejercicios.length === 0) {
-    list.innerHTML = '<span class="pm-ex-empty"><i class="ti ti-chart-off"></i> Sin entrenamientos completados en este grupo</span>';
-    document.getElementById('chartEmptyMsg').textContent =
-      'Aún no tienes series completadas registradas en ' + ucFirst(grupo) + '.';
-    document.getElementById('chartTitleText').textContent = 'Progreso de ' + ucFirst(grupo);
-    return false;
+// ── Picker Modal de Ejercicios (igual que vista entrenador) ──
+let currentGrupoEjercicios = [];
+
+function renderPickerList(ejercicios, activeName) {
+  const pickerList = document.getElementById('pmPickerList');
+  if (!pickerList) return;
+  if (!ejercicios || ejercicios.length === 0) {
+    pickerList.innerHTML = '<div class="pm-picker-empty"><i class="ti ti-search-off" style="font-size:1.8rem;display:block;margin-bottom:8px;opacity:0.35;"></i>No se encontraron ejercicios con ese nombre.</div>';
+    return;
   }
 
   let html = '';
-  const escBtn = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  data.ejercicios.forEach(ej => {
-    const safeAttr = escBtn(ej.nombre || '');
-    const isAct = currentEjercicio === ej.nombre ? ' active' : '';
-    html += `<button class="pm-ex-btn${isAct}" onclick="seleccionarEjercicio(this.dataset.ej, ${parseInt(ej.id, 10) || 0})"
-      data-ej="${safeAttr}">${safeAttr}</button>`;
+  const escPick = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  ejercicios.forEach(ej => {
+    const isAct = (activeName === ej.nombre);
+    const safeAttr = escPick(ej.nombre || '');
+    const fechaFmt = ej.ultima_fecha ? ('Última sesión: ' + escPick(ej.ultima_fecha.split('-').reverse().join('/'))) : 'Sin fecha reciente';
+
+    html += `
+      <div class="pm-picker-item${isAct ? ' active' : ''}" data-ej="${safeAttr}" onclick="seleccionarEjercicioDesdePicker(this.dataset.ej, ${parseInt(ej.id, 10) || 0})">
+        <div class="pm-picker-item-left">
+          <div class="pm-picker-item-name">${safeAttr}</div>
+          <div class="pm-picker-item-sub">${fechaFmt}</div>
+        </div>
+        <div class="pm-picker-item-right">
+          ${isAct ? '<i class="ti ti-check" style="color:#B5C0C3;font-size:1.15rem;"></i>' : ''}
+        </div>
+      </div>
+    `;
   });
-  list.innerHTML = html;
+  pickerList.innerHTML = html;
+}
+
+function abrirModalSelectorEjercicio() {
+  if (!currentGrupoEjercicios || currentGrupoEjercicios.length === 0) {
+    if (typeof Xp !== 'undefined' && Xp.toast) Xp.toast('info', 'No hay ejercicios registrados en este grupo muscular');
+    return;
+  }
+  const overlay = document.getElementById('pmPickerOverlay');
+  if (!overlay) return;
+  if (overlay.parentElement !== document.body) {
+    document.body.appendChild(overlay);
+  }
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const input = document.getElementById('pmPickerSearchInput');
+  if (input) {
+    input.value = '';
+    setTimeout(() => input.focus(), 80);
+  }
+  const clearBtn = document.getElementById('pmPickerClearBtn');
+  if (clearBtn) clearBtn.style.display = 'none';
+  renderPickerList(currentGrupoEjercicios, currentEjercicio);
+}
+
+function cerrarModalSelectorEjercicio(e, force = false) {
+  if (force || (e && e.target && e.target.id === 'pmPickerOverlay')) {
+    const overlay = document.getElementById('pmPickerOverlay');
+    if (overlay) overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+function seleccionarEjercicioDesdePicker(nombre, id) {
+  seleccionarEjercicio(nombre, id);
+  cerrarModalSelectorEjercicio(null, true);
+}
+
+function filtrarEjerciciosPicker(query) {
+  const clearBtn = document.getElementById('pmPickerClearBtn');
+  if (clearBtn) clearBtn.style.display = query ? 'block' : 'none';
+  const q = (query || '').trim().toLowerCase();
+  if (!q) {
+    renderPickerList(currentGrupoEjercicios, currentEjercicio);
+    return;
+  }
+  const filtrados = (currentGrupoEjercicios || []).filter(ej =>
+    (ej.nombre || '').toLowerCase().includes(q)
+  );
+  renderPickerList(filtrados, currentEjercicio);
+}
+
+function limpiarBusquedaPicker() {
+  const input = document.getElementById('pmPickerSearchInput');
+  if (input) {
+    input.value = '';
+    input.focus();
+  }
+  const clearBtn = document.getElementById('pmPickerClearBtn');
+  if (clearBtn) clearBtn.style.display = 'none';
+  renderPickerList(currentGrupoEjercicios, currentEjercicio);
+}
+
+// ── Seleccionar grupo muscular (Instantáneo 0ms desde Snapshot + Sync en Segundo Plano) ──
+function renderBotonesGrupo(grupo, data, list, autoSelect = true) {
+  const subTitle = document.getElementById('pmPickerSubtitle');
+  const triggerName = document.getElementById('pmExSelectName');
+  const triggerMeta = document.getElementById('pmExSelectMeta');
+  const selectBtn = document.getElementById('pmExSelectBtn');
+
+  if (!data || !data.ok || !data.ejercicios || data.ejercicios.length === 0) {
+    currentGrupoEjercicios = [];
+    if (triggerName) triggerName.textContent = 'Sin ejercicios';
+    if (triggerMeta) triggerMeta.textContent = 'Sin entrenamientos en ' + ucFirst(grupo);
+    if (subTitle) subTitle.textContent = 'Grupo: ' + ucFirst(grupo) + ' (0 ejercicios)';
+    if (selectBtn) selectBtn.style.opacity = '0.6';
+    renderPickerList([], '');
+
+    const emptyMsg = document.getElementById('chartEmptyMsg');
+    if (emptyMsg) emptyMsg.textContent = 'Aún no tienes series completadas registradas en ' + ucFirst(grupo) + '.';
+    const titleText = document.getElementById('chartTitleText');
+    if (titleText) titleText.textContent = 'Progreso de ' + ucFirst(grupo);
+    return false;
+  }
+
+  currentGrupoEjercicios = data.ejercicios;
+  if (selectBtn) selectBtn.style.opacity = '1';
+  if (subTitle) subTitle.textContent = 'Grupo: ' + ucFirst(grupo) + ' (' + data.ejercicios.length + ' ejercicios disponibles)';
+
+  const activeEj = autoSelect ? data.ejercicios[0] : (data.ejercicios.find(e => e.nombre === currentEjercicio) || data.ejercicios[0]);
+  renderPickerList(data.ejercicios, activeEj.nombre);
 
   if (autoSelect && data.ejercicios.length > 0) {
-    seleccionarEjercicio(data.ejercicios[0].nombre, data.ejercicios[0].id || 0);
+    seleccionarEjercicio(activeEj.nombre, activeEj.id || 0);
   }
   return true;
 }
@@ -2621,7 +3100,8 @@ async function seleccionarGrupo(grupo, tren) {
   );
   if (chip) chip.classList.add(tren === 'superior' ? 'active-sup' : 'active-inf');
 
-  const list   = document.getElementById('pmExList');
+  const triggerName = document.getElementById('pmExSelectName');
+  const triggerMeta = document.getElementById('pmExSelectMeta');
   const canvas = document.getElementById('mainChart');
   const empty  = document.getElementById('chartEmpty');
   canvas.style.display = 'none';
@@ -2645,10 +3125,11 @@ async function seleccionarGrupo(grupo, tren) {
 
   let renderedLocal = false;
   if (localData && localData.ok) {
-    renderBotonesGrupo(grupo, localData, list, true);
+    renderBotonesGrupo(grupo, localData, null, true);
     renderedLocal = true;
   } else {
-    list.innerHTML = '<span class="pm-ex-empty"><i class="ti ti-loader ti-spin"></i> Cargando ejercicios registrados...</span>';
+    if (triggerName) triggerName.textContent = 'Cargando ejercicios...';
+    if (triggerMeta) triggerMeta.textContent = 'Buscando en ' + ucFirst(grupo);
   }
 
   if (!navigator.onLine && renderedLocal) {
@@ -2670,15 +3151,15 @@ async function seleccionarGrupo(grupo, tren) {
         const prevCount = (localData && localData.ejercicios) ? localData.ejercicios.length : -1;
         const newCount  = (data.ejercicios) ? data.ejercicios.length : 0;
         if (!renderedLocal || prevCount !== newCount) {
-          renderBotonesGrupo(grupo, data, list, true);
+          renderBotonesGrupo(grupo, data, null, true);
         }
       }
     } else if (!renderedLocal && currentGrupo === grupo) {
-      renderBotonesGrupo(grupo, null, list, false);
+      renderBotonesGrupo(grupo, null, null, false);
     }
   } catch (err) {
     if (!renderedLocal && currentGrupo === grupo) {
-      renderBotonesGrupo(grupo, localData, list, true);
+      renderBotonesGrupo(grupo, localData, null, true);
     }
   }
 }
@@ -2719,8 +3200,14 @@ async function seleccionarEjercicio(nombre, id) {
   currentEjercicio   = nombre;
   currentEjercicioId = id || null;
 
-  // Activar botón en la lista
-  document.querySelectorAll('.pm-ex-btn').forEach(b => {
+  // Actualizar el selector Bento principal
+  const triggerName = document.getElementById('pmExSelectName');
+  if (triggerName) triggerName.textContent = nombre;
+  const triggerMeta = document.getElementById('pmExSelectMeta');
+  if (triggerMeta) triggerMeta.textContent = 'Toca para cambiar (' + (currentGrupoEjercicios ? currentGrupoEjercicios.length : 0) + ' en ' + ucFirst(currentGrupo) + ')';
+
+  // Actualizar clase activa en items del picker
+  document.querySelectorAll('.pm-picker-item').forEach(b => {
     b.classList.toggle('active', b.dataset.ej === nombre);
   });
 
@@ -3029,14 +3516,14 @@ function renderSummary() {
 
   const rMax  = currentResumenRecords.peso_maximo;
   const rReps = currentResumenRecords.mayor_reps;
+  const statMax  = document.getElementById('pmStatMax');
+  const statReps = document.getElementById('pmStatReps');
 
-  if (rMax) {
-    document.getElementById('pmStatMax').textContent = fmtCargaUnidad(rMax.peso, rMax.unidad);
-    document.getElementById('pmStatMaxSub').textContent = `${rMax.reps} reps · ${rMax.fecha_fmt}`;
+  if (rMax && statMax) {
+    statMax.textContent = fmtCargaUnidad(rMax.peso, rMax.unidad);
   }
-  if (rReps) {
-    document.getElementById('pmStatReps').textContent = `${rReps.reps} reps`;
-    document.getElementById('pmStatRepsSub').textContent = fmtCargaUnidad(rReps.peso, rReps.unidad) + ` · ${rReps.fecha_fmt}`;
+  if (rReps && statReps) {
+    statReps.textContent = `${rReps.reps} reps`;
   }
 }
 

@@ -2590,27 +2590,8 @@ function addExercise(exOrName) {
       </button>
     </div>
 
-    <!-- Toolbar de Implemento y Selector Rápido KG / Placas -->
-    <div class="ex-impl-toolbar" id="implToolbar_${idx}">
-      <div class="ex-impl-chips" role="group" aria-label="Seleccionar implemento de entrenamiento">
-        <button type="button" class="impl-chip ${impl==='mancuerna'?'active':''}" data-impl="mancuerna"
-                onclick="cambiarImplemento(${idx}, 'mancuerna')" title="Mancuernas (por mano / lado)">
-          <i class="ti ti-barbell"></i> Mancuernas (×2)
-        </button>
-        <button type="button" class="impl-chip ${impl==='barra'?'active':''}" data-impl="barra"
-                onclick="cambiarImplemento(${idx}, 'barra')" title="Barra / Peso libre">
-          <i class="ti ti-barbell-off"></i> Barra / Libre
-        </button>
-        <button type="button" class="impl-chip ${impl==='polea_maquina'?'active':''}" data-impl="polea_maquina"
-                onclick="cambiarImplemento(${idx}, 'polea_maquina')" title="Polea o Máquina de placas">
-          <i class="ti ti-circuit-switch-open"></i> Polea / Máq
-        </button>
-        <button type="button" class="impl-chip ${impl==='sin_peso'?'active':''}" data-impl="sin_peso"
-                onclick="cambiarImplemento(${idx}, 'sin_peso')" title="Peso corporal / Sin carga externa">
-          <i class="ti ti-user-check"></i> Sin peso
-        </button>
-      </div>
-
+    <!-- Selector Rápido KG / LBS / Placas -->
+    <div class="ex-impl-toolbar" id="implToolbar_${idx}" style="${impl==='sin_peso'?'display:none;':''}">
       <div class="ex-unit-toggle" id="unitToggle_${idx}" style="${impl!=='sin_peso'?'display:flex':'display:none'}">
         <span class="unit-toggle-text">Unidad</span>
         <div class="unit-pills-group">

@@ -2,7 +2,7 @@
 // views/admin/gestion.php — Módulo 2: Gestión de Entrenadores, Membresías y Atletas Asignados
 require BASE_DIR . '/views/layout/header.php';
 
-$avatarPalette = ['#9BA8AB','#ec4899','#f97316','#10b981','#3b82f6','#ef4444','#9BA8AB','#06b6d4','#f59e0b','#6366f1'];
+$avatarPalette = ['#9BA8AB'];
 $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     ? contarNotificacionesNoLeidas((int)($_SESSION['user_id'] ?? 0), 'admin')
     : 0;
@@ -782,7 +782,8 @@ $unread_hdr = function_exists('contarNotificacionesNoLeidas')
     place-items: center;
     font-size: 1.35rem;
     font-weight: 800;
-    color: #fff;
+    background: #9BA8AB !important;
+    color: #000000 !important;
     flex-shrink: 0;
     box-shadow: none !important;
   }
@@ -1843,7 +1844,7 @@ function abrirModalAtletasEntrenador(eid) {
         const parts = String(atl.nombre || '').trim().split(/\s+/);
         const shortName = parts.slice(0, 2).join(' ') || atl.nombre;
         const initial = String(parts[0] || 'A').charAt(0).toUpperCase();
-        const color = SA_AVATAR_COLORS[i % SA_AVATAR_COLORS.length];
+        const color = '#9BA8AB';
         const pesoTxt = atl.peso_kg ? `${atl.peso_kg} kg` : '-- kg';
         const altTxt  = atl.altura_cm ? `${atl.altura_cm} cm` : '-- cm';
         const rutCount = Array.isArray(atl.rutinas_activas) ? atl.rutinas_activas.length : 0;
@@ -1853,7 +1854,7 @@ function abrirModalAtletasEntrenador(eid) {
           <div class="modal-ig-card glass-surface"
                style="cursor:pointer; border:1px solid rgba(255,255,255,0.09); transition:all 0.18s ease;"
                onclick="verFichaDetalladaAtletaAdmin(${eid}, ${i})">
-            <div class="ig-avatar" style="background:${color};">${saEscHtml(initial)}</div>
+            <div class="ig-avatar" style="background:${color};color:#000000;">${saEscHtml(initial)}</div>
             <div class="ig-info">
               <div class="ig-name" title="${saEscHtml(atl.nombre)}">${saEscHtml(shortName)}</div>
               <div class="ig-micro" title="${saEscHtml(atl.email || '')}">${saEscHtml(atl.email || 'Sin correo')}</div>

@@ -608,13 +608,13 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
 .rl-tab {
   flex: 1; padding: 10px 0; border-radius: 14px;
   background: #9BA8AB; border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #f3f3f3ff; font-size: .85rem; font-weight: 700;
+  color: #06141B; font-size: .85rem; font-weight: 700;
   text-align: center; cursor: pointer; transition: all .2s;
   min-width: 50px; text-decoration: none; display: inline-block;
 }
 .rl-tab:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  background: #B5C0C3;
+  color: #06141B;
 }
 .rl-tab.active {
   background: var(--accent-bg, rgba(155, 168, 171, .18)); color: var(--text-purple, #B5C0C3);
@@ -1403,7 +1403,7 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
       <?php elseif ($esOrigenAplazado): ?>
         <i class="ti ti-calendar-share" style="font-size: .75rem; vertical-align: middle; margin-left: 2px; opacity: .7;" title="Rutina trasladada"></i>
       <?php endif; ?>
-      <?php if ($esDiaHoy): ?><span style="display:block;width:4px;height:4px;border-radius:50%;background: #ffffffff;margin:2px auto 0;"></span><?php endif; ?>
+      <?php if ($esDiaHoy): ?><span style="display:block;width:4px;height:4px;border-radius:50%;background: <?= $i === $diaActivo ? '#ffffff' : '#06141B' ?>;margin:2px auto 0;"></span><?php endif; ?>
     </a>
   <?php endforeach; ?>
 </div>

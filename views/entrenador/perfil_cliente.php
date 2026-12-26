@@ -348,9 +348,9 @@ $grupoIconos = [
 
 /* -- Info bio del atleta -- */
 .atleta-bio{display:flex;align-items:center;gap:14px;margin-bottom:20px;min-width:0}
-.atleta-avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,rgba(226,232,240,.2),rgba(94,234,212,.2));
-  border:2px solid rgba(226,232,240,.3);display:flex;align-items:center;justify-content:center;
-  font-size:1.4rem;color:#e2e8f0;font-weight:800;flex-shrink:0}
+.atleta-avatar{width:52px;height:52px;border-radius:50%;background:#9BA8AB;
+  border:none;box-shadow:none;display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;color:#000000;font-weight:800;flex-shrink:0}
 .atleta-name{font-size:1.25rem;font-weight:800;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .atleta-detail{font-size:.8rem;color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .atleta-meta-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;
@@ -1715,13 +1715,13 @@ svg.silueta-interactive {
 }
 .cal-cell.hoy .cal-day-num { color: #fff; font-weight: 800; }
 .cal-cell.entrenado {
-  border-color: rgba(155, 168, 171, .35);
-  background: rgba(155, 168, 171, .12);
+  border-color: rgba(34, 197, 94, .42);
+  background: rgba(34, 197, 94, .10);
 }
 .cal-cell.entrenado .cal-day-num { color: #f1f5f9; font-weight: 700; }
 .cal-cell.entrenado:hover {
-  border-color: rgba(155, 168, 171, .7);
-  background: rgba(155, 168, 171, .22);
+  border-color: rgba(34, 197, 94, .65);
+  background: rgba(34, 197, 94, .16);
   transform: scale(1.05);
 }
 .cal-cell.selected {
@@ -1730,8 +1730,8 @@ svg.silueta-interactive {
   box-shadow: 0 0 0 2px rgba(155, 168, 171, .45);
 }
 .cal-cell.hoy.entrenado {
-  border-color: #B5C0C3 !important;
-  background: rgba(155, 168, 171, 0.3) !important;
+  border-color: #22c55e !important;
+  background: rgba(34, 197, 94, 0.22) !important;
 }
 .cal-cell.planificado {
   border-color: rgba(251,191,36,.25);
@@ -1753,16 +1753,20 @@ svg.silueta-interactive {
   outline-offset: 2px;
 }
 .cal-dot {
-  width: 4px;
-  height: 4px;
+  display: block;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background: #B5C0C3;
+  background: #22c55e;
   box-shadow: none;
   flex-shrink: 0;
 }
 .cal-dot.incompleto {
+  display: block;
+  width: 5px;
+  height: 5px;
   background: #ef4444;
-  box-shadow: 0 0 6px rgba(239, 68, 68, 0.9);
+  box-shadow: none;
 }
 .cal-cell.incompleto {
   background: rgba(239, 68, 68, 0.12);
@@ -1772,11 +1776,12 @@ svg.silueta-interactive {
   color: #fca5a5;
   font-weight: 700;
 }
-.cal-cell.hoy .cal-dot { background: #fff; box-shadow: 0 0 6px rgba(255, 255, 255, 0.95); }
-.cal-cell.hoy .cal-dot.incompleto { background: #f87171; box-shadow: 0 0 6px rgba(248, 113, 113, 0.95); }
+.cal-cell.hoy .cal-dot { background: #4ade80; box-shadow: none; }
+.cal-cell.hoy .cal-dot.incompleto { background: #f87171; box-shadow: none; }
 .cal-dot-plan {
-  width: 4px;
-  height: 4px;
+  display: block;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: rgba(251, 191, 36, 0.7);
   box-shadow: 0 0 4px rgba(251, 191, 36, 0.5);
@@ -3389,7 +3394,7 @@ svg.silueta-interactive {
 
       <!-- Hero Atleta (Centrado, jerarquía limpia, sin comprimir) -->
       <div style="display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:20px;position:relative;z-index:2;">
-        <div class="atleta-avatar" style="width:64px;height:64px;font-size:1.6rem;margin-bottom:12px;background:linear-gradient(135deg,rgba(155, 168, 171, 0.25),rgba(59,130,246,0.25));border:2px solid rgba(155, 168, 171, 0.4);box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);">
+        <div class="atleta-avatar" style="width:64px;height:64px;font-size:1.6rem;margin-bottom:12px;background:#9BA8AB;color:#000000;border:none;box-shadow:none;">
           <?= mb_strtoupper(mb_substr($cliente['nombre'],0,1)) ?>
         </div>
         <h2 style="font-size:1.35rem;font-weight:800;color:#f8fafc;margin:0 0 6px 0;letter-spacing:-0.02em;word-break:break-word;max-width:100%;">
@@ -3830,12 +3835,10 @@ svg.silueta-interactive {
           <div class="pm-summary-stat">
             <div class="pm-summary-lbl"><i class="ti ti-trophy" style="color:#fbbf24"></i> Peso Máximo</div>
             <div class="pm-summary-val" id="pmStatMax" style="color:var(--text-purple, #B5C0C3)">—</div>
-            <div class="pm-summary-sub" id="pmStatMaxSub"></div>
           </div>
           <div class="pm-summary-stat">
-            <div class="pm-summary-lbl"><i class="ti ti-flame" style="color:#f43f5e"></i> Mayor Reps</div>
+            <div class="pm-summary-lbl"><i class="ti ti-flame" style="color:#f43f5e"></i> Reps</div>
             <div class="pm-summary-val" id="pmStatReps" style="color:#f43f5e">—</div>
-            <div class="pm-summary-sub" id="pmStatRepsSub"></div>
           </div>
         </div>
 
@@ -3851,11 +3854,10 @@ svg.silueta-interactive {
           </div>
         </div>
 
-        <!-- Salón de Récords · 3 Series en Fila Horizontal -->
+        <!-- Mejores series · 3 Series en Fila Horizontal -->
         <div class="pm-series-wrap" id="pmHistorialMarcasWrap" style="display:none;">
           <div class="pm-series-header">
-            <span><i class="ti ti-medal" style="color:#fbbf24"></i> Salón de Récords · 3 Mejores Series</span>
-            <span id="pmMarcasCount" style="font-size:.65rem; color:#94a3b8; font-weight:700;">Toca una serie para ver su récord</span>
+            <span><i class="ti ti-medal" style="color:#fbbf24"></i> Mejores series</span>
           </div>
           <div class="pm-series-grid" id="pmHistorialMarcasList"></div>
         </div>
@@ -4983,8 +4985,8 @@ function cambiarTren(tren) {
 
   if (tabSup) tabSup.classList.toggle('active', tren === 'superior');
   if (tabInf) tabInf.classList.toggle('active', tren === 'inferior');
-  if (chipsSup) chipsSup.style.display = tren === 'superior' ? 'flex' : 'none';
-  if (chipsInf) chipsInf.style.display = tren === 'inferior' ? 'flex' : 'none';
+  if (chipsSup) chipsSup.style.display = tren === 'superior' ? 'grid' : 'none';
+  if (chipsInf) chipsInf.style.display = tren === 'inferior' ? 'grid' : 'none';
 
   const grupos = tren === 'superior' ? TREN_SUPERIOR : TREN_INFERIOR;
   if (grupos && grupos.length) seleccionarGrupo(grupos[0], tren);
@@ -5496,10 +5498,8 @@ function renderSummary() {
   const rMax  = currentResumenRecords.peso_maximo;
   const rReps = currentResumenRecords.mayor_reps;
 
-  const statMax = document.getElementById('pmStatMax');
-  const statMaxSub = document.getElementById('pmStatMaxSub');
+  const statMax  = document.getElementById('pmStatMax');
   const statReps = document.getElementById('pmStatReps');
-  const statRepsSub = document.getElementById('pmStatRepsSub');
 
   const formatUnitHelper = (u, p) => {
     const ul = (u || 'kg').toLowerCase();
@@ -5509,15 +5509,12 @@ function renderSummary() {
     return 'kg';
   };
 
-  if (rMax && statMax && statMaxSub) {
+  if (rMax && statMax) {
     const uMax = formatUnitHelper(rMax.unidad, rMax.peso);
     statMax.textContent = rMax.peso > 0 ? `${parseFloat(rMax.peso).toFixed(1)} ${uMax}`.trim() : (rMax.unidad === 'ninguna' ? 'Sin peso' : 'Corporal');
-    statMaxSub.textContent = `${rMax.reps} reps · ${rMax.fecha_fmt}`;
   }
-  if (rReps && statReps && statRepsSub) {
-    const uReps = formatUnitHelper(rReps.unidad, rReps.peso);
+  if (rReps && statReps) {
     statReps.textContent = `${rReps.reps} reps`;
-    statRepsSub.textContent = (rReps.peso > 0 ? `${parseFloat(rReps.peso).toFixed(1)} ${uReps}`.trim() : (rReps.unidad === 'ninguna' ? 'Sin peso' : 'Corporal')) + ` · ${rReps.fecha_fmt}`;
   }
 }
 
@@ -6858,22 +6855,7 @@ if (document.readyState === 'complete') {
               </button>
             </div>
 
-            <div class="ex-impl-toolbar">
-              <div class="ex-impl-chips">
-                <button type="button" class="impl-chip ${impl === 'mancuerna' ? 'active' : ''}" data-impl="mancuerna" onclick="cambiarImplementoEdicion(${idx}, 'mancuerna')">
-                  <i class="ti ti-barbell"></i> Mancuernas (×2)
-                </button>
-                <button type="button" class="impl-chip ${impl === 'barra' ? 'active' : ''}" data-impl="barra" onclick="cambiarImplementoEdicion(${idx}, 'barra')">
-                  <i class="ti ti-barbell-off"></i> Barra / Libre
-                </button>
-                <button type="button" class="impl-chip ${impl === 'polea_maquina' ? 'active' : ''}" data-impl="polea_maquina" onclick="cambiarImplementoEdicion(${idx}, 'polea_maquina')">
-                  <i class="ti ti-circuit-switch-open"></i> Polea / Máq
-                </button>
-                <button type="button" class="impl-chip ${impl === 'sin_peso' ? 'active' : ''}" data-impl="sin_peso" onclick="cambiarImplementoEdicion(${idx}, 'sin_peso')">
-                  <i class="ti ti-user-check"></i> Sin peso
-                </button>
-              </div>
-
+            <div class="ex-impl-toolbar" style="${impl === 'sin_peso' ? 'display:none;' : ''}">
               <div class="ex-unit-toggle" style="${impl !== 'sin_peso' ? 'display:flex;' : 'display:none;'}">
                 <span class="unit-toggle-text">Unidad</span>
                 <div class="unit-pills-group">

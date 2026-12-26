@@ -254,12 +254,12 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
 .db-welcome  { font-size: 1.6rem; font-weight: 900; color: #fff; line-height: 1.2; }
 .db-actions  { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
 .db-icon-btn {
-  width: 36px; height: 36px; border-radius: 50%;
-  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
-  display: grid; place-items: center; color: #fff; text-decoration: none;
-  font-size: 1rem; transition: background .2s; position: relative;
+  width: 32px; height: 32px; border-radius: 0;
+  background: transparent; border: none; box-shadow: none;
+  display: grid; place-items: center; color: #e2e8f0; text-decoration: none;
+  font-size: 1.25rem; transition: color .2s; position: relative;
 }
-.db-icon-btn:hover { background: rgba(255,255,255,0.14); }
+.db-icon-btn:hover { background: transparent; color: var(--accent-hover, #CCD0CF); }
 .db-notif-dot {
   position: absolute; top: 6px; right: 6px;
   width: 8px; height: 8px; border-radius: 50%; background: #ef4444;

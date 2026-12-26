@@ -23,13 +23,13 @@ if ($rolUser !== '' && !headers_sent()) {
     header('X-Atlas-Auth-Role: ' . $rolUser);
 }
 
-$temaInfoUser = ['tema' => 'classic', 'tema_global' => 'classic', 'global_ver' => 1, 'global_activo' => false];
+$temaInfoUser = ['tema' => 'deep-ocean', 'tema_global' => 'deep-ocean', 'global_ver' => 1, 'global_activo' => false];
 try {
     if (function_exists('xpResolverTemaWeb') && function_exists('getDB')) {
         $temaInfoUser = xpResolverTemaWeb(getDB(), (int)($_SESSION['user_id'] ?? 0));
     }
 } catch (\Throwable $e) {}
-$temaGlobalDefecto = $temaInfoUser['tema'] ?? 'classic';
+$temaGlobalDefecto = $temaInfoUser['tema'] ?? 'deep-ocean';
 $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
 ?><?php // No añadir salto de línea antes del DOCTYPE ?><!DOCTYPE html>
 <html lang="es" data-theme="<?= e($temaGlobalDefecto) ?>" id="htmlRoot">
@@ -37,7 +37,7 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=overlays-content">
   <title><?= e($pageTitle ?? 'Atlas Fit') ?> | Atlas Fit</title>
-  <meta name="theme-color" content="#02040a">
+  <meta name="theme-color" content="#06141b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Atlas Fit">
@@ -142,11 +142,10 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
 
     // Aplicar tema efectivo del usuario/web ANTES de pintar el DOM (evita flash y sincroniza cambios globales)
     (function() {
-      const validThemes = ['classic', 'obsidian', 'deep-ocean'];
+      const validThemes = ['deep-ocean', 'obsidian'];
       const normalizeTheme = function(val) {
         const v = String(val || '').toLowerCase().trim();
-        if (v === 'dark') return 'classic';
-        return validThemes.indexOf(v) !== -1 ? v : 'classic';
+        return validThemes.indexOf(v) !== -1 ? v : 'deep-ocean';
       };
       const ssrTheme = normalizeTheme(<?= json_encode($temaGlobalDefecto) ?>);
       const ssrUid   = <?= json_encode((string)((int)($_SESSION['user_id'] ?? 0))) ?>;

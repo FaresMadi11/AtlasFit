@@ -4219,7 +4219,7 @@ function entApiGuardarTemaSistema(): void {
     $data = json_decode($raw, true);
     $tema = trim((string)($data['tema'] ?? ''));
 
-    if (!in_array($tema, ['classic', 'obsidian', 'deep-ocean', 'dark'], true)) {
+    if (!in_array($tema, ['deep-ocean', 'obsidian'], true)) {
         echo json_encode(['ok' => false, 'msg' => 'Tema no válido.']);
         exit;
     }

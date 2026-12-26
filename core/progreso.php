@@ -1337,11 +1337,13 @@ function construirSnapshotEstadisticasOffline(PDO $db, int $clienteId, string $r
     // 1. Todas las rutinas y ejercicios del cliente (para planificación y cálculo de series planificadas)
     $stRut = $db->prepare(
         "SELECT r.id AS rutina_id, r.dias_semana, r.estado, r.es_modificacion, r.estado_modificacion,
+                r.cardio_activo, r.cardio_tiempo, r.cardio_indicaciones,
                 COALESCE(NULLIF(TRIM(r.titulo), ''), NULLIF(TRIM(r.zona_muscular), ''),
                          NULLIF(LEFT(TRIM(r.descripcion), 60), ''), CONCAT('Rutina #', r.id)) AS rutina_nombre,
                 e.id AS ej_id, e.nombre AS ej_nombre, e.descripcion AS ej_desc,
                 COALESCE(NULLIF(TRIM(e.grupo_muscular), ''), ce.grupo_muscular) AS ej_grupo,
                 e.series AS ej_series, e.repeticiones AS ej_reps, e.rir AS ej_rir,
+                e.descansos_json AS ej_descansos_json,
                 e.orden AS ej_orden, e.tipo_implemento AS ej_implemento, e.unidad_carga AS ej_unidad,
                 COALESCE(ce.equipamiento, e.tipo_implemento) AS ej_equipamiento
          FROM rutinas r
@@ -1366,6 +1368,9 @@ function construirSnapshotEstadisticasOffline(PDO $db, int $clienteId, string $r
                 'estado'              => (string)($row['estado'] ?? ''),
                 'es_modificacion'     => (int)($row['es_modificacion'] ?? 0),
                 'estado_modificacion' => (string)($row['estado_modificacion'] ?? ''),
+                'cardio_activo'       => (int)($row['cardio_activo'] ?? 0),
+                'cardio_tiempo'       => $row['cardio_tiempo'] !== null ? (int)$row['cardio_tiempo'] : null,
+                'cardio_indicaciones' => $row['cardio_indicaciones'] ?? null,
                 'series_planificadas' => 0,
                 'ejercicios'          => [],
             ];
@@ -1373,21 +1378,25 @@ function construirSnapshotEstadisticasOffline(PDO $db, int $clienteId, string $r
         if (!empty($row['ej_id'])) {
             $numSeries = max(1, (int)$row['ej_series']);
             $repsBase  = !empty($row['ej_reps']) ? (string)$row['ej_reps'] : '10';
-            $rirBase   = $row['ej_rir'] !== null ? (int)$row['ej_rir'] : 2;
-            $pesoExtra = null;
-            if (!empty($row['ej_desc']) && preg_match('/(\d+(?:\.\d+)?)\s*(?:kg|kilos|lbs)?/i', (string)$row['ej_desc'], $mP)) {
-                $pesoExtra = (float)$mP[1];
+            $rirBase   = ($row['ej_rir'] !== null && $row['ej_rir'] !== '') ? (int)$row['ej_rir'] : null;
+            $pesosExtra = [];
+            if (!empty($row['ej_desc']) && preg_match_all('/(\d+(?:\.\d+)?)/', (string)$row['ej_desc'], $mP)) {
+                $pesosExtra = array_map('floatval', $mP[1]);
             }
+            $uniEj = (string)($row['ej_unidad'] ?: 'kg');
             $seriesDetalle = [];
             for ($s = 1; $s <= $numSeries; $s++) {
+                $pesoExtra = isset($pesosExtra[$s - 1]) ? $pesosExtra[$s - 1] : (!empty($pesosExtra) ? end($pesosExtra) : null);
                 $seriesDetalle[] = [
                     'numero' => $s,
                     'tipo'   => 'normal',
                     'reps'   => $repsBase,
                     'peso'   => $pesoExtra,
                     'rir'    => $rirBase,
+                    'unidad' => $uniEj,
                 ];
             }
+            $descMap = xpNormalizarDescansosMap($row['ej_descansos_json'] ?? null, $numSeries);
             $rutinasInfo[$rid]['series_planificadas'] += $numSeries;
             $rutinasInfo[$rid]['ejercicios'][] = [
                 'id'              => (int)$row['ej_id'],
@@ -1396,32 +1405,71 @@ function construirSnapshotEstadisticasOffline(PDO $db, int $clienteId, string $r
                 'grupo_muscular'  => inferirGrupoMuscularProgreso((string)$row['ej_nombre'], $row['ej_grupo']),
                 'equipamiento'    => inferirEquipamientoProgreso((string)$row['ej_nombre'], $row['ej_equipamiento']),
                 'tipo_implemento' => (string)($row['ej_implemento'] ?: 'barra'),
-                'unidad_carga'    => (string)($row['ej_unidad'] ?: 'kg'),
+                'unidad_carga'    => $uniEj,
                 'series_total'    => $numSeries,
                 'repeticiones'    => $repsBase,
                 'rir'             => $rirBase,
+                'rir_desmarcado'  => ($rirBase === null),
+                'descansos'       => $descMap,
                 'series_detalle'  => $seriesDetalle,
             ];
         }
     }
 
-    // Mapa día ISO (1..7) -> rutina programada activa
+    // Mapa día ISO (1..7) -> rutina programada activa (merge de rutinas.dias_semana y tabla rutina_dias)
     $planPorDow = [];
+    $activasRutinaIds = [];
+    foreach ($rutinasInfo as $r) {
+        $activa = in_array($r['estado'], ['en_progreso', 'pendiente'], true)
+            && ($r['es_modificacion'] === 0 || $r['estado_modificacion'] === 'aprobada');
+        if ($activa) {
+            $activasRutinaIds[] = (int)$r['id'];
+        }
+    }
+    $rutinaDiasMap = [];
+    if (!empty($activasRutinaIds)) {
+        try {
+            $phRd = implode(',', array_fill(0, count($activasRutinaIds), '?'));
+            $stRd = $db->prepare("SELECT rutina_id, dia_semana FROM rutina_dias WHERE rutina_id IN ($phRd)");
+            $stRd->execute($activasRutinaIds);
+            foreach ($stRd->fetchAll(PDO::FETCH_ASSOC) as $rdRow) {
+                $ridRd = (int)($rdRow['rutina_id'] ?? 0);
+                $diaRd = (int)($rdRow['dia_semana'] ?? 0);
+                if ($ridRd > 0 && $diaRd >= 1 && $diaRd <= 7) {
+                    $rutinaDiasMap[$ridRd][] = $diaRd;
+                }
+            }
+        } catch (\Throwable $ignoredRd) {}
+    }
+
     foreach ($rutinasInfo as $r) {
         $activa = in_array($r['estado'], ['en_progreso', 'pendiente'], true)
             && ($r['es_modificacion'] === 0 || $r['estado_modificacion'] === 'aprobada');
         if (!$activa) continue;
-        foreach (explode(',', $r['dias_semana']) as $dStr) {
-            $d = (int)trim($dStr);
+        $diasRutina = [];
+        if (preg_match_all('/[1-7]/', (string)$r['dias_semana'], $mDias)) {
+            foreach ($mDias[0] as $dStr) {
+                $diasRutina[] = (int)$dStr;
+            }
+        }
+        if (!empty($rutinaDiasMap[(int)$r['id']])) {
+            foreach ($rutinaDiasMap[(int)$r['id']] as $dRd) {
+                $diasRutina[] = $dRd;
+            }
+        }
+        foreach (array_unique($diasRutina) as $d) {
             if ($d >= 1 && $d <= 7 && !isset($planPorDow[$d])) {
                 $planPorDow[$d] = [
-                    'id'         => $r['id'],
-                    'nombre'     => $r['nombre'],
-                    'resumen'    => [
+                    'id'                  => $r['id'],
+                    'nombre'              => $r['nombre'],
+                    'cardio_activo'       => $r['cardio_activo'],
+                    'cardio_tiempo'       => $r['cardio_tiempo'],
+                    'cardio_indicaciones' => $r['cardio_indicaciones'],
+                    'resumen'             => [
                         'ejercicios' => count($r['ejercicios']),
                         'series'     => $r['series_planificadas'],
                     ],
-                    'ejercicios' => $r['ejercicios'],
+                    'ejercicios'          => $r['ejercicios'],
                 ];
             }
         }
@@ -1567,12 +1615,15 @@ function construirSnapshotEstadisticasOffline(PDO $db, int $clienteId, string $r
         }
 
         $planificadas = 0;
+        $firstRutId = 0;
         foreach ($rutinasDia as $rDia) {
-            $rid = (int)($rDia['id'] ?? 0);
-            if ($rid > 0 && isset($rutinasInfo[$rid])) {
-                $planificadas += $rutinasInfo[$rid]['series_planificadas'];
+            $ridTmp = (int)($rDia['id'] ?? 0);
+            if ($ridTmp > 0 && isset($rutinasInfo[$ridTmp])) {
+                if ($firstRutId === 0) $firstRutId = $ridTmp;
+                $planificadas += $rutinasInfo[$ridTmp]['series_planificadas'];
             }
         }
+        $firstRutCardio = ($firstRutId > 0 && isset($rutinasInfo[$firstRutId])) ? $rutinasInfo[$firstRutId] : null;
 
         $asistRow   = $asistPorFecha[$fecha] ?? null;
         $estadoAsis = (string)($asistRow['estado'] ?? '');
@@ -1612,7 +1663,13 @@ function construirSnapshotEstadisticasOffline(PDO $db, int $clienteId, string $r
             'estado'     => $estado,
             'accion'     => $accion,
             'notas'      => $notas,
-            'rutina'     => ['nombre' => implode(' · ', array_column($rutinasDia, 'nombre'))],
+            'rutina'     => [
+                'id'                  => $firstRutId ?: null,
+                'nombre'              => implode(' · ', array_column($rutinasDia, 'nombre')),
+                'cardio_activo'       => $firstRutCardio ? $firstRutCardio['cardio_activo'] : 0,
+                'cardio_tiempo'       => $firstRutCardio ? $firstRutCardio['cardio_tiempo'] : null,
+                'cardio_indicaciones' => $firstRutCardio ? $firstRutCardio['cardio_indicaciones'] : null,
+            ],
             'resumen'    => [
                 'ejercicios'          => count($ejerciciosDia),
                 'series'              => $totalSeries,
@@ -1633,7 +1690,11 @@ function construirSnapshotEstadisticasOffline(PDO $db, int $clienteId, string $r
         if ($modo !== 'historial') continue;
         $isInc = in_array($asistRow['estado'], ['incompleta', 'iniciada'], true);
         if (!$isInc && $asistRow['estado'] !== 'completada') continue;
-        if ($isInc) $fechasIncompletas[] = $fecha;
+        if ($isInc) {
+            $fechasIncompletas[] = $fecha;
+        } else {
+            $fechasEntrenadas[] = $fecha;
+        }
 
         $diasHistorial[$fecha] = [
             'ok'         => true,
@@ -1644,7 +1705,13 @@ function construirSnapshotEstadisticasOffline(PDO $db, int $clienteId, string $r
             'estado'     => $isInc ? 'incompleta' : 'completado',
             'accion'     => null,
             'notas'      => !empty($asistRow['notas']) ? (string)$asistRow['notas'] : null,
-            'rutina'     => ['id' => $rid, 'nombre' => $rInfo['nombre']],
+            'rutina'     => [
+                'id'                  => $rid,
+                'nombre'              => $rInfo['nombre'],
+                'cardio_activo'       => $rInfo['cardio_activo'],
+                'cardio_tiempo'       => $rInfo['cardio_tiempo'],
+                'cardio_indicaciones' => $rInfo['cardio_indicaciones'],
+            ],
             'resumen'    => [
                 'ejercicios'          => count($rInfo['ejercicios']),
                 'series'              => 0,
@@ -1866,7 +1933,7 @@ function construirSnapshotEstadisticasOffline(PDO $db, int $clienteId, string $r
         'fecha_hoy'                 => $hoy,
         'generado_en'               => time(),
         'rutinas_completadas_count' => max(count($fechasEntrenadas), $sesionesCompletadasCount),
-        'fechas_entrenadas'         => $fechasEntrenadas,
+        'fechas_entrenadas'         => array_values(array_unique($fechasEntrenadas)),
         'fechas_incompletas'        => array_values(array_unique($fechasIncompletas)),
         'dias_programados'          => array_keys($planPorDow),
         'plan_por_dow'              => $planPorDow,

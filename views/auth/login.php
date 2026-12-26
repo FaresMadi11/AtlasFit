@@ -1,20 +1,18 @@
 <?php
-$temaGlobalLogin = 'classic';
+$temaGlobalLogin = 'deep-ocean';
 $temaLoginVer    = 1;
 try {
     if (function_exists('xpResolverTemaWeb') && function_exists('getDB')) {
         $temaLoginInfo   = xpResolverTemaWeb(getDB(), null);
-        $temaGlobalLogin = $temaLoginInfo['tema_global'] ?? 'classic';
+        $temaGlobalLogin = $temaLoginInfo['tema_global'] ?? 'deep-ocean';
         $temaLoginVer    = (int)($temaLoginInfo['global_ver'] ?? 1);
     }
 } catch (\Throwable $e) {}
 $mapaMetaColorLogin = [
-    'classic'    => '#02040a',
-    'dark'       => '#02040a',
-    'obsidian'   => '#131118',
     'deep-ocean' => '#06141b',
+    'obsidian'   => '#131118',
 ];
-$metaColorLogin = $mapaMetaColorLogin[$temaGlobalLogin] ?? '#02040a';
+$metaColorLogin = $mapaMetaColorLogin[$temaGlobalLogin] ?? '#06141b';
 ?><!DOCTYPE html>
 <html lang="es" data-theme="<?= e($temaGlobalLogin) ?>" id="loginHtmlRoot">
 <head>
@@ -71,8 +69,8 @@ $metaColorLogin = $mapaMetaColorLogin[$temaGlobalLogin] ?? '#02040a';
   try {
     var lsTheme = localStorage.getItem('xp_theme');
     var lsGVer  = Number(localStorage.getItem('xp_theme_gver') || '0');
-    if (lsTheme && ['classic','obsidian','deep-ocean','dark'].indexOf(lsTheme) !== -1 && lsGVer >= dbGVer) {
-      savedTheme = (lsTheme === 'dark') ? 'classic' : lsTheme;
+    if (lsTheme && ['deep-ocean','obsidian'].indexOf(lsTheme) !== -1 && lsGVer >= dbGVer) {
+      savedTheme = lsTheme;
     } else {
       localStorage.setItem('xp_theme', dbTheme);
       localStorage.setItem('xp_theme_gver', String(dbGVer));
@@ -81,10 +79,8 @@ $metaColorLogin = $mapaMetaColorLogin[$temaGlobalLogin] ?? '#02040a';
   window.XP_LOGIN_THEME = savedTheme;
   document.documentElement.setAttribute('data-theme', savedTheme);
   var metaMap = {
-    'classic': '#02040a',
-    'dark': '#02040a',
-    'obsidian': '#131118',
-    'deep-ocean': '#06141b'
+    'deep-ocean': '#06141b',
+    'obsidian': '#131118'
   };
   var metaEl = document.getElementById('loginThemeColorMeta');
   if (metaEl && metaMap[savedTheme]) {
@@ -202,13 +198,12 @@ window.togglePassVisibility = togglePassVisibility;
 </script>
 <style>
 :root,
-html[data-theme="classic"],
-html[data-theme="dark"] {
+html[data-theme="deep-ocean"] {
   color-scheme: dark;
-  --login-bg: #02040a;
-  --login-overlay: rgba(2, 4, 10, 0.30);
-  --login-orb1: rgba(155, 168, 171, 0.16);
-  --login-orb2: rgba(56, 100, 240, 0.12);
+  --login-bg: #051824;
+  --login-overlay: rgba(5, 24, 36, 0.28);
+  --login-orb1: rgba(56, 189, 248, 0.26);
+  --login-orb2: rgba(37, 99, 235, 0.22);
   --login-accent: #9BA8AB;
   --login-accent-glow: rgba(155, 168, 171, 0.28);
 }
@@ -219,14 +214,6 @@ html[data-theme="obsidian"] {
   --login-orb2: rgba(155, 168, 171, 0.24);
   --login-accent: #AAA2B3;
   --login-accent-glow: rgba(170, 162, 179, 0.28);
-}
-html[data-theme="deep-ocean"] {
-  --login-bg: #051824;
-  --login-overlay: rgba(5, 24, 36, 0.28);
-  --login-orb1: rgba(56, 189, 248, 0.26);
-  --login-orb2: rgba(37, 99, 235, 0.22);
-  --login-accent: #9BA8AB;
-  --login-accent-glow: rgba(155, 168, 171, 0.28);
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
@@ -249,9 +236,9 @@ body {
 }
 
 /* ══════════════════════════════════════════════════════
-   MAHORAGA – CODE-GENERATED ANIMATED CHARACTER
+   FONDO ATMOSFÉRICO ANIMADO DEL LOGIN
    ══════════════════════════════════════════════════════ */
-#mahoragaCanvas {
+#loginBgCanvas {
   position: fixed;
   top: 0;
   left: 0;
@@ -266,7 +253,7 @@ body {
   -webkit-backface-visibility: hidden;
   will-change: transform;
 }
-/* Vignette suave solo en esquinas, no toca los brazos */
+/* Vignette suave en esquinas */
 .mh-vignette {
   position: fixed;
   inset: 0;
@@ -275,7 +262,7 @@ body {
   background: radial-gradient(
     ellipse 95% 90% at 50% 50%,
     transparent 60%,
-    var(--login-bg, #02040a) 100%
+    var(--login-bg, #051824) 100%
   );
 }
 
@@ -1430,126 +1417,29 @@ select:-webkit-autofill:active {
 <body>
 <a href="#mainContent" class="skip-link">Saltar al contenido principal</a>
 
-<!-- ══ MAHORAGA CANVAS ══ -->
-<canvas id="mahoragaCanvas" aria-hidden="true"></canvas>
+<!-- ══ FONDO ATMOSFÉRICO ══ -->
+<canvas id="loginBgCanvas" aria-hidden="true"></canvas>
 <div class="mh-vignette" aria-hidden="true"></div>
 
 <div class="bg-orb orb1" aria-hidden="true"></div>
 <div class="bg-orb orb2" aria-hidden="true"></div>
 
 <script>
-// ── MAHORAGA CANVAS GENERATOR (High-Definition Razor-Sharp Engine & Continuous 60fps) ──
+// ── FONDO ATMOSFÉRICO CANVAS DE ATLAS FIT ──
 (function() {
-  const canvas = document.getElementById('mahoragaCanvas');
+  const canvas = document.getElementById('loginBgCanvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d', { alpha: false });
-  const img = new Image();
-  img.crossOrigin = 'anonymous';
 
-  let wheelParticles = [];
-  let headParticles  = [];
-  let chestParticles = [];
-  let lowerParticles = [];
-
-  let imgW = 0, imgH = 0;
-  let scale = 1, offsetX = 0, offsetY = 0;
   let dpr = 1;
   let w = 0, h = 0;
   let lastWidth = 0;
-  let initialized = false;
-
-  function initParticles() {
-    if (initialized) return;
-    initialized = true;
-    imgW = img.naturalWidth || img.width || 266;
-    imgH = img.naturalHeight || img.height || 472;
-
-    try {
-      const offCanvas = document.createElement('canvas');
-      offCanvas.width = imgW;
-      offCanvas.height = imgH;
-      const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
-      offCtx.drawImage(img, 0, 0);
-      const imgData = offCtx.getImageData(0, 0, imgW, imgH).data;
-
-      wheelParticles = [];
-      headParticles  = [];
-      chestParticles = [];
-      lowerParticles = [];
-
-      // Muestreo 1:1 de máxima resolución y nitidez absoluta (sin cuadrículas ni puntos separados)
-      const step = Math.max(1, Math.floor(imgW / 900)); // = 1
-      for (let y = 0; y < imgH; y += step) {
-        const yp = y / imgH;
-        for (let x = 0; x < imgW; x += step) {
-          const i = (y * imgW + x) * 4;
-          const r = imgData[i], g = imgData[i+1], b = imgData[i+2];
-          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-
-          if (lum > 18) {
-            // Tamaño proporcional al brillo: contornos suaves, vectoriales y ultra nítidos
-            const size = (lum / 255) * step * 1.12;
-            const p = { x: x, y: y, size: size };
-
-            if (yp < 0.22) {
-              wheelParticles.push(p);
-            } else if (yp < 0.38) {
-              headParticles.push(p);
-            } else if (yp < 0.65) {
-              chestParticles.push(p);
-            } else {
-              lowerParticles.push(p);
-            }
-          }
-        }
-      }
-    } catch (err) {
-      console.warn('[Mahoraga] Failsafe: modo fallback directo activo:', err);
-    }
-
-    window.addEventListener('resize', () => {
-      // Ignorar cambios de altura provocados por el teclado virtual móvil
-      if (Math.abs(window.innerWidth - lastWidth) > 30) {
-        resize();
-      }
-    }, { passive: true });
-
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener('scroll', () => {
-        window.scrollTo(0, 0);
-      }, { passive: true });
-    }
-
-    resize();
-    requestAnimationFrame(animate);
-  }
-
-  const basePath = <?= json_encode(rtrim(str_replace(' ', '%20', BASE_PATH), '/')) ?>;
-  const appBase  = <?= json_encode(rtrim(str_replace(' ', '%20', APP_URL), '/')) ?>;
-  const relSrc   = (basePath ? basePath : '') + '/assets/img/mahoraga1.jpg';
-
-  img.onload = initParticles;
-  img.onerror = () => {
-    if (!img._retried) {
-      img._retried = 1;
-      img.src = appBase + '/assets/img/mahoraga1.jpg';
-    } else if (img._retried === 1) {
-      img._retried = 2;
-      img.src = './assets/img/mahoraga1.jpg';
-    }
-  };
-  img.src = relSrc;
-
-  if (img.complete && img.naturalWidth > 0) {
-    initParticles();
-  }
 
   function resize() {
     const isMob = window.innerWidth < 768;
     dpr = isMob ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 2);
     w = window.innerWidth;
 
-    // En móviles, fijar altura estable para que el teclado NUNCA cambie la escala de Mahoraga
     if (isMob) {
       if (!window._mhBaseH || Math.abs(window.innerWidth - lastWidth) > 30) {
         window._mhBaseH = Math.max(window.innerHeight, window.screen?.availHeight || 0);
@@ -1565,17 +1455,6 @@ select:-webkit-autofill:active {
     canvas.style.width = w + 'px';
     canvas.style.height = h + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    // Mahoraga nítido, imponente y posicionado con la rueda y cuernos flotando en la parte superior
-    if (isMob) {
-      scale = Math.max((w * 1.45) / imgW, (h * 1.20) / imgH);
-      offsetX = (w - imgW * scale) / 2;
-      offsetY = Math.max(-25, (h - imgH * scale) * 0.10);
-    } else {
-      scale = Math.max((w * 0.65) / imgW, (h * 1.22) / imgH);
-      offsetX = (w - imgW * scale) / 2;
-      offsetY = (h - imgH * scale) * 0.18;
-    }
     drawFrame();
   }
 
@@ -1595,15 +1474,13 @@ select:-webkit-autofill:active {
   }
 
   const LOGIN_THEME_COLORS = {
-    'classic':    { bg: '#02040a', glow: 'rgba(155, 168, 171, 0.12)', particle: '#ffffff', showMahoraga: true },
-    'dark':       { bg: '#02040a', glow: 'rgba(155, 168, 171, 0.12)', particle: '#ffffff', showMahoraga: true },
-    'obsidian':   { bg: '#0B161E', glow: 'rgba(155, 168, 171, 0.22)', particle: '#e2dde7', showMahoraga: false },
-    'deep-ocean': { bg: '#051824', glow: 'rgba(56, 189, 248, 0.20)', particle: '#ccd0cf', showMahoraga: false }
+    'deep-ocean': { bg: '#051824', glow: 'rgba(56, 189, 248, 0.20)', particle: '#ccd0cf' },
+    'obsidian':   { bg: '#0B161E', glow: 'rgba(155, 168, 171, 0.22)', particle: '#e2dde7' }
   };
 
   function getActiveLoginThemeColors() {
-    const t = document.documentElement.getAttribute('data-theme') || window.XP_LOGIN_THEME || 'classic';
-    return LOGIN_THEME_COLORS[t] || LOGIN_THEME_COLORS['classic'];
+    const t = document.documentElement.getAttribute('data-theme') || window.XP_LOGIN_THEME || 'deep-ocean';
+    return LOGIN_THEME_COLORS[t] || LOGIN_THEME_COLORS['deep-ocean'];
   }
 
   function drawFrame() {
@@ -1611,53 +1488,12 @@ select:-webkit-autofill:active {
     ctx.fillStyle = tc.bg;
     ctx.fillRect(0, 0, w, h);
 
-    if (!tc.showMahoraga) {
-      // Fondo oscuro con tonalidad atmosférica de la paleta seleccionada (sin Mahoraga)
-      const grad = ctx.createRadialGradient(w * 0.5, h * 0.38, 20, w * 0.5, h * 0.45, Math.max(w, h) * 0.72);
-      grad.addColorStop(0, tc.glow);
-      grad.addColorStop(1, 'transparent');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-    } else if (wheelParticles.length > 0 || headParticles.length > 0 || chestParticles.length > 0 || lowerParticles.length > 0) {
-      ctx.fillStyle = tc.particle;
-
-      // 1. Rueda flotando (halo superior independiente)
-      const wheelDy = Math.sin(time * 1.2) * 12 * scale;
-      for (let i = 0, len = wheelParticles.length; i < len; i++) {
-        const p = wheelParticles[i];
-        ctx.fillRect(offsetX + p.x * scale, offsetY + p.y * scale + wheelDy, p.size * scale, p.size * scale);
-      }
-
-      // 2. Cabeza y cuernos
-      const headDy = Math.sin(time * 0.8) * 3 * scale;
-      for (let i = 0, len = headParticles.length; i < len; i++) {
-        const p = headParticles[i];
-        ctx.fillRect(offsetX + p.x * scale, offsetY + p.y * scale + headDy, p.size * scale, p.size * scale);
-      }
-
-      // 3. Pecho respirando (expande y sube suavemente)
-      const chestDy = Math.sin(time * 0.8) * 4 * scale;
-      const chestScaleX = Math.sin(time * 0.8) * 0.022;
-      const imgCenter = imgW / 2;
-      for (let i = 0, len = chestParticles.length; i < len; i++) {
-        const p = chestParticles[i];
-        const dx = (p.x - imgCenter) * chestScaleX * scale;
-        ctx.fillRect(offsetX + p.x * scale + dx, offsetY + p.y * scale + chestDy, p.size * scale, p.size * scale);
-      }
-
-      // 4. Torso inferior y silueta completa
-      const lowerDy = Math.sin(time * 0.8) * 1.2 * scale;
-      for (let i = 0, len = lowerParticles.length; i < len; i++) {
-        const p = lowerParticles[i];
-        ctx.fillRect(offsetX + p.x * scale, offsetY + p.y * scale + lowerDy, p.size * scale, p.size * scale);
-      }
-    } else if (img.naturalWidth > 0) {
-      // Fallback nítido si el navegador no permite lectura de canvas
-      ctx.save();
-      ctx.globalAlpha = 0.85;
-      ctx.drawImage(img, offsetX, offsetY, imgW * scale, imgH * scale);
-      ctx.restore();
-    }
+    // Fondo oscuro con tonalidad atmosférica de la paleta seleccionada
+    const grad = ctx.createRadialGradient(w * 0.5, h * 0.38, 20, w * 0.5, h * 0.45, Math.max(w, h) * 0.72);
+    grad.addColorStop(0, tc.glow);
+    grad.addColorStop(1, 'transparent');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
 
     // Partículas ambientales de fondo ultra-ligeras
     ctx.fillStyle = tc.particle;
@@ -1683,6 +1519,15 @@ select:-webkit-autofill:active {
     }
     requestAnimationFrame(animate);
   }
+
+  window.addEventListener('resize', () => {
+    if (Math.abs(window.innerWidth - lastWidth) > 30) resize();
+  }, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('scroll', () => { window.scrollTo(0, 0); }, { passive: true });
+  }
+  resize();
+  requestAnimationFrame(animate);
 })();
 </script>
 

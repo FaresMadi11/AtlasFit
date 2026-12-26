@@ -1474,13 +1474,12 @@ function sincronizarSesionAsistencia(PDO $db, int $clienteId, int $rutinaId, str
  * - `tema_usuario_{uid}`: preferencia privada `{tema}|{globalVer}` del usuario (entrenador o superadmin).
  */
 function xpResolverTemaWeb(PDO $db, ?int $userId = null): array {
-    $validos = ['classic', 'obsidian', 'deep-ocean', 'dark'];
+    $validos = ['deep-ocean', 'obsidian'];
     $normalizar = static function(string $t) use ($validos): string {
         $t = strtolower(trim($t));
-        if ($t === 'dark') return 'classic';
-        return in_array($t, $validos, true) ? $t : 'classic';
+        return in_array($t, $validos, true) ? $t : 'deep-ocean';
     };
-    $temaGlobal = 'classic';
+    $temaGlobal = 'deep-ocean';
     $globalVer  = 1;
     $alcance    = 'personal';
     $userRaw    = '';
