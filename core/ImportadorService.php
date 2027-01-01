@@ -133,7 +133,7 @@ class ImportadorService {
         } catch (\Throwable $e) {
             while (ob_get_level() > 0) ob_end_clean();
             error_log('[ImportadorService::analizar] ' . $e->getMessage());
-            jsonOut(false, 'Error procesando documento con IA: ' . $e->getMessage(), [], 500);
+            jsonOut(false, 'No se pudo procesar el documento. Verifica el archivo e inténtalo de nuevo.', [], 500);
         }
     }
 
@@ -592,7 +592,7 @@ class ImportadorService {
             }
             while (ob_get_level() > 0) ob_end_clean();
             error_log('[ImportadorService::guardar] ' . $e->getMessage());
-            jsonOut(false, 'Error al guardar la cronología: ' . $e->getMessage(), [], 500);
+            jsonOut(false, 'No se pudo guardar la cronología. Inténtalo de nuevo.', [], 500);
         }
     }
 }

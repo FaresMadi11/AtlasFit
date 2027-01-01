@@ -59,9 +59,11 @@
             localStorage.removeItem('xp_offline_ready_sig');
             localStorage.removeItem(STORAGE_KEY);
             Object.keys(localStorage).forEach(k => {
-              if (k && k.startsWith('xprod_')) localStorage.removeItem(k);
+              if (k && (k.startsWith('xprod_') || k.startsWith('atlas_'))) localStorage.removeItem(k);
             });
+            localStorage.removeItem('xp_last_activity_ts');
             sessionStorage.removeItem('xp_prewarm_ts');
+            sessionStorage.removeItem('xp_lock_unlocked');
           } catch (_) { }
           if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
             try { navigator.serviceWorker.controller.postMessage({ type: 'CLEAR_USER_CACHE' }); } catch (_) { }
@@ -270,7 +272,7 @@
           const fullUrl = base + item.path;
           const matchOpts = item.type === 'html' ? { ignoreSearch: true } : undefined;
           const existing = await cache.match(fullUrl, matchOpts);
-          const needStats = Boolean(item.extractStats && !localStorage.getItem('xprod_stats_snapshot_v1'));
+          const needStats = Boolean(item.extractStats && !localStorage.getItem('atlas_stats_snapshot_v2'));
           if (!existing || needStats) {
             missing.push(item);
           } else if (isEntrenador) {
@@ -382,8 +384,9 @@
                 if (parsed && parsed.cliente_id) {
                   localStorage.setItem('atlas_stats_snapshot_v2', JSON.stringify(parsed));
                   if (parsed.dias_historial) {
+                    const diaPref = 'atlas_cal_dia_v2_' + parsed.cliente_id + '_';
                     Object.entries(parsed.dias_historial).forEach(([f, det]) => {
-                      localStorage.setItem('atlas_cal_dia_v2_' + f, JSON.stringify(det));
+                      localStorage.setItem(diaPref + f, JSON.stringify(det));
                     });
                   }
                   if (parsed.grupos_ejercicios) {
@@ -578,8 +581,19 @@
 
           const res = await fetch(item.url, fetchOpts);
 
-          // Redirección opaca (302 a /auth/login) o 401/403 -> sesión caducada, NO borrar cola!
+          // Redirección opaca (302 a /auth/login) o 401/403 -> sesión caducada/bloqueada, NO borrar cola!
           if (res.type === 'opaqueredirect' || (res.status >= 300 && res.status < 400) || res.status === 401 || res.status === 403) {
+            if (res.status === 401) {
+              try {
+                const errJson = await res.clone().json();
+                if (errJson && errJson.locked) {
+                  try { sessionStorage.removeItem('xp_lock_unlocked'); } catch (_) {}
+                  document.documentElement.classList.add('xp-app-locked');
+                } else if (errJson && errJson.session_expired && errJson.redirect) {
+                  window.location.href = errJson.redirect;
+                }
+              } catch (_) {}
+            }
             break;
           }
 
@@ -846,7 +860,8 @@
 
   function getExternalBrowserUrl() {
     const scheme = window.location.protocol === 'https:' ? 'https' : 'http';
-    return 'intent://' + window.location.host + window.location.pathname + window.location.search + '#Intent;scheme=' + scheme + ';package=com.android.chrome;end';
+    const fallback = encodeURIComponent(window.location.href);
+    return 'intent://' + window.location.host + window.location.pathname + window.location.search + (window.location.hash || '') + '#Intent;scheme=' + scheme + ';package=com.android.chrome;S.browser_fallback_url=' + fallback + ';end';
   }
 
   function copyLinkFallback(text) {

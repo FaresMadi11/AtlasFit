@@ -1173,7 +1173,7 @@ $grupoIconos = [
 
   // Inicializar y persistir Snapshot Offline en localStorage para funcionamiento 100% sin internet
   const SNAPSHOT_KEY = 'atlas_stats_snapshot_v2';
-  const DIA_CACHE_PREFIX = 'atlas_cal_dia_v2_';
+  const DIA_CACHE_PREFIX = 'atlas_cal_dia_v2_' + (PHP_CLIENTE_ID || '0') + '_';
   let statsSnapshot = null;
   try {
     const snapEl = document.getElementById('xpStatsOfflineSnapshot');

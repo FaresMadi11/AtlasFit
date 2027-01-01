@@ -2105,7 +2105,7 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
            onclick="confirmarReemplazo(<?= $ejPayload ?>)"
            role="button" tabindex="0"
            data-categoria-id="<?= $cId ?>"
-           data-categoria-nombre="<?= $cNom ?>"
+           data-categoria-nombre="<?= e($cNom) ?>"
            data-nombre="<?= strtolower(e($eNom)) ?>">
         <div class="card-ej-reemplazo-name"><?= e($eNom) ?></div>
         <div class="card-ej-reemplazo-meta">
@@ -2537,21 +2537,29 @@ function cambiarUnidadAtleta(ejId, nuevaUnidad) {
     btn.classList.toggle('active', btn.textContent.trim().toLowerCase() === nuevaUnidad.toLowerCase());
   });
 
-  // Actualizar encabezado de columna
+  // Actualizar encabezado de columna según implemento real y unidad
+  const imp = (card.dataset.implemento || 'barra').toLowerCase();
   const colHeader = document.getElementById('colHeaderCarga' + ejId);
   if (colHeader) {
     if (nuevaUnidad === 'placas') colHeader.textContent = 'Placas';
-    else if (nuevaUnidad === 'lbs') colHeader.textContent = 'Polea (lbs)';
-    else colHeader.textContent = 'Polea (kg)';
+    else if (imp === 'mancuerna') colHeader.textContent = nuevaUnidad === 'lbs' ? 'Mancuerna (lbs)' : 'Mancuerna (kg)';
+    else if (imp === 'barra') colHeader.textContent = nuevaUnidad === 'lbs' ? 'Barra (lbs)' : 'Barra (kg)';
+    else colHeader.textContent = nuevaUnidad === 'lbs' ? 'Polea (lbs)' : 'Polea (kg)';
   }
 
-  // Actualizar inputs
-  const maxW = (nuevaUnidad === 'placas') ? 40 : ((nuevaUnidad === 'lbs') ? 1000 : 500);
+  // Actualizar inputs con límites consistentes con ClienteController
+  const maxW = (nuevaUnidad === 'placas')
+    ? 40
+    : (imp === 'mancuerna' ? (nuevaUnidad === 'lbs' ? 450 : 200) : (nuevaUnidad === 'lbs' ? 1000 : 500));
   const ph = (nuevaUnidad === 'placas') ? 'N° Placas' : ((nuevaUnidad === 'lbs') ? 'Lbs' : 'Kg');
   card.querySelectorAll('.wd-input-kg').forEach(input => {
     input.placeholder = ph;
     input.step = (nuevaUnidad === 'placas') ? '1' : '0.5';
     input.max = maxW;
+    if (imp === 'mancuerna') {
+      const m = String(input.id || '').match(/(\d+)$/);
+      if (m) actualizarMancuernaAtleta(ejId, m[1], input);
+    }
   });
 }
 
@@ -2742,7 +2750,28 @@ async function guardarSerie(ejId, numSerie, btn) {
     body.append('fecha_entrenamiento', FECHA_SESION_ACTUAL);
     body.append('csrf_token', CSRF);
 
-    const res  = await fetch(APP + '/cliente/guardar-serie', { method: 'POST', body });
+    const res  = await fetch(APP + '/cliente/guardar-serie', {
+      method: 'POST',
+      headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+      body
+    });
+    if (res.status === 401) {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="ti ti-check"></i>';
+      try {
+        const err401 = await res.json();
+        if (err401 && err401.locked) {
+          try { sessionStorage.removeItem('xp_lock_unlocked'); } catch (_) {}
+          document.documentElement.classList.add('xp-app-locked');
+          return;
+        }
+        if (err401 && err401.session_expired && err401.redirect) {
+          window.location.href = err401.redirect;
+          return;
+        }
+      } catch (_) {}
+      return;
+    }
     const data = await res.json();
 
     if (data.ok) {
@@ -3051,7 +3080,7 @@ function confirmarAgregarEjercicio(catEj) {
       <table class="wd-series-table">
         <thead>
           <tr>
-            <th>Serie</th><th>Reps</th><th style="text-align:center">${imp === 'mancuerna' ? 'Mancuerna' : (imp === 'sin_peso' ? 'Corporal' : 'Barra')}</th><th style="text-align:center;">RIR</th><th style="text-align:right">✓</th>
+            <th>Serie</th><th>Reps</th><th style="text-align:center">${imp === 'mancuerna' ? 'Mancuerna' : (imp === 'polea_maquina' ? 'Polea' : (imp === 'sin_peso' ? 'Corporal' : 'Barra'))}</th><th style="text-align:center;">RIR</th><th style="text-align:right">✓</th>
           </tr>
         </thead>
         <tbody>
@@ -3062,7 +3091,9 @@ function confirmarAgregarEjercicio(catEj) {
                 <input type="text" inputmode="numeric" maxlength="10" class="wd-input-reps ${isLocked ? 'locked-pre-session' : ''}" id="reps_${newId}_${s}" value="10-12" placeholder="Reps" ${isLocked ? 'disabled' : ''}>
               </td>
               <td style="text-align:center">
-                <input type="number" min="0" max="900" step="0.5" class="wd-input-kg ${isLocked ? 'locked-pre-session' : ''}" id="peso_${newId}_${s}" placeholder="Kg" ${isLocked ? 'disabled' : ''}>
+                ${imp === 'sin_peso'
+                  ? `<span style="font-size:0.72rem;color:#9BA8AB;font-weight:700;">Corporal</span><input type="hidden" class="wd-input-kg" id="peso_${newId}_${s}" value="0">`
+                  : `<input type="number" min="0" max="${imp === 'mancuerna' ? 200 : 500}" step="0.5" class="wd-input-kg ${isLocked ? 'locked-pre-session' : ''}" id="peso_${newId}_${s}" placeholder="${uni === 'placas' ? 'N° Placas' : (uni === 'lbs' ? 'Lbs' : 'Kg')}" ${isLocked ? 'disabled' : ''}>`}
               </td>
               <td style="text-align:center"><span style="font-size:0.75rem;color:#CCD0CF;font-weight:700;background:rgba(155, 168, 171, 0.12);padding:2px 6px;border-radius:6px;border:1px solid rgba(155, 168, 171, 0.25);">—</span></td>
               <td style="text-align:right">

@@ -1175,7 +1175,7 @@ $fraseDelDia = $frasesMotivadoras[$indiceFrase];
       $productos = $tiendaProductos[$sec['id']] ?? [];
       if(!empty($productos)) $hayProductos = true;
       foreach($productos as $prod):
-        $img = $prod['imagen_path'] ? APP_URL . '/' . $prod['imagen_path'] : '';
+        $img = $prod['imagen_path'] ? xpMediaUrl((string)$prod['imagen_path']) : '';
         $desc = $prod['descripcion'] ?: 'Sin descripción disponible.';
         $waLink = construirUrlWhatsAppProducto($tiendaWaNumero ?? '', $tiendaWaMensaje ?? '', (string)$prod['nombre'], (int)$prod['id']);
     ?>

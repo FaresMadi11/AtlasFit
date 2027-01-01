@@ -20,18 +20,18 @@ RewriteEngine On
 # Bloquear cualquier archivo o directorio que empiece por punto (.git, .env, .gitignore, .agents, etc.)
 RewriteRule (^|/)\.(?!well-known/) - [F,L]
 
-# Bloquear acceso a directorios de código fuente, almacenamiento y utilidades
-RewriteRule ^(config|core|models|database|controllers|scratch|storage|libs)/(.*)$ - [F,L]
+# Bloquear acceso a directorios de código fuente, vistas, almacenamiento y utilidades
+RewriteRule ^(config|core|models|database|controllers|views|bin|graphify-out|scratch|storage|libs)(/|$) - [F,L,NC]
 
 # Proteger comprobantes de pago privados: forzar paso por router PHP con validación de sesión y propiedad
-RewriteRule ^uploads/comprobantes/(.*)$ index.php?route=uploads/comprobantes/$1 [QSA,L]
-RewriteRule ^public/uploads/comprobantes/(.*)$ index.php?route=public/uploads/comprobantes/$1 [QSA,L]
+RewriteRule ^uploads/comprobantes/(.*)$ index.php?route=uploads/comprobantes/$1 [QSA,L,NC]
+RewriteRule ^public/uploads/comprobantes/(.*)$ index.php?route=public/uploads/comprobantes/$1 [QSA,L,NC]
 
 # Bloquear archivos PHP de utilidades y pruebas
-RewriteRule ^(fix_|check|test_|kogane_).*\.php$ - [F,L]
+RewriteRule ^(fix_|check|test_|kogane_).*\.php$ - [F,L,NC]
 
-# Prohibir acceso explícito a dotfiles mediante directiva FilesMatch
-<FilesMatch "^\.">
+# Prohibir acceso explícito a dotfiles y archivos sensibles de configuración/documentación
+<FilesMatch "^\.|\.(sql|md|log|bak|ini|sh)$|^Dockerfile$">
     Require all denied
     Order allow,deny
     Deny from all

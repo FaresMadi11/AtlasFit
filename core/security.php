@@ -196,6 +196,10 @@ function xpRememberSecret(): string {
     return hash('sha256', $base);
 }
 
+if (!defined('XP_IDLE_TIMEOUT_SECONDS')) {
+    define('XP_IDLE_TIMEOUT_SECONDS', 900); // 15 minutos de inactividad
+}
+
 /**
  * Establece una cookie persistente firmada por 90 días para que la PWA nunca cierre sesión
  * al borrarse de "Apps recientes" o tras reinicios del servidor, salvo logout explícito.
@@ -312,16 +316,35 @@ function xpRestoreRememberSession(): void {
             return;
         }
 
+        $qa = ['has_pin' => false, 'has_webauthn' => false, 'webauthn_count' => 0];
+        if (class_exists('WebAuthnService')) {
+            try {
+                $qa = WebAuthnService::getQuickAccessState($db, $uid);
+            } catch (\Throwable $qaErr) {}
+        }
+        $hasQuickLock = !empty($qa['has_pin']) || !empty($qa['has_webauthn']);
+
+        // Si NO tiene Acceso Rápido (PIN/Huella), no restaurar tras 15 min desde emisión
+        if (!$hasQuickLock && (($exp - 7776000) + XP_IDLE_TIMEOUT_SECONDS) <= time()) {
+            xpClearRememberCookie();
+            return;
+        }
+
         if (session_status() === PHP_SESSION_ACTIVE) {
             session_regenerate_id(true);
         }
 
-        $_SESSION['user_id']    = (int)$user['id'];
-        $_SESSION['nombre']     = $user['nombre'];
-        $_SESSION['email']      = $user['email'];
-        $_SESSION['rol']        = ($user['rol'] === 'atleta') ? 'cliente' : $user['rol'];
-        $_SESSION['_login_at']  = time();
-        $_SESSION['_acc_ok_ts'] = time();
+        $_SESSION['user_id']          = (int)$user['id'];
+        $_SESSION['nombre']           = $user['nombre'];
+        $_SESSION['email']            = $user['email'];
+        $_SESSION['rol']              = ($user['rol'] === 'atleta') ? 'cliente' : $user['rol'];
+        $_SESSION['_login_at']        = time();
+        $_SESSION['_last_activity_at'] = time();
+        $_SESSION['_acc_ok_ts']       = time();
+        $_SESSION['xp_quick_access_meta'] = array_merge(['uid' => $uid], $qa);
+        if ($hasQuickLock) {
+            $_SESSION['xp_lock_unlocked'] = false;
+        }
 
         if ($_SESSION['rol'] === 'cliente') {
             $stCli = $db->prepare("SELECT id FROM clientes WHERE usuario_id = ? LIMIT 1");
@@ -333,5 +356,139 @@ function xpRestoreRememberSession(): void {
         }
     } catch (\Throwable $e) {
         // Si hay corte temporal de red/BD, no borrar la cookie para poder restaurar en el siguiente intento
+    }
+}
+
+/**
+ * Aplica cierre/bloqueo automático tras 15 minutos de inactividad real.
+ * - Con PIN/Huella activos: bloquea la sesión para exigir Acceso Rápido.
+ * - Sin PIN ni Huella: cierra la sesión y redirige al login con ?timeout=1.
+ */
+function xpEnforceIdleTimeout(string $route): void {
+    if (empty($_SESSION['user_id'])) {
+        return;
+    }
+
+    $cleanRoute = ltrim(strtolower(trim($route)), '/');
+    if (
+        str_starts_with($cleanRoute, 'auth/') ||
+        str_starts_with($cleanRoute, 'public/') ||
+        str_starts_with($cleanRoute, 'assets/') ||
+        str_starts_with($cleanRoute, 'uploads/ejercicios/') ||
+        str_starts_with($cleanRoute, 'uploads/fotos/') ||
+        str_starts_with($cleanRoute, 'uploads/perfiles/') ||
+        str_starts_with($cleanRoute, 'public/uploads/ejercicios/') ||
+        str_starts_with($cleanRoute, 'public/uploads/fotos/') ||
+        str_starts_with($cleanRoute, 'public/uploads/perfiles/') ||
+        $cleanRoute === 'auth' ||
+        $cleanRoute === 'public'
+    ) {
+        return;
+    }
+
+    $isPassivePoll = str_contains($cleanRoute, 'api-notificaciones');
+    $isPrivateReceipt = str_contains($cleanRoute, 'comprobantes/');
+    $now  = time();
+    $last = (int)($_SESSION['_last_activity_at'] ?? $_SESSION['_login_at'] ?? 0);
+
+    $uid = (int)$_SESSION['user_id'];
+    $getQa = static function () use ($uid): array {
+        $cached = $_SESSION['xp_quick_access_meta'] ?? null;
+        if (is_array($cached) && (int)($cached['uid'] ?? 0) === $uid) {
+            return $cached;
+        }
+        if (class_exists('WebAuthnService')) {
+            try {
+                $qa = WebAuthnService::getQuickAccessState(getDB(), $uid);
+                $meta = array_merge(['uid' => $uid], $qa);
+                $_SESSION['xp_quick_access_meta'] = $meta;
+                return $meta;
+            } catch (\Throwable $e) {}
+        }
+        return ['uid' => $uid, 'has_pin' => false, 'has_webauthn' => false, 'webauthn_count' => 0];
+    };
+
+    $reqMethod = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
+    $isMutatingReq = !in_array($reqMethod, ['GET', 'HEAD', 'OPTIONS'], true);
+    $isAjaxReq = (
+        $isMutatingReq ||
+        str_contains($cleanRoute, 'api-') ||
+        (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower((string)$_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest') ||
+        (isset($_SERVER['HTTP_ACCEPT']) && str_contains((string)$_SERVER['HTTP_ACCEPT'], 'application/json') && !str_contains((string)$_SERVER['HTTP_ACCEPT'], 'text/html')) ||
+        (!empty($_SERVER['CONTENT_TYPE']) && str_contains((string)$_SERVER['CONTENT_TYPE'], 'application/json'))
+    );
+
+    // Si la sesión ya está bloqueada por Acceso Rápido (PIN/Huella), bloquear mutaciones, APIs y comprobantes
+    // independientemente de cuánto tiempo haya pasado desde _last_activity_at.
+    $qaCheck = $getQa();
+    $hasQuickLock = !empty($qaCheck['has_pin']) || !empty($qaCheck['has_webauthn']);
+    if ($hasQuickLock && empty($_SESSION['xp_lock_unlocked'])) {
+        if ($isAjaxReq || $isPrivateReceipt) {
+            http_response_code(401);
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode([
+                'ok'     => false,
+                'locked' => true,
+                'msg'    => 'Sesión bloqueada. Ingresa tu PIN o huella.',
+            ], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+        return;
+    }
+
+    if ($last > 0 && ($now - $last) >= XP_IDLE_TIMEOUT_SECONDS) {
+        if ($hasQuickLock) {
+            $_SESSION['xp_lock_unlocked'] = false;
+            if ($isAjaxReq || $isPrivateReceipt) {
+                http_response_code(401);
+                header('Content-Type: application/json; charset=utf-8');
+                echo json_encode([
+                    'ok'     => false,
+                    'locked' => true,
+                    'msg'    => 'Sesión bloqueada por inactividad. Ingresa tu PIN o huella.',
+                ], JSON_UNESCAPED_UNICODE);
+                exit;
+            }
+            return;
+        }
+
+        // Sin PIN ni Huella: cierre total de sesión
+        xpClearRememberCookie();
+        $_SESSION = [];
+        if (ini_get('session.use_cookies')) {
+            $params = session_get_cookie_params();
+            setcookie(
+                session_name(), '', time() - 42000,
+                $params['path'], $params['domain'],
+                $params['secure'], $params['httponly']
+            );
+        }
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_destroy();
+        }
+
+        if ($isAjaxReq || $isPrivateReceipt) {
+            http_response_code(401);
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode([
+                'ok'              => false,
+                'session_expired' => true,
+                'msg'             => 'Tu sesión se cerró por 15 minutos de inactividad.',
+                'redirect'        => (defined('APP_URL') ? APP_URL : '') . '/auth/login?logged_out=1&timeout=1',
+            ], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+
+        if (function_exists('redirect')) {
+            redirect('auth/login?logged_out=1&timeout=1');
+        }
+        header('Location: ' . (defined('APP_URL') ? APP_URL : '') . '/auth/login?logged_out=1&timeout=1');
+        exit;
+    }
+
+    if (!$isPassivePoll) {
+        if (!$hasQuickLock || !empty($_SESSION['xp_lock_unlocked'])) {
+            $_SESSION['_last_activity_at'] = $now;
+        }
     }
 }

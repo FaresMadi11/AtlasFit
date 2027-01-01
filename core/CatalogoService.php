@@ -184,17 +184,29 @@ class CatalogoService {
     /**
      * Limpia archivos en pasos de configuración de máquina que fueron quitados.
      */
-    public static function procesarPasosConfiguracion(PDO $db, ?string $rawPasosJson, int $excludeId = 0): ?string {
+    public static function procesarPasosConfiguracion(PDO $db, ?string $rawPasosJson, int $excludeId = 0, array $allowedExistingMedia = []): ?string {
         if (!$rawPasosJson) return null;
         $decoded = json_decode($rawPasosJson, true);
         if (!is_array($decoded)) return null;
+
+        $allowedMap = [];
+        foreach ($allowedExistingMedia as $p) {
+            $norm = ltrim(str_replace('\\', '/', trim((string)$p)), '/');
+            if ($norm !== '') $allowedMap[$norm] = true;
+        }
 
         $limpios = [];
         foreach ($decoded as $idx => $step) {
             $texto = trim((string)($step['texto'] ?? ''));
             $media = isset($step['media']) ? trim((string)$step['media']) : null;
+            $normMedia = $media !== null ? ltrim(str_replace('\\', '/', $media), '/') : '';
             if (!empty($step['eliminar_media'])) {
-                if ($media) self::eliminarMediaSiHuerfana($db, $media, $excludeId);
+                if ($normMedia !== '' && isset($allowedMap[$normMedia])) {
+                    self::eliminarMediaSiHuerfana($db, $normMedia, $excludeId);
+                }
+                $media = null;
+            } elseif ($normMedia !== '' && !isset($allowedMap[$normMedia]) && !preg_match('#^https?://#i', $normMedia)) {
+                // Solo aceptar rutas de media que realmente existían en BD (evita referencias/borrados arbitrarios)
                 $media = null;
             }
 
@@ -202,7 +214,9 @@ class CatalogoService {
             if (isset($_FILES[$fileKey]) && $_FILES[$fileKey]['error'] === UPLOAD_ERR_OK) {
                 $nuevoMedia = self::procesarMedia($_FILES[$fileKey], 'cfg_p' . ($idx + 1) . '_');
                 if ($nuevoMedia) {
-                    if ($media) self::eliminarMediaSiHuerfana($db, $media, $excludeId);
+                    if ($media && isset($allowedMap[ltrim(str_replace('\\', '/', $media), '/')])) {
+                        self::eliminarMediaSiHuerfana($db, $media, $excludeId);
+                    }
                     $media = $nuevoMedia;
                 }
             }
@@ -454,6 +468,9 @@ class CatalogoService {
 
             // Preservar tipo_implemento, equipamiento, unidad_carga y video_url existentes si el formulario no los envió
             $videoUrl    = $hasVideoPost ? trim((string)$_POST['video_url']) : (string)($ej['video_url'] ?? '');
+            if ($videoUrl !== '' && !preg_match('#^https?://#i', $videoUrl)) {
+                $videoUrl = '';
+            }
             $rawImpIn    = $hasImpPost ? (string)$_POST['tipo_implemento'] : (string)($ej['tipo_implemento'] ?? 'barra');
             $rawUniIn    = $hasUniPost ? (string)$_POST['unidad_carga'] : (string)($ej['unidad_carga'] ?? 'kg');
             $normImpUni  = self::normalizarImplementoYUnidad($rawImpIn, $rawUniIn, $ej['equipamiento'] ?? null, $nombre);
@@ -536,11 +553,27 @@ class CatalogoService {
                 }
             }
 
-            $cfgMaquinaJson = self::procesarPasosConfiguracion(
-                $db,
-                $_POST['configuracion_maquina'] ?? null,
-                $excludeCheckId
-            );
+            $existingPasosMedia = [];
+            if (!empty($targetRow['configuracion_maquina'])) {
+                $prevPasos = json_decode((string)$targetRow['configuracion_maquina'], true);
+                if (is_array($prevPasos)) {
+                    foreach ($prevPasos as $ps) {
+                        if (!empty($ps['media']) && is_string($ps['media'])) {
+                            $existingPasosMedia[] = $ps['media'];
+                        }
+                    }
+                }
+            }
+            if (array_key_exists('configuracion_maquina', $_POST)) {
+                $cfgMaquinaJson = self::procesarPasosConfiguracion(
+                    $db,
+                    $_POST['configuracion_maquina'] !== '' ? (string)$_POST['configuracion_maquina'] : null,
+                    $excludeCheckId,
+                    $esForkGlobal ? [] : $existingPasosMedia
+                );
+            } else {
+                $cfgMaquinaJson = $targetRow['configuracion_maquina'] ?? null;
+            }
             $catId = self::resolverCategoriaId($db, $grupo);
 
             $db->beginTransaction();

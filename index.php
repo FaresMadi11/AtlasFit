@@ -92,7 +92,9 @@ spl_autoload_register(static function (string $class): void {
 
 // Compresión Gzip de respaldo para respuestas HTML/JSON cuando el servidor web no la aplica
 $rawRouteCheck = trim((string)($_GET['route'] ?? ''), '/');
-$isBinaryRoute = str_starts_with($rawRouteCheck, 'uploads/') || str_starts_with($rawRouteCheck, 'public/uploads/');
+$isBinaryRoute = str_starts_with($rawRouteCheck, 'uploads/')
+    || str_starts_with($rawRouteCheck, 'public/uploads/')
+    || str_starts_with($rawRouteCheck, 'assets/img/tienda/');
 if (
     !$isBinaryRoute
     && PHP_SAPI !== 'cli'
@@ -112,6 +114,11 @@ xpRestoreRememberSession();
 
 // ── 5. Router ──────────────────────────────────────────────────
 $route   = trim($_GET['route'] ?? '', '/');
+
+// Cerrar o bloquear sesión automáticamente tras 15 minutos de inactividad real
+// (antes de servir comprobantes privados respaldados)
+xpEnforceIdleTimeout($route);
+
 if ($route !== '') {
     intentarServirMediaRespaldado($route);
 }

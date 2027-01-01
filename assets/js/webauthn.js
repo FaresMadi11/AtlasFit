@@ -64,6 +64,7 @@
   function markTabUnlocked() {
     try {
       if (window.XP_AUTH_UID) sessionStorage.setItem(TAB_UNLOCK_KEY, String(window.XP_AUTH_UID));
+      localStorage.setItem('xp_last_activity_ts', String(Date.now()));
     } catch (_) {}
     document.documentElement.classList.remove('xp-app-locked');
   }
@@ -133,12 +134,19 @@
     return st.dispositivos;
   }
 
+  function notifySwClearUserCache() {
+    if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+      try { navigator.serviceWorker.controller.postMessage({ type: 'CLEAR_USER_CACHE' }); } catch (_) {}
+    }
+  }
+
   async function guardarPin(pin, confirmar) {
     const res = await apiPost('auth/pin-save', { pin: String(pin), confirmar_pin: String(confirmar) });
     if (!res || !res.ok) {
       throw new Error((res && res.msg) || 'No se pudo guardar el PIN.');
     }
     markTabUnlocked();
+    notifySwClearUserCache();
     syncCardsUI();
     return res;
   }
@@ -148,6 +156,7 @@
     if (!res || !res.ok) {
       throw new Error((res && res.msg) || 'No se pudo desactivar el PIN.');
     }
+    notifySwClearUserCache();
     syncCardsUI();
     return res;
   }
@@ -217,6 +226,7 @@
       setLocalCredId(verifyRes.credential_id);
     }
     markTabUnlocked();
+    notifySwClearUserCache();
     syncCardsUI();
     return verifyRes;
   }
@@ -229,6 +239,7 @@
     if (credIdOptional && getLocalCredId() === credIdOptional) {
       clearLocalCredId();
     }
+    notifySwClearUserCache();
     syncCardsUI();
     return res;
   }

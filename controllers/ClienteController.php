@@ -10,7 +10,6 @@ if (empty($_SESSION['cliente_id']) && !empty($_SESSION['user_id'])) {
     if ($cid) $_SESSION['cliente_id'] = $cid;
     else exit('Perfil de atleta no configurado.');
 }
-releaseSessionLockIfReadOnly();
 
 $action = $segment[1] ?? 'dashboard';
 
@@ -1600,7 +1599,7 @@ function cliApiCambiarPassword(): void {
     $nueva  = $body['nueva']  ?? '';
 
     if (empty($actual) || strlen($nueva) < 8) {
-        echo json_encode(['ok' => false, 'msg' => 'Datos incompletos o contraseÃ±a muy corta.']);
+        echo json_encode(['ok' => false, 'msg' => 'Datos incompletos o contraseña muy corta.']);
         exit;
     }
 
@@ -1731,8 +1730,8 @@ function cliApiEditarPerfil(): void {
             $fechaNac = null;
         }
 
-        if ($peso !== null && ($peso < 35 || $peso > 160)) {
-        echo json_encode(['ok' => false, 'msg' => 'Peso fuera de rango (35-160 kg)']);
+        if ($peso !== null && ($peso < 20 || $peso > 300)) {
+        echo json_encode(['ok' => false, 'msg' => 'Peso fuera de rango (20-300 kg)']);
             exit;
         }
         if ($altura !== null && ($altura < 50 || $altura > 250)) {
@@ -1967,7 +1966,7 @@ function cliGuardarMedidas(): void {
     $peso      = (float)$pesoStr;
     $altura    = (float)$alturaStr;
 
-    if ($peso < 35 || $peso > 160 || $altura < 50 || $altura > 250) {
+    if ($peso < 20 || $peso > 300 || $altura < 50 || $altura > 250) {
         jsonOut(false, 'Valores de peso o altura fuera de rango.');
     }
 
@@ -2229,7 +2228,7 @@ function cliGuardarModificacion(): void {
     $ejerciciosNota    = $_POST['ejercicio_nota']   ?? [];
 
     if (!$clienteId || !$rutinaId || empty($ejerciciosNombres)) {
-        jsonOut(false, 'Debes agregar al menos un ejercicio o los datos son invÃ¡lidos.');
+        jsonOut(false, 'Debes agregar al menos un ejercicio o los datos son inválidos.');
     }
 
     $stRut = $db->prepare("SELECT entrenador_id, dias_semana, descripcion FROM rutinas WHERE id = ? AND cliente_id = ?");
@@ -2361,7 +2360,7 @@ function cliGuardarModificacion(): void {
         }
 
         $db->commit();
-        jsonOut(true, 'Solicitud enviada a tu entrenador con la versiÃ³n mÃ¡s reciente.');
+        jsonOut(true, 'Solicitud enviada a tu entrenador con la versión más reciente.');
     } catch (\Throwable $e) {
         if ($db->inTransaction()) {
             $db->rollBack();
@@ -2606,11 +2605,11 @@ function cliApiEditarPeso(): void {
     error_log("Recibido peso: '$pesoRaw' -> convertido a float: $nuevoPeso");
 
     if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $fecha)) {
-        echo json_encode(['ok' => false, 'msg' => 'Fecha invÃ¡lida']);
+        echo json_encode(['ok' => false, 'msg' => 'Fecha inválida']);
         exit;
     }
-    if ($nuevoPeso < 35 || $nuevoPeso > 160) {
-        echo json_encode(['ok' => false, 'msg' => 'Peso fuera de rango (35-160 kg)']);
+    if ($nuevoPeso < 20 || $nuevoPeso > 300) {
+        echo json_encode(['ok' => false, 'msg' => 'Peso fuera de rango (20-300 kg)']);
         exit;
     }
 
@@ -2655,8 +2654,8 @@ function cliApiNuevoPeso(): void {
     $pesoStr   = str_replace(',', '.', $pesoRaw);
     $nuevoPeso = (float)$pesoStr;
 
-    if ($nuevoPeso < 35 || $nuevoPeso > 160) {
-        echo json_encode(['ok' => false, 'msg' => 'Peso fuera de rango (35-160 kg)']);
+    if ($nuevoPeso < 20 || $nuevoPeso > 300) {
+        echo json_encode(['ok' => false, 'msg' => 'Peso fuera de rango (20-300 kg)']);
         exit;
     }
 
@@ -2669,7 +2668,7 @@ function cliApiNuevoPeso(): void {
     $db->prepare("UPDATE clientes SET peso_kg = ? WHERE id = ?")
        ->execute([$nuevoPeso, $clienteId]);
 
-    echo json_encode(['ok' => true, 'msg' => 'Nuevo peso registrado con Ã©xito']);
+    echo json_encode(['ok' => true, 'msg' => 'Nuevo peso registrado con éxito']);
     exit;
 }
 
@@ -2744,7 +2743,7 @@ function cliReordenarEjercicios(): void {
     $stRut = $db->prepare("SELECT id FROM rutinas WHERE id = ? AND cliente_id = ?");
     $stRut->execute([$rutinaId, $clienteId]);
     if (!$stRut->fetch()) {
-        echo json_encode(['ok' => false, 'msg' => 'Rutina no vÃ¡lida o no autorizada.']);
+        echo json_encode(['ok' => false, 'msg' => 'Rutina no válida o no autorizada.']);
         exit;
     }
 
@@ -2837,7 +2836,13 @@ function cliApiGuardarMeta(): void {
     $titulo      = sanitizeInput($body['titulo'] ?? '', 100);
     $categoria   = sanitizeInput($body['categoria'] ?? 'general', 50);
     $icono       = sanitizeInput($body['icono'] ?? 'ti-target', 50);
+    if (!preg_match('/^ti-[a-z0-9-]+$/i', $icono)) {
+        $icono = 'ti-target';
+    }
     $color       = sanitizeInput($body['color'] ?? '#9BA8AB', 30);
+    if (!preg_match('/^#[0-9a-fA-F]{6}$/', $color)) {
+        $color = '#9BA8AB';
+    }
     $customTexto = !empty($body['custom_texto']) ? sanitizeInput((string)$body['custom_texto'], 255) : null;
     $omitido     = !empty($body['omitido']);
 

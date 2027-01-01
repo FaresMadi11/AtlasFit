@@ -101,7 +101,7 @@ $metaColorLogin = $mapaMetaColorLogin[$temaGlobalLogin] ?? '#06141b';
 
   var appBase = <?= json_encode(APP_URL) ?>;
   var qs = window.location.search || '';
-  if (qs.indexOf('logged_out=1') !== -1 || qs.indexOf('standby=1') !== -1) {
+  if (qs.indexOf('logged_out=1') !== -1 || qs.indexOf('standby=1') !== -1 || qs.indexOf('timeout=1') !== -1) {
     try {
       localStorage.removeItem('xp_auth_active');
       localStorage.removeItem('xp_auth_role');
@@ -109,10 +109,12 @@ $metaColorLogin = $mapaMetaColorLogin[$temaGlobalLogin] ?? '#06141b';
       localStorage.removeItem('xp_auth_home');
       localStorage.removeItem('xp_offline_ready_sig');
       localStorage.removeItem('xp_offline_queue');
+      localStorage.removeItem('xp_last_activity_ts');
       Object.keys(localStorage).forEach(function(k) {
-        if (k && k.indexOf('xprod_') === 0) localStorage.removeItem(k);
+        if (k && (k.indexOf('xprod_') === 0 || k.indexOf('atlas_') === 0)) localStorage.removeItem(k);
       });
       sessionStorage.removeItem('xp_prewarm_ts');
+      sessionStorage.removeItem('xp_lock_unlocked');
     } catch (_) {}
     // Al cerrar sesión borramos SOLO los HTML/datos privados del usuario, manteniendo el App Shell estático en caché
     if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
@@ -1584,6 +1586,10 @@ $esStandbyEntrenador = ($esStandby && (($_GET['rol'] ?? '') === 'entrenador'));
   <?php
     $flashMsg  = is_array($flash ?? null) ? trim((string)($flash['msg'] ?? $flash['error'] ?? '')) : '';
     $flashType = is_array($flash ?? null) ? (string)($flash['type'] ?? (!empty($flash['error']) ? 'error' : 'info')) : '';
+    if ($flashMsg === '' && !empty($_GET['timeout'])) {
+        $flashMsg  = 'Tu sesión se cerró automáticamente tras 15 minutos de inactividad.';
+        $flashType = 'error';
+    }
   ?>
   <?php if ($flashMsg !== ''): ?>
   <div role="alert" style="margin-bottom:14px;padding:11px 14px;border-radius:14px;font-size:0.84rem;font-weight:600;line-height:1.4;display:flex;align-items:center;gap:9px;<?= $flashType === 'error' ? 'background:rgba(239,68,68,0.14);border:1px solid rgba(248,113,113,0.45);color:#fecaca;' : 'background:rgba(34,197,94,0.14);border:1px solid rgba(74,222,128,0.45);color:#bbf7d0;' ?>">
@@ -3694,7 +3700,8 @@ if (recoveryForm) {
       actionBtn.addEventListener('click', function() {
         if (isAndroid) {
           var scheme = window.location.protocol === 'https:' ? 'https' : 'http';
-          window.location.href = 'intent://' + window.location.host + window.location.pathname + window.location.search + '#Intent;scheme=' + scheme + ';package=com.android.chrome;end';
+          var fallback = encodeURIComponent(window.location.href);
+          window.location.href = 'intent://' + window.location.host + window.location.pathname + window.location.search + (window.location.hash || '') + '#Intent;scheme=' + scheme + ';package=com.android.chrome;S.browser_fallback_url=' + fallback + ';end';
         } else {
           var url = window.location.href;
           var notify = function() {

@@ -2,7 +2,6 @@
 // controllers/EntrenadorController.php
 require_once BASE_DIR . '/models/UsuarioModel.php';
 requireRole('entrenador');
-releaseSessionLockIfReadOnly();
 
 $action = $segment[1] ?? 'dashboard';
 
@@ -1472,7 +1471,7 @@ function entAsistencias(): void {
     );
     $stSinTerminar->execute([$hoy, $entId, $entId, $fechaSeleccionada, $fechaSeleccionada]);
     $rutinasSinTerminar = $stSinTerminar->fetchAll();
-    xpOrdenarPorNombreAlfabetico($rutinasSinTerminar, 'atleta');
+    xpOrdenarPorNombreAlfabetico($rutinasSinTerminar, 'atleta_nombre');
     
     // Juntamos ambas en "En Progreso" / Pendientes
     $rutinasPendientes = array_merge($rutinasEnVivo, $rutinasSinTerminar);
@@ -1590,7 +1589,7 @@ function entAsistenciasFiltro(): void {
     $st = $db->prepare($sql);
     $st->execute($params);
     $filtroRows = $st->fetchAll(PDO::FETCH_ASSOC);
-    xpOrdenarPorNombreAlfabetico($filtroRows, 'atleta');
+    xpOrdenarPorNombreAlfabetico($filtroRows, 'atleta_nombre');
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode(['data' => $filtroRows]);
     exit;
@@ -1711,7 +1710,7 @@ function entAsistenciasData(): void {
     );
     $stS->execute([$hoy, $entId, $entId, $fechaSeleccionada, $fechaSeleccionada]);
     $sinIniciar = $stS->fetchAll();
-    xpOrdenarPorNombreAlfabetico($sinIniciar, 'atleta');
+    xpOrdenarPorNombreAlfabetico($sinIniciar, 'atleta_nombre');
 
     // ── Modificaciones (agrupadas: una tarjeta por atleta) ──
     $stM = $db->prepare(
@@ -4628,6 +4627,7 @@ function entApiActualizarRutinaCompleta(): void {
     if ($hayNuevosEjs) {
         CatalogoService::asegurarColumnasScope($db);
     }
+    ensureRoutineRestAndRirSchema($db);
     try {
         $db->beginTransaction();
 
@@ -4654,7 +4654,6 @@ function entApiActualizarRutinaCompleta(): void {
             $db->prepare("UPDATE plantillas_rutinas SET cardio_activo = ?, cardio_tiempo = ?, cardio_indicaciones = ? WHERE id = ?")->execute([$cardioActivo, $cardioTiempo, $cardioIndicaciones, $plantillaId]);
         }
 
-        ensureRoutineRestAndRirSchema($db);
         // Limpiar series y ejercicios anteriores de la plantilla vinculada para reconstruirlos fielmente
         $db->prepare("DELETE FROM plantilla_series WHERE plantilla_ej_id IN (SELECT id FROM plantilla_ejercicios WHERE plantilla_id = ?)")->execute([$plantillaId]);
         $db->prepare("DELETE FROM plantilla_ejercicios WHERE plantilla_id = ?")->execute([$plantillaId]);

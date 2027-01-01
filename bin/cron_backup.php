@@ -24,10 +24,10 @@ echo "Directorio de destino: {$destino}\n";
 
 try {
     $db = getDB();
-    $resultado = BackupService::guardarEnServidor($db, $destino);
+    $resultado = BackupService::guardarRespaldoEnArchivo($db, $destino);
 
     echo "Respaldo generado exitosamente:\n";
-    echo " - Archivo: " . $resultado['archivo'] . "\n";
+    echo " - Archivo: " . ($resultado['ruta'] ?? $resultado['archivo'] ?? '') . "\n";
     echo " - Tablas respaldadas: " . $resultado['tablas'] . "\n";
     echo " - Filas respaldadas: " . number_format($resultado['filas']) . "\n";
     echo " - Tamaño comprimido: " . number_format($resultado['tamano'] / 1024, 2) . " KB\n";

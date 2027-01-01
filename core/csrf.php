@@ -9,22 +9,32 @@ function csrfGenerate(): string {
 }
 
 function csrfValidate(): bool {
-    $token = $_POST['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
-    if (!$token) {
+    $sessionToken = (string)($_SESSION['csrf_token'] ?? '');
+    if ($sessionToken === '') {
+        return false;
+    }
+    $rawPost = $_POST['csrf_token'] ?? null;
+    $rawHdr  = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? null;
+    $token = is_scalar($rawPost) && (string)$rawPost !== ''
+        ? (string)$rawPost
+        : (is_scalar($rawHdr) && (string)$rawHdr !== '' ? (string)$rawHdr : '');
+    if ($token === '') {
         $raw = file_get_contents('php://input');
         if ($raw) {
             $data = json_decode($raw, true);
-            if (is_array($data) && !empty($data['csrf_token'])) {
+            if (is_array($data) && isset($data['csrf_token']) && is_scalar($data['csrf_token'])) {
                 $token = (string)$data['csrf_token'];
             }
         }
     }
-    return hash_equals($_SESSION['csrf_token'] ?? '', (string)$token);
+    if ($token === '') {
+        return false;
+    }
+    return hash_equals($sessionToken, $token);
 }
 
 function csrfCheck(): void {
     if (!csrfValidate()) {
-        http_response_code(403);
         $isAjax = (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest')
                || (isset($_SERVER['HTTP_ACCEPT']) && str_contains($_SERVER['HTTP_ACCEPT'], 'application/json'))
                || (!empty($_SERVER['CONTENT_TYPE']) && str_contains($_SERVER['CONTENT_TYPE'], 'application/json'));
@@ -35,7 +45,7 @@ function csrfCheck(): void {
                 redirect('auth/login');
             }
         }
-        jsonOut(false, 'Token CSRF inválido.');
+        jsonOut(false, 'Token CSRF inválido.', [], 403);
     }
 }
 

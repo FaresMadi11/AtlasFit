@@ -456,7 +456,7 @@ function obtenerEstadoDiasSemanaAtletasBatch(PDO $db, array $clienteIds): array 
          WHERE r.cliente_id IN ($inPlaceholders)
            AND r.estado IN ('en_progreso', 'pendiente')
            AND (r.es_modificacion IS NULL OR r.es_modificacion = 0 OR r.estado_modificacion = 'aprobada')
-         ORDER BY r.id ASC"
+         ORDER BY r.creado_en DESC, r.id DESC"
     );
     $stRut->execute($clienteIds);
     $rutinas = $stRut->fetchAll(PDO::FETCH_ASSOC);
@@ -1332,6 +1332,7 @@ function obtenerDetalleDia(PDO $db, int $clienteId, string $fecha, string $role 
  * Permite que el calendario y las gráficas funcionen en 0ms y 100% sin conexión a internet.
  */
 function construirSnapshotEstadisticasOffline(PDO $db, int $clienteId, string $role = 'cliente'): array {
+    ensureRoutineRestAndRirSchema($db);
     $hoy = date('Y-m-d');
 
     // 1. Todas las rutinas y ejercicios del cliente (para planificación y cálculo de series planificadas)
@@ -1353,7 +1354,7 @@ function construirSnapshotEstadisticasOffline(PDO $db, int $clienteId, string $r
              FROM catalogo_ejercicios WHERE COALESCE(oculto, 0) = 0 GROUP BY LOWER(TRIM(nombre))
          ) ce ON ce.nom_key = LOWER(TRIM(e.nombre))
          WHERE r.cliente_id = ?
-         ORDER BY r.id ASC, e.orden ASC, e.id ASC"
+         ORDER BY r.creado_en DESC, r.id DESC, e.orden ASC, e.id ASC"
     );
     $stRut->execute([$clienteId]);
 
@@ -1396,7 +1397,7 @@ function construirSnapshotEstadisticasOffline(PDO $db, int $clienteId, string $r
                     'unidad' => $uniEj,
                 ];
             }
-            $descMap = xpNormalizarDescansosMap($row['ej_descansos_json'] ?? null, $numSeries);
+            $descMap = xpNormalizarDescansosMap($row['ej_descansos_json'] ?? null, null, $numSeries);
             $rutinasInfo[$rid]['series_planificadas'] += $numSeries;
             $rutinasInfo[$rid]['ejercicios'][] = [
                 'id'              => (int)$row['ej_id'],

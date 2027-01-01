@@ -2292,7 +2292,7 @@ function getCanonicalMuscleGroup(str) {
     const iconHtml = (typeof window.xpMuscleIconSvg === 'function')
       ? window.xpMuscleIconSvg(cat.nombre, 21)
       : `<i class="ti ${icon}"></i>`;
-    card.innerHTML = `<div class="cat-icon" aria-hidden="true">${iconHtml}</div><span>${cat.nombre}</span>`;
+    card.innerHTML = `<div class="cat-icon" aria-hidden="true">${iconHtml}</div><span>${escapeHtmlAttr(cat.nombre)}</span>`;
 
     card.addEventListener('click',   () => catsDrillInto(cat.nombre));
     card.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' ') catsDrillInto(cat.nombre); });
@@ -2373,14 +2373,14 @@ function renderExerciseList(catNombre, filter, isSingle) {
 
     /* Miniatura: imagen si existe, ícono fallback si no */
     const thumbInner = ex.imagen_path
-      ? `<img src="${getExerciseThumbUrl(ex.imagen_path)}" alt="${ex.nombre}" loading="lazy">`
+      ? `<img src="${escapeHtmlAttr(getExerciseThumbUrl(ex.imagen_path))}" alt="${escapeHtmlAttr(ex.nombre)}" loading="lazy">`
       : `<i class="ti ti-dumbbell" aria-hidden="true"></i>`;
 
     item.innerHTML = `
       <div class="ex-li-thumb" aria-hidden="true">${thumbInner}</div>
       <div class="ex-li-body">
-        <div class="ex-li-name">${ex.nombre}</div>
-        ${ex.descripcion ? `<div class="ex-li-desc">${ex.descripcion}</div>` : ''}
+        <div class="ex-li-name">${escapeHtmlAttr(ex.nombre)}</div>
+        ${ex.descripcion ? `<div class="ex-li-desc">${escapeHtmlAttr(ex.descripcion)}</div>` : ''}
       </div>
       <div class="ex-li-check" aria-hidden="true"><i class="ti ti-check"></i></div>`;
 
@@ -2404,7 +2404,7 @@ function toggleExerciseSelection(ex, itemEl, isSingle) {
       if (nameEl) nameEl.textContent = ex.nombre;
       if (thumbEl) {
         thumbEl.innerHTML = ex.imagen_path
-          ? `<img src="${getExerciseThumbUrl(ex.imagen_path)}" alt="${ex.nombre}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" loading="lazy">`
+          ? `<img src="${escapeHtmlAttr(getExerciseThumbUrl(ex.imagen_path))}" alt="${escapeHtmlAttr(ex.nombre)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" loading="lazy">`
           : `<i class="ti ti-dumbbell"></i>`;
 
       }
@@ -2572,26 +2572,26 @@ function addExercise(exOrName) {
 
   /* Miniatura: imagen si existe, ícono fallback */
   const thumbContent = ex.imagen_path
-    ? `<img src="${getExerciseThumbUrl(ex.imagen_path)}" alt="${ex.nombre}"
+    ? `<img src="${escapeHtmlAttr(getExerciseThumbUrl(ex.imagen_path))}" alt="${escapeHtmlAttr(ex.nombre)}"
             style="width:100%;height:100%;object-fit:cover;border-radius:50%;position:absolute;inset:0;"
             loading="lazy">`
     : `<i class="ti ti-dumbbell" aria-hidden="true"></i>`;
 
   const labelColWeight = (impl === 'mancuerna')
-    ? 'KG (c/u) ×2'
+    ? (unit === 'lbs' ? 'LBS (c/u) ×2' : 'KG (c/u) ×2')
     : (impl === 'polea_maquina' && unit === 'placas')
       ? 'PLACAS'
       : (impl === 'sin_peso')
         ? 'SIN PESO'
-        : 'KG';
+        : (unit === 'lbs' ? 'LBS' : 'KG');
 
   block.innerHTML = `
     <div class="ex-block-head">
       <div class="ex-thumb" aria-hidden="true" style="position:relative;overflow:hidden;">${thumbContent}</div>
-      <div class="ex-name" id="exName_${idx}">${ex.nombre}</div>
+      <div class="ex-name" id="exName_${idx}">${escapeHtmlAttr(ex.nombre)}</div>
       <button type="button" class="ex-btn-dots"
               onclick="openExOptions(this.closest('.ex-block'))"
-              aria-label="Opciones de ${ex.nombre}" aria-haspopup="dialog">
+              aria-label="Opciones de ${escapeHtmlAttr(ex.nombre)}" aria-haspopup="dialog">
         <i class="ti ti-dots-vertical" aria-hidden="true"></i>
       </button>
     </div>
@@ -4351,7 +4351,9 @@ function toggleRirExercise(idx) {
     pill.textContent = isOff ? 'OFF' : 'ON';
   }
   if (isOff) {
-    block.querySelectorAll('.set-input-rir').forEach(inp => inp.value = '');
+    block.querySelectorAll('.set-input-rir').forEach(inp => { inp.value = ''; inp.disabled = true; });
+  } else {
+    block.querySelectorAll('.set-input-rir').forEach(inp => { inp.disabled = false; });
   }
 }
 

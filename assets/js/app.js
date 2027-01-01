@@ -745,14 +745,35 @@ const Xp = {
     return (window.location.origin + base).replace(/\/+$/, '');
   },
 
+  _handleAuth401(res, json) {
+    if (!res || res.status !== 401 || !json) return false;
+    if (json.locked) {
+      try { sessionStorage.removeItem('xp_lock_unlocked'); } catch (_) {}
+      document.documentElement.classList.add('xp-app-locked');
+      return true;
+    }
+    if (json.session_expired && json.redirect) {
+      try { localStorage.removeItem('xp_last_activity_ts'); } catch (_) {}
+      window.location.href = json.redirect;
+      return true;
+    }
+    return false;
+  },
+
   async post(url, data) {
     const body = new FormData();
     body.append('csrf_token', typeof CSRF !== 'undefined' ? CSRF : (window.CSRF || ''));
     Object.entries(data).forEach(([k, v]) => body.append(k, v));
     const cleanBase = this.getBase();
     const cleanUrl = encodeURI(decodeURI(cleanBase) + '/' + url.replace(/^\/+/, ''));
-    const res = await fetch(cleanUrl, { method: 'POST', body });
-    return res.json();
+    const res = await fetch(cleanUrl, {
+      method: 'POST',
+      headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+      body
+    });
+    const json = await res.json();
+    this._handleAuth401(res, json);
+    return json;
   },
 
   async get(url, params = {}) {
@@ -764,8 +785,12 @@ const Xp = {
     });
     const qs = query.toString();
     if (qs) cleanUrl += (cleanUrl.includes('?') ? '&' : '?') + qs;
-    const res = await fetch(cleanUrl);
-    return res.json();
+    const res = await fetch(cleanUrl, {
+      headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
+    });
+    const json = await res.json();
+    this._handleAuth401(res, json);
+    return json;
   },
 
 
@@ -992,8 +1017,8 @@ async function promptNuevoPeso() {
     },
     preConfirm: () => {
       const peso = document.getElementById('swal-peso').value;
-      if (!peso || peso < 10 || peso > 400) {
-        Swal.showValidationMessage('Ingresa un peso válido (10-400 kg)');
+      if (!peso || peso < 20 || peso > 300) {
+        Swal.showValidationMessage('Ingresa un peso válido (20-300 kg)');
         return false;
       }
       return { peso };

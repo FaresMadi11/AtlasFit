@@ -631,6 +631,7 @@ function adminApiCrearRutinaPropia(): void {
 
     CatalogoService::asegurarColumnasScope($db);
     ensureAdminNotifSchema($db);
+    ensureRoutineRestAndRirSchema($db);
     try {
         $db->beginTransaction();
 
@@ -680,7 +681,6 @@ function adminApiCrearRutinaPropia(): void {
         ]);
         $rutinaId = (int)$db->lastInsertId();
 
-        ensureRoutineRestAndRirSchema($db);
         $stInsPlEj = $db->prepare("
             INSERT INTO plantilla_ejercicios (plantilla_id, nombre_override, orden, descanso_segundos, tipo_implemento, unidad_carga)
             VALUES (?, ?, ?, ?, ?, ?)
@@ -854,6 +854,7 @@ function adminApiActualizarRutinaCompleta(): void {
 
     CatalogoService::asegurarColumnasScope($db);
     ensureAdminNotifSchema($db);
+    ensureRoutineRestAndRirSchema($db);
     try {
         $db->beginTransaction();
 
@@ -896,7 +897,6 @@ function adminApiActualizarRutinaCompleta(): void {
                ->execute([$tituloNuevo, $cardioActivo, $cardioTiempo, $cardioIndicaciones, $plantillaId]);
         }
 
-        ensureRoutineRestAndRirSchema($db);
         $db->prepare("DELETE FROM plantilla_series WHERE plantilla_ej_id IN (SELECT id FROM plantilla_ejercicios WHERE plantilla_id = ?)")->execute([$plantillaId]);
         $db->prepare("DELETE FROM plantilla_ejercicios WHERE plantilla_id = ?")->execute([$plantillaId]);
 
@@ -1069,6 +1069,7 @@ function adminApiEliminarRutina(): void {
 
     CatalogoService::asegurarColumnasScope($db);
     ensureAdminNotifSchema($db);
+    ensureRoutineRestAndRirSchema($db);
     try {
         $db->beginTransaction();
         $db->prepare("DELETE FROM rutinas WHERE id = ?")->execute([$rutinaId]);
@@ -1315,6 +1316,7 @@ function adminApiGuardarRutinaComoPlantilla(): void {
 
     CatalogoService::asegurarColumnasScope($db);
     ensureAdminNotifSchema($db);
+    ensureRoutineRestAndRirSchema($db);
     try {
         $db->beginTransaction();
 
@@ -2084,6 +2086,7 @@ function adminApiCrearEntrenador(): void {
 
     CatalogoService::asegurarColumnasScope($db);
     ensureAdminNotifSchema($db);
+    ensureRoutineRestAndRirSchema($db);
     try {
         $db->beginTransaction();
 
@@ -2336,10 +2339,10 @@ function adminApiTogglePausa(): void {
             $phEnt = implode(',', array_fill(0, count($activeIds), '?'));
             if ($motivo !== '') {
                 $db->prepare("UPDATE entrenadores_membresias SET pausado_manualmente = ?, estado_suscripcion = ?, mensaje_bloqueo = ? WHERE entrenador_id IN ($phEnt)")
-                   ->execute(array_merge([$pausar, $pausar ? 'suspendida' : 'activa', $motivo], $activeIds));
+                   ->execute(array_merge([$pausar, $pausar ? 'pausada_manual' : 'activa', $motivo], $activeIds));
             } else {
                 $db->prepare("UPDATE entrenadores_membresias SET pausado_manualmente = ?, estado_suscripcion = ? WHERE entrenador_id IN ($phEnt)")
-                   ->execute(array_merge([$pausar, $pausar ? 'suspendida' : 'activa'], $activeIds));
+                   ->execute(array_merge([$pausar, $pausar ? 'pausada_manual' : 'activa'], $activeIds));
             }
         }
 
@@ -2513,6 +2516,7 @@ function adminApiReasignarAtleta(): void {
 
     CatalogoService::asegurarColumnasScope($db);
     ensureAdminNotifSchema($db);
+    ensureRoutineRestAndRirSchema($db);
     try {
         $db->beginTransaction();
         $db->prepare("UPDATE clientes SET entrenador_id = ? WHERE id = ?")
@@ -2571,6 +2575,7 @@ function adminApiRevocarEntrenador(): void {
 
     CatalogoService::asegurarColumnasScope($db);
     ensureAdminNotifSchema($db);
+    ensureRoutineRestAndRirSchema($db);
     try {
         $db->beginTransaction();
 
@@ -2616,6 +2621,7 @@ function adminApiAprobarEntrenador(): void {
 
     CatalogoService::asegurarColumnasScope($db);
     ensureAdminNotifSchema($db);
+    ensureRoutineRestAndRirSchema($db);
     try {
         $db->beginTransaction();
 

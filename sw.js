@@ -2,7 +2,7 @@
 //  Atlas Fit — Service Worker (Offline-First 3 Vistas + Fast Race)
 // ══════════════════════════════════════════════════════════════
 
-const SW_VER = new URL(self.location.href).searchParams.get('v') || '5.7';
+const SW_VER = new URL(self.location.href).searchParams.get('v') || '5.8';
 const STATIC_CACHE = 'atlas-fit-static-' + SW_VER;
 const USER_CACHE   = 'atlas-fit-user-' + SW_VER;
 const META_PATH    = '/__atlas_offline_meta__';
@@ -27,6 +27,7 @@ function getMetaUrl() {
 
 function safeCachePut(cacheName, req, response, allowOpaque = false) {
   if (!req || !response) return;
+  if (response.headers && response.headers.get('X-Atlas-No-Cache') === '1') return;
   const reqUrl = typeof req === 'string' ? req : req.url;
   if (!reqUrl) return;
   const okStatus = response.status === 200 || (allowOpaque && response.type === 'opaque');
@@ -116,6 +117,7 @@ const PRECACHE_ASSETS = [
   './assets/css/cookies.css',
   './assets/js/app.js',
   './assets/js/pwa-sync.js',
+  './assets/js/webauthn.js',
   './assets/js/custom-select.js',
   './assets/js/custom-date.js',
   './assets/js/cookies.js',
@@ -130,6 +132,7 @@ const PRECACHE_ASSETS = [
   './assets/img/favicon.svg',
   './assets/img/favicon-32.png',
   './assets/img/apple-touch-icon.png',
+  './assets/img/logo-atlas-1080.png',
   './assets/img/silueta_frontal_blanca.png'
 ];
 
@@ -498,7 +501,8 @@ self.addEventListener('fetch', event => {
           : inferRoleFromUrl(finalUrl);
         const isAuthPage = Boolean(role) && !finalUrl.includes('/auth/');
 
-        if (networkResponse && networkResponse.ok && isAuthPage) {
+        const noCacheHdr = (networkResponse && networkResponse.headers && networkResponse.headers.get('X-Atlas-No-Cache') === '1');
+        if (networkResponse && networkResponse.ok && isAuthPage && !noCacheHdr) {
           safeCachePut(USER_CACHE, req, networkResponse);
           const homePath = homePathForRole(role);
           writeOfflineMeta(userCache, role, homePath);

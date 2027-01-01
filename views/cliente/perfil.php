@@ -275,7 +275,7 @@ $apellidoAtleta = $partesNombre[1] ?? '';
     <div class="profile-hero-card">
       <div class="profile-avatar-wrapper">
         <?php if ($tieneAvatar): ?>
-          <img src="<?= APP_URL ?>/<?= e($perfil['foto']) ?>" alt="Avatar" class="profile-avatar-img" id="avatarPreview" loading="lazy">
+          <img src="<?= e(xpMediaUrl((string)$perfil['foto'])) ?>" alt="Avatar" class="profile-avatar-img" id="avatarPreview" loading="lazy">
         <?php else: ?>
           <div class="profile-avatar-initials" id="avatarPreview"><?= $initials ?></div>
         <?php endif; ?>
@@ -1067,7 +1067,7 @@ document.getElementById('btnGuardarPregunta').addEventListener('click', async ()
     <!-- Peso corporal (kg) -->
     <div class="ef">
       <label for="editPeso"><i class="ti ti-scale" style="color:#B5C0C3"></i> Peso corporal (kg)</label>
-      <input type="number" id="editPeso" placeholder="70" min="10" max="400" step="0.1">
+      <input type="number" id="editPeso" placeholder="70" min="20" max="300" step="0.1">
     </div>
 
     <!-- 3. Selector Deslizable en Regla Métrica para Altura (cm) -->
@@ -1218,7 +1218,7 @@ document.getElementById('btnEditarFoto').addEventListener('click', () => documen
       if(d.ok){
         const prev = document.getElementById('avatarPreview');
         const ni   = document.createElement('img');
-        ni.src=d.url+'?t='+Date.now(); ni.alt='Avatar';
+        ni.src=d.url+(d.url.includes('?')?'&':'?')+'t='+Date.now(); ni.alt='Avatar';
         ni.className='profile-avatar-img'; ni.id='avatarPreview';
         prev.replaceWith(ni); closeC();
         if(typeof Xp!=='undefined'&&Xp.toast) Xp.toast('success','¡Foto actualizada!');

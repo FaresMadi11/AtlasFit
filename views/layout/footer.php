@@ -3,8 +3,8 @@
 global $route;
 $xpRoutesConRest = [
     'cliente/rutina-dia', 'cliente/estadisticas',
-    'entrenador/crear-rutina', 'entrenador/perfil-cliente', 'entrenador/asistencias',
-    'admin/rutina', 'admin/crear-rutina',
+    'entrenador/dashboard', 'entrenador/crear-rutina', 'entrenador/perfil-cliente', 'entrenador/asistencias',
+    'admin/dashboard', 'admin/rutina', 'admin/crear-rutina',
 ];
 if (in_array($route ?? '', $xpRoutesConRest, true)) {
     require __DIR__ . '/../partials/xp_rest_components.php';

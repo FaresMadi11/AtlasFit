@@ -158,13 +158,19 @@ function r2SignAndSend(string $method, string $objectKey, string $body = '', str
 
     if (function_exists('curl_init')) {
         $ch = curl_init($url);
+        $caBundle = function_exists('xpResolveCaBundle') ? xpResolveCaBundle() : null;
         $opts = [
             CURLOPT_CUSTOMREQUEST  => $method,
             CURLOPT_HTTPHEADER     => $httpHeaders,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT        => 25,
             CURLOPT_CONNECTTIMEOUT => 8,
+            CURLOPT_SSL_VERIFYPEER => true,
+            CURLOPT_SSL_VERIFYHOST => 2,
         ];
+        if ($caBundle !== null && is_file($caBundle)) {
+            $opts[CURLOPT_CAINFO] = $caBundle;
+        }
         if ($method === 'PUT' || $method === 'POST') {
             $opts[CURLOPT_POSTFIELDS] = $body;
         }
@@ -401,12 +407,31 @@ function guardarMediaPermanente(
  * Elimina un archivo del disco local, Cloudflare R2 (si está activo) y TiDB Cloud.
  */
 function eliminarMediaPermanente(?string $relativePath): void {
-    $relativePath = ltrim(str_replace('\\', '/', trim((string)$relativePath)), '/');
-    if ($relativePath === '' || str_contains($relativePath, '..')) return;
+    $raw = str_replace('\\', '/', trim((string)$relativePath));
+    if ($raw === '' || str_contains($raw, "\0") || str_contains($raw, '..')) return;
+    $relativePath = ltrim($raw, '/');
+
+    // Lista blanca estricta de directorios de media (evita borrado arbitrario de .env, index.php, etc.)
+    $allowedPrefixes = ['uploads/', 'public/uploads/', 'assets/img/tienda/', 'assets/img/ejercicios/'];
+    $isAllowed = false;
+    foreach ($allowedPrefixes as $prefix) {
+        if (str_starts_with($relativePath, $prefix)) {
+            $isAllowed = true;
+            break;
+        }
+    }
+    if (!$isAllowed) {
+        error_log('[Xprod Fit Media] Bloqueado intento de borrar ruta no permitida: ' . $relativePath);
+        return;
+    }
 
     $fullPath = BASE_DIR . '/' . $relativePath;
     if (file_exists($fullPath)) {
-        @unlink($fullPath);
+        $realBase = realpath(BASE_DIR);
+        $realFile = realpath($fullPath);
+        if ($realBase !== false && $realFile !== false && str_starts_with($realFile, $realBase . DIRECTORY_SEPARATOR)) {
+            @unlink($realFile);
+        }
     }
 
     if (r2IsConfigured()) {
@@ -457,8 +482,8 @@ function intentarServirMediaRespaldado(string $route): bool {
 
         try {
             $db = getDB();
+            $altRoute = str_starts_with($route, 'public/') ? substr($route, 7) : ('public/' . $route);
             if ($rol !== 'admin') {
-                $altRoute = str_starts_with($route, 'public/') ? substr($route, 7) : ('public/' . $route);
                 if ($rol === 'cliente') {
                     $cid = (int)($_SESSION['cliente_id'] ?? 0);
                     $stOwn = $db->prepare("SELECT 1 FROM pagos WHERE cliente_id = ? AND (comprobante_img = ? OR comprobante_img = ?) LIMIT 1");
@@ -476,21 +501,24 @@ function intentarServirMediaRespaldado(string $route): bool {
                 }
             }
 
-            $diskPath = BASE_DIR . '/' . $route;
             $bytes = null;
             $mime = null;
-            if (is_file($diskPath)) {
-                $bytes = (string)@file_get_contents($diskPath);
-                if (function_exists('finfo_open')) {
-                    $fi = finfo_open(FILEINFO_MIME_TYPE);
-                    $mime = $fi ? (string)finfo_buffer($fi, $bytes) : null;
-                    if ($fi) finfo_close($fi);
+            foreach ([$route, $altRoute] as $cand) {
+                $diskPath = BASE_DIR . '/' . $cand;
+                if (is_file($diskPath)) {
+                    $bytes = (string)@file_get_contents($diskPath);
+                    if (function_exists('finfo_open')) {
+                        $fi = finfo_open(FILEINFO_MIME_TYPE);
+                        $mime = $fi ? (string)finfo_buffer($fi, $bytes) : null;
+                        if ($fi) finfo_close($fi);
+                    }
+                    if ($bytes !== '') break;
                 }
             }
             if ($bytes === null || $bytes === '') {
                 ensureMediaTable($db);
-                $stmt = $db->prepare("SELECT mime_type, contenido FROM archivos_media WHERE ruta = ? LIMIT 1");
-                $stmt->execute([$route]);
+                $stmt = $db->prepare("SELECT mime_type, contenido FROM archivos_media WHERE ruta IN (?, ?) LIMIT 1");
+                $stmt->execute([$route, $altRoute]);
                 $row = $stmt->fetch(PDO::FETCH_ASSOC);
                 if ($row && !empty($row['contenido'])) {
                     $bytes = (string)$row['contenido'];
@@ -500,6 +528,9 @@ function intentarServirMediaRespaldado(string $route): bool {
             if ($bytes === null || $bytes === '') {
                 http_response_code(404);
                 exit('Comprobante no encontrado.');
+            }
+            while (ob_get_level() > 0) {
+                @ob_end_clean();
             }
             header('Content-Type: ' . ($mime ?: 'application/octet-stream'));
             header('Cache-Control: private, no-store, max-age=0');
@@ -545,6 +576,9 @@ function intentarServirMediaRespaldado(string $route): bool {
         $total = strlen($bytes);
         $mime  = $row['mime_type'] ?: 'image/jpeg';
 
+        while (ob_get_level() > 0) {
+            @ob_end_clean();
+        }
         header('Content-Type: ' . $mime);
         header('Cache-Control: public, max-age=2592000');
         header('Accept-Ranges: bytes');

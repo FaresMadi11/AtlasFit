@@ -1001,7 +1001,7 @@ document.getElementById('pwdModal').addEventListener('click', function(e) {
 /* ── Eliminar Atleta ── */
 function eliminarAtleta(uid, nombre) {
   Swal.fire({
-    title: `¿Eliminar a ${nombre}?`,
+    titleText: `¿Eliminar a ${nombre}?`,
     html: `<div style="text-align:left;font-size:0.9rem;color:#cbd5e1;line-height:1.5;">
              <p style="margin-bottom:8px;font-weight:600;color:#f87171;">⚠️ Esta acción es irreversible.</p>
              <p style="margin-bottom:0;color:#94a3b8;">Se eliminará de forma permanente al atleta, junto con todas sus rutinas asignadas, asistencias, registros de peso, metas y pagos registrados.</p>

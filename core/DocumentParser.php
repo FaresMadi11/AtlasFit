@@ -580,7 +580,8 @@ class DocumentParser {
             libxml_use_internal_errors(true);
             $rDom->loadXML($zip->getFromIndex($wbRelsIndex), LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING);
             foreach ($rDom->getElementsByTagName('Relationship') as $rel) {
-                $relsMap[$rel->getAttribute('Id')] = 'xl/' . ltrim($rel->getAttribute('Target'), '/');
+                $cleanTarget = ltrim($rel->getAttribute('Target'), '/');
+                $relsMap[$rel->getAttribute('Id')] = str_starts_with($cleanTarget, 'xl/') ? $cleanTarget : ('xl/' . $cleanTarget);
             }
         }
         if ($wbIndex !== false) {

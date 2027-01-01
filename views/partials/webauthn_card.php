@@ -145,7 +145,7 @@
   .xp-webauthn-actions {
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 8px;
   }
   .xp-webauthn-btn {

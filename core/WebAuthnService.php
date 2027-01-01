@@ -389,7 +389,7 @@ class WebAuthnService {
         }
 
         $newSignCount = (int)unpack('N', substr($authData, 33, 4))[1];
-        if ($storedSignCount > 0 && $newSignCount > 0 && $newSignCount <= $storedSignCount) {
+        if (($storedSignCount > 0 || $newSignCount > 0) && $newSignCount <= $storedSignCount) {
             throw new \RuntimeException('Posible credencial clonada detectada (contador inválido).');
         }
 
@@ -451,12 +451,19 @@ class WebAuthnService {
     ): int {
         self::ensureTable($db);
         $hash = hash('sha256', $credentialId);
+        // Impide secuestrar/sobrescribir una credencial perteneciente a otro usuario
+        $stChk = $db->prepare("SELECT id, usuario_id FROM usuario_webauthn WHERE credential_hash = ? LIMIT 1");
+        $stChk->execute([$hash]);
+        $existing = $stChk->fetch(PDO::FETCH_ASSOC);
+        if ($existing && (int)$existing['usuario_id'] !== $userId) {
+            throw new \RuntimeException('Esta llave de acceso ya está vinculada a otra cuenta.');
+        }
+
         $cleanDevice = mb_substr(trim($dispositivo) !== '' ? trim($dispositivo) : 'Este dispositivo', 0, 120, 'UTF-8');
         $st = $db->prepare(
             "INSERT INTO usuario_webauthn (usuario_id, credential_hash, credential_id, public_key_pem, sign_count, alg, dispositivo, ultimo_uso)
              VALUES (?, ?, ?, ?, ?, ?, ?, NOW())
              ON DUPLICATE KEY UPDATE
-                usuario_id = VALUES(usuario_id),
                 public_key_pem = VALUES(public_key_pem),
                 sign_count = VALUES(sign_count),
                 alg = VALUES(alg),

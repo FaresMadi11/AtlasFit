@@ -45,6 +45,9 @@ $route   = $route ?? (($segment[0] ?? '') . '/' . ($segment[1] ?? ''));
 addSecurityHeaders();
 if ($rolUser !== '' && !headers_sent()) {
     header('X-Atlas-Auth-Role: ' . $rolUser);
+    if ($xpJustLoggedIn || ($xpNeedsQuickLock && !$xpServerUnlocked)) {
+        header('X-Atlas-No-Cache: 1');
+    }
 }
 
 $temaInfoUser = ['tema' => 'deep-ocean', 'tema_global' => 'deep-ocean', 'global_ver' => 1, 'global_activo' => false];
@@ -305,19 +308,83 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
       }
     })();
   </script>
-  <?php if ($rolUser && $xpNeedsQuickLock): ?>
+  <?php if ($rolUser): ?>
   <script>
     (function() {
+      var IDLE_MS = 900000; // 15 minutos
+      var KEY = 'xp_last_activity_ts';
+      var hasQuickLock = <?= $xpNeedsQuickLock ? 'true' : 'false' ?>;
+      var justLoggedIn = <?= $xpJustLoggedIn ? 'true' : 'false' ?>;
+      window.XP_IDLE_TIMEOUT_MS = IDLE_MS;
+      window.XP_HAS_QUICK_LOCK = hasQuickLock;
+
       var uidKey = String(<?= (int)($_SESSION['user_id'] ?? 0) ?>);
-      <?php if ($xpJustLoggedIn): ?>
-      try { sessionStorage.setItem('xp_lock_unlocked', uidKey); } catch (_) {}
-      <?php endif; ?>
+      if (justLoggedIn) {
+        try { localStorage.setItem(KEY, String(Date.now())); } catch (_) {}
+        <?php if ($xpNeedsQuickLock): ?>
+        try { sessionStorage.setItem('xp_lock_unlocked', uidKey); } catch (_) {}
+        <?php endif; ?>
+      } else {
+        try {
+          if (!localStorage.getItem(KEY)) localStorage.setItem(KEY, String(Date.now()));
+        } catch (_) {}
+      }
+
+      <?php if ($xpNeedsQuickLock): ?>
       var serverUnlocked = <?= $xpServerUnlocked ? 'true' : 'false' ?>;
       var tabUnlocked = false;
       try { tabUnlocked = sessionStorage.getItem('xp_lock_unlocked') === uidKey; } catch (_) {}
-      if (!serverUnlocked || !tabUnlocked) {
+      // No bloquear al abrir sin internet para no atrapar al usuario (el PIN/huella valida en servidor)
+      if (navigator.onLine && (!serverUnlocked || !tabUnlocked)) {
         document.documentElement.classList.add('xp-app-locked');
       }
+      <?php endif; ?>
+
+      var lastWrite = 0;
+      function markActive() {
+        if (document.documentElement.classList.contains('xp-app-locked')) return;
+        var now = Date.now();
+        if (now - lastWrite < 15000) return;
+        lastWrite = now;
+        try { localStorage.setItem(KEY, String(now)); } catch (_) {}
+      }
+
+      function enforceIdle() {
+        if (!navigator.onLine) return;
+        if (document.documentElement.classList.contains('xp-app-locked')) return;
+        var last = 0;
+        try { last = Number(localStorage.getItem(KEY) || '0'); } catch (_) {}
+        if (!last || (Date.now() - last) < IDLE_MS) return;
+
+        if (hasQuickLock) {
+          try { sessionStorage.removeItem('xp_lock_unlocked'); } catch (_) {}
+          document.documentElement.classList.add('xp-app-locked');
+          try {
+            fetch((window.APP || '') + '/auth/lock-session', {
+              method: 'POST',
+              keepalive: true,
+              headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': window.CSRF || ''
+              },
+              body: JSON.stringify({ csrf_token: window.CSRF || '' })
+            }).catch(function(){});
+          } catch (_) {}
+        } else {
+          try { localStorage.removeItem(KEY); } catch (_) {}
+          window.location.href = (window.APP || '') + '/auth/logout?timeout=1';
+        }
+      }
+
+      ['pointerdown', 'keydown', 'touchstart', 'click', 'scroll'].forEach(function(ev) {
+        window.addEventListener(ev, markActive, { passive: true });
+      });
+      setInterval(enforceIdle, 30000);
+      document.addEventListener('visibilitychange', function() {
+        if (document.visibilityState === 'visible') enforceIdle();
+      });
+      window.addEventListener('focus', enforceIdle);
+      window.addEventListener('pageshow', enforceIdle);
     })();
   </script>
   <?php endif; ?>
@@ -683,7 +750,21 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
   // 3. Sondeo silencioso (Silent Polling cada 30-35s)
   async function xpFetchNotificaciones(isBackground = true) {
     try {
-      const res = await fetch(APP + '/' + USER_ROLE + '/api-notificaciones');
+      const res = await fetch(APP + '/' + USER_ROLE + '/api-notificaciones', {
+        headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
+      });
+      if (res.status === 401) {
+        try {
+          const errData = await res.json();
+          if (errData && errData.locked) {
+            try { sessionStorage.removeItem('xp_lock_unlocked'); } catch (_) {}
+            document.documentElement.classList.add('xp-app-locked');
+          } else if (errData && errData.session_expired && errData.redirect) {
+            window.location.href = errData.redirect;
+          }
+        } catch (_) {}
+        return;
+      }
       if (!res.ok) return;
       const data = await res.json();
       if (data.ok) {

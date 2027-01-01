@@ -221,7 +221,7 @@ function googleCallback(): void {
         // Si el atleta ya está activo y omitió metas opcionales en el paso 3, NO forzar onboarding ni degradarlo a pendiente.
         $esStaff = ($existingUser && in_array($existingUser['rol'] ?? '', ['admin', 'entrenador'], true));
         $yaActivo = ($existingUser && ($existingUser['estado_cuenta'] ?? '') === 'activo');
-        $perfilIncompleto = !$esStaff && (!$existingUser || !$cliente || empty($cliente['peso_kg']) || empty($cliente['altura_cm']) || (!$yaActivo && empty($cliente['objetivo']) && empty($cliente['fecha_nac'])));
+        $perfilIncompleto = !$esStaff && !$yaActivo && (!$existingUser || !$cliente || empty($cliente['peso_kg']) || empty($cliente['altura_cm']) || (empty($cliente['objetivo']) && empty($cliente['fecha_nac'])));
 
         if ($perfilIncompleto) {
             // Usuario Nuevo o Perfil Incompleto: asegurar registro en usuarios y clientes con estado_cuenta = 'pendiente'
@@ -301,6 +301,7 @@ function googleCallback(): void {
         $_SESSION['email']      = $user['email'];
         $_SESSION['rol']        = ($user['rol'] === 'atleta') ? 'cliente' : $user['rol'];
         $_SESSION['_login_at']         = time();
+        $_SESSION['_last_activity_at'] = time();
         $_SESSION['_acc_ok_ts']        = time();
         $_SESSION['_via']              = 'google';
         $_SESSION['xp_lock_unlocked']  = true;

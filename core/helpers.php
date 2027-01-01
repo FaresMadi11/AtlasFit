@@ -789,15 +789,22 @@ function _sendEmailViaHttpsApi(string $to, string $subject, string $body, string
         ], JSON_UNESCAPED_UNICODE);
     }
 
+    $caMail = function_exists('xpResolveCaBundle') ? xpResolveCaBundle() : null;
     $ch = curl_init($endpoint);
-    curl_setopt_array($ch, [
+    $curlOpts = [
         CURLOPT_POST           => true,
         CURLOPT_HTTPHEADER     => $headers,
         CURLOPT_POSTFIELDS     => $payload,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_CONNECTTIMEOUT => 4,
         CURLOPT_TIMEOUT        => 6,
-    ]);
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
+    ];
+    if ($caMail !== null && is_file($caMail)) {
+        $curlOpts[CURLOPT_CAINFO] = $caMail;
+    }
+    curl_setopt_array($ch, $curlOpts);
     $resp     = curl_exec($ch);
     $httpCode = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
     $curlErr  = curl_error($ch);
@@ -895,6 +902,15 @@ function obtenerTasaBCV(): float {
 
     $tasa = 0.0;
 
+    $caBcv = function_exists('xpResolveCaBundle') ? xpResolveCaBundle() : null;
+    $sslBcv = [
+        'verify_peer'      => true,
+        'verify_peer_name' => true,
+    ];
+    if ($caBcv !== null && is_file($caBcv)) {
+        $sslBcv['cafile'] = $caBcv;
+    }
+
     // 2. Intentar consultar DolarAPI Oficial con timeout corto
     try {
         $ctx = stream_context_create([
@@ -902,10 +918,7 @@ function obtenerTasaBCV(): float {
                 'timeout' => 3,
                 'header'  => "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\r\n"
             ],
-            'ssl' => [
-                'verify_peer' => false,
-                'verify_peer_name' => false,
-            ]
+            'ssl' => $sslBcv
         ]);
         $raw = @file_get_contents('https://ve.dolarapi.com/v1/dolares/oficial', false, $ctx);
         if ($raw) {
@@ -924,10 +937,7 @@ function obtenerTasaBCV(): float {
                     'timeout' => 3,
                     'header'  => "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\r\n"
                 ],
-                'ssl' => [
-                    'verify_peer' => false,
-                    'verify_peer_name' => false,
-                ]
+                'ssl' => $sslBcv
             ]);
             $raw2 = @file_get_contents('https://pydolarvenezuela-api.vercel.app/api/v1/dollar/page?page=bcv', false, $ctx2);
             if ($raw2) {
@@ -1297,53 +1307,64 @@ function marcarTodasNotificacionesLeidas(int $userId, string $rol): bool {
  * Higiene y persistencia: Normaliza rol_destinatario en registros antiguos y purga leídas > 30 días.
  */
 function purgarNotificacionesAntiguas(PDO $db): void {
-    // Ejecución silenciosa y ligera
+    // Ejecución silenciosa, ligera y cacheada (evita 2 full-table UPDATE + DELETE en cada poll)
     static $purgadoEnEsteCiclo = false;
     if ($purgadoEnEsteCiclo) return;
     $purgadoEnEsteCiclo = true;
 
     try {
-        // 1. Reclasificar notificaciones de atleta que quedaron con rol_destinatario = 'entrenador' por DEFAULT de columna
-        $db->exec("
-            UPDATE notificaciones n
-            LEFT JOIN clientes c ON n.cliente_id = c.id
-            SET n.rol_destinatario = 'cliente',
-                n.destinatario_id = COALESCE(c.usuario_id, n.destinatario_id)
-            WHERE (
-                n.mensaje LIKE '¡Tu cuenta ha sido activada%'
-                OR n.mensaje LIKE 'Tu entrenador%'
-                OR n.mensaje LIKE '%ha sido aprobada%'
-                OR n.mensaje LIKE '%fue rechazada%'
-                OR n.mensaje LIKE '%actualizó tus medidas%'
-                OR n.tipo IN ('rutina_asignada', 'cambios_aprobados', 'modificacion_rechazada', 'medidas_actualizadas', 'pago_aprobado')
-                OR n.tipo_evento IN ('rutina_asignada', 'cambios_aprobados', 'modificacion_rechazada', 'medidas_actualizadas', 'pago_aprobado')
-            ) AND (n.rol_destinatario IS NULL OR n.rol_destinatario NOT IN ('cliente', 'admin'))
-        ");
+        if (!xpSchemaCacheCheck('notif_backfill_v1')) {
+            // 1. Reclasificar notificaciones de atleta que quedaron con rol_destinatario = 'entrenador' por DEFAULT de columna
+            $db->exec("
+                UPDATE notificaciones n
+                LEFT JOIN clientes c ON n.cliente_id = c.id
+                SET n.rol_destinatario = 'cliente',
+                    n.destinatario_id = COALESCE(c.usuario_id, n.destinatario_id)
+                WHERE (
+                    n.mensaje LIKE '¡Tu cuenta ha sido activada%'
+                    OR n.mensaje LIKE 'Tu entrenador%'
+                    OR n.mensaje LIKE '%ha sido aprobada%'
+                    OR n.mensaje LIKE '%fue rechazada%'
+                    OR n.mensaje LIKE '%actualizó tus medidas%'
+                    OR n.tipo IN ('rutina_asignada', 'cambios_aprobados', 'modificacion_rechazada', 'medidas_actualizadas', 'pago_aprobado')
+                    OR n.tipo_evento IN ('rutina_asignada', 'cambios_aprobados', 'modificacion_rechazada', 'medidas_actualizadas', 'pago_aprobado')
+                ) AND (n.rol_destinatario IS NULL OR n.rol_destinatario NOT IN ('cliente', 'admin'))
+            ");
 
-        // 2. Normalizar registros históricos sin rol_destinatario para evitar cruce entre atleta y entrenador
-        $db->exec("
-            UPDATE notificaciones
-            SET rol_destinatario = CASE
-                WHEN tipo IN ('registro', 'solicitud_atleta', 'solicitud_modificacion', 'modificacion_directa', 'pago_reportado', 'rutina_completada')
-                  OR tipo_evento IN ('registro', 'solicitud_atleta', 'solicitud_modificacion', 'modificacion_directa', 'pago_reportado', 'rutina_completada')
-                  OR mensaje LIKE 'Nuevo atleta%'
-                  OR mensaje LIKE '%solicitó%'
-                  OR mensaje LIKE '%modificó%'
-                  OR mensaje LIKE '%completó%'
-                  OR mensaje LIKE '%reportó un pago%'
-                THEN 'entrenador'
-                ELSE 'cliente'
-            END
-            WHERE rol_destinatario IS NULL OR rol_destinatario = ''
-        ");
+            // 2. Normalizar registros históricos sin rol_destinatario para evitar cruce entre atleta y entrenador
+            $db->exec("
+                UPDATE notificaciones
+                SET rol_destinatario = CASE
+                    WHEN tipo IN ('registro', 'solicitud_atleta', 'solicitud_modificacion', 'modificacion_directa', 'pago_reportado', 'rutina_completada')
+                      OR tipo_evento IN ('registro', 'solicitud_atleta', 'solicitud_modificacion', 'modificacion_directa', 'pago_reportado', 'rutina_completada')
+                      OR mensaje LIKE 'Nuevo atleta%'
+                      OR mensaje LIKE '%solicitó%'
+                      OR mensaje LIKE '%modificó%'
+                      OR mensaje LIKE '%completó%'
+                      OR mensaje LIKE '%reportó un pago%'
+                    THEN 'entrenador'
+                    ELSE 'cliente'
+                END
+                WHERE rol_destinatario IS NULL OR rol_destinatario = ''
+            ");
+            xpSchemaCacheMark('notif_backfill_v1');
+        }
 
-        // 2. Purgar leídas con más de 30 días
-        $db->exec("
-            DELETE FROM notificaciones 
-            WHERE (leido = 1 OR leida = 1) 
-              AND (created_at < DATE_SUB(NOW(), INTERVAL 30 DAY) OR fecha < DATE_SUB(NOW(), INTERVAL 30 DAY))
-            LIMIT 50
-        ");
+        // 3. Purgar leídas con más de 30 días como máximo 1 vez por hora
+        $stampFile = (defined('BASE_DIR') ? BASE_DIR : dirname(__DIR__)) . '/storage/notif_purge.ts';
+        $lastPurge = is_file($stampFile) ? (int)@file_get_contents($stampFile) : 0;
+        if ((time() - $lastPurge) >= 3600) {
+            $db->exec("
+                DELETE FROM notificaciones 
+                WHERE (leido = 1 OR leida = 1) 
+                  AND (created_at < DATE_SUB(NOW(), INTERVAL 30 DAY) OR fecha < DATE_SUB(NOW(), INTERVAL 30 DAY))
+                LIMIT 50
+            ");
+            if (!is_dir(dirname($stampFile))) {
+                @mkdir(dirname($stampFile), 0755, true);
+            }
+            @file_put_contents($stampFile, (string)time(), LOCK_EX);
+        }
     } catch (\Throwable $e) {
         // Fail-safe silencioso
     }

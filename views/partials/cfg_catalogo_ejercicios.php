@@ -746,6 +746,7 @@ $csrf              = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
                 <input type="file" id="ej_imagen_demo" name="media_demo" accept="image/*,video/mp4" style="display:none" onchange="handleDemoSelect(this)">
                 <div class="drill-media-preview-wrap" id="previewWrapDemo" style="display:none;">
                   <img src="" id="imgPreviewDemo" class="drill-media-img" alt="Demostración">
+                  <video src="" id="vidPreviewDemo" class="drill-media-img" muted playsinline controls style="display:none;"></video>
                   <button type="button" class="drill-btn-del-img" onclick="eliminarDemo(event)" title="Eliminar demostración">
                     <i class="ti ti-trash"></i>
                   </button>
@@ -1159,14 +1160,24 @@ window.handleDemoSelect = function(input) {
   const delInput = document.getElementById("eliminar_demo_input");
   if (delInput) delInput.value = "0";
 
+  const vid = document.getElementById("vidPreviewDemo");
   if (file) {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      if (img) img.src = e.target.result;
+    const isVideo = (file.type || "").startsWith("video/") || /\.(mp4|mov|webm)$/i.test(file.name || "");
+    if (isVideo) {
+      if (img) { img.src = ""; img.style.display = "none"; }
+      if (vid) { vid.src = URL.createObjectURL(file); vid.style.display = "block"; }
       if (wrap) wrap.style.display = "block";
       if (dropzone) dropzone.style.display = "none";
-    };
-    reader.readAsDataURL(file);
+    } else {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        if (vid) { vid.pause(); vid.removeAttribute("src"); vid.load(); vid.style.display = "none"; }
+        if (img) { img.src = e.target.result; img.style.display = "block"; }
+        if (wrap) wrap.style.display = "block";
+        if (dropzone) dropzone.style.display = "none";
+      };
+      reader.readAsDataURL(file);
+    }
   }
 };
 
@@ -1177,9 +1188,11 @@ window.eliminarDemo = function(e) {
   const dropzone = document.getElementById("dropzoneDemo");
   const wrap = document.getElementById("previewWrapDemo");
   const img = document.getElementById("imgPreviewDemo");
+  const vid = document.getElementById("vidPreviewDemo");
   const delInput = document.getElementById("eliminar_demo_input");
   if (delInput) delInput.value = "1";
-  if (img) img.src = "";
+  if (img) { img.src = ""; img.style.display = "none"; }
+  if (vid) { vid.pause(); vid.removeAttribute("src"); vid.load(); vid.style.display = "none"; }
   if (wrap) wrap.style.display = "none";
   if (dropzone) dropzone.style.display = "block";
 };
@@ -1430,15 +1443,25 @@ window.editarEjercicio = function(id, nivelOrigen) {
   const dropzoneDemo = document.getElementById("dropzoneDemo");
   const wrapDemo = document.getElementById("previewWrapDemo");
   const imgDemo = document.getElementById("imgPreviewDemo");
+  const vidDemo = document.getElementById("vidPreviewDemo");
   const delDemo = document.getElementById("eliminar_demo_input");
   if (delDemo) delDemo.value = "0";
 
   if (ej.imagen_demo_path) {
-    if (imgDemo) imgDemo.src = `${appBase}/${ej.imagen_demo_path}`;
+    const demoUrl = /^https?:\/\//i.test(ej.imagen_demo_path) ? ej.imagen_demo_path : `${appBase}/${ej.imagen_demo_path}`;
+    const isDemoVideo = /\.(mp4|mov|webm)(\?|$)/i.test(ej.imagen_demo_path);
+    if (isDemoVideo) {
+      if (imgDemo) { imgDemo.src = ""; imgDemo.style.display = "none"; }
+      if (vidDemo) { vidDemo.src = demoUrl; vidDemo.style.display = "block"; }
+    } else {
+      if (vidDemo) { vidDemo.pause(); vidDemo.removeAttribute("src"); vidDemo.load(); vidDemo.style.display = "none"; }
+      if (imgDemo) { imgDemo.src = demoUrl; imgDemo.style.display = "block"; }
+    }
     if (wrapDemo) wrapDemo.style.display = "block";
     if (dropzoneDemo) dropzoneDemo.style.display = "none";
   } else {
-    if (imgDemo) imgDemo.src = "";
+    if (imgDemo) { imgDemo.src = ""; imgDemo.style.display = "none"; }
+    if (vidDemo) { vidDemo.pause(); vidDemo.removeAttribute("src"); vidDemo.load(); vidDemo.style.display = "none"; }
     if (wrapDemo) wrapDemo.style.display = "none";
     if (dropzoneDemo) dropzoneDemo.style.display = "block";
   }
