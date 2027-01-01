@@ -32,6 +32,12 @@ match($action) {
     'do-recuperar-identificar'    => authDoRecuperarIdentificar(),
     'do-recuperar-verificar-resp' => authDoRecuperarVerificarRespuesta(),
     'do-recuperar-cambiar'        => authDoRecuperarCambiar(),
+    'webauthn-reg-options'        => authWebAuthnRegOptions(),
+    'webauthn-reg-verify'         => authWebAuthnRegVerify(),
+    'webauthn-list'               => authWebAuthnList(),
+    'webauthn-delete'             => authWebAuthnDelete(),
+    'webauthn-login-options'      => authWebAuthnLoginOptions(),
+    'webauthn-login-verify'       => authWebAuthnLoginVerify(),
     default                       => authLogin(),
 };
 
@@ -348,46 +354,14 @@ function authDoLogin(): void {
             ]);
         }
 
-        // ── 7. Login exitoso: establecer sesión ──
-        session_regenerate_id(true);
-        unset($_SESSION['flash']);
-
-        $_SESSION['user_id'] = (int)$user['id'];
-        $_SESSION['nombre']  = $user['nombre'];
-        $_SESSION['email']   = $user['email'];
-        $_SESSION['rol']     = $user['rol'];
-        $_SESSION['_login_at'] = time();
-
-        if ($user['rol'] === 'cliente') {
-            $stCliId = getDB()->prepare("SELECT id FROM clientes WHERE usuario_id = ? LIMIT 1");
-            $stCliId->execute([(int)$user['id']]);
-            $cidLogin = (int)$stCliId->fetchColumn();
-            if ($cidLogin > 0) {
-                $_SESSION['cliente_id'] = $cidLogin;
-            }
-        }
-
+        // ── 7. Rehash si aplica y finalizar sesión ──
         if (password_needs_rehash($user['password_hash'], PASSWORD_BCRYPT, ['cost' => 12])) {
             $newHash = password_hash($pass, PASSWORD_BCRYPT, ['cost' => 12]);
             $um->updatePasswordHash((int)$user['id'], $newHash);
             $user['password_hash'] = $newHash;
         }
 
-        // Persistir sesión por 90 días en el teléfono (sobrevive al cerrar la app de recientes)
-        xpSetRememberCookie($user);
-
-        $dest = $user['rol'] === 'admin'
-            ? 'admin/dashboard'
-            : ($user['rol'] === 'entrenador' ? 'entrenador/dashboard' : 'cliente/dashboard');
-
-        if (!$isAjax) {
-            redirect($dest);
-        }
-
-        jsonOut(true, 'Login exitoso', [
-            'success'  => true,
-            'redirect' => APP_URL . '/' . $dest,
-        ]);
+        authFinalizarSesionUsuario($user, $isAjax);
 
     } catch (\Throwable $e) {
         error_log('[Xprod Fit][Auth] Error en do-login: ' . $e->getMessage());
@@ -1128,4 +1102,331 @@ function authGoogleRedirect(): void {
 function authGoogleCallback(): void {
     require_once BASE_DIR . '/controllers/GoogleAuthController.php';
     googleCallback();
+}
+
+// ══════════════════════════════════════════════════════════════
+//  CIERRE COMPARTIDO DE LOGIN EXITOSO (Password & WebAuthn)
+// ══════════════════════════════════════════════════════════════
+
+function authFinalizarSesionUsuario(array $user, bool $isAjax): never {
+    session_regenerate_id(true);
+    unset($_SESSION['flash']);
+
+    $_SESSION['user_id']   = (int)$user['id'];
+    $_SESSION['nombre']    = $user['nombre'];
+    $_SESSION['email']     = $user['email'];
+    $_SESSION['rol']       = $user['rol'];
+    $_SESSION['_login_at'] = time();
+
+    if ($user['rol'] === 'cliente') {
+        $stCliId = getDB()->prepare("SELECT id FROM clientes WHERE usuario_id = ? LIMIT 1");
+        $stCliId->execute([(int)$user['id']]);
+        $cidLogin = (int)$stCliId->fetchColumn();
+        if ($cidLogin > 0) {
+            $_SESSION['cliente_id'] = $cidLogin;
+        }
+    }
+
+    // Persistir sesión por 90 días en el teléfono (sobrevive al cerrar la app de recientes)
+    xpSetRememberCookie($user);
+
+    $dest = $user['rol'] === 'admin'
+        ? 'admin/dashboard'
+        : ($user['rol'] === 'entrenador' ? 'entrenador/dashboard' : 'cliente/dashboard');
+
+    if (!$isAjax) {
+        redirect($dest);
+    }
+
+    jsonOut(true, 'Login exitoso', [
+        'success'  => true,
+        'redirect' => APP_URL . '/' . $dest,
+    ]);
+}
+
+// ══════════════════════════════════════════════════════════════
+//  WEBAUTHN / PASSKEYS (Solo inicio de sesión)
+// ══════════════════════════════════════════════════════════════
+
+function _authJsonBody(): array {
+    $raw = file_get_contents('php://input');
+    if ($raw !== false && $raw !== '') {
+        $decoded = json_decode($raw, true);
+        if (is_array($decoded)) {
+            return $decoded;
+        }
+    }
+    return is_array($_POST) ? $_POST : [];
+}
+
+function authWebAuthnRegOptions(): void {
+    try {
+        if (empty($_SESSION['user_id'])) {
+            jsonOut(false, 'Debes iniciar sesión primero.', [], 401);
+        }
+        csrfCheck();
+
+        $uid = (int)$_SESSION['user_id'];
+        $um = new UsuarioModel();
+        $user = $um->findById($uid);
+        if (!$user) {
+            jsonOut(false, 'Usuario no encontrado.', [], 404);
+        }
+
+        $challenge = WebAuthnService::b64uEncode(random_bytes(32));
+        $_SESSION['webauthn_reg'] = [
+            'challenge' => $challenge,
+            'exp'       => time() + 300,
+        ];
+
+        $existing = WebAuthnService::findCredentialsByUserId(getDB(), $uid);
+        $exclude = array_map(static fn(string $cid): array => [
+            'type' => 'public-key',
+            'id'   => $cid,
+        ], $existing);
+
+        jsonOut(true, 'OK', [
+            'publicKey' => [
+                'challenge'        => $challenge,
+                'rp'               => [
+                    'name' => 'Atlas Fit',
+                    'id'   => WebAuthnService::getRpId(),
+                ],
+                'user'             => [
+                    'id'          => WebAuthnService::b64uEncode('u_' . $uid),
+                    'name'        => (string)$user['email'],
+                    'displayName' => (string)$user['nombre'],
+                ],
+                'pubKeyCredParams' => [
+                    ['type' => 'public-key', 'alg' => -7],
+                    ['type' => 'public-key', 'alg' => -257],
+                ],
+                'timeout'          => 60000,
+                'attestation'      => 'none',
+                'authenticatorSelection' => [
+                    'authenticatorAttachment' => 'platform',
+                    'residentKey'             => 'preferred',
+                    'requireResidentKey'      => false,
+                    'userVerification'        => 'required',
+                ],
+                'excludeCredentials' => $exclude,
+            ],
+        ]);
+    } catch (\Throwable $e) {
+        error_log('[WebAuthn][reg-options] ' . $e->getMessage());
+        jsonOut(false, 'No se pudo preparar la activación biométrica.', [], 500);
+    }
+}
+
+function authWebAuthnRegVerify(): void {
+    try {
+        if (empty($_SESSION['user_id'])) {
+            jsonOut(false, 'Debes iniciar sesión primero.', [], 401);
+        }
+        csrfCheck();
+
+        $sess = $_SESSION['webauthn_reg'] ?? null;
+        unset($_SESSION['webauthn_reg']); // Challenge de un solo uso
+        if (!is_array($sess) || empty($sess['challenge']) || time() > (int)($sess['exp'] ?? 0)) {
+            jsonOut(false, 'La solicitud expiró. Inténtalo de nuevo.', [], 400);
+        }
+
+        $body = _authJsonBody();
+        $clientDataB64 = trim((string)($body['clientDataJSON'] ?? ''));
+        $attObjB64     = trim((string)($body['attestationObject'] ?? ''));
+        if ($clientDataB64 === '' || $attObjB64 === '') {
+            jsonOut(false, 'Datos biométricos incompletos.', [], 400);
+        }
+
+        $verified = WebAuthnService::verifyRegistration(
+            $clientDataB64,
+            $attObjB64,
+            (string)$sess['challenge'],
+            WebAuthnService::getRpId(),
+            WebAuthnService::getAllowedOrigins()
+        );
+
+        $uid = (int)$_SESSION['user_id'];
+        $db = getDB();
+        $device = WebAuthnService::detectDeviceLabel((string)($_SERVER['HTTP_USER_AGENT'] ?? ''));
+        WebAuthnService::saveCredential(
+            $db,
+            $uid,
+            $verified['credential_id'],
+            $verified['public_key_pem'],
+            (int)$verified['sign_count'],
+            (int)$verified['alg'],
+            $device
+        );
+
+        $lista = WebAuthnService::listByUser($db, $uid);
+        jsonOut(true, 'Acceso biométrico activado.', [
+            'credential_id' => $verified['credential_id'],
+            'dispositivos'  => $lista,
+        ]);
+    } catch (\Throwable $e) {
+        error_log('[WebAuthn][reg-verify] ' . $e->getMessage());
+        jsonOut(false, $e->getMessage() ?: 'No se pudo verificar el dispositivo.', [], 400);
+    }
+}
+
+function authWebAuthnList(): void {
+    try {
+        if (empty($_SESSION['user_id'])) {
+            jsonOut(false, 'Sesión requerida.', [], 401);
+        }
+        $uid = (int)$_SESSION['user_id'];
+        $lista = WebAuthnService::listByUser(getDB(), $uid);
+        jsonOut(true, 'OK', ['dispositivos' => $lista]);
+    } catch (\Throwable $e) {
+        error_log('[WebAuthn][list] ' . $e->getMessage());
+        jsonOut(false, 'No se pudieron consultar los dispositivos.', [], 500);
+    }
+}
+
+function authWebAuthnDelete(): void {
+    try {
+        if (empty($_SESSION['user_id'])) {
+            jsonOut(false, 'Sesión requerida.', [], 401);
+        }
+        csrfCheck();
+
+        $body = _authJsonBody();
+        $credRowId = (int)($body['id'] ?? 0);
+        if ($credRowId <= 0) {
+            jsonOut(false, 'Dispositivo inválido.', [], 400);
+        }
+
+        $uid = (int)$_SESSION['user_id'];
+        $db = getDB();
+        WebAuthnService::deleteCredential($db, $credRowId, $uid);
+        $lista = WebAuthnService::listByUser($db, $uid);
+        jsonOut(true, 'Dispositivo eliminado.', ['dispositivos' => $lista]);
+    } catch (\Throwable $e) {
+        error_log('[WebAuthn][delete] ' . $e->getMessage());
+        jsonOut(false, 'No se pudo eliminar el dispositivo.', [], 500);
+    }
+}
+
+function authWebAuthnLoginOptions(): void {
+    try {
+        rateLimitCheck('auth/webauthn-login');
+        csrfCheck();
+
+        $body = _authJsonBody();
+        $usuario = sanitizeInput((string)($body['usuario'] ?? ''), 255);
+        $localCredId = trim((string)($body['local_cred_id'] ?? ''));
+
+        $challenge = WebAuthnService::b64uEncode(random_bytes(32));
+        $_SESSION['webauthn_login'] = [
+            'challenge' => $challenge,
+            'exp'       => time() + 300,
+        ];
+
+        $db = getDB();
+        $allowIds = [];
+
+        if ($usuario !== '') {
+            $um = new UsuarioModel();
+            $u = $um->findByUsernameOrEmail($usuario);
+            if ($u) {
+                $allowIds = WebAuthnService::findCredentialsByUserId($db, (int)$u['id']);
+            }
+        }
+
+        if ($localCredId !== '' && strlen($localCredId) <= 512) {
+            $foundLocal = WebAuthnService::findByCredentialId($db, $localCredId);
+            if ($foundLocal && !in_array((string)$foundLocal['credential_id'], $allowIds, true)) {
+                $allowIds[] = (string)$foundLocal['credential_id'];
+            }
+        }
+
+        $allowCredentials = array_map(static fn(string $cid): array => [
+            'type' => 'public-key',
+            'id'   => $cid,
+        ], $allowIds);
+
+        jsonOut(true, 'OK', [
+            'publicKey' => [
+                'challenge'        => $challenge,
+                'rpId'             => WebAuthnService::getRpId(),
+                'timeout'          => 60000,
+                'userVerification' => 'required',
+                'allowCredentials' => $allowCredentials,
+            ],
+        ]);
+    } catch (\Throwable $e) {
+        error_log('[WebAuthn][login-options] ' . $e->getMessage());
+        jsonOut(false, 'No se pudo iniciar la verificación biométrica.', [], 500);
+    }
+}
+
+function authWebAuthnLoginVerify(): void {
+    try {
+        rateLimitCheck('auth/webauthn-login');
+        csrfCheck();
+
+        $sess = $_SESSION['webauthn_login'] ?? null;
+        unset($_SESSION['webauthn_login']); // Challenge de un solo uso
+        if (!is_array($sess) || empty($sess['challenge']) || time() > (int)($sess['exp'] ?? 0)) {
+            jsonOut(false, 'La verificación expiró. Inténtalo de nuevo.', [], 400);
+        }
+
+        $body = _authJsonBody();
+        $credId        = trim((string)($body['id'] ?? ''));
+        $clientDataB64 = trim((string)($body['clientDataJSON'] ?? ''));
+        $authDataB64   = trim((string)($body['authenticatorData'] ?? ''));
+        $sigB64        = trim((string)($body['signature'] ?? ''));
+
+        if ($credId === '' || $clientDataB64 === '' || $authDataB64 === '' || $sigB64 === '') {
+            rateLimitFail('auth/webauthn-login');
+            jsonOut(false, 'Datos biométricos incompletos.', [], 400);
+        }
+
+        $db = getDB();
+        $cred = WebAuthnService::findByCredentialId($db, $credId);
+        if (!$cred) {
+            rateLimitFail('auth/webauthn-login');
+            jsonOut(false, 'Este dispositivo no está vinculado o fue revocado.', ['revoked' => true], 401);
+        }
+
+        $um = new UsuarioModel();
+        $user = $um->findById((int)$cred['usuario_id']);
+        if (!$user) {
+            rateLimitFail('auth/webauthn-login');
+            jsonOut(false, 'Cuenta no encontrada.', ['revoked' => true], 401);
+        }
+
+        $newSignCount = WebAuthnService::verifyAssertion(
+            $clientDataB64,
+            $authDataB64,
+            $sigB64,
+            (string)$sess['challenge'],
+            WebAuthnService::getRpId(),
+            WebAuthnService::getAllowedOrigins(),
+            (string)$cred['public_key_pem'],
+            (int)$cred['sign_count']
+        );
+
+        $bloqueo = UsuarioModel::mensajeBloqueo($user);
+        if ($bloqueo !== null) {
+            $estadoCuenta = (string)($user['estado_cuenta'] ?? 'pendiente');
+            jsonOut(false, $bloqueo, [
+                'success'        => false,
+                'mensaje'        => $bloqueo,
+                'status'         => $estadoCuenta === 'pendiente' ? 'standby' : 'rejected',
+                'estado_cuenta'  => $estadoCuenta,
+                'rol_solicitado' => (string)($user['rol'] ?? 'cliente'),
+            ]);
+        }
+
+        WebAuthnService::touchUsage($db, (int)$cred['id'], $newSignCount);
+        rateLimitReset('auth/webauthn-login');
+
+        authFinalizarSesionUsuario($user, true);
+    } catch (\Throwable $e) {
+        rateLimitFail('auth/webauthn-login');
+        error_log('[WebAuthn][login-verify] ' . $e->getMessage());
+        jsonOut(false, $e->getMessage() ?: 'No se pudo verificar la firma biométrica.', [], 401);
+    }
 }

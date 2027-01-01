@@ -1627,6 +1627,11 @@ $esStandbyEntrenador = ($esStandby && (($_GET['rol'] ?? '') === 'entrenador'));
     Continuar con Google
   </a>
 
+  <button type="button" id="btnWebAuthnLogin" class="btn-google" style="display:none; margin-top:10px;" aria-label="Iniciar sesión con huella, Face ID o PIN">
+    <i class="ti ti-fingerprint" style="font-size:1.25rem; color:#CCD0CF;" aria-hidden="true"></i>
+    <span>Ingresar con Huella / PIN</span>
+  </button>
+
   <div class="link-bottom">
     ¿No tienes una cuenta? <a href="<?= APP_URL ?>/auth/registro" id="linkToRegister">Regístrate!</a>
   </div>
@@ -3722,7 +3727,65 @@ if (recoveryForm) {
   }
 })();
 
+(function initLoginWebAuthn() {
+  function setup() {
+    var btn = document.getElementById('btnWebAuthnLogin');
+    if (!btn || !window.XpWebAuthn) return;
+    window.XpWebAuthn.isPlatformAvailable().then(function(ok) {
+      if (!ok) return;
+      btn.style.display = 'flex';
+    }).catch(function() {});
+
+    var origHtml = btn.innerHTML;
+    btn.addEventListener('click', async function() {
+      var userInpEl = document.getElementById('login_usuario');
+      var usuario = userInpEl ? userInpEl.value.trim() : '';
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spin"></span> Verificando...';
+      try {
+        var data = await window.XpWebAuthn.iniciarSesion(usuario);
+        if (data && (data.ok || data.success)) {
+          Toast.fire({ icon: 'success', title: '¡Bienvenido!' });
+          var target = data.redirect || (APP + '/cliente/dashboard');
+          setTimeout(function() { window.location.href = target; }, 650);
+          return;
+        }
+        if (data && (data.estado_cuenta === 'pendiente' || data.estado_cuenta === 'rechazado' || data.status === 'standby')) {
+          if (data.estado_cuenta === 'pendiente' || data.status === 'standby') {
+            if (typeof updateStandbyCopy === 'function') {
+              updateStandbyCopy(data.rol_solicitado === 'entrenador');
+            }
+            switchView('standby');
+          } else {
+            Swal.fire({
+              icon: 'warning',
+              title: 'Acceso no aprobado',
+              text: data.mensaje || data.msg,
+              background: '#111827', color: '#fff',
+              confirmButtonText: 'Entendido', confirmButtonColor: '#9BA8AB',
+            });
+          }
+        } else if (data && data.msg) {
+          Toast.fire({ icon: data.cancelled ? 'info' : 'warning', title: data.msg });
+        }
+      } catch (err) {
+        Toast.fire({ icon: 'error', title: (err && err.message) || 'Error al verificar tu huella/PIN.' });
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup);
+  } else {
+    setup();
+  }
+})();
+
 </script>
+<script src="<?= APP_URL ?>/assets/js/webauthn.js?v=<?= @filemtime(__DIR__ . '/../../assets/js/webauthn.js') ?: '1.0' ?>" defer></script>
 <script src="<?= APP_URL ?>/assets/js/custom-select.js?v=<?= @filemtime(__DIR__ . '/../../assets/js/custom-select.js') ?: '1.0' ?>" defer></script>
 </body>
 </html>

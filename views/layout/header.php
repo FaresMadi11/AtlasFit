@@ -138,6 +138,10 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
   <!-- SortableJS (solo en vistas con reordenamiento táctil de ejercicios) -->
   <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js" defer></script>
   <?php endif; ?>
+  <?php if (in_array($route, ['cliente/perfil', 'entrenador/configuracion', 'admin/configuracion'], true)): ?>
+  <!-- WebAuthn (Huella / Face ID / PIN) -->
+  <script src="<?= APP_URL ?>/assets/js/webauthn.js?v=<?= xpAssetVer('assets/js/webauthn.js') ?>" defer></script>
+  <?php endif; ?>
   <!-- PWA & Offline Sync Manager -->
   <script src="<?= APP_URL ?>/assets/js/pwa-sync.js?v=<?= xpAssetVer('assets/js/pwa-sync.js') ?>" defer></script>
 

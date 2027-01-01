@@ -349,6 +349,7 @@ require BASE_DIR . '/views/layout/header.php';
 </style>
 
 <div class="sa-cfg-shell">
+  <?php require BASE_DIR . '/views/partials/webauthn_card.php'; ?>
   <?php
   // 1. Catálogo de Ejercicios (Arriba)
   $xpCatalogoEsAdmin = true;

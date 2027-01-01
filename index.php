@@ -79,6 +79,7 @@ spl_autoload_register(static function (string $class): void {
         'ExcelExportService' => '/core/ExcelExportService.php',
         'CatalogoService'    => '/core/CatalogoService.php',
         'ImportadorService'  => '/core/ImportadorService.php',
+        'WebAuthnService'    => '/core/WebAuthnService.php',
         'SimpleXLSX'         => '/core/SimpleXLSX.php',
     ];
     if (isset($map[$class])) {

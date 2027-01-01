@@ -58,6 +58,8 @@ require __DIR__ . '/../layout/header.php';
   </button>
 </div>
 
+<?php require BASE_DIR . '/views/partials/webauthn_card.php'; ?>
+
 <?php
 // 1. Catálogo de Ejercicios (Arriba)
 $xpCatalogoEsAdmin = false;

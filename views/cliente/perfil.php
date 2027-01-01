@@ -354,6 +354,8 @@ $apellidoAtleta = $partesNombre[1] ?? '';
     </button>
   </div>
 
+  <?php require BASE_DIR . '/views/partials/webauthn_card.php'; ?>
+
 <?php if(!empty($proximoPago)): ?>
 <style>
 .pago-wrapper { background-color:#12101c; border:1px solid rgba(155, 168, 171, 0.25); border-radius:14px; margin-bottom:0; overflow:hidden; box-shadow:0px 8px 24px rgba(0,0,0,0.5); color:#a3a3a3; font-family:'Inter',sans-serif; transition:all 0.4s ease; width:100%; margin-left:auto; margin-right:auto; }
