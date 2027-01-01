@@ -38,6 +38,14 @@ match($action) {
     'webauthn-delete'             => authWebAuthnDelete(),
     'webauthn-login-options'      => authWebAuthnLoginOptions(),
     'webauthn-login-verify'       => authWebAuthnLoginVerify(),
+    'webauthn-unlock-options'     => authWebAuthnUnlockOptions(),
+    'webauthn-unlock-verify'      => authWebAuthnUnlockVerify(),
+    'pin-save'                    => authPinSave(),
+    'pin-delete'                  => authPinDelete(),
+    'pin-verify'                  => authPinVerify(),
+    'pin-recovery-question'       => authPinRecoveryQuestion(),
+    'pin-recovery-verify'         => authPinRecoveryVerify(),
+    'pin-recovery-reset'          => authPinRecoveryReset(),
     default                       => authLogin(),
 };
 
@@ -1112,11 +1120,14 @@ function authFinalizarSesionUsuario(array $user, bool $isAjax): never {
     session_regenerate_id(true);
     unset($_SESSION['flash']);
 
-    $_SESSION['user_id']   = (int)$user['id'];
-    $_SESSION['nombre']    = $user['nombre'];
-    $_SESSION['email']     = $user['email'];
-    $_SESSION['rol']       = $user['rol'];
-    $_SESSION['_login_at'] = time();
+    $_SESSION['user_id']          = (int)$user['id'];
+    $_SESSION['nombre']           = $user['nombre'];
+    $_SESSION['email']            = $user['email'];
+    $_SESSION['rol']              = $user['rol'];
+    $_SESSION['_login_at']        = time();
+    $_SESSION['xp_lock_unlocked'] = true;
+    $_SESSION['xp_just_logged_in'] = true;
+    unset($_SESSION['xp_quick_access_meta']);
 
     if ($user['rol'] === 'cliente') {
         $stCliId = getDB()->prepare("SELECT id FROM clientes WHERE usuario_id = ? LIMIT 1");
@@ -1205,8 +1216,8 @@ function authWebAuthnRegOptions(): void {
                 'attestation'      => 'none',
                 'authenticatorSelection' => [
                     'authenticatorAttachment' => 'platform',
-                    'residentKey'             => 'preferred',
-                    'requireResidentKey'      => false,
+                    'residentKey'             => 'required',
+                    'requireResidentKey'      => true,
                     'userVerification'        => 'required',
                 ],
                 'excludeCredentials' => $exclude,
@@ -1260,6 +1271,8 @@ function authWebAuthnRegVerify(): void {
         );
 
         $lista = WebAuthnService::listByUser($db, $uid);
+        unset($_SESSION['xp_quick_access_meta']);
+        $_SESSION['xp_lock_unlocked'] = true;
         jsonOut(true, 'Acceso biométrico activado.', [
             'credential_id' => $verified['credential_id'],
             'dispositivos'  => $lista,
@@ -1276,8 +1289,13 @@ function authWebAuthnList(): void {
             jsonOut(false, 'Sesión requerida.', [], 401);
         }
         $uid = (int)$_SESSION['user_id'];
-        $lista = WebAuthnService::listByUser(getDB(), $uid);
-        jsonOut(true, 'OK', ['dispositivos' => $lista]);
+        $db = getDB();
+        $lista = WebAuthnService::listByUser($db, $uid);
+        $state = WebAuthnService::getQuickAccessState($db, $uid);
+        jsonOut(true, 'OK', [
+            'dispositivos' => $lista,
+            'has_pin'      => $state['has_pin'],
+        ]);
     } catch (\Throwable $e) {
         error_log('[WebAuthn][list] ' . $e->getMessage());
         jsonOut(false, 'No se pudieron consultar los dispositivos.', [], 500);
@@ -1300,6 +1318,7 @@ function authWebAuthnDelete(): void {
         $uid = (int)$_SESSION['user_id'];
         $db = getDB();
         WebAuthnService::deleteCredential($db, $credRowId, $uid);
+        unset($_SESSION['xp_quick_access_meta']);
         $lista = WebAuthnService::listByUser($db, $uid);
         jsonOut(true, 'Dispositivo eliminado.', ['dispositivos' => $lista]);
     } catch (\Throwable $e) {
@@ -1347,7 +1366,8 @@ function authWebAuthnLoginOptions(): void {
         ], $allowIds);
 
         jsonOut(true, 'OK', [
-            'publicKey' => [
+            'has_known_cred' => count($allowCredentials) > 0,
+            'publicKey'      => [
                 'challenge'        => $challenge,
                 'rpId'             => WebAuthnService::getRpId(),
                 'timeout'          => 60000,
@@ -1428,5 +1448,265 @@ function authWebAuthnLoginVerify(): void {
         rateLimitFail('auth/webauthn-login');
         error_log('[WebAuthn][login-verify] ' . $e->getMessage());
         jsonOut(false, $e->getMessage() ?: 'No se pudo verificar la firma biométrica.', [], 401);
+    }
+}
+
+// ══════════════════════════════════════════════════════════════
+//  ACCESO RÁPIDO: PIN DE 4 DÍGITOS + DESBLOQUEO BIOMÉTRICO
+// ══════════════════════════════════════════════════════════════
+
+function authPinSave(): void {
+    try {
+        if (empty($_SESSION['user_id'])) {
+            jsonOut(false, 'Sesión requerida.', [], 401);
+        }
+        csrfCheck();
+
+        $body = _authJsonBody();
+        $pin = trim((string)($body['pin'] ?? ''));
+        $confirmar = trim((string)($body['confirmar_pin'] ?? $pin));
+        if (!preg_match('/^\d{4}$/', $pin)) {
+            jsonOut(false, 'El PIN debe tener exactamente 4 dígitos numéricos.', [], 400);
+        }
+        if ($pin !== $confirmar) {
+            jsonOut(false, 'Los PIN ingresados no coinciden.', [], 400);
+        }
+
+        $uid = (int)$_SESSION['user_id'];
+        WebAuthnService::setPin(getDB(), $uid, $pin);
+        unset($_SESSION['xp_quick_access_meta']);
+        $_SESSION['xp_lock_unlocked'] = true;
+
+        jsonOut(true, 'PIN de acceso rápido guardado.', ['has_pin' => true]);
+    } catch (\Throwable $e) {
+        error_log('[QuickAccess][pin-save] ' . $e->getMessage());
+        jsonOut(false, $e->getMessage() ?: 'No se pudo guardar el PIN.', [], 500);
+    }
+}
+
+function authPinDelete(): void {
+    try {
+        if (empty($_SESSION['user_id'])) {
+            jsonOut(false, 'Sesión requerida.', [], 401);
+        }
+        csrfCheck();
+
+        $uid = (int)$_SESSION['user_id'];
+        WebAuthnService::deletePin(getDB(), $uid);
+        unset($_SESSION['xp_quick_access_meta']);
+
+        jsonOut(true, 'PIN desactivado.', ['has_pin' => false]);
+    } catch (\Throwable $e) {
+        error_log('[QuickAccess][pin-delete] ' . $e->getMessage());
+        jsonOut(false, 'No se pudo desactivar el PIN.', [], 500);
+    }
+}
+
+function authPinVerify(): void {
+    try {
+        if (empty($_SESSION['user_id'])) {
+            jsonOut(false, 'Sesión requerida.', [], 401);
+        }
+        rateLimitCheck('auth/pin-verify');
+        csrfCheck();
+
+        $body = _authJsonBody();
+        $pin = trim((string)($body['pin'] ?? ''));
+        $uid = (int)$_SESSION['user_id'];
+
+        $res = WebAuthnService::verifyPin(getDB(), $uid, $pin);
+        if (!empty($res['ok'])) {
+            $_SESSION['xp_lock_unlocked'] = true;
+            rateLimitReset('auth/pin-verify');
+            jsonOut(true, 'Acceso desbloqueado.');
+        }
+
+        rateLimitFail('auth/pin-verify');
+        jsonOut(false, (string)($res['msg'] ?? 'PIN incorrecto.'), ['locked' => !empty($res['locked'])], 401);
+    } catch (\Throwable $e) {
+        error_log('[QuickAccess][pin-verify] ' . $e->getMessage());
+        jsonOut(false, 'No se pudo verificar el PIN.', [], 500);
+    }
+}
+
+function authPinRecoveryQuestion(): void {
+    try {
+        if (empty($_SESSION['user_id'])) {
+            jsonOut(false, 'Sesión requerida.', [], 401);
+        }
+        csrfCheck();
+
+        $uid = (int)$_SESSION['user_id'];
+        $st = getDB()->prepare("SELECT pregunta_seguridad, respuesta_seguridad FROM usuarios WHERE id = ? LIMIT 1");
+        $st->execute([$uid]);
+        $row = $st->fetch(\PDO::FETCH_ASSOC);
+        $pregunta = trim((string)($row['pregunta_seguridad'] ?? ''));
+        $respuestaHash = trim((string)($row['respuesta_seguridad'] ?? ''));
+        if ($pregunta === '' || $respuestaHash === '') {
+            jsonOut(false, 'Tu cuenta no tiene pregunta de seguridad configurada. Pulsa "Colocar credenciales" para ingresar con tu contraseña.');
+        }
+        jsonOut(true, 'OK', ['pregunta' => $pregunta]);
+    } catch (\Throwable $e) {
+        error_log('[QuickAccess][pin-recovery-question] ' . $e->getMessage());
+        jsonOut(false, 'No se pudo cargar tu pregunta de seguridad.', [], 500);
+    }
+}
+
+function authPinRecoveryVerify(): void {
+    try {
+        if (empty($_SESSION['user_id'])) {
+            jsonOut(false, 'Sesión requerida.', [], 401);
+        }
+        rateLimitCheck('auth/pin-recovery');
+        csrfCheck();
+
+        $body = _authJsonBody();
+        $respuesta = trim((string)($body['respuesta'] ?? ''));
+        if (mb_strlen($respuesta) < 2) {
+            jsonOut(false, 'Ingresa tu respuesta de seguridad.', [], 400);
+        }
+
+        $uid = (int)$_SESSION['user_id'];
+        $st = getDB()->prepare("SELECT respuesta_seguridad, activo FROM usuarios WHERE id = ? LIMIT 1");
+        $st->execute([$uid]);
+        $row = $st->fetch(\PDO::FETCH_ASSOC);
+        $hash = (string)($row['respuesta_seguridad'] ?? '');
+        if (!$row || empty($row['activo']) || $hash === '' || !password_verify(strtolower($respuesta), $hash)) {
+            rateLimitFail('auth/pin-recovery');
+            jsonOut(false, 'La respuesta de seguridad es incorrecta.', [], 401);
+        }
+
+        rateLimitReset('auth/pin-recovery');
+        $_SESSION['xp_pin_rec_verified'] = [
+            'uid' => $uid,
+            'exp' => time() + 300,
+        ];
+        jsonOut(true, 'Respuesta verificada. Crea tu nuevo PIN.');
+    } catch (\Throwable $e) {
+        error_log('[QuickAccess][pin-recovery-verify] ' . $e->getMessage());
+        jsonOut(false, 'No se pudo verificar la respuesta.', [], 500);
+    }
+}
+
+function authPinRecoveryReset(): void {
+    try {
+        if (empty($_SESSION['user_id'])) {
+            jsonOut(false, 'Sesión requerida.', [], 401);
+        }
+        csrfCheck();
+
+        $uid = (int)$_SESSION['user_id'];
+        $mark = $_SESSION['xp_pin_rec_verified'] ?? null;
+        unset($_SESSION['xp_pin_rec_verified']);
+        if (!is_array($mark) || (int)($mark['uid'] ?? 0) !== $uid || time() > (int)($mark['exp'] ?? 0)) {
+            jsonOut(false, 'La verificación expiró. Vuelve a responder tu pregunta de seguridad.', [], 400);
+        }
+
+        $body = _authJsonBody();
+        $nuevoPin = trim((string)($body['nuevo_pin'] ?? ''));
+        $confirmarPin = trim((string)($body['confirmar_pin'] ?? ''));
+        if (!preg_match('/^\d{4}$/', $nuevoPin)) {
+            jsonOut(false, 'El nuevo PIN debe tener exactamente 4 dígitos.', [], 400);
+        }
+        if ($nuevoPin !== $confirmarPin) {
+            jsonOut(false, 'Los PIN ingresados no coinciden.', [], 400);
+        }
+
+        WebAuthnService::setPin(getDB(), $uid, $nuevoPin);
+        unset($_SESSION['xp_quick_access_meta']);
+        $_SESSION['xp_lock_unlocked'] = true;
+        jsonOut(true, 'Nuevo PIN guardado correctamente.');
+    } catch (\Throwable $e) {
+        error_log('[QuickAccess][pin-recovery-reset] ' . $e->getMessage());
+        jsonOut(false, 'No se pudo restablecer el PIN.', [], 500);
+    }
+}
+
+function authWebAuthnUnlockOptions(): void {
+    try {
+        if (empty($_SESSION['user_id'])) {
+            jsonOut(false, 'Sesión requerida.', [], 401);
+        }
+        csrfCheck();
+
+        $uid = (int)$_SESSION['user_id'];
+        $creds = WebAuthnService::findCredentialsByUserId(getDB(), $uid);
+        if (empty($creds)) {
+            jsonOut(false, 'Aún no tienes una huella vinculada en esta cuenta. Usa tu PIN o actívala en Perfil / Configuración.', ['has_webauthn' => false]);
+        }
+
+        $challenge = WebAuthnService::b64uEncode(random_bytes(32));
+        $_SESSION['webauthn_unlock'] = [
+            'challenge' => $challenge,
+            'exp'       => time() + 300,
+        ];
+
+        $allowCredentials = array_map(static fn(string $cid): array => [
+            'type' => 'public-key',
+            'id'   => $cid,
+        ], $creds);
+
+        jsonOut(true, 'OK', [
+            'has_webauthn' => true,
+            'publicKey'    => [
+                'challenge'        => $challenge,
+                'rpId'             => WebAuthnService::getRpId(),
+                'timeout'          => 60000,
+                'userVerification' => 'required',
+                'allowCredentials' => $allowCredentials,
+            ],
+        ]);
+    } catch (\Throwable $e) {
+        error_log('[QuickAccess][unlock-options] ' . $e->getMessage());
+        jsonOut(false, 'No se pudo iniciar el desbloqueo con huella.', [], 500);
+    }
+}
+
+function authWebAuthnUnlockVerify(): void {
+    try {
+        if (empty($_SESSION['user_id'])) {
+            jsonOut(false, 'Sesión requerida.', [], 401);
+        }
+        csrfCheck();
+
+        $sess = $_SESSION['webauthn_unlock'] ?? null;
+        unset($_SESSION['webauthn_unlock']);
+        if (!is_array($sess) || empty($sess['challenge']) || time() > (int)($sess['exp'] ?? 0)) {
+            jsonOut(false, 'La verificación expiró. Inténtalo de nuevo.', [], 400);
+        }
+
+        $body = _authJsonBody();
+        $credId        = trim((string)($body['id'] ?? ''));
+        $clientDataB64 = trim((string)($body['clientDataJSON'] ?? ''));
+        $authDataB64   = trim((string)($body['authenticatorData'] ?? ''));
+        $sigB64        = trim((string)($body['signature'] ?? ''));
+        if ($credId === '' || $clientDataB64 === '' || $authDataB64 === '' || $sigB64 === '') {
+            jsonOut(false, 'Datos biométricos incompletos.', [], 400);
+        }
+
+        $uid = (int)$_SESSION['user_id'];
+        $db = getDB();
+        $cred = WebAuthnService::findByCredentialId($db, $credId);
+        if (!$cred || (int)$cred['usuario_id'] !== $uid) {
+            jsonOut(false, 'No se pudo verificar tu huella. Intenta con tu PIN.', [], 401);
+        }
+
+        $newSignCount = WebAuthnService::verifyAssertion(
+            $clientDataB64,
+            $authDataB64,
+            $sigB64,
+            (string)$sess['challenge'],
+            WebAuthnService::getRpId(),
+            WebAuthnService::getAllowedOrigins(),
+            (string)$cred['public_key_pem'],
+            (int)$cred['sign_count']
+        );
+
+        WebAuthnService::touchUsage($db, (int)$cred['id'], $newSignCount);
+        $_SESSION['xp_lock_unlocked'] = true;
+        jsonOut(true, 'Acceso desbloqueado.');
+    } catch (\Throwable $e) {
+        error_log('[QuickAccess][unlock-verify] ' . $e->getMessage());
+        jsonOut(false, 'No se pudo verificar tu huella. Intenta con tu PIN.', [], 401);
     }
 }

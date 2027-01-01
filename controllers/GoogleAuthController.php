@@ -300,9 +300,12 @@ function googleCallback(): void {
         $_SESSION['nombre']     = $user['nombre'];
         $_SESSION['email']      = $user['email'];
         $_SESSION['rol']        = ($user['rol'] === 'atleta') ? 'cliente' : $user['rol'];
-        $_SESSION['_login_at']  = time();
-        $_SESSION['_acc_ok_ts'] = time();
-        $_SESSION['_via']       = 'google';
+        $_SESSION['_login_at']         = time();
+        $_SESSION['_acc_ok_ts']        = time();
+        $_SESSION['_via']              = 'google';
+        $_SESSION['xp_lock_unlocked']  = true;
+        $_SESSION['xp_just_logged_in'] = true;
+        unset($_SESSION['xp_quick_access_meta']);
 
         if ($_SESSION['rol'] === 'cliente' && !empty($cliente['id'])) {
             $_SESSION['cliente_id'] = (int)$cliente['id'];

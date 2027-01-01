@@ -2,6 +2,30 @@
 // views/layout/header.php
 $csrf    = csrfGenerate();
 $flash   = getFlash();
+$xpJustLoggedIn   = false;
+$xpServerUnlocked = true;
+$xpQuickAccess    = ['has_pin' => false, 'has_webauthn' => false, 'webauthn_count' => 0];
+$xpNeedsQuickLock = false;
+if (!empty($_SESSION['user_id'])) {
+    $uidMeta = (int)$_SESSION['user_id'];
+    if (!empty($_SESSION['xp_just_logged_in'])) {
+        $xpJustLoggedIn = true;
+        unset($_SESSION['xp_just_logged_in']);
+    }
+    $xpServerUnlocked = !empty($_SESSION['xp_lock_unlocked']);
+    $cachedQa = $_SESSION['xp_quick_access_meta'] ?? null;
+    if (!is_array($cachedQa) || (int)($cachedQa['uid'] ?? 0) !== $uidMeta) {
+        try {
+            $qaState = WebAuthnService::getQuickAccessState(getDB(), $uidMeta);
+            $cachedQa = array_merge(['uid' => $uidMeta], $qaState);
+            $_SESSION['xp_quick_access_meta'] = $cachedQa;
+        } catch (\Throwable $e) {
+            $cachedQa = ['uid' => $uidMeta, 'has_pin' => false, 'has_webauthn' => false, 'webauthn_count' => 0];
+        }
+    }
+    $xpQuickAccess    = $cachedQa;
+    $xpNeedsQuickLock = !empty($xpQuickAccess['has_pin']) || !empty($xpQuickAccess['has_webauthn']);
+}
 if (function_exists('releaseSessionLockIfReadOnly')) { releaseSessionLockIfReadOnly(); }
 $rolUser = $_SESSION['rol'] ?? '';
 $nomUser = $_SESSION['nombre'] ?? '';
@@ -138,8 +162,8 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
   <!-- SortableJS (solo en vistas con reordenamiento táctil de ejercicios) -->
   <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js" defer></script>
   <?php endif; ?>
-  <?php if (in_array($route, ['cliente/perfil', 'entrenador/configuracion', 'admin/configuracion'], true)): ?>
-  <!-- WebAuthn (Huella / Face ID / PIN) -->
+  <?php if ($xpNeedsQuickLock || in_array($route, ['cliente/perfil', 'entrenador/configuracion', 'admin/configuracion'], true)): ?>
+  <!-- WebAuthn & PIN (Acceso Rápido) -->
   <script src="<?= APP_URL ?>/assets/js/webauthn.js?v=<?= xpAssetVer('assets/js/webauthn.js') ?>" defer></script>
   <?php endif; ?>
   <!-- PWA & Offline Sync Manager -->
@@ -281,8 +305,27 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
       }
     })();
   </script>
+  <?php if ($rolUser && $xpNeedsQuickLock): ?>
+  <script>
+    (function() {
+      var uidKey = String(<?= (int)($_SESSION['user_id'] ?? 0) ?>);
+      <?php if ($xpJustLoggedIn): ?>
+      try { sessionStorage.setItem('xp_lock_unlocked', uidKey); } catch (_) {}
+      <?php endif; ?>
+      var serverUnlocked = <?= $xpServerUnlocked ? 'true' : 'false' ?>;
+      var tabUnlocked = false;
+      try { tabUnlocked = sessionStorage.getItem('xp_lock_unlocked') === uidKey; } catch (_) {}
+      if (!serverUnlocked || !tabUnlocked) {
+        document.documentElement.classList.add('xp-app-locked');
+      }
+    })();
+  </script>
+  <?php endif; ?>
 </head>
 <body>
+<?php if ($rolUser && $xpNeedsQuickLock): ?>
+  <?php require BASE_DIR . '/views/partials/quick_lock_overlay.php'; ?>
+<?php endif; ?>
 <?php if ($rolUser): 
   $initialNotifsNav = obtenerNotificacionesUsuario((int)$_SESSION['user_id'], $rolUser, 15, true);
   $unreadNav = count($initialNotifsNav);

@@ -1,5 +1,5 @@
 <?php
-// views/partials/webauthn_card.php — Tarjeta Bento reutilizable para activar Huella / Face ID / PIN (WebAuthn)
+// views/partials/webauthn_card.php — Tarjeta Bento reutilizable para configurar PIN (4 dígitos) y Huella / Face ID
 // Usa clases .xp-webauthn-* propias para nunca colisionar con .xp-pwa-install-card de pwa-sync.js
 ?>
 <style>
@@ -95,13 +95,20 @@
   color: #9BA8AB;
   line-height: 1.35;
 }
+.xp-webauthn-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
 .xp-webauthn-btn {
   background: #CCD0CF;
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: #06141B;
-  padding: 10px 18px;
+  padding: 10px 16px;
   border-radius: 12px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
@@ -110,6 +117,15 @@
   gap: 7px;
   flex-shrink: 0;
   transition: transform 0.18s ease, background 0.18s ease;
+}
+.xp-webauthn-btn.is-secondary {
+  background: #182A38;
+  border-color: #253745;
+  color: #CCD0CF;
+}
+.xp-webauthn-btn.is-secondary:hover {
+  background: #253745;
+  color: #fff;
 }
 .xp-webauthn-btn:hover {
   background: #fff;
@@ -126,6 +142,12 @@
     padding: 16px 18px;
     gap: 14px;
   }
+  .xp-webauthn-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
   .xp-webauthn-btn {
     width: 100%;
     justify-content: center;
@@ -133,19 +155,25 @@
 }
 </style>
 
-<div class="xp-webauthn-card" style="display:none;">
+<div class="xp-webauthn-card">
   <div class="xp-webauthn-left">
     <div class="xp-webauthn-ico" aria-hidden="true">
-      <i class="ti ti-fingerprint"></i>
+      <i class="ti ti-lock-check"></i>
     </div>
     <div class="xp-webauthn-info">
-      <span class="xp-webauthn-badge"><span class="wa-dot"></span> Inicio rápido</span>
-      <h3 class="xp-webauthn-title">Activar acceso con Huella / Face ID / PIN</h3>
-      <p class="xp-webauthn-sub">Inicia sesión en este dispositivo sin escribir tu contraseña.</p>
+      <span class="xp-webauthn-badge"><span class="wa-dot"></span> Acceso Rápido</span>
+      <h3 class="xp-webauthn-title">Acceso Rápido (PIN y Huella)</h3>
+      <p class="xp-webauthn-sub">Al abrir Atlas Fit con sesión iniciada, solicita tu PIN de 4 dígitos o tu huella.</p>
     </div>
   </div>
-  <button type="button" class="xp-webauthn-btn" onclick="window.XpWebAuthn && window.XpWebAuthn.handleCardAction(false)">
-    <i class="ti ti-fingerprint"></i>
-    <span>Activar</span>
-  </button>
+  <div class="xp-webauthn-actions">
+    <button type="button" class="xp-webauthn-btn xp-qa-pin-btn" onclick="window.XpWebAuthn && window.XpWebAuthn.abrirConfigurarPinModal()">
+      <i class="ti ti-dialpad"></i>
+      <span>PIN (4 dígitos)</span>
+    </button>
+    <button type="button" class="xp-webauthn-btn is-secondary xp-qa-bio-btn" onclick="window.XpWebAuthn && window.XpWebAuthn.handleCardAction(false)" style="display:none;">
+      <i class="ti ti-fingerprint"></i>
+      <span>Huella / Face ID</span>
+    </button>
+  </div>
 </div>

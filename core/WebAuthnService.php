@@ -501,4 +501,122 @@ class WebAuthnService {
 
         return $browser !== '' ? ($os . ' · ' . $browser) : $os;
     }
+
+    // ── PIN de Acceso Rápido (4 dígitos hasheado + bloqueo tras 5 fallos) ──
+
+    public static function ensurePinTable(PDO $db): void {
+        if (function_exists('xpSchemaCacheCheck') && xpSchemaCacheCheck('acceso_rapido_v1')) {
+            return;
+        }
+        $db->exec(
+            "CREATE TABLE IF NOT EXISTS usuario_acceso_rapido (
+                usuario_id INT PRIMARY KEY,
+                pin_hash VARCHAR(255) NOT NULL,
+                intentos_fallidos TINYINT UNSIGNED NOT NULL DEFAULT 0,
+                bloqueado_hasta DATETIME NULL DEFAULT NULL,
+                actualizado_en DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+        );
+        if (function_exists('xpSchemaCacheMark')) {
+            xpSchemaCacheMark('acceso_rapido_v1');
+        }
+    }
+
+    public static function hasPin(PDO $db, int $userId): bool {
+        self::ensurePinTable($db);
+        $st = $db->prepare("SELECT 1 FROM usuario_acceso_rapido WHERE usuario_id = ? LIMIT 1");
+        $st->execute([$userId]);
+        return (bool)$st->fetchColumn();
+    }
+
+    public static function getQuickAccessState(PDO $db, int $userId): array {
+        self::ensureTable($db);
+        self::ensurePinTable($db);
+        $hasPin = self::hasPin($db, $userId);
+        $st = $db->prepare("SELECT COUNT(*) FROM usuario_webauthn WHERE usuario_id = ?");
+        $st->execute([$userId]);
+        $bioCount = (int)$st->fetchColumn();
+        return [
+            'has_pin'        => $hasPin,
+            'has_webauthn'   => $bioCount > 0,
+            'webauthn_count' => $bioCount,
+        ];
+    }
+
+    public static function setPin(PDO $db, int $userId, string $pin): void {
+        if (!preg_match('/^\d{4}$/', $pin)) {
+            throw new \InvalidArgumentException('El PIN debe tener exactamente 4 dígitos.');
+        }
+        self::ensurePinTable($db);
+        $hash = password_hash($pin, PASSWORD_BCRYPT, ['cost' => 11]);
+        $st = $db->prepare(
+            "INSERT INTO usuario_acceso_rapido (usuario_id, pin_hash, intentos_fallidos, bloqueado_hasta)
+             VALUES (?, ?, 0, NULL)
+             ON DUPLICATE KEY UPDATE
+                pin_hash = VALUES(pin_hash),
+                intentos_fallidos = 0,
+                bloqueado_hasta = NULL"
+        );
+        $st->execute([$userId, $hash]);
+    }
+
+    public static function deletePin(PDO $db, int $userId): void {
+        self::ensurePinTable($db);
+        $st = $db->prepare("DELETE FROM usuario_acceso_rapido WHERE usuario_id = ?");
+        $st->execute([$userId]);
+    }
+
+    public static function verifyPin(PDO $db, int $userId, string $pin): array {
+        self::ensurePinTable($db);
+        $st = $db->prepare(
+            "SELECT pin_hash, intentos_fallidos,
+                    GREATEST(0, TIMESTAMPDIFF(SECOND, NOW(), bloqueado_hasta)) AS lock_secs
+             FROM usuario_acceso_rapido
+             WHERE usuario_id = ?
+             LIMIT 1"
+        );
+        $st->execute([$userId]);
+        $row = $st->fetch(PDO::FETCH_ASSOC);
+        if (!$row) {
+            return ['ok' => false, 'msg' => 'No tienes un PIN configurado.', 'locked' => false];
+        }
+
+        $lockSecs = (int)($row['lock_secs'] ?? 0);
+        if ($lockSecs > 0) {
+            return [
+                'ok'     => false,
+                'msg'    => "Demasiados intentos. Espera {$lockSecs}s o usa tu huella / credenciales.",
+                'locked' => true,
+            ];
+        }
+
+        if (!preg_match('/^\d{4}$/', $pin) || !password_verify($pin, (string)$row['pin_hash'])) {
+            $next = (int)$row['intentos_fallidos'] + 1;
+            if ($next >= 5) {
+                $upd = $db->prepare(
+                    "UPDATE usuario_acceso_rapido
+                     SET intentos_fallidos = 0, bloqueado_hasta = DATE_ADD(NOW(), INTERVAL 2 MINUTE)
+                     WHERE usuario_id = ?"
+                );
+                $upd->execute([$userId]);
+                return [
+                    'ok'     => false,
+                    'msg'    => 'Bloqueado 2 minutos por intentos fallidos. Usa tu huella o "¿Olvidaste tu PIN?".',
+                    'locked' => true,
+                ];
+            }
+            $upd = $db->prepare("UPDATE usuario_acceso_rapido SET intentos_fallidos = ?, bloqueado_hasta = NULL WHERE usuario_id = ?");
+            $upd->execute([$next, $userId]);
+            $left = 5 - $next;
+            return [
+                'ok'     => false,
+                'msg'    => "PIN incorrecto. Te quedan {$left} intentos.",
+                'locked' => false,
+            ];
+        }
+
+        $upd = $db->prepare("UPDATE usuario_acceso_rapido SET intentos_fallidos = 0, bloqueado_hasta = NULL WHERE usuario_id = ?");
+        $upd->execute([$userId]);
+        return ['ok' => true, 'locked' => false];
+    }
 }
