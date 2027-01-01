@@ -6772,4 +6772,42 @@ html[data-theme="light"] .xp-nav-brand .brand-icon img {
   color: #fff;
 }
 
+/* ── Iconos SVG anatómicos minimalistas por grupo muscular ── */
+.xp-muscle-svg {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  color: inherit;
+}
+.btn-categoria .xp-muscle-svg {
+  width: 32px;
+  height: 32px;
+  color: var(--accent, #9BA8AB);
+}
+.cat-icon .xp-muscle-svg,
+.pf-cat-icon .xp-muscle-svg {
+  width: 28px;
+  height: 28px;
+}
+.st-grupo-chip .xp-muscle-svg {
+  width: 23px;
+  height: 23px;
+}
+.st-tren-tab .xp-muscle-svg {
+  width: 21px;
+  height: 21px;
+}
+.cdd-group-title .xp-muscle-svg {
+  width: 22px;
+  height: 22px;
+  color: var(--accent, #9BA8AB);
+}
+
+/* ── Optimización de pintado/scroll en listados largos ── */
+.ig-card,
+.ej-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 76px;
+}
+
 

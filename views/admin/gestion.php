@@ -2130,34 +2130,208 @@ async function guardarMembresia(eid) {
   }
 }
 
+function isoLocalDate(dt) {
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, '0');
+  const d = String(dt.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function fmtDmyLocalDate(dt) {
+  const d = String(dt.getDate()).padStart(2, '0');
+  const m = String(dt.getMonth() + 1).padStart(2, '0');
+  const y = dt.getFullYear();
+  return `${d}/${m}/${y}`;
+}
+
+function addMonthsClamped(baseDt, months) {
+  const targetDay = baseDt.getDate();
+  const dt = new Date(baseDt.getFullYear(), baseDt.getMonth() + months, 1, 12, 0, 0);
+  const lastDay = new Date(dt.getFullYear(), dt.getMonth() + 1, 0).getDate();
+  dt.setDate(Math.min(targetDay, lastDay));
+  return dt;
+}
+
 async function togglePausaEntrenador(eid, pausar) {
-  const confirm = await Swal.fire({
-    icon: pausar ? 'warning' : 'question',
-    title: pausar ? '¿Pausar la web de este entrenador?' : '¿Reactivar acceso web?',
-    text: pausar
-      ? 'El entrenador verá la pantalla de membresía en pausa hasta que la reactives o pague su mensualidad.'
-      : 'El entrenador recuperará inmediatamente el acceso a su panel.',
-    showCancelButton: true,
-    confirmButtonColor: pausar ? '#ef4444' : '#22c55e',
-    confirmButtonText: pausar ? 'Sí, pausar web' : 'Sí, reactivar',
-    cancelButtonText: 'Cancelar',
-    background: '#12131f',
-    color: '#fff'
-  });
-  if (!confirm.isConfirmed) return;
+  let payload = {
+    csrf_token: CSRF,
+    entrenador_id: eid,
+    pausar: pausar
+  };
+
+  if (pausar) {
+    const confirm = await Swal.fire({
+      icon: 'warning',
+      title: '¿Pausar la web de este entrenador?',
+      text: 'El entrenador verá la pantalla de membresía en pausa hasta que la reactives o pague su mensualidad.',
+      showCancelButton: true,
+      confirmButtonColor: '#ef4444',
+      confirmButtonText: 'Sí, pausar web',
+      cancelButtonText: 'Cancelar',
+      background: '#12131f',
+      color: '#fff'
+    });
+    if (!confirm.isConfirmed) return;
+  } else {
+    const now = new Date();
+    const hoyDt = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
+    const hoyIso = isoLocalDate(hoyDt);
+    const defaultNuevaFecha = isoLocalDate(addMonthsClamped(hoyDt, 1));
+
+    const corteActualRaw = document.getElementById('inpCorte_' + eid)?.value || '';
+    const corteActualDt = /^\d{4}-\d{2}-\d{2}$/.test(corteActualRaw)
+      ? new Date(corteActualRaw + 'T12:00:00')
+      : hoyDt;
+    const baseCorteDt = (!isNaN(corteActualDt.getTime()) && corteActualDt > hoyDt) ? corteActualDt : hoyDt;
+    const nuevoCorteProrroga = new Date(baseCorteDt.getTime());
+    nuevoCorteProrroga.setDate(nuevoCorteProrroga.getDate() + 7);
+    const previewCorteProrroga = fmtDmyLocalDate(nuevoCorteProrroga);
+
+    const modalHtml = `
+      <div style="text-align:left;display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+        <p style="margin:0 0 2px;font-size:0.82rem;color:#94a3b8;line-height:1.4;text-align:center;">
+          Elige cómo reactivar el acceso web de este entrenador:
+        </p>
+
+        <button type="button" class="sa-react-opt" data-mode="nueva_fecha"
+                style="width:100%;text-align:left;padding:12px 13px;border-radius:14px;background:rgba(34,197,94,0.12);border:1.5px solid rgba(34,197,94,0.55);color:#fff;cursor:pointer;display:flex;align-items:flex-start;gap:10px;transition:all 0.18s ease;">
+          <span class="sa-react-radio" style="width:18px;height:18px;border-radius:50%;border:2px solid #22c55e;background:#22c55e;box-shadow:inset 0 0 0 3px #12131f;margin-top:2px;flex-shrink:0;"></span>
+          <span style="flex:1;min-width:0;">
+            <strong style="display:block;font-size:0.88rem;line-height:1.25;">Asignar nueva fecha de pago</strong>
+            <span style="display:block;font-size:0.74rem;color:#94a3b8;margin-top:2px;">Restablece la membresía como activa con 7 días de prórroga.</span>
+          </span>
+        </button>
+
+        <div id="saReactivarFechaWrap" style="padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:6px;">
+          <label for="saReactivarFecha" style="font-size:0.72rem;font-weight:700;color:#cbd5e1;text-transform:uppercase;letter-spacing:0.04em;">
+            Nueva fecha de pago
+          </label>
+          <input type="date" id="saReactivarFecha" min="${hoyIso}" value="${defaultNuevaFecha}"
+                 style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;background:#0b1018;border:1px solid rgba(255,255,255,0.14);color:#fff;font-size:0.88rem;font-weight:700;color-scheme:dark;outline:none;cursor:pointer;">
+          <div id="saReactivarHint" style="font-size:0.72rem;color:#94a3b8;"></div>
+        </div>
+
+        <button type="button" class="sa-react-opt" data-mode="extender_prorroga"
+                style="width:100%;text-align:left;padding:12px 13px;border-radius:14px;background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.1);color:#fff;cursor:pointer;display:flex;align-items:flex-start;gap:10px;transition:all 0.18s ease;">
+          <span class="sa-react-radio" style="width:18px;height:18px;border-radius:50%;border:2px solid #64748b;background:transparent;margin-top:2px;flex-shrink:0;"></span>
+          <span style="flex:1;min-width:0;">
+            <strong style="display:block;font-size:0.88rem;line-height:1.25;">Extender prórroga 1 semana (+7 días)</strong>
+            <span style="display:block;font-size:0.74rem;color:#fbbf24;font-weight:700;margin-top:2px;">Nuevo corte: ${previewCorteProrroga}</span>
+            <span style="display:block;font-size:0.72rem;color:#94a3b8;margin-top:1px;">Habilita la web temporalmente en estado Prórroga.</span>
+          </span>
+        </button>
+      </div>
+    `;
+
+    const choice = await Swal.fire({
+      title: 'Reactivar acceso web',
+      html: modalHtml,
+      showCancelButton: true,
+      confirmButtonColor: '#22c55e',
+      confirmButtonText: 'Reactivar web',
+      cancelButtonText: 'Cancelar',
+      background: '#12131f',
+      color: '#fff',
+      focusConfirm: false,
+      didOpen: (popup) => {
+        const optBtns = popup.querySelectorAll('.sa-react-opt');
+        const dateWrap = popup.querySelector('#saReactivarFechaWrap');
+        const dateInp = popup.querySelector('#saReactivarFecha');
+        const hintEl = popup.querySelector('#saReactivarHint');
+        popup.dataset.reactMode = 'nueva_fecha';
+
+        const actualizarHint = () => {
+          if (!hintEl || !dateInp || !/^\d{4}-\d{2}-\d{2}$/.test(dateInp.value)) {
+            if (hintEl) hintEl.textContent = '';
+            return;
+          }
+          const base = new Date(dateInp.value + 'T12:00:00');
+          if (isNaN(base.getTime())) return;
+          const aviso = new Date(base.getTime());
+          aviso.setDate(aviso.getDate() - 7);
+          const corte = new Date(base.getTime());
+          corte.setDate(corte.getDate() + 7);
+          hintEl.textContent = `Aviso: ${fmtDmyLocalDate(aviso)} · Corte: ${fmtDmyLocalDate(corte)}`;
+        };
+
+        const pintarModo = (modo) => {
+          popup.dataset.reactMode = modo;
+          optBtns.forEach((btn) => {
+            const activo = btn.dataset.mode === modo;
+            const radio = btn.querySelector('.sa-react-radio');
+            if (activo) {
+              const esProrroga = modo === 'extender_prorroga';
+              btn.style.background = esProrroga ? 'rgba(245,158,11,0.12)' : 'rgba(34,197,94,0.12)';
+              btn.style.borderColor = esProrroga ? 'rgba(245,158,11,0.55)' : 'rgba(34,197,94,0.55)';
+              if (radio) {
+                radio.style.borderColor = esProrroga ? '#f59e0b' : '#22c55e';
+                radio.style.background = esProrroga ? '#f59e0b' : '#22c55e';
+                radio.style.boxShadow = 'inset 0 0 0 3px #12131f';
+              }
+            } else {
+              btn.style.background = 'rgba(255,255,255,0.03)';
+              btn.style.borderColor = 'rgba(255,255,255,0.1)';
+              if (radio) {
+                radio.style.borderColor = '#64748b';
+                radio.style.background = 'transparent';
+                radio.style.boxShadow = 'none';
+              }
+            }
+          });
+          if (dateWrap) {
+            dateWrap.style.display = modo === 'nueva_fecha' ? 'flex' : 'none';
+          }
+        };
+
+        optBtns.forEach((btn) => {
+          btn.addEventListener('click', () => pintarModo(btn.dataset.mode || 'nueva_fecha'));
+        });
+        if (dateInp) {
+          dateInp.addEventListener('input', actualizarHint);
+          dateInp.addEventListener('change', actualizarHint);
+        }
+        actualizarHint();
+        pintarModo('nueva_fecha');
+      },
+      preConfirm: () => {
+        const popup = Swal.getPopup();
+        const modo = popup?.dataset.reactMode || 'nueva_fecha';
+        if (modo === 'nueva_fecha') {
+          const fechaVal = (popup?.querySelector('#saReactivarFecha')?.value || '').trim();
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaVal) || fechaVal < hoyIso) {
+            Swal.showValidationMessage('Selecciona una fecha de pago válida (hoy o futura).');
+            return false;
+          }
+          return { modo_reactivacion: 'nueva_fecha', fecha_proximo_pago: fechaVal };
+        }
+        return { modo_reactivacion: 'extender_prorroga' };
+      }
+    });
+
+    if (!choice.isConfirmed || !choice.value) return;
+    payload.modo_reactivacion = choice.value.modo_reactivacion;
+    if (choice.value.fecha_proximo_pago) {
+      payload.fecha_proximo_pago = choice.value.fecha_proximo_pago;
+    }
+  }
 
   try {
     const res = await fetch(APP + '/admin/api-toggle-pausa', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': CSRF },
-      body: JSON.stringify({
-        csrf_token: CSRF,
-        entrenador_id: eid,
-        pausar: pausar
-      })
+      body: JSON.stringify(payload)
     });
     const data = await res.json();
     if (data && data.ok) {
+      await Swal.fire({
+        icon: 'success',
+        title: pausar ? 'Web pausada' : 'Web reactivada',
+        text: data.msg || '',
+        timer: 1400,
+        showConfirmButton: false,
+        background: '#12131f',
+        color: '#fff'
+      });
       window.location.reload();
     } else {
       Swal.fire({ icon: 'error', title: 'Error', text: (data && data.msg) || 'No se pudo cambiar el estado.', background: '#12131f', color: '#fff' });

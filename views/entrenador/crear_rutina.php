@@ -903,9 +903,10 @@ require __DIR__ . "/../layout/header.php";
 }
 .cat-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   padding: 0 14px 4px;
+  box-sizing: border-box;
 }
 .cat-card {
   background: rgba(255,255,255,.04);
@@ -921,6 +922,8 @@ require __DIR__ . "/../layout/header.php";
   font-weight: 600;
   color: var(--text);
   min-height: 56px;
+  min-width: 0;
+  box-sizing: border-box;
   position: relative;
 }
 .cat-card:hover  { background: rgba(155, 168, 171, .12); border-color: rgba(155, 168, 171, .4); }
@@ -2286,7 +2289,10 @@ function getCanonicalMuscleGroup(str) {
     card.setAttribute('role','listitem');
     card.setAttribute('tabindex','0');
     card.setAttribute('aria-label', cat.nombre + ': ver ejercicios');
-    card.innerHTML = `<div class="cat-icon" aria-hidden="true"><i class="ti ${icon}"></i></div><span>${cat.nombre}</span>`;
+    const iconHtml = (typeof window.xpMuscleIconSvg === 'function')
+      ? window.xpMuscleIconSvg(cat.nombre, 21)
+      : `<i class="ti ${icon}"></i>`;
+    card.innerHTML = `<div class="cat-icon" aria-hidden="true">${iconHtml}</div><span>${cat.nombre}</span>`;
 
     card.addEventListener('click',   () => catsDrillInto(cat.nombre));
     card.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' ') catsDrillInto(cat.nombre); });

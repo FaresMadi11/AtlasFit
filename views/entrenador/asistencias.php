@@ -3460,7 +3460,7 @@ function renderRutinaDrawer(drawer, data, modoTab) {
         <div class="cdd-group-block">
           <div class="cdd-group-header">
             <div class="cdd-group-title">
-              <i class="ti ${icono}"></i>
+              ${typeof window.xpMuscleIconSvg === 'function' ? window.xpMuscleIconSvg(grupoNombre, 17) : '<i class="ti ' + icono + '"></i>'}
               <span>${esc(grupoNombre.toUpperCase())}</span>
             </div>
             ${inlineUpdateBtnHtml}

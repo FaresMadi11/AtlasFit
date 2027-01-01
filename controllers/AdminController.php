@@ -1626,9 +1626,10 @@ function adminGestion(): void {
         JOIN usuarios u ON u.id = c.usuario_id
         LEFT JOIN usuarios ue ON ue.id = c.entrenador_id
         WHERE u.rol = 'cliente'
-        ORDER BY u.nombre ASC
+        ORDER BY LOWER(TRIM(u.nombre)) ASC, u.id ASC
     ");
     $atletas = $stAtletas->fetchAll(PDO::FETCH_ASSOC);
+    xpOrdenarPorNombreAlfabetico($atletas, 'nombre');
 
     // Zero N+1: Cargar métodos de pago configurados por cada entrenador
     $metodosPorEntrenador = [];
@@ -1878,10 +1879,11 @@ function adminConfiguracion(): void {
             JOIN usuarios u ON c.usuario_id = u.id
             LEFT JOIN usuarios ue ON ue.id = c.entrenador_id
             WHERE u.rol = 'cliente'
-            ORDER BY u.nombre ASC
+            ORDER BY LOWER(TRIM(u.nombre)) ASC, u.id ASC
         ");
         if ($stGest) {
             $atletasGestorList = $stGest->fetchAll(PDO::FETCH_ASSOC);
+            xpOrdenarPorNombreAlfabetico($atletasGestorList, 'nombre');
         }
     } catch (\Throwable $e) {}
 
@@ -1916,6 +1918,7 @@ function adminApiGuardarConfiguracion(): void {
         ");
 
         if ($tipo === 'tema_alcance') {
+            unset($_SESSION['_xp_theme_cache']);
             $alcanceTema = (($in['alcance'] ?? '') === 'global' || !empty($in['global'])) ? 'global' : 'personal';
             $upsertAj->execute(['tema_superadmin_alcance', $alcanceTema]);
 
@@ -1947,6 +1950,7 @@ function adminApiGuardarConfiguracion(): void {
         }
 
         if ($tipo === 'tema_sistema') {
+            unset($_SESSION['_xp_theme_cache']);
             $tema = trim((string)($in['tema'] ?? 'deep-ocean'));
             if (!in_array($tema, $temasOk, true)) {
                 jsonOut(false, 'Tema inválido.');
@@ -2350,31 +2354,142 @@ function adminApiTogglePausa(): void {
         jsonOut(false, 'ID de entrenador inválido.');
     }
 
-    obtenerEstadoMembresiaEntrenador($entrenadorId);
+    $memActual = obtenerEstadoMembresiaEntrenador($entrenadorId, true);
 
-    if ($motivo !== '') {
-        $db->prepare("
-            UPDATE entrenadores_membresias
-            SET pausado_manualmente = ?,
-                estado_suscripcion = ?,
-                mensaje_bloqueo = ?
-            WHERE entrenador_id = ?
-        ")->execute([$pausar, $pausar ? 'suspendida' : 'activa', $motivo, $entrenadorId]);
-    } else {
-        $db->prepare("
-            UPDATE entrenadores_membresias
-            SET pausado_manualmente = ?,
-                estado_suscripcion = ?
-            WHERE entrenador_id = ?
-        ")->execute([$pausar, $pausar ? 'suspendida' : 'activa', $entrenadorId]);
+    try {
+        if ($pausar === 1) {
+            if ($motivo !== '') {
+                $db->prepare("
+                    UPDATE entrenadores_membresias
+                    SET pausado_manualmente = 1,
+                        estado_suscripcion = 'pausada_manual',
+                        mensaje_bloqueo = ?
+                    WHERE entrenador_id = ?
+                ")->execute([$motivo, $entrenadorId]);
+            } else {
+                $db->prepare("
+                    UPDATE entrenadores_membresias
+                    SET pausado_manualmente = 1,
+                        estado_suscripcion = 'pausada_manual'
+                    WHERE entrenador_id = ?
+                ")->execute([$entrenadorId]);
+            }
+
+            $memNueva = obtenerEstadoMembresiaEntrenador($entrenadorId, true);
+            jsonOut(true, 'El uso de la web para este entrenador ha sido pausado.', ['membresia' => $memNueva]);
+        }
+
+        // Reactivación individual (pausar === 0)
+        $modoReactivacion = trim((string)($in['modo_reactivacion'] ?? ''));
+        $hoyIso = date('Y-m-d');
+        $hoyTs  = strtotime($hoyIso);
+
+        if ($modoReactivacion === 'nueva_fecha') {
+            $fechaNueva = trim((string)($in['fecha_proximo_pago'] ?? ''));
+            $dtCheck = \DateTimeImmutable::createFromFormat('Y-m-d', $fechaNueva);
+            if (!$dtCheck || $dtCheck->format('Y-m-d') !== $fechaNueva || $fechaNueva < $hoyIso) {
+                jsonOut(false, 'Selecciona una fecha de pago válida (hoy o futura).');
+            }
+
+            if ($motivo !== '') {
+                $db->prepare("
+                    UPDATE entrenadores_membresias
+                    SET pausado_manualmente = 0,
+                        fecha_proximo_pago = ?,
+                        dias_gracia = 7,
+                        estado_suscripcion = 'activa',
+                        mensaje_bloqueo = ?
+                    WHERE entrenador_id = ?
+                ")->execute([$fechaNueva, $motivo, $entrenadorId]);
+            } else {
+                $db->prepare("
+                    UPDATE entrenadores_membresias
+                    SET pausado_manualmente = 0,
+                        fecha_proximo_pago = ?,
+                        dias_gracia = 7,
+                        estado_suscripcion = 'activa'
+                    WHERE entrenador_id = ?
+                ")->execute([$fechaNueva, $entrenadorId]);
+            }
+
+            $memNueva = obtenerEstadoMembresiaEntrenador($entrenadorId, true);
+            $fechaFmt = date('d/m/Y', strtotime($fechaNueva));
+            jsonOut(true, "Web reactivada. Nueva fecha de pago: {$fechaFmt}.", ['membresia' => $memNueva]);
+        }
+
+        if ($modoReactivacion === 'extender_prorroga') {
+            $corteActualIso = (string)($memActual['fecha_limite_gracia'] ?? $hoyIso);
+            $baseCorteTs    = max($hoyTs, strtotime($corteActualIso) ?: $hoyTs);
+            $nuevoCorteTs   = strtotime('+7 days', $baseCorteTs);
+
+            $pagoActualIso    = (string)($memActual['fecha_proximo_pago'] ?? $hoyIso);
+            $pagoTs           = strtotime($pagoActualIso) ?: $hoyTs;
+            $diasGraciaNuevos = (int)round(($nuevoCorteTs - $pagoTs) / 86400);
+
+            // Evita desbordamiento de TINYINT UNSIGNED (máx 255) manteniendo corte en hoy + 7 días
+            if ($diasGraciaNuevos > 255) {
+                $pagoActualIso    = date('Y-m-d', strtotime('-1 day', $hoyTs));
+                $diasGraciaNuevos = 8;
+            } else {
+                $diasGraciaNuevos = max(7, $diasGraciaNuevos);
+            }
+
+            $estadoTmp = ($pagoActualIso < $hoyIso) ? 'en_gracia' : 'activa';
+
+            if ($motivo !== '') {
+                $db->prepare("
+                    UPDATE entrenadores_membresias
+                    SET pausado_manualmente = 0,
+                        fecha_proximo_pago = ?,
+                        dias_gracia = ?,
+                        estado_suscripcion = ?,
+                        mensaje_bloqueo = ?
+                    WHERE entrenador_id = ?
+                ")->execute([$pagoActualIso, $diasGraciaNuevos, $estadoTmp, $motivo, $entrenadorId]);
+            } else {
+                $db->prepare("
+                    UPDATE entrenadores_membresias
+                    SET pausado_manualmente = 0,
+                        fecha_proximo_pago = ?,
+                        dias_gracia = ?,
+                        estado_suscripcion = ?
+                    WHERE entrenador_id = ?
+                ")->execute([$pagoActualIso, $diasGraciaNuevos, $estadoTmp, $entrenadorId]);
+            }
+
+            $memNueva = obtenerEstadoMembresiaEntrenador($entrenadorId, true);
+            $corteFmt = (string)($memNueva['fecha_limite_fmt'] ?? date('d/m/Y', $nuevoCorteTs));
+            jsonOut(true, "Web reactivada con prórroga extendida hasta el {$corteFmt}.", ['membresia' => $memNueva]);
+        }
+
+        // Llamada sin modo explícito: impedir reactivación silenciosa si la fecha límite ya venció
+        if ((int)($memActual['dias_para_pago'] ?? 0) < -(int)($memActual['dias_gracia'] ?? 7)) {
+            jsonOut(false, 'La membresía está vencida. Asigna una nueva fecha de pago o extiende la prórroga 1 semana para reactivarla.');
+        }
+
+        if ($motivo !== '') {
+            $db->prepare("
+                UPDATE entrenadores_membresias
+                SET pausado_manualmente = 0,
+                    estado_suscripcion = 'activa',
+                    mensaje_bloqueo = ?
+                WHERE entrenador_id = ?
+            ")->execute([$motivo, $entrenadorId]);
+        } else {
+            $db->prepare("
+                UPDATE entrenadores_membresias
+                SET pausado_manualmente = 0,
+                    estado_suscripcion = 'activa'
+                WHERE entrenador_id = ?
+            ")->execute([$entrenadorId]);
+        }
+
+        $memNueva = obtenerEstadoMembresiaEntrenador($entrenadorId, true);
+        jsonOut(true, 'El uso de la web para este entrenador ha sido reactivado.', ['membresia' => $memNueva]);
+    } catch (\Throwable $e) {
+        error_log('[adminApiTogglePausa] ' . $e->getMessage());
+        jsonOut(false, 'No se pudo actualizar el estado de la membresía.', [], 500);
     }
-
-    $memNueva = obtenerEstadoMembresiaEntrenador($entrenadorId, true);
-    $msg = $pausar
-        ? 'El uso de la web para este entrenador ha sido pausado.'
-        : 'El uso de la web para este entrenador ha sido reactivado.';
-
-    jsonOut(true, $msg, ['membresia' => $memNueva]);
 }
 
 function adminApiReasignarAtleta(): void {

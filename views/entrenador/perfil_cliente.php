@@ -3203,9 +3203,10 @@ svg.silueta-interactive {
 }
 .pf-cat-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   padding: 0 14px 4px;
+  box-sizing: border-box;
 }
 .pf-cat-card {
   background: rgba(255,255,255,.04);
@@ -3220,6 +3221,8 @@ svg.silueta-interactive {
   font-weight: 600;
   color: #f8fafc;
   min-height: 56px;
+  min-width: 0;
+  box-sizing: border-box;
   position: relative;
   transition: background .18s, border-color .18s, transform .15s;
 }
@@ -3754,10 +3757,10 @@ svg.silueta-interactive {
         <!-- Tabs Tren Superior / Inferior -->
         <div class="st-tren-tabs">
           <button type="button" class="st-tren-tab superior active" id="tabSuperior" onclick="cambiarTren('superior')">
-            <i class="ti ti-arm"></i> Tren Superior
+            <?= xpMuscleIconSvg('biceps', 16) ?> Tren Superior
           </button>
           <button type="button" class="st-tren-tab inferior" id="tabInferior" onclick="cambiarTren('inferior')">
-            <i class="ti ti-run"></i> Tren Inferior
+            <?= xpMuscleIconSvg('cuadriceps', 16) ?> Tren Inferior
           </button>
         </div>
 
@@ -3767,7 +3770,7 @@ svg.silueta-interactive {
           <button type="button" class="st-grupo-chip <?= $g==='pecho' ? 'active-sup' : '' ?>"
                   id="chipSup_<?= str_replace(['á','é','í','ó','ú'],['a','e','i','o','u'],$g) ?>"
                   onclick="seleccionarGrupo('<?= e($g) ?>', 'superior')">
-            <i class="ti <?= $grupoIconos[$g] ?? 'ti-dumbbell' ?>"></i>
+            <?= xpMuscleIconSvg($g, 17) ?>
             <?= ucfirst($g) ?>
           </button>
           <?php endforeach; ?>
@@ -3779,7 +3782,7 @@ svg.silueta-interactive {
           <button type="button" class="st-grupo-chip"
                   id="chipInf_<?= str_replace(['á','é','í','ó','ú'],['a','e','i','o','u'],$g) ?>"
                   onclick="seleccionarGrupo('<?= e($g) ?>', 'inferior')">
-            <i class="ti <?= $grupoIconos[$g] ?? 'ti-dumbbell' ?>"></i>
+            <?= xpMuscleIconSvg($g, 17) ?>
             <?= ucfirst($g) ?>
           </button>
           <?php endforeach; ?>
@@ -7631,7 +7634,10 @@ if (document.readyState === 'complete') {
       card.className = 'pf-cat-card';
       card.setAttribute('role', 'listitem');
       card.setAttribute('tabindex', '0');
-      card.innerHTML = `<div class="pf-cat-icon" aria-hidden="true"><i class="ti ${esc(icon)}"></i></div><span>${esc(cat.nombre)}</span>`;
+      const iconHtml = (typeof window.xpMuscleIconSvg === 'function')
+        ? window.xpMuscleIconSvg(cat.nombre, 21)
+        : `<i class="ti ${esc(icon)}"></i>`;
+      card.innerHTML = `<div class="pf-cat-icon" aria-hidden="true">${iconHtml}</div><span>${esc(cat.nombre)}</span>`;
       card.addEventListener('click', () => pfCatsDrillInto(cat.nombre));
       card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') pfCatsDrillInto(cat.nombre); });
       grid.appendChild(card);

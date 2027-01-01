@@ -35,7 +35,7 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
 <html lang="es" data-theme="<?= e($temaGlobalDefecto) ?>" id="htmlRoot">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=overlays-content">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=overlays-content">
   <title><?= e($pageTitle ?? 'Atlas Fit') ?> | Atlas Fit</title>
   <meta name="theme-color" content="#06141b">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -83,6 +83,18 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
   <meta name="twitter:card" content="summary">
   <!-- ── PWA Manifest & App Icons (versionado automático por filemtime) ── -->
   <link rel="manifest" href="<?= APP_URL ?>/manifest.webmanifest?v=<?= e($xpBuildVer) ?>">
+  <script>
+    (function() {
+      window.__xpDeferredInstallPrompt = window.__xpDeferredInstallPrompt || null;
+      window.addEventListener('beforeinstallprompt', function(e) {
+        e.preventDefault();
+        window.__xpDeferredInstallPrompt = e;
+        window.deferredInstallPrompt = e;
+        try { localStorage.removeItem('xp_pwa_installed'); } catch (_) {}
+        try { window.dispatchEvent(new CustomEvent('xp:pwa-prompt-ready')); } catch (_) {}
+      });
+    })();
+  </script>
   <link rel="icon" type="image/svg+xml" sizes="any" href="<?= APP_URL ?>/assets/img/favicon.svg?v=<?= e($vIconSvg) ?>">
   <link rel="icon" type="image/png" sizes="32x32" href="<?= APP_URL ?>/assets/img/favicon-32.png?v=<?= e($vIcon32) ?>">
   <link rel="alternate icon" href="<?= APP_URL ?>/favicon.ico?v=<?= e($vFavIco) ?>">
@@ -107,10 +119,13 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
   <link rel="stylesheet" href="<?= APP_URL ?>/assets/css/style.css?v=<?= xpAssetVer('assets/css/style.css') ?>">
   <link rel="stylesheet" href="<?= APP_URL ?>/assets/css/custom-select.css?v=<?= xpAssetVer('assets/css/custom-select.css') ?>">
   <link rel="stylesheet" href="<?= APP_URL ?>/assets/css/custom-date.css?v=<?= xpAssetVer('assets/css/custom-date.css') ?>">
+  <link rel="stylesheet" href="<?= APP_URL ?>/assets/css/cookies.css?v=<?= xpAssetVer('assets/css/cookies.css') ?>">
 
   <!-- ── JavaScript no crítico: diferido para no bloquear render ── -->
-  <!-- Bootstrap JS -->
+  <?php if ($route === 'entrenador/pagos-recibidos'): ?>
+  <!-- Bootstrap JS (solo requerido para el modal de pagos recibidos) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <?php endif; ?>
   <!-- Custom Searchable Select -->
   <script src="<?= APP_URL ?>/assets/js/custom-select.js?v=<?= xpAssetVer('assets/js/custom-select.js') ?>" defer></script>
   <!-- Custom Minimalist Date Picker -->
@@ -119,8 +134,10 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
   <script src="<?= APP_URL ?>/assets/vendor/sweetalert2/sweetalert2.all.min.js?v=<?= e($vSwal) ?>" defer></script>
   <!-- Anime.js (Local Vendor - 0ms online y offline) -->
   <script src="<?= APP_URL ?>/assets/vendor/animejs/anime.min.js?v=<?= e($vAnime) ?>" defer></script>
-  <!-- SortableJS (Touch & Drag Reordering) -->
+  <?php if (in_array($route, ['cliente/rutina-dia', 'entrenador/crear-rutina', 'admin/crear-rutina'], true)): ?>
+  <!-- SortableJS (solo en vistas con reordenamiento táctil de ejercicios) -->
   <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js" defer></script>
+  <?php endif; ?>
   <!-- PWA & Offline Sync Manager -->
   <script src="<?= APP_URL ?>/assets/js/pwa-sync.js?v=<?= xpAssetVer('assets/js/pwa-sync.js') ?>" defer></script>
 
@@ -139,6 +156,39 @@ $temaGlobalVer     = (int)($temaInfoUser['global_ver'] ?? 1);
     window.XP_SW_URL       = window.APP + '/sw.js?v=<?= e($xpBuildVer) ?>';
     const APP            = window.APP;
     const CSRF           = window.CSRF;
+
+    // Iconos SVG anatómicos minimalistas por grupo muscular (SSOT sincronizado con PHP)
+    window.XP_MUSCLE_ICONS = <?= json_encode(xpMuscleIconsPaths(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>;
+    window.xpNormalizarGrupoMuscularIcono = function(grupo) {
+      const s = String(grupo || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+      if (!s) return 'otro';
+      if (s.includes('pech') || s.includes('pector')) return 'pecho';
+      if (s.includes('espalda') || s.includes('dorsal')) return 'espalda';
+      if (s.includes('hombr') || s.includes('deltoid')) return 'hombros';
+      if (s.includes('bicep')) return 'biceps';
+      if (s.includes('tricep')) return 'triceps';
+      if (s.includes('trapeci')) return 'trapecio';
+      if (s.includes('antebraz')) return 'antebrazos';
+      if (s.includes('cuello')) return 'cuello';
+      if (s.includes('cuadricep') || s.includes('cuadicep')) return 'cuadriceps';
+      if (s.includes('femor') || s.includes('isquio')) return 'femoral';
+      if (s.includes('glute')) return 'gluteos';
+      if (s.includes('gemel') || s.includes('pantorrill')) return 'gemelos';
+      if (s.includes('abduct')) return 'abductores';
+      if (s.includes('aduct')) return 'aductores';
+      if (s.includes('abdom') || s.includes('core')) return 'abdomen';
+      if (s.includes('cardio') || s.includes('aerob')) return 'cardio';
+      if (s.includes('full') || s.includes('cuerpo') || s.includes('entero')) return 'full_body';
+      return 'otro';
+    };
+    window.xpMuscleIconSvg = function(grupo, size, extraClass) {
+      const icons = window.XP_MUSCLE_ICONS || {};
+      const key = window.xpNormalizarGrupoMuscularIcono(grupo);
+      const inner = icons[key] || icons.otro || '';
+      const sz = Math.max(12, Math.min(64, parseInt(size, 10) || 20));
+      const safeCls = extraClass ? ' ' + String(extraClass).replace(/[^a-zA-Z0-9_\- ]/g, '') : '';
+      return '<svg class="xp-muscle-svg' + safeCls + '" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+    };
 
     // Aplicar tema efectivo del usuario/web ANTES de pintar el DOM (evita flash y sincroniza cambios globales)
     (function() {

@@ -2808,10 +2808,10 @@ function cerrarHistorialPeso(event, force) {
   <!-- Tabs tren -->
   <div class="st-tren-tabs">
     <button class="st-tren-tab superior active" id="tabSuperior" onclick="cambiarTren('superior')">
-      <i class="ti ti-arm"></i> Tren Superior
+      <?= xpMuscleIconSvg('biceps', 16) ?> Tren Superior
     </button>
     <button class="st-tren-tab inferior" id="tabInferior" onclick="cambiarTren('inferior')">
-      <i class="ti ti-run"></i> Tren Inferior
+      <?= xpMuscleIconSvg('cuadriceps', 16) ?> Tren Inferior
     </button>
   </div>
 
@@ -2821,7 +2821,7 @@ function cerrarHistorialPeso(event, force) {
     <button class="st-grupo-chip <?= $g==='pecho' ? 'active-sup' : '' ?>"
             id="chipSup_<?= str_replace(['á','é','í','ó','ú'],['a','e','i','o','u'],$g) ?>"
             onclick="seleccionarGrupo('<?= e($g) ?>', 'superior')">
-      <i class="ti <?= $grupoIconos[$g] ?? 'ti-dumbbell' ?>"></i>
+      <?= xpMuscleIconSvg($g, 17) ?>
       <?= ucfirst($g) ?>
     </button>
     <?php endforeach; ?>
@@ -2833,7 +2833,7 @@ function cerrarHistorialPeso(event, force) {
     <button class="st-grupo-chip"
             id="chipInf_<?= str_replace(['á','é','í','ó','ú','ú'],['a','e','i','o','u','u'],$g) ?>"
             onclick="seleccionarGrupo('<?= e($g) ?>', 'inferior')">
-      <i class="ti <?= $grupoIconos[$g] ?? 'ti-dumbbell' ?>"></i>
+      <?= xpMuscleIconSvg($g, 17) ?>
       <?= ucfirst($g) ?>
     </button>
     <?php endforeach; ?>

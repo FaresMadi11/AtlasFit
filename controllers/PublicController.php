@@ -26,44 +26,107 @@ if ($action === 'version') {
     exit;
 }
 
-// Manifest dinámico PWA: siempre sin caché HTTP y con ?v= automático en los íconos
+// Manifest dinámico PWA: optimizado para WebAPK y Rich Install UI con ?v= automático
 if ($action === 'manifest') {
     header('Content-Type: application/manifest+json; charset=utf-8');
-    header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
-    header('Pragma: no-cache');
-    $v192  = xpAssetVer('assets/img/icon-192.png');
-    $v512  = xpAssetVer('assets/img/icon-512.png');
-    $vMask = xpAssetVer('assets/img/icon-maskable-512.png');
+    header('Cache-Control: public, max-age=300, must-revalidate');
+    $baseScope = (defined('BASE_PATH') && BASE_PATH !== '' ? rtrim(str_replace(' ', '%20', BASE_PATH), '/') : '') . '/';
+    $v192      = xpAssetVer('assets/img/icon-192.png');
+    $v512      = xpAssetVer('assets/img/icon-512.png');
+    $vMask     = xpAssetVer('assets/img/icon-maskable-512.png');
+    $v1080     = xpAssetVer('assets/img/icon-1080.png');
+    $vScrMob   = xpAssetVer('assets/img/pwa-screen-mobile.png');
+    $vScrDesk  = xpAssetVer('assets/img/pwa-screen-desktop.png');
     echo json_encode([
-        'id'               => './',
-        'name'             => 'Atlas Fit',
-        'short_name'       => 'Atlas Fit',
-        'description'      => 'Sistema de gestión para entrenadores y atletas',
-        'start_url'        => './',
-        'scope'            => './',
-        'display'          => 'standalone',
-        'orientation'      => 'portrait',
-        'background_color' => '#02040a',
-        'theme_color'      => '#02040a',
-        'categories'       => ['fitness', 'health', 'sports'],
-        'icons'            => [
+        'id'                          => $baseScope,
+        'name'                        => 'Atlas Fit',
+        'short_name'                  => 'Atlas Fit',
+        'description'                 => 'Plataforma de entrenamiento inteligente: rutinas interactivas, métricas de fuerza y seguimiento diario.',
+        'lang'                        => 'es',
+        'dir'                         => 'ltr',
+        'start_url'                   => $baseScope,
+        'scope'                       => $baseScope,
+        'display'                     => 'standalone',
+        'display_override'            => ['window-controls-overlay', 'standalone'],
+        'orientation'                 => 'portrait',
+        'background_color'            => '#06141B',
+        'theme_color'                 => '#06141B',
+        'prefer_related_applications' => false,
+        'categories'                  => ['fitness', 'health', 'sports'],
+        'icons'                       => [
             [
-                'src'     => './assets/img/icon-192.png?v=' . $v192,
+                'src'     => $baseScope . 'assets/img/icon-192.png?v=' . $v192,
                 'sizes'   => '192x192',
                 'type'    => 'image/png',
                 'purpose' => 'any',
             ],
             [
-                'src'     => './assets/img/icon-512.png?v=' . $v512,
+                'src'     => $baseScope . 'assets/img/icon-512.png?v=' . $v512,
                 'sizes'   => '512x512',
                 'type'    => 'image/png',
                 'purpose' => 'any',
             ],
             [
-                'src'     => './assets/img/icon-maskable-512.png?v=' . $vMask,
+                'src'     => $baseScope . 'assets/img/icon-maskable-512.png?v=' . $vMask,
                 'sizes'   => '512x512',
                 'type'    => 'image/png',
                 'purpose' => 'maskable',
+            ],
+            [
+                'src'     => $baseScope . 'assets/img/icon-1080.png?v=' . $v1080,
+                'sizes'   => '1080x1080',
+                'type'    => 'image/png',
+                'purpose' => 'any',
+            ],
+            [
+                'src'     => $baseScope . 'assets/img/icon-1080.png?v=' . $v1080,
+                'sizes'   => '1080x1080',
+                'type'    => 'image/png',
+                'purpose' => 'maskable',
+            ],
+        ],
+        'shortcuts'                   => [
+            [
+                'name'        => 'Mi Rutina',
+                'short_name'  => 'Rutina',
+                'description' => 'Abrir la rutina programada del día',
+                'url'         => $baseScope . 'cliente/rutina-dia',
+                'icons'       => [
+                    [
+                        'src'   => $baseScope . 'assets/img/icon-192.png?v=' . $v192,
+                        'sizes' => '192x192',
+                        'type'  => 'image/png',
+                    ],
+                ],
+            ],
+            [
+                'name'        => 'Estadísticas',
+                'short_name'  => 'Stats',
+                'description' => 'Ver calendario, marcas y progreso',
+                'url'         => $baseScope . 'cliente/estadisticas',
+                'icons'       => [
+                    [
+                        'src'   => $baseScope . 'assets/img/icon-192.png?v=' . $v192,
+                        'sizes' => '192x192',
+                        'type'  => 'image/png',
+                    ],
+                ],
+            ],
+        ],
+        'screenshots'                 => [
+            [
+                'src'         => $baseScope . 'assets/img/pwa-screen-mobile.png?v=' . $vScrMob,
+                'sizes'       => '540x960',
+                'type'        => 'image/png',
+                'form_factor' => 'narrow',
+                'label'       => 'Atlas Fit — Rutinas y Seguimiento Móvil',
+            ],
+            [
+                'src'         => $baseScope . 'assets/img/pwa-screen-desktop.png?v=' . $vScrDesk,
+                'sizes'       => '1280x720',
+                'type'        => 'image/png',
+                'form_factor' => 'wide',
+                'label'       => 'Atlas Fit — Panel de Entrenamiento',
             ],
         ],
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);

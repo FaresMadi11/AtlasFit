@@ -234,7 +234,7 @@ function releaseSessionLockIfReadOnly(): void {
  */
 function ensureStoreAndMembershipSchema(PDO $db): void {
     static $ensured = false;
-    if ($ensured) return;
+    if ($ensured || xpSchemaCacheCheck('store_membership_v1')) return;
     $ensured = true;
 
     try {
@@ -289,6 +289,7 @@ function ensureStoreAndMembershipSchema(PDO $db): void {
                 $db->exec("UPDATE {$tbl} SET entrenador_id = 1 WHERE entrenador_id IS NULL");
             }
         }
+        xpSchemaCacheMark('store_membership_v1');
     } catch (\Throwable $e) {
         error_log('[ensureStoreAndMembershipSchema] ' . $e->getMessage());
     }
@@ -296,11 +297,11 @@ function ensureStoreAndMembershipSchema(PDO $db): void {
 
 /**
  * Garantiza columnas para descansos por serie (hasta 60:00) y RIR real por serie.
- * Idempotente por petición (0 queries extra tras la primera comprobación).
+ * Idempotente por petición y cacheado en disco por entorno (0 queries extra tras la primera vez).
  */
 function ensureRoutineRestAndRirSchema(PDO $db): void {
     static $ensured = false;
-    if ($ensured) return;
+    if ($ensured || xpSchemaCacheCheck('rest_rir_v1')) return;
     $ensured = true;
 
     try {
@@ -316,6 +317,7 @@ function ensureRoutineRestAndRirSchema(PDO $db): void {
         if ($stSs && !$stSs->fetch()) {
             $db->exec("ALTER TABLE sesion_series ADD COLUMN rir_realizado TINYINT UNSIGNED NULL DEFAULT NULL AFTER reps_realizadas");
         }
+        xpSchemaCacheMark('rest_rir_v1');
     } catch (\Throwable $e) {
         error_log('[ensureRoutineRestAndRirSchema] ' . $e->getMessage());
     }
@@ -969,7 +971,7 @@ function obtenerTasaBCV(): float {
  */
 function ensureAdminNotifSchema(PDO $db): void {
     static $ensured = false;
-    if ($ensured) return;
+    if ($ensured || xpSchemaCacheCheck('admin_notif_v1')) return;
     $ensured = true;
     try {
         $st = $db->query("SHOW COLUMNS FROM notificaciones LIKE 'rol_destinatario'");
@@ -977,6 +979,7 @@ function ensureAdminNotifSchema(PDO $db): void {
         if ($col && isset($col['Type']) && !str_contains(strtolower((string)$col['Type']), "'admin'")) {
             $db->exec("ALTER TABLE notificaciones MODIFY COLUMN rol_destinatario ENUM('admin','entrenador','cliente') NULL DEFAULT NULL");
         }
+        xpSchemaCacheMark('admin_notif_v1');
     } catch (\Throwable $e) {
         error_log('[ensureAdminNotifSchema] ' . $e->getMessage());
     }
@@ -1473,7 +1476,15 @@ function sincronizarSesionAsistencia(PDO $db, int $clienteId, int $rutinaId, str
  * - `tema_global_ver`: versión incremental cada vez que el Super Admin guarda un tema global.
  * - `tema_usuario_{uid}`: preferencia privada `{tema}|{globalVer}` del usuario (entrenador o superadmin).
  */
-function xpResolverTemaWeb(PDO $db, ?int $userId = null): array {
+function xpResolverTemaWeb(PDO $db, ?int $userId = null, bool $forceRefresh = false): array {
+    $cacheUid = (int)($userId ?? 0);
+    if (!$forceRefresh && session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['_xp_theme_cache'])) {
+        $tc = $_SESSION['_xp_theme_cache'];
+        if (is_array($tc) && ($tc['uid'] ?? -1) === $cacheUid && ($tc['exp'] ?? 0) > time() && is_array($tc['data'] ?? null)) {
+            return $tc['data'];
+        }
+    }
+
     $validos = ['deep-ocean', 'obsidian'];
     $normalizar = static function(string $t) use ($validos): string {
         $t = strtolower(trim($t));
@@ -1522,12 +1533,152 @@ function xpResolverTemaWeb(PDO $db, ?int $userId = null): array {
         }
     }
 
-    return [
+    $res = [
         'tema'          => $temaEfectivo,
         'tema_global'   => $temaGlobal,
         'global_ver'    => $globalVer,
         'global_activo' => ($alcance === 'global'),
     ];
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        $_SESSION['_xp_theme_cache'] = [
+            'uid'  => $cacheUid,
+            'exp'  => time() + 45,
+            'data' => $res,
+        ];
+    }
+    return $res;
+}
+
+// ── Cache en disco para verificaciones idempotentes de esquema (evita SHOW COLUMNS por request) ──
+function xpSchemaCacheFile(): string {
+    $base = defined('BASE_DIR') ? BASE_DIR : dirname(__DIR__);
+    return $base . '/storage/schema_verified.json';
+}
+
+function xpSchemaCacheKey(string $flag): string {
+    $host = defined('DB_HOST') ? (string)DB_HOST : 'localhost';
+    $dbn  = defined('DB_NAME') ? (string)DB_NAME : 'xprod_fit';
+    return $host . '|' . $dbn . '|' . $flag;
+}
+
+function xpSchemaCacheCheck(string $flag): bool {
+    static $data = null;
+    if ($data === null) {
+        $file = xpSchemaCacheFile();
+        $raw  = is_file($file) ? @file_get_contents($file) : false;
+        $dec  = $raw ? json_decode($raw, true) : null;
+        $data = is_array($dec) ? $dec : [];
+    }
+    return !empty($data[xpSchemaCacheKey($flag)]);
+}
+
+function xpSchemaCacheMark(string $flag): void {
+    $file = xpSchemaCacheFile();
+    $dir  = dirname($file);
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0755, true);
+    }
+    $raw  = is_file($file) ? @file_get_contents($file) : false;
+    $data = ($raw && is_array($dec = json_decode($raw, true))) ? $dec : [];
+    $data[xpSchemaCacheKey($flag)] = time();
+    @file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT), LOCK_EX);
+}
+
+// ── Ordenamiento alfabético estricto (insensible a mayúsculas, espacios y tildes) ──
+function xpOrdenarPorNombreAlfabetico(array &$lista, string $campo = 'nombre'): void {
+    $norm = static function($str): string {
+        $s = mb_strtolower(trim((string)$str), 'UTF-8');
+        return strtr($s, [
+            'á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', 'ü' => 'u', 'ñ' => 'n',
+            'Á' => 'a', 'É' => 'e', 'Í' => 'i', 'Ó' => 'o', 'Ú' => 'u', 'Ü' => 'u', 'Ñ' => 'n',
+        ]);
+    };
+    usort($lista, static function($a, $b) use ($campo, $norm): int {
+        $na = $norm($a[$campo] ?? '');
+        $nb = $norm($b[$campo] ?? '');
+        $cmp = strnatcasecmp($na, $nb);
+        if ($cmp !== 0) return $cmp;
+        return strcasecmp((string)($a[$campo] ?? ''), (string)($b[$campo] ?? ''));
+    });
+}
+
+// ── Iconos SVG anatómicos minimalistas por grupo muscular (SSOT PHP/JS) ──
+function xpNormalizarGrupoMuscularIcono(string $grupo): string {
+    $s = mb_strtolower(trim($grupo), 'UTF-8');
+    $s = strtr($s, [
+        'á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', 'ü' => 'u', 'ñ' => 'n',
+        'Á' => 'a', 'É' => 'e', 'Í' => 'i', 'Ó' => 'o', 'Ú' => 'u', 'Ü' => 'u', 'Ñ' => 'n',
+    ]);
+    if ($s === '') return 'otro';
+    if (str_contains($s, 'pech') || str_contains($s, 'pector')) return 'pecho';
+    if (str_contains($s, 'espalda') || str_contains($s, 'dorsal')) return 'espalda';
+    if (str_contains($s, 'hombr') || str_contains($s, 'deltoid')) return 'hombros';
+    if (str_contains($s, 'bicep')) return 'biceps';
+    if (str_contains($s, 'tricep')) return 'triceps';
+    if (str_contains($s, 'trapeci')) return 'trapecio';
+    if (str_contains($s, 'antebraz')) return 'antebrazos';
+    if (str_contains($s, 'cuello')) return 'cuello';
+    if (str_contains($s, 'cuadricep') || str_contains($s, 'cuadicep')) return 'cuadriceps';
+    if (str_contains($s, 'femor') || str_contains($s, 'isquio')) return 'femoral';
+    if (str_contains($s, 'glute')) return 'gluteos';
+    if (str_contains($s, 'gemel') || str_contains($s, 'pantorrill')) return 'gemelos';
+    if (str_contains($s, 'abduct')) return 'abductores';
+    if (str_contains($s, 'aduct')) return 'aductores';
+    if (str_contains($s, 'abdom') || str_contains($s, 'core')) return 'abdomen';
+    if (str_contains($s, 'cardio') || str_contains($s, 'aerob')) return 'cardio';
+    if (str_contains($s, 'full') || str_contains($s, 'cuerpo') || str_contains($s, 'entero')) return 'full_body';
+    return 'otro';
+}
+
+function xpMuscleIconsPaths(): array {
+    // Siluetas base uniformes (trazo tenue) para efecto mapa muscular (opción 2)
+    $upperBase = '<circle cx="12" cy="4.2" r="1.9" stroke-opacity="0.34" stroke-width="1.25"/>'
+        . '<path d="M10.4 6.2v1.6L6.6 9.1c-1 .3-1.7 1.2-1.9 2.3l-.9 7.2m16.4 0l-.9-7.2c-.2-1.1-.9-2-1.9-2.3l-3.8-1.3V6.2" stroke-opacity="0.34" stroke-width="1.25"/>'
+        . '<path d="M7.6 12.6L8.4 20h7.2l.8-7.4" stroke-opacity="0.34" stroke-width="1.25"/>';
+    $upperBackBase = $upperBase
+        . '<line x1="12" y1="8.2" x2="12" y2="19.6" stroke-opacity="0.22" stroke-width="1"/>';
+
+    $lowerFrontBase = '<path d="M7.2 4.4h9.6l.9 4.5-1.1 10.8h-2.9l-.9-9.1c-.1-.7-1.5-.7-1.6 0l-.9 9.1H7.4L6.3 8.9l.9-4.5Z" stroke-opacity="0.34" stroke-width="1.25"/>';
+    $lowerBackBase = $lowerFrontBase
+        . '<line x1="12" y1="4.5" x2="12" y2="8.6" stroke-opacity="0.24" stroke-width="1"/>';
+
+    return [
+        // Upper Body (frontal / posterior) con zona activa iluminada
+        'pecho'      => $upperBase . '<path d="M11.6 9.6c-1.8-.3-3.6-.1-4.3 1.1-.4.9-.2 2.2.7 2.5 1.1.4 2.4.2 3.6-.5V9.6Z" fill="currentColor" fill-opacity="0.92" stroke="none"/><path d="M12.4 9.6c1.8-.3 3.6-.1 4.3 1.1.4.9.2 2.2-.7 2.5-1.1.4-2.4.2-3.6-.5V9.6Z" fill="currentColor" fill-opacity="0.92" stroke="none"/>',
+        'espalda'    => $upperBackBase . '<path d="M7.2 9.4c1.6-.4 3.4-.2 4.3.9v5.2l-3.1 1.7-1.2-7.8Z" fill="currentColor" fill-opacity="0.92" stroke="none"/><path d="M16.8 9.4c-1.6-.4-3.4-.2-4.3.9v5.2l3.1 1.7 1.2-7.8Z" fill="currentColor" fill-opacity="0.92" stroke="none"/>',
+        'hombros'    => $upperBase . '<path d="M7.6 8.8c-1.6.1-2.8 1.2-3 2.8-.1.7.3 1.3 1 1.4.9.1 1.7-.5 2-1.4V8.8Z" fill="currentColor" fill-opacity="0.92" stroke="none"/><path d="M16.4 8.8c1.6.1 2.8 1.2 3 2.8.1.7-.3 1.3-1 1.4-.9.1-1.7-.5-2-1.4V8.8Z" fill="currentColor" fill-opacity="0.92" stroke="none"/>',
+        'biceps'     => $upperBase . '<path d="M5.1 11.7c1.1-.1 1.9.5 2 1.6.1.9-.5 1.8-1.4 1.9-.7 0-1.2-.5-1.2-1.2l.6-2.3Z" fill="currentColor" fill-opacity="0.92" stroke="none"/><path d="M18.9 11.7c-1.1-.1-1.9.5-2 1.6-.1.9.5 1.8 1.4 1.9.7 0 1.2-.5 1.2-1.2l-.6-2.3Z" fill="currentColor" fill-opacity="0.92" stroke="none"/>',
+        'triceps'    => $upperBackBase . '<path d="M4.8 11.3l1.7.3.5 3.2-1.3.7-1.2-.9.3-3.3Z" fill="currentColor" fill-opacity="0.92" stroke="none"/><path d="M19.2 11.3l-1.7.3-.5 3.2 1.3.7 1.2-.9-.3-3.3Z" fill="currentColor" fill-opacity="0.92" stroke="none"/>',
+        'trapecio'   => $upperBackBase . '<path d="M10.4 6.9h3.2l.3 1.2 3.3 1.5-2.1 1.4L12 12.6 8.9 11 6.8 9.6l3.3-1.5.3-1.2Z" fill="currentColor" fill-opacity="0.92" stroke="none"/>',
+        'antebrazos' => $upperBase . '<path d="M4.3 15.1h1.9l.5 3.9H4.1l.2-3.9Z" fill="currentColor" fill-opacity="0.92" stroke="none"/><path d="M17.8 15.1h1.9l.2 3.9h-2.6l.5-3.9Z" fill="currentColor" fill-opacity="0.92" stroke="none"/>',
+        'cuello'     => $upperBase . '<path d="M10.1 6.1h3.8v2.2l-.7.9h-2.4l-.7-.9V6.1Z" fill="currentColor" fill-opacity="0.92" stroke="none"/>',
+        'abdomen'    => $upperBase . '<rect x="9.3" y="13.4" width="2.3" height="2" rx="0.6" fill="currentColor" fill-opacity="0.92" stroke="none"/><rect x="12.4" y="13.4" width="2.3" height="2" rx="0.6" fill="currentColor" fill-opacity="0.92" stroke="none"/><rect x="9.3" y="15.8" width="2.3" height="2" rx="0.6" fill="currentColor" fill-opacity="0.92" stroke="none"/><rect x="12.4" y="15.8" width="2.3" height="2" rx="0.6" fill="currentColor" fill-opacity="0.92" stroke="none"/><rect x="9.5" y="18.2" width="2.1" height="1.8" rx="0.6" fill="currentColor" fill-opacity="0.92" stroke="none"/><rect x="12.4" y="18.2" width="2.1" height="1.8" rx="0.6" fill="currentColor" fill-opacity="0.92" stroke="none"/>',
+
+        // Lower Body (frontal / posterior) con zona activa iluminada
+        'cuadriceps' => $lowerFrontBase . '<path d="M7.1 8.1c1.3-.3 2.7 0 3.2 1.1l-.5 4.8-2 .4c-.8-1.8-1-4-.7-6.3Z" fill="currentColor" fill-opacity="0.92" stroke="none"/><path d="M16.9 8.1c-1.3-.3-2.7 0-3.2 1.1l.5 4.8 2 .4c.8-1.8 1-4 .7-6.3Z" fill="currentColor" fill-opacity="0.92" stroke="none"/>',
+        'femoral'    => $lowerBackBase . '<path d="M7.2 9.4h3.1l-.4 4.8c-.9.4-1.8.4-2.6-.1l-.1-4.7Z" fill="currentColor" fill-opacity="0.92" stroke="none"/><path d="M13.7 9.4h3.1l-.1 4.7c-.8.5-1.7.5-2.6.1l-.4-4.8Z" fill="currentColor" fill-opacity="0.92" stroke="none"/>',
+        'gluteos'    => $lowerBackBase . '<path d="M7.2 4.5h4.4v4.3c-1.1.8-2.8.9-4.1.2-.8-.5-1.1-1.6-.9-2.8l.6-1.7Z" fill="currentColor" fill-opacity="0.92" stroke="none"/><path d="M12.4 4.5h4.4l.6 1.7c.2 1.2-.1 2.3-.9 2.8-1.3.7-3 .6-4.1-.2V4.5Z" fill="currentColor" fill-opacity="0.92" stroke="none"/>',
+        'gemelos'    => $lowerBackBase . '<path d="M7.6 14.5h2.7l-.4 4.8H8c-.7-1.5-.8-3.2-.4-4.8Z" fill="currentColor" fill-opacity="0.92" stroke="none"/><path d="M13.7 14.5h2.7c.4 1.6.3 3.3-.4 4.8h-1.9l-.4-4.8Z" fill="currentColor" fill-opacity="0.92" stroke="none"/>',
+        'abductores' => $lowerFrontBase . '<path d="M7.1 6.2c-1 1.7-1.1 4.1-.4 6.2l1.4-.5-.5-5.7h-.5Z" fill="currentColor" fill-opacity="0.92" stroke="none"/><path d="M16.9 6.2c1 1.7 1.1 4.1.4 6.2l-1.4-.5.5-5.7h.5Z" fill="currentColor" fill-opacity="0.92" stroke="none"/><path d="M4.6 9.6H2.4m0 0l1.1-1.1m-1.1 1.1l1.1 1.1M19.4 9.6h2.2m0 0l-1.1-1.1m1.1 1.1l-1.1 1.1" stroke-width="1.35"/>',
+        'aductores'  => $lowerFrontBase . '<path d="M9.6 7.4h1.9l-.5 5.4-1.5-.6.1-4.8Z" fill="currentColor" fill-opacity="0.92" stroke="none"/><path d="M12.5 7.4h1.9l.1 4.8-1.5.6-.5-5.4Z" fill="currentColor" fill-opacity="0.92" stroke="none"/><path d="M2.2 10.6h2.2m0 0l-1.1-1.1m1.1 1.1l-1.1 1.1M21.8 10.6h-2.2m0 0l1.1-1.1m-1.1 1.1l1.1 1.1" stroke-width="1.35"/>',
+
+        // Core / Otros
+        'full_body'  => '<circle cx="12" cy="4.2" r="2" fill="currentColor" fill-opacity="0.88" stroke="none"/><path d="M8.6 7.5h6.8c1 0 1.8.8 1.9 1.8l.4 4.8h-1.8l-.5-3.8-.5 10.2h-2.1l-.8-5.9-.8 5.9H9.1l-.5-10.2-.5 3.8H6.3l.4-4.8c.1-.9.9-1.8 1.9-1.8Z" fill="currentColor" fill-opacity="0.88" stroke="none"/>',
+        'cardio'     => $upperBase . '<path d="M12 15.2l-3.1-2.9a2.1 2.1 0 0 1 3-3l.1.1.1-.1a2.1 2.1 0 0 1 3 3L12 15.2Z" fill="currentColor" fill-opacity="0.94" stroke="none"/>',
+        'otro'       => '<circle cx="12" cy="4.4" r="1.9" stroke-opacity="0.34" stroke-width="1.25"/><path d="M8.6 8.2h6.8l-.7 5.8-.7 6h-4l-.7-6-.7-5.8Z" stroke-opacity="0.3" stroke-width="1.2"/><line x1="6.4" y1="12.2" x2="17.6" y2="12.2" stroke-width="1.7"/><rect x="3.8" y="9.4" width="2.6" height="5.6" rx="0.8" fill="currentColor" fill-opacity="0.9" stroke="none"/><rect x="17.6" y="9.4" width="2.6" height="5.6" rx="0.8" fill="currentColor" fill-opacity="0.9" stroke="none"/>',
+    ];
+}
+
+function xpMuscleIconSvg(string $grupo, int $size = 20, string $extraClass = ''): string {
+    static $icons = null;
+    if ($icons === null) {
+        $icons = xpMuscleIconsPaths();
+    }
+    $key   = xpNormalizarGrupoMuscularIcono($grupo);
+    $inner = $icons[$key] ?? $icons['otro'];
+    $cls   = 'xp-muscle-svg' . ($extraClass !== '' ? ' ' . htmlspecialchars($extraClass, ENT_QUOTES, 'UTF-8') : '');
+    $sz    = max(12, min(64, $size));
+    return '<svg class="' . $cls . '" width="' . $sz . '" height="' . $sz . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $inner . '</svg>';
 }
 
 // Cargar lógica de progreso y estadísticas de ejercicios

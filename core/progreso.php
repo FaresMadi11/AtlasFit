@@ -1564,9 +1564,11 @@ function construirSnapshotEstadisticasOffline(PDO $db, int $clienteId, string $r
     $fechasEntrenadas = array_keys($seriesPorFecha);
     $fechasIncompletas = [];
     $diasHistorial = [];
+    $cutoff90Dias = date('Y-m-d', strtotime('-90 days'));
 
-    // Construir el detalle de cada día con series completadas
+    // Construir el detalle de cada día con series completadas (inline JSON limitado a 90 días; días anteriores se consultan bajo demanda)
     foreach ($seriesPorFecha as $fecha => $rowsDia) {
+        $incluirInline = ($fecha >= $cutoff90Dias);
         $modo = $fecha < $hoy ? 'historial' : ($fecha === $hoy ? 'hoy' : 'planificacion');
         $dow  = (int)(new DateTimeImmutable($fecha))->format('N');
 
@@ -1654,6 +1656,10 @@ function construirSnapshotEstadisticasOffline(PDO $db, int $clienteId, string $r
             }
         }
 
+        if (!$incluirInline) {
+            continue;
+        }
+
         $diasHistorial[$fecha] = [
             'ok'         => true,
             'cliente_id' => $clienteId,
@@ -1694,6 +1700,9 @@ function construirSnapshotEstadisticasOffline(PDO $db, int $clienteId, string $r
             $fechasIncompletas[] = $fecha;
         } else {
             $fechasEntrenadas[] = $fecha;
+        }
+        if ($fecha < $cutoff90Dias) {
+            continue;
         }
 
         $diasHistorial[$fecha] = [

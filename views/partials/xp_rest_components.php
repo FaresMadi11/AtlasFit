@@ -777,9 +777,6 @@ define('XP_REST_COMPONENTS_RENDERED', true);
     if (navigator.vibrate) {
       try { navigator.vibrate([120, 60, 120]); } catch (_) {}
     }
-    if (typeof Xp !== 'undefined' && typeof Xp.toast === 'function') {
-      Xp.toast('info', 'Descanso terminado. ¡Listo para la siguiente serie!');
-    }
   }
 
   window.xpRestTimerToggle = function(uid, initialSec) {
@@ -843,7 +840,7 @@ define('XP_REST_COMPONENTS_RENDERED', true);
         <div class="xp-rt-info">
           <span class="xp-rt-word">Descanso</span>
           <span class="xp-rt-clock">${mmss}</span>
-          <span class="xp-rt-done-notice">Tiempo terminado</span>
+          <span class="xp-rt-done-notice">Descanso terminado</span>
         </div>
         <div class="xp-rt-controls">
           <button type="button" class="xp-rt-btn xp-rt-btn-reset"

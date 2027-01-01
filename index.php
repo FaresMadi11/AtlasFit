@@ -63,19 +63,46 @@ define('APP_ENV',   env('APP_ENV', 'development'));
 define('APP_TIMEZONE', env('APP_TIMEZONE', 'America/Caracas'));
 date_default_timezone_set(APP_TIMEZONE);
 
-// ── 4. Núcleo de la aplicación ─────────────────────────────────
+// ── 4. Núcleo de la aplicación (servicios pesados con carga perezosa bajo demanda) ──
 require BASE_DIR . '/config/database.php';
 require BASE_DIR . '/core/helpers.php';
 require BASE_DIR . '/core/media_storage.php';
 require BASE_DIR . '/core/csrf.php';
 require BASE_DIR . '/core/rate_limiter.php';
 require BASE_DIR . '/core/security.php';
-require BASE_DIR . '/core/DocumentParser.php';
-require BASE_DIR . '/core/GeminiService.php';
-require BASE_DIR . '/core/BackupService.php';
-require BASE_DIR . '/core/ExcelExportService.php';
-require BASE_DIR . '/core/CatalogoService.php';
-require BASE_DIR . '/core/ImportadorService.php';
+
+spl_autoload_register(static function (string $class): void {
+    static $map = [
+        'DocumentParser'     => '/core/DocumentParser.php',
+        'GeminiService'      => '/core/GeminiService.php',
+        'BackupService'      => '/core/BackupService.php',
+        'ExcelExportService' => '/core/ExcelExportService.php',
+        'CatalogoService'    => '/core/CatalogoService.php',
+        'ImportadorService'  => '/core/ImportadorService.php',
+        'SimpleXLSX'         => '/core/SimpleXLSX.php',
+    ];
+    if (isset($map[$class])) {
+        $file = BASE_DIR . $map[$class];
+        if (is_file($file)) {
+            require_once $file;
+        }
+    }
+});
+
+// Compresión Gzip de respaldo para respuestas HTML/JSON cuando el servidor web no la aplica
+$rawRouteCheck = trim((string)($_GET['route'] ?? ''), '/');
+$isBinaryRoute = str_starts_with($rawRouteCheck, 'uploads/') || str_starts_with($rawRouteCheck, 'public/uploads/');
+if (
+    !$isBinaryRoute
+    && PHP_SAPI !== 'cli'
+    && extension_loaded('zlib')
+    && !ini_get('zlib.output_compression')
+    && !headers_sent()
+    && ob_get_level() === 0
+    && str_contains((string)($_SERVER['HTTP_ACCEPT_ENCODING'] ?? ''), 'gzip')
+) {
+    ob_start('ob_gzhandler');
+}
 
 addSecurityHeaders($isHttps);
 

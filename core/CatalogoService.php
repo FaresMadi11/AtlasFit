@@ -15,7 +15,7 @@ class CatalogoService {
      */
     public static function asegurarColumnasScope(PDO $db): void {
         static $verificado = false;
-        if ($verificado) {
+        if ($verificado || (function_exists('xpSchemaCacheCheck') && xpSchemaCacheCheck('catalogo_scope_v1'))) {
             return;
         }
         $verificado = true;
@@ -30,9 +30,69 @@ class CatalogoService {
             if (!in_array('oculto', $cols, true)) {
                 $db->exec("ALTER TABLE catalogo_ejercicios ADD COLUMN oculto TINYINT(1) NOT NULL DEFAULT 0 AFTER origen_global_id");
             }
+            if (function_exists('xpSchemaCacheMark')) {
+                xpSchemaCacheMark('catalogo_scope_v1');
+            }
         } catch (\Throwable $e) {
             error_log('[CatalogoService::asegurarColumnasScope] ' . $e->getMessage());
         }
+    }
+
+    /**
+     * Normaliza tipo_implemento, equipamiento y unidad_carga según reglas estrictas:
+     * - maquina / polea -> tipo_implemento='polea_maquina', equipamiento='Máquina'|'Polea', unidad in (kg, lbs, placas)
+     * - barra           -> tipo_implemento='barra',         equipamiento='Barra',           unidad in (kg, lbs)
+     * - mancuerna       -> tipo_implemento='mancuerna',     equipamiento='Mancuernas',      unidad in (kg, lbs)
+     * - sin_peso        -> tipo_implemento='sin_peso',      equipamiento='Peso Corporal',   unidad='ninguna'
+     */
+    public static function normalizarImplementoYUnidad(
+        string $rawImp,
+        string $rawUni,
+        ?string $fallbackEquip = null,
+        ?string $nombreEj = null
+    ): array {
+        $impLow = strtolower(trim($rawImp));
+        $uniLow = strtolower(trim($rawUni));
+        $eqLow  = mb_strtolower(trim((string)$fallbackEquip), 'UTF-8');
+        $nomLow = mb_strtolower(trim((string)$nombreEj), 'UTF-8');
+
+        $isPoleaHint = static function(string $txt): bool {
+            return (bool)preg_match('/polea|cable|jal[oó]n|cruce|cuerda|face\s*pull|crossover/u', $txt);
+        };
+
+        if ($impLow === 'maquina' || $impLow === 'máquina') {
+            $tipoImp = 'polea_maquina';
+            $equip   = 'Máquina';
+        } elseif ($impLow === 'polea') {
+            $tipoImp = 'polea_maquina';
+            $equip   = 'Polea';
+        } elseif ($impLow === 'polea_maquina') {
+            $tipoImp = 'polea_maquina';
+            $equip   = ($isPoleaHint($eqLow) || ($eqLow === '' && $isPoleaHint($nomLow))) ? 'Polea' : 'Máquina';
+        } elseif ($impLow === 'mancuerna') {
+            $tipoImp = 'mancuerna';
+            $equip   = 'Mancuernas';
+        } elseif ($impLow === 'sin_peso') {
+            $tipoImp = 'sin_peso';
+            $equip   = 'Peso Corporal';
+        } else {
+            $tipoImp = 'barra';
+            $equip   = 'Barra';
+        }
+
+        if ($tipoImp === 'sin_peso') {
+            $unidad = 'ninguna';
+        } elseif ($tipoImp === 'polea_maquina') {
+            $unidad = in_array($uniLow, ['kg', 'lbs', 'placas'], true) ? $uniLow : 'kg';
+        } else {
+            $unidad = in_array($uniLow, ['kg', 'lbs'], true) ? $uniLow : 'kg';
+        }
+
+        return [
+            'tipo_implemento' => $tipoImp,
+            'equipamiento'    => $equip,
+            'unidad_carga'    => $unidad,
+        ];
     }
 
     /**
@@ -304,10 +364,15 @@ class CatalogoService {
         $desc         = trim((string)($_POST['descripcion'] ?? ''));
         $indicaciones = trim((string)($_POST['indicaciones'] ?? $desc));
         $videoUrl     = trim((string)($_POST['video_url'] ?? ''));
-        $tipoImp      = in_array($_POST['tipo_implemento'] ?? '', ['mancuerna', 'barra', 'polea_maquina', 'sin_peso'], true)
-                        ? $_POST['tipo_implemento'] : 'barra';
-        $unidadCarga  = in_array($_POST['unidad_carga'] ?? '', ['kg', 'lbs', 'placas', 'ninguna'], true)
-                        ? $_POST['unidad_carga'] : 'kg';
+        $normImpUni   = self::normalizarImplementoYUnidad(
+            (string)($_POST['tipo_implemento'] ?? 'barra'),
+            (string)($_POST['unidad_carga'] ?? 'kg'),
+            null,
+            $nombre
+        );
+        $tipoImp      = $normImpUni['tipo_implemento'];
+        $equipamiento = $normImpUni['equipamiento'];
+        $unidadCarga  = $normImpUni['unidad_carga'];
 
         if ($nombre === '') {
             jsonOut(false, 'El nombre del ejercicio es obligatorio.');
@@ -334,13 +399,13 @@ class CatalogoService {
 
             $stmt = $db->prepare(
                 "INSERT INTO catalogo_ejercicios
-                 (nombre, grupo_muscular, categoria_id, descripcion, indicaciones, configuracion_maquina,
+                 (nombre, grupo_muscular, categoria_id, equipamiento, descripcion, indicaciones, configuracion_maquina,
                   imagen_path, imagen_demo_path, video_url, tipo_implemento, unidad_carga, nota_default,
                   es_publico, entrenador_id, origen_global_id, oculto)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, NULL, 0)"
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, NULL, 0)"
             );
             $ok = $stmt->execute([
-                $nombre, $grupo, $catId, $desc, $indicaciones, $cfgMaquinaJson,
+                $nombre, $grupo, $catId, $equipamiento, $desc, $indicaciones, $cfgMaquinaJson,
                 $mediaPortadaPath, $mediaDemoPath, $videoUrl, $tipoImp, $unidadCarga,
                 $esPublico, $entrenadorId
             ]);
@@ -387,17 +452,14 @@ class CatalogoService {
                 jsonOut(false, 'El ejercicio no existe.');
             }
 
-            // Preservar tipo_implemento, unidad_carga y video_url existentes si el formulario no los envió
+            // Preservar tipo_implemento, equipamiento, unidad_carga y video_url existentes si el formulario no los envió
             $videoUrl    = $hasVideoPost ? trim((string)$_POST['video_url']) : (string)($ej['video_url'] ?? '');
-            $tipoImp     = ($hasImpPost && in_array($_POST['tipo_implemento'], ['mancuerna', 'barra', 'polea_maquina', 'sin_peso'], true))
-                           ? $_POST['tipo_implemento']
-                           : (in_array($ej['tipo_implemento'] ?? '', ['mancuerna', 'barra', 'polea_maquina', 'sin_peso'], true) ? $ej['tipo_implemento'] : 'barra');
-            $unidadCarga = ($hasUniPost && in_array($_POST['unidad_carga'], ['kg', 'lbs', 'placas', 'ninguna'], true))
-                           ? $_POST['unidad_carga']
-                           : (in_array($ej['unidad_carga'] ?? '', ['kg', 'lbs', 'placas', 'ninguna'], true) ? $ej['unidad_carga'] : ($tipoImp === 'sin_peso' ? 'ninguna' : 'kg'));
-            if ($tipoImp === 'sin_peso') {
-                $unidadCarga = 'ninguna';
-            }
+            $rawImpIn    = $hasImpPost ? (string)$_POST['tipo_implemento'] : (string)($ej['tipo_implemento'] ?? 'barra');
+            $rawUniIn    = $hasUniPost ? (string)$_POST['unidad_carga'] : (string)($ej['unidad_carga'] ?? 'kg');
+            $normImpUni  = self::normalizarImplementoYUnidad($rawImpIn, $rawUniIn, $ej['equipamiento'] ?? null, $nombre);
+            $tipoImp     = $normImpUni['tipo_implemento'];
+            $equipamiento = $normImpUni['equipamiento'];
+            $unidadCarga = $normImpUni['unidad_carga'];
 
             $ejEnt = ($ej['entrenador_id'] !== null && (int)$ej['entrenador_id'] > 0) ? (int)$ej['entrenador_id'] : null;
 
@@ -492,7 +554,7 @@ class CatalogoService {
                      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, 0)"
                 );
                 $stIns->execute([
-                    $nombre, $grupo, $catId, $ej['equipamiento'] ?? null, $desc, $indicaciones,
+                    $nombre, $grupo, $catId, $equipamiento, $desc, $indicaciones,
                     $cfgMaquinaJson, $mediaPortadaPath, $mediaDemoPath, $ej['video_path'] ?? null, $videoUrl,
                     $tipoImp, $unidadCarga, (string)($ej['nota_default'] ?? ''),
                     $ownerEntId, $id
@@ -501,13 +563,13 @@ class CatalogoService {
             } else {
                 $stUp = $db->prepare(
                     "UPDATE catalogo_ejercicios
-                     SET nombre = ?, grupo_muscular = ?, categoria_id = ?, descripcion = ?, indicaciones = ?,
+                     SET nombre = ?, grupo_muscular = ?, categoria_id = ?, equipamiento = ?, descripcion = ?, indicaciones = ?,
                          configuracion_maquina = ?, imagen_path = ?, imagen_demo_path = ?, video_url = ?,
                          tipo_implemento = ?, unidad_carga = ?, oculto = 0
                      WHERE id = ?"
                 );
                 $stUp->execute([
-                    $nombre, $grupo, $catId, $desc, $indicaciones,
+                    $nombre, $grupo, $catId, $equipamiento, $desc, $indicaciones,
                     $cfgMaquinaJson, $mediaPortadaPath, $mediaDemoPath, $videoUrl,
                     $tipoImp, $unidadCarga, $targetId
                 ]);

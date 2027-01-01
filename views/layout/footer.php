@@ -1,5 +1,15 @@
 </main>
-<?php require __DIR__ . '/../partials/xp_rest_components.php'; ?>
+<?php
+global $route;
+$xpRoutesConRest = [
+    'cliente/rutina-dia', 'cliente/estadisticas',
+    'entrenador/crear-rutina', 'entrenador/perfil-cliente', 'entrenador/asistencias',
+    'admin/rutina', 'admin/crear-rutina',
+];
+if (in_array($route ?? '', $xpRoutesConRest, true)) {
+    require __DIR__ . '/../partials/xp_rest_components.php';
+}
+?>
 <?php if (empty($hideFooter)): ?>
 <footer class="xp-footer">
   <div class="xp-footer-inner">
@@ -47,8 +57,7 @@
 <script src="<?= APP_URL ?>/assets/js/app.js?v=<?= @filemtime(__DIR__ . '/../../assets/js/app.js') ?: '3.0' ?>" defer></script>
 
 <!-- ── Banner de Cookies (GDPR/LOPD) ── -->
-<link rel="stylesheet" href="<?= APP_URL ?>/assets/css/cookies.css">
-<script src="<?= APP_URL ?>/assets/js/cookies.js" defer></script>
+<script src="<?= APP_URL ?>/assets/js/cookies.js?v=<?= xpAssetVer('assets/js/cookies.js') ?>" defer></script>
 
 <script>
 /* ─── Global Theme Toggle ─── */

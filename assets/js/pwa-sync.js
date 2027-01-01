@@ -98,9 +98,20 @@
         setTimeout(() => this.flushQueue(), 1200);
       }
 
-      // Precalentar todos los módulos de las 3 vistas (Cliente, Entrenador, Admin) con progreso real % solo cuando falta caché
+      // Precalentar módulos en tiempo ocioso (sin competir con la carga inicial ni interacciones)
       if (navigator.onLine && 'caches' in window) {
-        setTimeout(() => this.runOfflinePrewarm(false), 350);
+        const schedulePrewarm = () => {
+          if (typeof window.requestIdleCallback === 'function') {
+            window.requestIdleCallback(() => this.runOfflinePrewarm(false), { timeout: 4500 });
+          } else {
+            setTimeout(() => this.runOfflinePrewarm(false), 2500);
+          }
+        };
+        if (document.readyState === 'complete') {
+          setTimeout(schedulePrewarm, 800);
+        } else {
+          window.addEventListener('load', () => setTimeout(schedulePrewarm, 800), { once: true });
+        }
       }
     },
 
@@ -414,11 +425,11 @@
                 }
               }
             });
-            if (i + batchSize < list.length) await waitIdle(80);
+            if (i + batchSize < list.length) await waitIdle(120);
           }
         };
 
-        await runBatchList(targets, 3, true);
+        await runBatchList(targets, 2, true);
 
         // Fase 2 dentro del 100%: rutinas de hoy de todos los atletas + hasta 8 perfiles completos y pagos (solo los que falten o en refresh)
         if (dynamicPrimaryQueue.length > 0 && navigator.onLine) {
@@ -764,16 +775,39 @@
   // ══════════════════════════════════════════════════════════════
   //  Captura de Evento de Instalación PWA (Cross-Browser)
   // ══════════════════════════════════════════════════════════════
-  let deferredInstallPrompt = null;
+  let deferredInstallPrompt = window.__xpDeferredInstallPrompt || window.deferredInstallPrompt || null;
+
+  function syncDeferredPrompt(e) {
+    if (!e) return;
+    deferredInstallPrompt = e;
+    window.__xpDeferredInstallPrompt = e;
+    window.deferredInstallPrompt = e;
+    try { localStorage.removeItem('xp_pwa_installed'); } catch (_) {}
+    updateInstallCardsUI();
+  }
+
+  function clearDeferredPrompt() {
+    deferredInstallPrompt = null;
+    window.__xpDeferredInstallPrompt = null;
+    window.deferredInstallPrompt = null;
+  }
+
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
-    deferredInstallPrompt = e;
-    window.deferredInstallPrompt = e;
+    syncDeferredPrompt(e);
   });
 
+  window.addEventListener('xp:pwa-prompt-ready', () => {
+    const earlyEvt = window.__xpDeferredInstallPrompt || window.deferredInstallPrompt;
+    if (earlyEvt) syncDeferredPrompt(earlyEvt);
+  });
+
+  if (deferredInstallPrompt) {
+    try { localStorage.removeItem('xp_pwa_installed'); } catch (_) {}
+  }
+
   window.addEventListener('appinstalled', () => {
-    deferredInstallPrompt = null;
-    window.deferredInstallPrompt = null;
+    clearDeferredPrompt();
     localStorage.setItem('xp_pwa_installed', 'true');
     updateInstallCardsUI();
     if (typeof Swal !== 'undefined') {
@@ -789,12 +823,123 @@
     }
   });
 
-  function isAppInstalled() {
+  function isStandaloneMode() {
     if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
     if (window.navigator.standalone === true) return true;
     if (document.referrer && document.referrer.includes('android-app://')) return true;
+    return false;
+  }
+
+  function isAppInstalled() {
+    if (isStandaloneMode()) return true;
+    if (deferredInstallPrompt || window.__xpDeferredInstallPrompt || window.deferredInstallPrompt) {
+      return false;
+    }
     if (localStorage.getItem('xp_pwa_installed') === 'true') return true;
     return false;
+  }
+
+  function isInAppBrowser() {
+    const ua = navigator.userAgent || '';
+    return /WhatsApp|FBAN|FBAV|Instagram|Line\/|MicroMessenger|TikTok|BytedanceWebview|Snapchat|Twitter|LinkedInApp|;\s*wv\)/i.test(ua);
+  }
+
+  function getExternalBrowserUrl() {
+    const scheme = window.location.protocol === 'https:' ? 'https' : 'http';
+    return 'intent://' + window.location.host + window.location.pathname + window.location.search + '#Intent;scheme=' + scheme + ';package=com.android.chrome;end';
+  }
+
+  function copyLinkFallback(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+
+  function abrirEnNavegadorExterno(onCopied) {
+    const isAndroid = /Android/i.test(navigator.userAgent || '');
+    if (isAndroid) {
+      window.location.href = getExternalBrowserUrl();
+      return;
+    }
+    const url = window.location.href;
+    const done = () => {
+      if (typeof onCopied === 'function') onCopied();
+      if (typeof Swal !== 'undefined') {
+        Swal.fire({
+          toast: true,
+          position: 'top',
+          icon: 'success',
+          title: 'Enlace copiado. Ábrelo en Safari.',
+          timer: 2600,
+          showConfirmButton: false,
+          background: '#11212D',
+          color: '#fff'
+        });
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(() => {
+        copyLinkFallback(url);
+        done();
+      });
+    } else {
+      copyLinkFallback(url);
+      done();
+    }
+  }
+
+  function renderInAppBrowserBanner() {
+    if (!isInAppBrowser() || isStandaloneMode()) return;
+    try {
+      if (sessionStorage.getItem('xp_inapp_dismissed') === '1') return;
+    } catch (_) {}
+    if (document.getElementById('xpInAppBrowserBanner')) return;
+
+    const isAndroid = /Android/i.test(navigator.userAgent || '');
+    const btnLabel = isAndroid ? 'Abrir en Chrome' : 'Copiar enlace';
+    const msgText = isAndroid
+      ? 'Para instalar Atlas Fit en 1 toque, ábrela en Chrome.'
+      : 'Copia el enlace y ábrelo en Safari para instalar Atlas Fit.';
+
+    const banner = document.createElement('div');
+    banner.id = 'xpInAppBrowserBanner';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Abrir en navegador externo');
+    banner.style.cssText = 'position:fixed;top:max(10px, env(safe-area-inset-top));left:10px;right:10px;z-index:99999;max-width:460px;margin:0 auto;background:#11212D;border:1px solid #253745;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 34px rgba(0,0,0,0.45);color:#e2e8f0;font-family:Inter,system-ui,-apple-system,sans-serif;';
+    banner.innerHTML =
+      '<div style="width:36px;height:36px;border-radius:10px;background:#182A38;border:1px solid #253745;display:grid;place-items:center;flex-shrink:0;color:#CCD0CF;"><i class="ti ti-external-link" style="font-size:1.15rem;"></i></div>' +
+      '<div style="flex:1;min-width:0;line-height:1.3;">' +
+        '<div style="font-size:0.82rem;font-weight:700;color:#fff;">Navegador interno detectado</div>' +
+        '<div style="font-size:0.74rem;color:#9BA8AB;margin-top:2px;">' + msgText + '</div>' +
+      '</div>' +
+      '<button type="button" id="xpInAppActionBtn" style="border:none;border-radius:10px;background:#CCD0CF;color:#06141B;font-size:0.75rem;font-weight:700;padding:8px 11px;cursor:pointer;white-space:nowrap;flex-shrink:0;">' + btnLabel + '</button>' +
+      '<button type="button" id="xpInAppCloseBtn" aria-label="Cerrar aviso" style="border:none;background:transparent;color:#9BA8AB;font-size:1.1rem;padding:4px;cursor:pointer;line-height:1;flex-shrink:0;"><i class="ti ti-x"></i></button>';
+
+    document.body.appendChild(banner);
+
+    const actionBtn = document.getElementById('xpInAppActionBtn');
+    if (actionBtn) {
+      actionBtn.addEventListener('click', () => {
+        abrirEnNavegadorExterno(() => {
+          actionBtn.textContent = '¡Copiado!';
+          setTimeout(() => { actionBtn.textContent = btnLabel; }, 2200);
+        });
+      });
+    }
+
+    const closeBtn = document.getElementById('xpInAppCloseBtn');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        try { sessionStorage.setItem('xp_inapp_dismissed', '1'); } catch (_) {}
+        banner.remove();
+      });
+    }
   }
 
   async function checkInstalledAsync() {
@@ -977,11 +1122,13 @@
       return;
     }
 
-    // 1. Si el navegador soporta prompt nativo y está listo (Android Chrome, Edge, Chromium)
-    if (deferredInstallPrompt) {
-      deferredInstallPrompt.prompt().then(() => {
-        return deferredInstallPrompt.userChoice;
+    // 1. Si el navegador soporta prompt nativo y está listo (Android Chrome, Edge, Samsung Internet, Chromium)
+    const promptEvt = deferredInstallPrompt || window.__xpDeferredInstallPrompt || window.deferredInstallPrompt;
+    if (promptEvt) {
+      promptEvt.prompt().then(() => {
+        return promptEvt.userChoice;
       }).then((choiceResult) => {
+        clearDeferredPrompt();
         if (choiceResult && choiceResult.outcome === 'accepted') {
           localStorage.setItem('xp_pwa_installed', 'true');
           updateInstallCardsUI();
@@ -989,19 +1136,50 @@
             Swal.fire({
               icon: 'success',
               title: 'Instalando Atlas Fit...',
-              text: 'Se está añadiendo el acceso directo a tu pantalla de inicio.',
+              text: 'Se está instalando la aplicación en tu dispositivo.',
               timer: 2500,
               showConfirmButton: false,
               background: '#121217',
               color: '#fff'
             });
           }
+        } else {
+          updateInstallCardsUI();
         }
-        deferredInstallPrompt = null;
-        window.deferredInstallPrompt = null;
       }).catch(err => {
         console.warn('[PWA] Error en prompt:', err);
+        clearDeferredPrompt();
       });
+      return;
+    }
+
+    // 2. Navegador interno (WhatsApp, Instagram, Facebook, TikTok, WebView): sacar al usuario al navegador real
+    if (isInAppBrowser()) {
+      const isAndroid = /Android/i.test(navigator.userAgent || '');
+      const actionLabel = isAndroid ? 'Abrir en Chrome' : 'Copiar enlace para Safari';
+      const detailHtml = isAndroid
+        ? 'El navegador interno de WhatsApp o redes sociales bloquea la instalación de aplicaciones. Pulsa <b>Abrir en Chrome</b> para instalar Atlas Fit en un solo toque.'
+        : 'El navegador interno de WhatsApp o redes sociales bloquea la instalación. Copia el enlace y ábrelo en <b>Safari</b> para añadir Atlas Fit.';
+      if (typeof Swal !== 'undefined') {
+        Swal.fire({
+          title: '<span style="color:#fff; font-size:1.15rem; font-weight:800;"><i class="ti ti-external-link" style="color:#CCD0CF;"></i> Abre fuera de WhatsApp</span>',
+          html: `<p style="color:#cbd5e1; font-size:0.88rem; line-height:1.45; margin:8px 0 0; text-align:left;">${detailHtml}</p>`,
+          confirmButtonText: `<i class="ti ti-external-link"></i> ${actionLabel}`,
+          cancelButtonText: 'Cancelar',
+          showCancelButton: true,
+          confirmButtonColor: '#253745',
+          cancelButtonColor: '#1f2937',
+          background: '#11212D',
+          color: '#fff',
+          reverseButtons: true
+        }).then((res) => {
+          if (res.isConfirmed) {
+            abrirEnNavegadorExterno();
+          }
+        });
+      } else {
+        abrirEnNavegadorExterno();
+      }
       return;
     }
 
@@ -1084,6 +1262,9 @@
               <i class="ti ti-plus" style="font-size:1.3rem; color:#38bdf8; flex-shrink:0;"></i>
               <div>Selecciona <b>"Instalar aplicación"</b> o <b>"Agregar a la pantalla principal"</b>.</div>
             </div>
+            <div style="font-size:0.76rem; color:#94a3b8; line-height:1.4; text-align:center; padding-top:2px;">
+              El botón de instalación directa en 1 toque requiere <b>Chrome, Edge o Samsung Internet</b> bajo conexión <b>HTTPS</b>.
+            </div>
           </div>
         `,
         confirmButtonText: 'Entendido',
@@ -1101,12 +1282,16 @@
   XpSync.desinstalarApp = desinstalarXprodApp;
   XpSync.isAppInstalled = isAppInstalled;
   XpSync.updateInstallCardsUI = updateInstallCardsUI;
+  XpSync.isInAppBrowser = isInAppBrowser;
+  XpSync.abrirEnNavegadorExterno = abrirEnNavegadorExterno;
 
   window.XpSync = XpSync;
   window.instalarXprodApp = instalarXprodApp;
   window.desinstalarXprodApp = desinstalarXprodApp;
   window.isAppInstalled = isAppInstalled;
   window.updateInstallCardsUI = updateInstallCardsUI;
+  window.isInAppBrowser = isInAppBrowser;
+  window.abrirEnNavegadorExterno = abrirEnNavegadorExterno;
 
   // Inicializar al cargar el script y sincronizar UI
   if (document.readyState === 'loading') {
@@ -1115,12 +1300,14 @@
       XpSync.updatePillUI();
       updateInstallCardsUI();
       checkInstalledAsync();
+      renderInAppBrowserBanner();
     });
   } else {
     XpSync.initSW();
     XpSync.updatePillUI();
     updateInstallCardsUI();
     checkInstalledAsync();
+    renderInAppBrowserBanner();
   }
 
 })(window);

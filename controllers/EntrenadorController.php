@@ -264,10 +264,11 @@ function entClientes(): void {
          FROM clientes c
          JOIN usuarios u ON c.usuario_id = u.id
          WHERE c.entrenador_id = ? AND c.usuario_id != ? AND u.rol != 'admin' AND u.estado_cuenta = 'activo'
-         ORDER BY u.nombre"
+         ORDER BY LOWER(TRIM(u.nombre)) ASC, u.id ASC"
     );
     $stmt->execute([$entId, $entId]);
     $clientes = $stmt->fetchAll();
+    xpOrdenarPorNombreAlfabetico($clientes, 'nombre');
 
     // Zero N+1: cargar el primer peso registrado de todos los clientes en 1 sola consulta
     if (!empty($clientes)) {
@@ -1467,10 +1468,11 @@ function entAsistencias(): void {
                WHERE sa.cliente_id = c.id 
                  AND (DATE(sa.inicio_en) = ? OR DATE(sa.fin_en) = ?)
            )
-         ORDER BY u.nombre"
+         ORDER BY LOWER(TRIM(u.nombre)) ASC, u.id ASC"
     );
     $stSinTerminar->execute([$hoy, $entId, $entId, $fechaSeleccionada, $fechaSeleccionada]);
     $rutinasSinTerminar = $stSinTerminar->fetchAll();
+    xpOrdenarPorNombreAlfabetico($rutinasSinTerminar, 'atleta');
     
     // Juntamos ambas en "En Progreso" / Pendientes
     $rutinasPendientes = array_merge($rutinasEnVivo, $rutinasSinTerminar);
@@ -1498,10 +1500,11 @@ function entAsistencias(): void {
          FROM clientes c
          JOIN usuarios u ON c.usuario_id = u.id
          WHERE c.entrenador_id = ? AND c.usuario_id != ? AND u.rol = 'cliente' AND (u.activo = 1 OR u.activo IS NULL)
-         ORDER BY u.nombre"
+         ORDER BY LOWER(TRIM(u.nombre)) ASC, u.id ASC"
     );
     $stTodosClientes->execute([$entId, $entId]);
     $todosLosClientes = $stTodosClientes->fetchAll();
+    xpOrdenarPorNombreAlfabetico($todosLosClientes, 'atleta_nombre');
 
     // ── Pre-calcular estado semanal de días (L M X J V S D) para todos los atletas (Zero N+1) ──
     $todosClienteIds = array_unique(array_filter(array_merge(
@@ -1582,12 +1585,14 @@ function entAsistenciasFiltro(): void {
         $params[] = $grupo;
     }
 
-    $sql .= " ORDER BY u.nombre";
+    $sql .= " ORDER BY LOWER(TRIM(u.nombre)) ASC, r.id ASC";
 
     $st = $db->prepare($sql);
     $st->execute($params);
+    $filtroRows = $st->fetchAll(PDO::FETCH_ASSOC);
+    xpOrdenarPorNombreAlfabetico($filtroRows, 'atleta');
     header('Content-Type: application/json; charset=utf-8');
-    echo json_encode(['data' => $st->fetchAll(PDO::FETCH_ASSOC)]);
+    echo json_encode(['data' => $filtroRows]);
     exit;
 }
 
@@ -1702,10 +1707,11 @@ function entAsistenciasData(): void {
                WHERE sa.cliente_id = c.id
                  AND (DATE(sa.inicio_en) = ? OR DATE(sa.fin_en) = ?)
            )
-         ORDER BY u.nombre"
+         ORDER BY LOWER(TRIM(u.nombre)) ASC, u.id ASC"
     );
     $stS->execute([$hoy, $entId, $entId, $fechaSeleccionada, $fechaSeleccionada]);
     $sinIniciar = $stS->fetchAll();
+    xpOrdenarPorNombreAlfabetico($sinIniciar, 'atleta');
 
     // ── Modificaciones (agrupadas: una tarjeta por atleta) ──
     $stM = $db->prepare(
@@ -1731,10 +1737,11 @@ function entAsistenciasData(): void {
          FROM clientes c
          JOIN usuarios u ON c.usuario_id = u.id
          WHERE c.entrenador_id = ? AND c.usuario_id != ? AND u.rol != 'admin' AND (u.activo = 1 OR u.activo IS NULL)
-         ORDER BY u.nombre"
+         ORDER BY LOWER(TRIM(u.nombre)) ASC, u.id ASC"
     );
     $stTodosClientes->execute([$entId, $entId]);
     $todosLosClientes = $stTodosClientes->fetchAll();
+    xpOrdenarPorNombreAlfabetico($todosLosClientes, 'atleta_nombre');
 
     // Inyectar estado de días en cada lista para renderizado dinámico (Zero N+1)
     $todosClienteIds = array_unique(array_filter(array_merge(
@@ -2153,10 +2160,11 @@ function entConfiguracion(): void {
          FROM clientes c
          JOIN usuarios u ON c.usuario_id = u.id
          WHERE c.entrenador_id = ? AND c.usuario_id != ? AND u.rol != 'admin'
-         ORDER BY u.nombre"
+         ORDER BY LOWER(TRIM(u.nombre)) ASC, u.id ASC"
     );
     $stAtl->execute([$entId, $entId]);
     $atletasList = $stAtl->fetchAll();
+    xpOrdenarPorNombreAlfabetico($atletasList, 'nombre');
 
     // Categorias de la BD para el catalogo
     $categorias = $db->query("SELECT id, grupo, nombre, icono FROM categorias_musculares ORDER BY orden, id")->fetchAll();
@@ -4233,6 +4241,7 @@ function entApiGuardarTemaSistema(): void {
 
         $st = $db->prepare("INSERT INTO ajustes_globales (clave, valor) VALUES (?, ?) ON DUPLICATE KEY UPDATE valor = VALUES(valor)");
         $st->execute([$clave, $valor]);
+        unset($_SESSION['_xp_theme_cache']);
 
         echo json_encode([
             'ok'         => true,

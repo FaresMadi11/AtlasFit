@@ -50,6 +50,18 @@ $metaColorLogin = $mapaMetaColorLogin[$temaGlobalLogin] ?? '#06141b';
 <meta name="apple-mobile-web-app-title" content="Atlas Fit">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="<?= APP_URL ?>/manifest.webmanifest?v=<?= e($xpBuildVer) ?>">
+<script>
+(function() {
+  window.__xpDeferredInstallPrompt = window.__xpDeferredInstallPrompt || null;
+  window.addEventListener('beforeinstallprompt', function(e) {
+    e.preventDefault();
+    window.__xpDeferredInstallPrompt = e;
+    window.deferredInstallPrompt = e;
+    try { localStorage.removeItem('xp_pwa_installed'); } catch (_) {}
+    try { window.dispatchEvent(new CustomEvent('xp:pwa-prompt-ready')); } catch (_) {}
+  });
+})();
+</script>
 <link rel="icon" type="image/svg+xml" sizes="any" href="<?= APP_URL ?>/assets/img/favicon.svg?v=<?= e($vIconSvg) ?>">
 <link rel="icon" type="image/png" sizes="32x32" href="<?= APP_URL ?>/assets/img/favicon-32.png?v=<?= e($vIcon32) ?>">
 <link rel="alternate icon" href="<?= APP_URL ?>/favicon.ico?v=<?= e($vFavIco) ?>">
@@ -3627,6 +3639,88 @@ if (recoveryForm) {
     }
   });
 }
+
+(function initLoginInAppBrowserGuard() {
+  var ua = navigator.userAgent || '';
+  var isInApp = /WhatsApp|FBAN|FBAV|Instagram|Line\/|MicroMessenger|TikTok|BytedanceWebview|Snapchat|Twitter|LinkedInApp|;\s*wv\)/i.test(ua);
+  var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true || (document.referrer && document.referrer.indexOf('android-app://') !== -1);
+  if (!isInApp || isStandalone) return;
+  try { if (sessionStorage.getItem('xp_inapp_dismissed') === '1') return; } catch (_) {}
+
+  function copyFallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+
+  function showBanner() {
+    if (document.getElementById('xpInAppBrowserBanner')) return;
+    var isAndroid = /Android/i.test(ua);
+    var banner = document.createElement('div');
+    banner.id = 'xpInAppBrowserBanner';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Abrir en navegador externo');
+    banner.style.cssText = 'position:fixed;top:max(10px, env(safe-area-inset-top));left:10px;right:10px;z-index:99999;max-width:460px;margin:0 auto;background:#11212D;border:1px solid #253745;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 34px rgba(0,0,0,0.45);color:#e2e8f0;font-family:Inter,system-ui,-apple-system,sans-serif;';
+
+    var btnLabel = isAndroid ? 'Abrir en Chrome' : 'Copiar enlace';
+    var msgText = isAndroid
+      ? 'Para instalar Atlas Fit y evitar fallos, ábrela en Chrome.'
+      : 'Copia el enlace y ábrelo en Safari para instalar Atlas Fit.';
+
+    banner.innerHTML =
+      '<div style="width:36px;height:36px;border-radius:10px;background:#182A38;border:1px solid #253745;display:grid;place-items:center;flex-shrink:0;color:#CCD0CF;"><i class="ti ti-external-link" style="font-size:1.15rem;"></i></div>' +
+      '<div style="flex:1;min-width:0;line-height:1.3;">' +
+        '<div style="font-size:0.82rem;font-weight:700;color:#fff;">Navegador interno detectado</div>' +
+        '<div style="font-size:0.74rem;color:#9BA8AB;margin-top:2px;">' + msgText + '</div>' +
+      '</div>' +
+      '<button type="button" id="xpInAppActionBtn" style="border:none;border-radius:10px;background:#CCD0CF;color:#06141B;font-size:0.75rem;font-weight:700;padding:8px 11px;cursor:pointer;white-space:nowrap;flex-shrink:0;">' + btnLabel + '</button>' +
+      '<button type="button" id="xpInAppCloseBtn" aria-label="Cerrar aviso" style="border:none;background:transparent;color:#9BA8AB;font-size:1.1rem;padding:4px;cursor:pointer;line-height:1;flex-shrink:0;"><i class="ti ti-x"></i></button>';
+
+    document.body.appendChild(banner);
+
+    var actionBtn = document.getElementById('xpInAppActionBtn');
+    if (actionBtn) {
+      actionBtn.addEventListener('click', function() {
+        if (isAndroid) {
+          var scheme = window.location.protocol === 'https:' ? 'https' : 'http';
+          window.location.href = 'intent://' + window.location.host + window.location.pathname + window.location.search + '#Intent;scheme=' + scheme + ';package=com.android.chrome;end';
+        } else {
+          var url = window.location.href;
+          var notify = function() {
+            actionBtn.textContent = '¡Copiado!';
+            setTimeout(function() { actionBtn.textContent = btnLabel; }, 2200);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(notify).catch(function() { copyFallback(url); notify(); });
+          } else {
+            copyFallback(url);
+            notify();
+          }
+        }
+      });
+    }
+
+    var closeBtn = document.getElementById('xpInAppCloseBtn');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function() {
+        try { sessionStorage.setItem('xp_inapp_dismissed', '1'); } catch (_) {}
+        banner.remove();
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', showBanner);
+  } else {
+    showBanner();
+  }
+})();
 
 </script>
 <script src="<?= APP_URL ?>/assets/js/custom-select.js?v=<?= @filemtime(__DIR__ . '/../../assets/js/custom-select.js') ?: '1.0' ?>" defer></script>

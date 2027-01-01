@@ -98,8 +98,10 @@ $csrf              = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
 
 .cat-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
 }
 @media (min-width: 600px) {
   .cat-grid {
@@ -120,6 +122,9 @@ $csrf              = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
   cursor: pointer;
   transition: all 0.2s;
   min-height: 52px;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
   box-sizing: border-box;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -142,9 +147,20 @@ $csrf              = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
   font-weight: 600;
   color: #fff;
   font-size: 0.88rem;
+  min-width: 0;
+  flex: 1;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+@media (max-width: 420px) {
+  .btn-categoria {
+    padding: 9px 10px;
+    gap: 8px;
+  }
+  .btn-categoria span {
+    font-size: 0.82rem;
+  }
 }
 
 .drill-search {
@@ -230,6 +246,49 @@ $csrf              = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
   align-items: center;
   justify-content: space-between;
   gap: 6px;
+}
+.ej-subcat-block {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.ej-subcat-block + .ej-subcat-block {
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ej-subcat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9BA8AB;
+  padding: 0 2px;
+}
+.ej-subcat-count {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.ej-subcat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+@media (min-width: 600px) {
+  .ej-subcat-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
 }
 .ej-thumb {
   width: 38px; height: 38px;
@@ -533,34 +592,34 @@ $csrf              = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
           <!-- Upper Body -->
           <h4 style="color:#fff; margin-bottom:12px; font-size:1rem;"><i class="ti ti-barbell" style="color:var(--accent);"></i> Upper Body</h4>
           <div class="cat-grid" style="margin-bottom: 24px;">
-            <div class="btn-categoria" onclick="abrirCategoria('Pecho')"><i class="ti ti-heart"></i><span>Pecho</span></div>
-            <div class="btn-categoria" onclick="abrirCategoria('Espalda')"><i class="ti ti-arrow-autofit-up"></i><span>Espalda</span></div>
-            <div class="btn-categoria" onclick="abrirCategoria('Hombros')"><i class="ti ti-arrow-up-circle"></i><span>Hombros</span></div>
-            <div class="btn-categoria" onclick="abrirCategoria('Bíceps')"><i class="ti ti-arm"></i><span>Bíceps</span></div>
-            <div class="btn-categoria" onclick="abrirCategoria('Tríceps')"><i class="ti ti-wave-sine"></i><span>Tríceps</span></div>
-            <div class="btn-categoria" onclick="abrirCategoria('Trapecio')"><i class="ti ti-triangle"></i><span>Trapecio</span></div>
-            <div class="btn-categoria" onclick="abrirCategoria('Antebrazos')"><i class="ti ti-hand-finger"></i><span>Antebrazos</span></div>
-            <div class="btn-categoria" onclick="abrirCategoria('Cuello')"><i class="ti ti-man"></i><span>Cuello</span></div>
+            <div class="btn-categoria" onclick="abrirCategoria('Pecho')"><?= xpMuscleIconSvg('pecho', 22) ?><span>Pecho</span></div>
+            <div class="btn-categoria" onclick="abrirCategoria('Espalda')"><?= xpMuscleIconSvg('espalda', 22) ?><span>Espalda</span></div>
+            <div class="btn-categoria" onclick="abrirCategoria('Hombros')"><?= xpMuscleIconSvg('hombros', 22) ?><span>Hombros</span></div>
+            <div class="btn-categoria" onclick="abrirCategoria('Bíceps')"><?= xpMuscleIconSvg('biceps', 22) ?><span>Bíceps</span></div>
+            <div class="btn-categoria" onclick="abrirCategoria('Tríceps')"><?= xpMuscleIconSvg('triceps', 22) ?><span>Tríceps</span></div>
+            <div class="btn-categoria" onclick="abrirCategoria('Trapecio')"><?= xpMuscleIconSvg('trapecio', 22) ?><span>Trapecio</span></div>
+            <div class="btn-categoria" onclick="abrirCategoria('Antebrazos')"><?= xpMuscleIconSvg('antebrazos', 22) ?><span>Antebrazos</span></div>
+            <div class="btn-categoria" onclick="abrirCategoria('Cuello')"><?= xpMuscleIconSvg('cuello', 22) ?><span>Cuello</span></div>
           </div>
 
           <!-- Lower Body -->
           <h4 style="color:#fff; margin-bottom:12px; font-size:1rem;"><i class="ti ti-run" style="color:var(--accent);"></i> Lower Body</h4>
           <div class="cat-grid" style="margin-bottom: 24px;">
-            <div class="btn-categoria" onclick="abrirCategoria('Cuádriceps')"><i class="ti ti-run"></i><span>Cuádriceps</span></div>
-            <div class="btn-categoria" onclick="abrirCategoria('Femoral')"><i class="ti ti-run"></i><span>Femoral</span></div>
-            <div class="btn-categoria" onclick="abrirCategoria('Glúteos')"><i class="ti ti-user"></i><span>Glúteos</span></div>
-            <div class="btn-categoria" onclick="abrirCategoria('Gemelos')"><i class="ti ti-anchor"></i><span>Gemelos</span></div>
-            <div class="btn-categoria" onclick="abrirCategoria('Abductores')"><i class="ti ti-layout-sidebar"></i><span>Abductores</span></div>
-            <div class="btn-categoria" onclick="abrirCategoria('Aductores')"><i class="ti ti-layout-sidebar-right"></i><span>Aductores</span></div>
+            <div class="btn-categoria" onclick="abrirCategoria('Cuádriceps')"><?= xpMuscleIconSvg('cuadriceps', 22) ?><span>Cuádriceps</span></div>
+            <div class="btn-categoria" onclick="abrirCategoria('Femoral')"><?= xpMuscleIconSvg('femoral', 22) ?><span>Femoral</span></div>
+            <div class="btn-categoria" onclick="abrirCategoria('Glúteos')"><?= xpMuscleIconSvg('gluteos', 22) ?><span>Glúteos</span></div>
+            <div class="btn-categoria" onclick="abrirCategoria('Gemelos')"><?= xpMuscleIconSvg('gemelos', 22) ?><span>Gemelos</span></div>
+            <div class="btn-categoria" onclick="abrirCategoria('Abductores')"><?= xpMuscleIconSvg('abductores', 22) ?><span>Abductores</span></div>
+            <div class="btn-categoria" onclick="abrirCategoria('Aductores')"><?= xpMuscleIconSvg('aductores', 22) ?><span>Aductores</span></div>
           </div>
 
           <!-- Core / Otros -->
           <h4 style="color:#fff; margin-bottom:12px; font-size:1rem;"><i class="ti ti-flame" style="color:var(--accent);"></i> Core & Otros</h4>
           <div class="cat-grid">
-            <div class="btn-categoria" onclick="abrirCategoria('Abdomen')"><i class="ti ti-layout-bottombar"></i><span>Abdomen</span></div>
-            <div class="btn-categoria" onclick="abrirCategoria('Full Body')"><i class="ti ti-body-scan"></i><span>Full Body</span></div>
-            <div class="btn-categoria" onclick="abrirCategoria('Cardio')"><i class="ti ti-heart-rate-monitor"></i><span>Cardio</span></div>
-            <div class="btn-categoria" onclick="abrirCategoria('Otro')"><i class="ti ti-dots"></i><span>Otros / Sin Grupo</span></div>
+            <div class="btn-categoria" onclick="abrirCategoria('Abdomen')"><?= xpMuscleIconSvg('abdomen', 22) ?><span>Abdomen</span></div>
+            <div class="btn-categoria" onclick="abrirCategoria('Full Body')"><?= xpMuscleIconSvg('full_body', 22) ?><span>Full Body</span></div>
+            <div class="btn-categoria" onclick="abrirCategoria('Cardio')"><?= xpMuscleIconSvg('cardio', 22) ?><span>Cardio</span></div>
+            <div class="btn-categoria" onclick="abrirCategoria('Otro')"><?= xpMuscleIconSvg('otro', 22) ?><span>Otros / Sin Grupo</span></div>
           </div>
         </div>
       </div>
@@ -634,20 +693,20 @@ $csrf              = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
             <div class="sys-input-group" style="margin-bottom:14px;">
               <label for="ej_implemento">Implemento</label>
-              <select id="ej_implemento" name="tipo_implemento" class="sys-input">
-                <option value="barra">Barra / Libre</option>
-                <option value="mancuerna">Mancuerna</option>
-                <option value="polea_maquina">Polea / Máquina</option>
+              <select id="ej_implemento" name="tipo_implemento" class="sys-input" onchange="window.syncUnidadCargaPorImplemento()">
+                <option value="maquina">Máquina</option>
+                <option value="polea">Polea</option>
+                <option value="barra">Barra</option>
+                <option value="mancuerna">Peso Libre / Mancuernas</option>
                 <option value="sin_peso">Sin peso</option>
               </select>
             </div>
-            <div class="sys-input-group" style="margin-bottom:14px;">
+            <div class="sys-input-group" id="ej_unidad_wrap" style="margin-bottom:14px;">
               <label for="ej_unidad">Unidad de carga</label>
               <select id="ej_unidad" name="unidad_carga" class="sys-input">
                 <option value="kg">KG</option>
                 <option value="lbs">LBS</option>
                 <option value="placas">Placas</option>
-                <option value="ninguna">Ninguna</option>
               </select>
             </div>
           </div>
@@ -659,7 +718,7 @@ $csrf              = (string)($csrf ?? ($_SESSION['csrf_token'] ?? ''));
 
           <!-- Carga Doble de Imágenes (Portada y Demostración) -->
           <div class="sys-input-group">
-            <label>Imágenes del Ejercicio (Portada y Demostración)</label>
+            <label>Imágenes del Ejercicio</label>
             <div class="drill-media-grid">
               <div class="drill-media-card" id="cardPortada">
                 <div class="dm-title"><i class="ti ti-photo" style="color:var(--accent);"></i> Portada</div>
@@ -839,6 +898,59 @@ window.getCanonicalMuscleGroup = function(str) {
   return 'otro';
 };
 
+window.clasificarImplementoCatalogo = function(ej) {
+  const eq  = String((ej && ej.equipamiento) || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const imp = String((ej && ej.tipo_implemento) || '').toLowerCase();
+  const nom = String((ej && ej.nombre) || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  if (eq.includes('polea') || eq.includes('cable')) return 'polea';
+  if (eq.includes('maquina') || eq.includes('smith') || eq.includes('prensa') || eq.includes('hack')) return 'maquina';
+  if (imp === 'barra' || eq.includes('barra')) return 'barra';
+  if (imp === 'mancuerna' || imp === 'sin_peso' || eq.includes('mancuerna') || eq.includes('peso corporal') || eq.includes('libre') || eq.includes('disco')) return 'peso_libre';
+  if (imp === 'polea_maquina') {
+    return /polea|cable|cruce|cuerda|jalon|face\s*pull|crossover/.test(nom) ? 'polea' : 'maquina';
+  }
+  return 'peso_libre';
+};
+
+window.resolverImplementoSelectValue = function(ej) {
+  const imp = String((ej && ej.tipo_implemento) || '').toLowerCase();
+  if (imp === 'sin_peso') return 'sin_peso';
+  if (imp === 'barra') return 'barra';
+  if (imp === 'mancuerna') return 'mancuerna';
+  const cat = window.clasificarImplementoCatalogo(ej);
+  if (cat === 'polea') return 'polea';
+  if (cat === 'maquina') return 'maquina';
+  return 'barra';
+};
+
+window.syncUnidadCargaPorImplemento = function(preferredUnit) {
+  const selImp = document.getElementById('ej_implemento');
+  const selUni = document.getElementById('ej_unidad');
+  const wrap   = document.getElementById('ej_unidad_wrap');
+  if (!selImp || !selUni) return;
+
+  const imp = String(selImp.value || 'barra').toLowerCase();
+  const cur = String(preferredUnit !== undefined && preferredUnit !== null && preferredUnit !== '' ? preferredUnit : selUni.value || 'kg').toLowerCase();
+
+  if (imp === 'sin_peso') {
+    if (wrap) wrap.style.display = 'none';
+    selUni.disabled = true;
+    return;
+  }
+
+  if (wrap) wrap.style.display = '';
+  selUni.disabled = false;
+  const allowPlacas = (imp === 'maquina' || imp === 'polea');
+  const opts = allowPlacas
+    ? [{ v: 'kg', t: 'KG' }, { v: 'lbs', t: 'LBS' }, { v: 'placas', t: 'Placas' }]
+    : [{ v: 'kg', t: 'KG' }, { v: 'lbs', t: 'LBS' }];
+
+  selUni.innerHTML = opts.map(o => `<option value="${o.v}">${o.t}</option>`).join('');
+  const validVals = opts.map(o => o.v);
+  selUni.value = validVals.includes(cur) ? cur : 'kg';
+};
+
 window.abrirCategoria = function(catId) {
   window.activeCategoria = catId;
   const isOtro = window.getCanonicalMuscleGroup(catId) === 'otro';
@@ -878,7 +990,37 @@ window.abrirCategoria = function(catId) {
         <p>No hay ejercicios para esta categoría.</p>
       </div>`;
   } else {
-    ejerciciosCat.forEach(ej => listCont.appendChild(window.crearCardEjercicio(ej, 2)));
+    const gruposDef = [
+      { key: 'maquina',    label: 'Máquina' },
+      { key: 'polea',      label: 'Polea' },
+      { key: 'barra',      label: 'Barra' },
+      { key: 'peso_libre', label: 'Peso Libre' }
+    ];
+    const buckets = { maquina: [], polea: [], barra: [], peso_libre: [] };
+    ejerciciosCat.forEach(ej => {
+      const bKey = window.clasificarImplementoCatalogo(ej);
+      if (!buckets[bKey]) buckets.peso_libre.push(ej);
+      else buckets[bKey].push(ej);
+    });
+
+    gruposDef.forEach(g => {
+      const items = buckets[g.key] || [];
+      if (!items.length) return;
+      items.sort((a, b) => String(a.nombre || '').localeCompare(String(b.nombre || ''), 'es', { sensitivity: 'base' }));
+
+      const block = document.createElement('div');
+      block.className = 'ej-subcat-block';
+      block.innerHTML = `
+        <div class="ej-subcat-header">
+          <span>${xpCatEsc(g.label)}</span>
+          <span class="ej-subcat-count">${items.length}</span>
+        </div>
+        <div class="ej-subcat-grid"></div>
+      `;
+      const grid = block.querySelector('.ej-subcat-grid');
+      items.forEach(ej => grid.appendChild(window.crearCardEjercicio(ej, 2)));
+      listCont.appendChild(block);
+    });
     listCont.scrollTop = 0;
   }
 
@@ -894,13 +1036,10 @@ window.crearCardEjercicio = function(ej, nivelOrigen) {
   const appBase = window.APP || '';
   const safeName = xpCatEsc(ej.nombre || 'Ejercicio');
   const imgHtml = ej.imagen_path
-    ? `<img src="${appBase}/${xpCatEsc(ej.imagen_path)}" loading="lazy" alt="${safeName}">`
+    ? `<img src="${appBase}/${xpCatEsc(ej.imagen_path)}" loading="lazy" decoding="async" alt="${safeName}">`
     : `<i class="ti ti-barbell"></i>`;
 
   let badges = '';
-  if (!window.XP_CAT_ES_ADMIN && Number(ej.entrenador_id || 0) > 0) {
-    badges += `<span class="ej-badge is-own"><i class="ti ti-user-check"></i> ${ej.origen_global_id ? 'Personalizado' : 'Tuyo'}</span>`;
-  }
   if (ej.imagen_path || ej.video_path) badges += `<span class="ej-badge"><i class="ti ti-photo"></i> Media</span>`;
   if (ej.video_url) badges += `<span class="ej-badge"><i class="ti ti-brand-youtube"></i> Video</span>`;
 
@@ -1242,6 +1381,7 @@ window.abrirFormulario = function(modo) {
   }
 
   window.setDrillFormTab("indicaciones");
+  window.syncUnidadCargaPorImplemento("kg");
   const title3 = document.getElementById("nivel3Title");
   if (title3) title3.textContent = "Nuevo Ejercicio";
   window.irNivel(3);
@@ -1319,9 +1459,8 @@ window.editarEjercicio = function(id, nivelOrigen) {
   }
 
   const selImp = document.getElementById("ej_implemento");
-  if (selImp) selImp.value = ej.tipo_implemento || "barra";
-  const selUni = document.getElementById("ej_unidad");
-  if (selUni) selUni.value = ej.unidad_carga || "kg";
+  if (selImp) selImp.value = window.resolverImplementoSelectValue(ej);
+  window.syncUnidadCargaPorImplemento(ej.unidad_carga || "kg");
   const ejVid = document.getElementById("ej_video_url");
   if (ejVid) ejVid.value = ej.video_url || "";
 
@@ -1408,6 +1547,9 @@ window.guardarEjercicio = async function(e) {
   window.consolidarPasos();
   const form = document.getElementById("formEjercicio");
   const fd = new FormData(form);
+  if (document.getElementById("ej_implemento")?.value === "sin_peso") {
+    fd.set("unidad_carga", "ninguna");
+  }
   const token = fd.get("csrf_token") || window.CSRF || "";
   if (!fd.get("csrf_token")) {
     fd.append("csrf_token", token);

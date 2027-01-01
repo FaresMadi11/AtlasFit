@@ -1657,8 +1657,8 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
     </div>
     <?php endif; ?>
 
-    <?php if ($imp === 'polea_maquina'): ?>
-    <!-- Selector interactivo KG / Placas en Polea / Máquina -->
+    <?php if ($imp !== 'sin_peso'): ?>
+    <!-- Selector interactivo KG / LBS (y Placas en Polea / Máquina) -->
     <div class="wd-unit-toggle-wrap">
       <div class="wd-unit-toggle-label">
         <i class="ti ti-adjustments-horizontal"></i> Selector de carga:
@@ -1668,8 +1668,10 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
                 onclick="cambiarUnidadAtleta(<?= $ej['id'] ?>, 'kg')">KG</button>
         <button type="button" class="wd-unit-pill <?= $uni === 'lbs' ? 'active' : '' ?>"
                 onclick="cambiarUnidadAtleta(<?= $ej['id'] ?>, 'lbs')">LBS</button>
+        <?php if ($imp === 'polea_maquina'): ?>
         <button type="button" class="wd-unit-pill <?= $uni === 'placas' ? 'active' : '' ?>"
                 onclick="cambiarUnidadAtleta(<?= $ej['id'] ?>, 'placas')">Placas</button>
+        <?php endif; ?>
       </div>
     </div>
     <?php endif; ?>
@@ -1930,7 +1932,7 @@ $diaHoyNum = ($diaHoyNumRaw >= 1 && $diaHoyNumRaw <= 7) ? $diaHoyNumRaw : 1;
               <div class="xp-rt-info">
                 <span class="xp-rt-word">Descanso</span>
                 <span class="xp-rt-clock"><?= $rtFmt ?></span>
-                <span class="xp-rt-done-notice">Tiempo terminado</span>
+                <span class="xp-rt-done-notice">Descanso terminado</span>
               </div>
               <div class="xp-rt-controls">
                 <button type="button" class="xp-rt-btn xp-rt-btn-reset"

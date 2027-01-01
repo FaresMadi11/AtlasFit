@@ -162,10 +162,15 @@ RewriteRule ^(fix_|check|test_|kogane_).*\.php$ - [F,L]
         Header set Cache-Control "public, max-age=31536000, immutable" env=IMMUTABLE_ASSET
     </FilesMatch>
 
-    # Service Worker y Manifest: NUNCA cachear en navegador (actualización inmediata)
-    <FilesMatch "(sw\.js|manifest\.webmanifest)$">
+    # Service Worker: NUNCA cachear en navegador (actualización inmediata)
+    <FilesMatch "sw\.js$">
         Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
         Header set Pragma "no-cache"
+    </FilesMatch>
+
+    # Manifest PWA: caché corta revalidable para compatibilidad WebAPK en Chrome Android
+    <FilesMatch "manifest\.webmanifest$">
+        Header set Cache-Control "public, max-age=300, must-revalidate"
     </FilesMatch>
 
     # PHP / HTML: nunca cachear
